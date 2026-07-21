@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>BuscoRoomie · Cookie Policy</title>
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" href="/favicon.png" />
+<style>
+  :root{--brand:#ec4899;--brand-dark:#be185d;--bg:#fafafa;--card:#fff;--text:#18181b;--muted:#71717a;--border:#e4e4e7}
+  @media (prefers-color-scheme:dark){:root{--bg:#09090b;--card:#18181b;--text:#fafafa;--muted:#a1a1aa;--border:#27272a}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.65}
+  .wrap{max-width:780px;margin:0 auto;padding:24px 20px 80px}
+  header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:28px}
+  .logo img{height:40px;width:auto;filter:brightness(0) invert(1)}
+  select{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:8px 12px;font-size:14px}
+  .hero{background:linear-gradient(135deg,var(--brand),var(--brand-dark));color:#fff;border-radius:24px;padding:32px 28px;margin-bottom:28px}
+  .hero h1{margin:0 0 8px;font-size:30px;letter-spacing:-.5px}
+  .hero p{margin:0;opacity:.92}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:22px 24px;margin-bottom:14px}
+  h2{font-size:17px;margin:0 0 10px}
+  p{margin:0 0 10px;color:var(--muted)}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+  th,td{text-align:start;padding:8px 6px;border-bottom:1px solid var(--border)}
+  th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.4px}
+  code{background:rgba(236,72,153,.1);color:var(--brand);padding:2px 6px;border-radius:6px;font-size:13px}
+  .updated{font-size:13px;color:var(--muted);margin-bottom:20px}
+  footer{margin-top:36px;text-align:center;font-size:13px;color:var(--muted)}
+  footer a{color:var(--brand);text-decoration:none;margin:0 8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="logo" href="/"><img src="/logo.png" alt="BuscoRoomie" /></a>
+    <select id="lang" aria-label="Language">
+      <option value="en">🇬🇧 English</option>
+      <option value="es">🇪🇸 Español</option>
+      <option value="fr">🇫🇷 Français</option>
+      <option value="de">🇩🇪 Deutsch</option>
+      <option value="ar">🇸🇦 العربية</option>
+      <option value="ca">🏴 Català</option>
+      <option value="zh">🇨🇳 中文</option>
+      <option value="it">🇮🇹 Italiano</option>
+    </select>
+  </header>
+
+  <div class="hero">
+    <h1 id="title"></h1>
+    <p id="intro"></p>
+  </div>
+  <p class="updated" id="updated"></p>
+  <div id="content"></div>
+  <div class="card">
+    <h2 id="table-title"></h2>
+    <table>
+      <thead><tr><th id="th-name"></th><th id="th-purpose"></th><th id="th-type"></th></tr></thead>
+      <tbody id="table-body"></tbody>
+    </table>
+  </div>
+
+  <footer>
+    <a href="/legal/privacidad.html" id="f-privacy"></a>·
+    <a href="/" id="f-home"></a>
+  </footer>
+</div>
+
+<script>
+const UPDATED = "18/07/2026";
+const ROWS = [
+  ["sb-*", { en:"Keeps you signed in", es:"Mantiene tu sesión iniciada", fr:"Te garde connecté", de:"Hält dich angemeldet", ar:"يبقيك مسجّل الدخول", ca:"Manté la teva sessió", zh:"保持登录状态", it:"Ti mantiene connesso" }, "essential"],
+  ["br-theme", { en:"Light or dark mode", es:"Modo claro u oscuro", fr:"Thème clair ou sombre", de:"Heller oder dunkler Modus", ar:"الوضع الفاتح أو الداكن", ca:"Mode clar o fosc", zh:"浅色或深色模式", it:"Tema chiaro o scuro" }, "pref"],
+  ["br-lang", { en:"Your language", es:"Tu idioma", fr:"Ta langue", de:"Deine Sprache", ar:"لغتك", ca:"El teu idioma", zh:"你的语言", it:"La tua lingua" }, "pref"],
+  ["br-consent", { en:"Your cookie choice", es:"Tu elección de cookies", fr:"Ton choix de cookies", de:"Deine Cookie-Auswahl", ar:"اختيارك لملفات الارتباط", ca:"La teva elecció de galetes", zh:"你的 Cookie 选择", it:"La tua scelta sui cookie" }, "essential"]
+];
+const TYPE = {
+  essential:{en:"Essential",es:"Esencial",fr:"Essentiel",de:"Notwendig",ar:"ضروري",ca:"Essencial",zh:"必要",it:"Essenziale"},
+  pref:{en:"Preferences",es:"Preferencias",fr:"Préférences",de:"Präferenzen",ar:"تفضيلات",ca:"Preferències",zh:"偏好",it:"Preferenze"}
+};
+const D = {
+  en:{title:"Cookie Policy",updated:"Last updated",privacy:"Privacy Policy",home:"Back to BuscoRoomie",tableTitle:"Cookies we use",thName:"Name",thPurpose:"Purpose",thType:"Type",
+    intro:"We use very few cookies, and almost all of them are strictly necessary. Here is the full list.",
+    s:[["What are cookies?","Small pieces of data your browser stores to remember things between visits: your session, language, theme. Without the essential ones the app simply doesn't work."],
+       ["Advertising cookies","Ad slots are currently placeholders and load no third-party cookies. Once Google AdSense is enabled, it may use cookies to serve ads — personalised only if you chose \"accept all\"."],
+       ["Managing cookies","Change your choice any time from the banner or your browser settings. Clearing the essential ones will sign you out."]]},
+  es:{title:"Política de Cookies",updated:"Última actualización",privacy:"Política de Privacidad",home:"Volver a BuscoRoomie",tableTitle:"Cookies que usamos",thName:"Nombre",thPurpose:"Para qué",thType:"Tipo",
+    intro:"Usamos muy pocas cookies y casi todas son imprescindibles. Aquí tienes la lista completa.",
+    s:[["¿Qué son las cookies?","Pequeños datos que tu navegador guarda para recordar cosas entre visitas: tu sesión, idioma o tema. Sin las esenciales, la app no funciona."],
+       ["Cookies publicitarias","Ahora mismo los espacios de anuncios son maquetas y no cargan cookies de terceros. Cuando activemos Google AdSense podrá usar cookies para mostrar anuncios, personalizados solo si elegiste \"aceptar todas\"."],
+       ["Cómo gestionarlas","Cambia tu elección cuando quieras desde el banner o desde tu navegador. Si borras las esenciales, tendrás que iniciar sesión de nuevo."]]},
+  fr:{title:"Politique de cookies",updated:"Dernière mise à jour",privacy:"Politique de confidentialité",home:"Retour à BuscoRoomie",tableTitle:"Cookies utilisés",thName:"Nom",thPurpose:"Utilité",thType:"Type",
+    intro:"Nous utilisons très peu de cookies, et presque tous sont strictement nécessaires. Voici la liste complète.",
+    s:[["Que sont les cookies ?","De petites données stockées par ton navigateur pour se souvenir de ta session, ta langue ou ton thème. Sans les cookies essentiels, l'app ne fonctionne pas."],
+       ["Cookies publicitaires","Les emplacements publicitaires sont pour l'instant des maquettes et ne chargent aucun cookie tiers. Avec Google AdSense activé, des cookies pourront servir des publicités — personnalisées uniquement si tu as tout accepté."],
+       ["Gérer les cookies","Modifie ton choix quand tu veux via la bannière ou ton navigateur. Effacer les cookies essentiels te déconnectera."]]},
+  de:{title:"Cookie-Richtlinie",updated:"Zuletzt aktualisiert",privacy:"Datenschutzerklärung",home:"Zurück zu BuscoRoomie",tableTitle:"Verwendete Cookies",thName:"Name",thPurpose:"Zweck",thType:"Typ",
+    intro:"Wir verwenden sehr wenige Cookies, und fast alle sind unbedingt erforderlich. Hier die vollständige Liste.",
+    s:[["Was sind Cookies?","Kleine Daten, die dein Browser speichert, um Sitzung, Sprache oder Design zu merken. Ohne die notwendigen funktioniert die App nicht."],
+       ["Werbe-Cookies","Die Werbeflächen sind derzeit Platzhalter und laden keine Drittanbieter-Cookies. Mit aktiviertem Google AdSense können Cookies für Werbung genutzt werden — personalisiert nur bei \"Alle akzeptieren\"."],
+       ["Cookies verwalten","Ändere deine Auswahl jederzeit über das Banner oder die Browsereinstellungen. Löschst du die notwendigen, wirst du abgemeldet."]]},
+  ar:{title:"سياسة ملفات تعريف الارتباط",updated:"آخر تحديث",privacy:"سياسة الخصوصية",home:"العودة إلى BuscoRoomie",tableTitle:"الملفات التي نستخدمها",thName:"الاسم",thPurpose:"الغرض",thType:"النوع",
+    intro:"نستخدم عددًا قليلًا جدًا من ملفات تعريف الارتباط، ومعظمها ضروري تمامًا. إليك القائمة الكاملة.",
+    s:[["ما هي ملفات تعريف الارتباط؟","بيانات صغيرة يحفظها متصفحك لتذكر جلستك ولغتك ومظهرك. بدون الضرورية منها لا يعمل التطبيق."],
+       ["ملفات الإعلانات","مساحات الإعلانات حاليًا نماذج ولا تحمّل أي ملفات لأطراف ثالثة. عند تفعيل Google AdSense قد تُستخدم ملفات لعرض الإعلانات، ومخصصة فقط إذا اخترت \"قبول الكل\"."],
+       ["إدارة الملفات","غيّر اختيارك في أي وقت من الشريط أو من إعدادات المتصفح. حذف الضرورية سيؤدي إلى تسجيل خروجك."]]},
+  ca:{title:"Política de Galetes",updated:"Última actualització",privacy:"Política de Privacitat",home:"Torna a BuscoRoomie",tableTitle:"Galetes que fem servir",thName:"Nom",thPurpose:"Per a què",thType:"Tipus",
+    intro:"Fem servir molt poques galetes i gairebé totes són imprescindibles. Aquí tens la llista completa.",
+    s:[["Què són les galetes?","Petites dades que el navegador desa per recordar la sessió, l'idioma o el tema. Sense les essencials, l'app no funciona."],
+       ["Galetes publicitàries","Ara mateix els espais d'anuncis són maquetes i no carreguen galetes de tercers. Quan activem Google AdSense podrà fer servir galetes per mostrar anuncis, personalitzats només si has acceptat totes."],
+       ["Com gestionar-les","Canvia la teva elecció quan vulguis des del bàner o des del navegador. Si esborres les essencials, hauràs d'iniciar sessió de nou."]]},
+  zh:{title:"Cookie 政策",updated:"最后更新",privacy:"隐私政策",home:"返回 BuscoRoomie",tableTitle:"我们使用的 Cookie",thName:"名称",thPurpose:"用途",thType:"类型",
+    intro:"我们使用的 Cookie 非常少，且几乎都是必要的。以下是完整清单。",
+    s:[["什么是 Cookie？","浏览器保存的小数据，用于记住你的登录状态、语言和主题。没有必要的 Cookie，应用无法运行。"],
+       ["广告 Cookie","目前广告位只是占位，不加载任何第三方 Cookie。启用 Google AdSense 后可能使用 Cookie 投放广告，只有在你选择“全部接受”时才会个性化。"],
+       ["管理 Cookie","你可以随时通过横幅或浏览器设置更改选择。清除必要 Cookie 会使你退出登录。"]]},
+  it:{title:"Informativa sui cookie",updated:"Ultimo aggiornamento",privacy:"Informativa sulla privacy",home:"Torna a BuscoRoomie",tableTitle:"Cookie che usiamo",thName:"Nome",thPurpose:"Scopo",thType:"Tipo",
+    intro:"Usiamo pochissimi cookie e quasi tutti sono strettamente necessari. Ecco l'elenco completo.",
+    s:[["Cosa sono i cookie?","Piccoli dati che il browser salva per ricordare sessione, lingua o tema. Senza quelli essenziali l'app non funziona."],
+       ["Cookie pubblicitari","Gli spazi pubblicitari sono attualmente segnaposto e non caricano cookie di terze parti. Con Google AdSense attivo potranno essere usati cookie per gli annunci, personalizzati solo se hai accettato tutti."],
+       ["Gestire i cookie","Cambia la tua scelta quando vuoi dal banner o dalle impostazioni del browser. Cancellando quelli essenziali dovrai accedere di nuovo."]]}
+};
+
+function render(l){
+  const d = D[l] || D.en;
+  document.documentElement.lang = l;
+  document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
+  document.title = "BuscoRoomie · " + d.title;
+  document.getElementById("title").textContent = d.title;
+  document.getElementById("intro").textContent = d.intro;
+  document.getElementById("updated").textContent = d.updated + ": " + UPDATED;
+  document.getElementById("f-privacy").textContent = d.privacy;
+  document.getElementById("f-home").textContent = d.home;
+  document.getElementById("table-title").textContent = d.tableTitle;
+  document.getElementById("th-name").textContent = d.thName;
+  document.getElementById("th-purpose").textContent = d.thPurpose;
+  document.getElementById("th-type").textContent = d.thType;
+  document.getElementById("content").innerHTML = d.s
+    .map(([h,p]) => `<div class="card"><h2>${h}</h2><p>${p}</p></div>`).join("");
+  document.getElementById("table-body").innerHTML = ROWS
+    .map(([n,purpose,type]) => `<tr><td><code>${n}</code></td><td>${purpose[l]||purpose.en}</td><td>${TYPE[type][l]||TYPE[type].en}</td></tr>`).join("");
+  localStorage.setItem("br-lang", l);
+}
+const stored = (localStorage.getItem("br-lang") || navigator.language || "en").slice(0,2);
+const initial = D[stored] ? stored : "en";
+document.getElementById("lang").value = initial;
+document.getElementById("lang").addEventListener("change", (e) => render(e.target.value));
+render(initial);
+</script>
+</body>
+</html>

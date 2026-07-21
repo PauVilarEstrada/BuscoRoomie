@@ -1,0 +1,914 @@
+# BuscoRoomie — Base de conocimiento del chatbot de soporte (castellano)
+#
+# FORMATO (no lo cambies, el chatbot lo parsea):
+#   [id]           identificador único de la entrada
+#   P: ...         pregunta principal
+#   P: ...         (opcional) variantes de la misma pregunta, cuantas más mejor
+#   K: a, b, c     (opcional) palabras clave sueltas que refuerzan la coincidencia
+#   R: ...         respuesta (puede ocupar varias líneas hasta la siguiente entrada)
+#
+# Las líneas que empiezan por # son comentarios y se ignoran.
+# Para añadir otro idioma: copia este archivo como qa.<código>.txt y traduce.
+
+# =====================================================================
+# 1. QUÉ ES BUSCOROOMIE
+# =====================================================================
+
+[que-es]
+P: ¿Qué es BuscoRoomie?
+P: ¿De qué va esta web?
+P: ¿Para qué sirve esta aplicación?
+P: ¿Qué hacéis exactamente?
+K: que es, sirve, aplicacion, web, app
+R: BuscoRoomie es una aplicación española para encontrar habitación, compañero de piso o gente con quien alquilar un piso entero. Funciona con un sistema de "match" parecido al de las apps de citas: te enseñamos perfiles compatibles contigo, deslizas, y cuando hay interés por las dos partes se abre el chat. La diferencia con un portal inmobiliario normal es que no te enseñamos solo habitaciones, te presentamos personas con las que encajas para convivir.
+
+[como-empiezo]
+P: ¿Cómo empiezo a usarla?
+P: ¿Qué tengo que hacer para empezar?
+P: ¿Por dónde empiezo?
+K: empezar, primeros pasos, inicio
+R: Son cuatro pasos y unos dos minutos: 1) Regístrate con tu correo electrónico. 2) Elige tu modalidad (busco habitación, ofrezco habitación o busco gente para alquilar juntos). 3) Rellena tu perfil y sube alguna foto. 4) Empieza a deslizar en RoomMatch. En cuanto tengas un match mutuo se te abre el chat.
+
+[somos-inmobiliaria]
+P: ¿Sois una inmobiliaria?
+P: ¿Sois una agencia?
+P: ¿Vosotros alquiláis pisos?
+K: inmobiliaria, agencia, alquilais
+R: No. BuscoRoomie solo pone en contacto a personas. No tenemos pisos, no gestionamos alquileres, no intervenimos en los contratos y no cobramos comisiones por ninguna operación. Todo lo que pactes con la otra persona es cosa vuestra, nosotros solo os presentamos.
+
+[que-diferencia]
+P: ¿En qué os diferenciáis de Idealista o Badi?
+P: ¿Por qué usaros a vosotros y no otro portal?
+P: ¿Qué ofrecéis que no tengan otros?
+K: diferencia, competencia, idealista, badi, mejor
+R: Los portales clásicos te enseñan habitaciones y tú adivinas cómo será convivir. Nosotros calculamos compatibilidad real entre personas: presupuesto, zona, horarios, nivel de orden, vida social, tabaco, mascotas, ocupación e idiomas. Además te explicamos por qué encajáis, y no solo te damos un número. Y todo lo esencial es gratis.
+
+[para-quien]
+P: ¿Para quién es esta app?
+P: ¿Quién puede usarla?
+K: para quien, publico, usuarios
+R: Para cualquier persona mayor de 16 años que busque habitación, quiera alquilar una habitación de su piso, o quiera montar un grupo para alquilar un piso entero. Es especialmente útil para estudiantes, Erasmus, gente que se muda de ciudad por trabajo y quien busca convivencia por temporadas.
+
+[donde-funciona]
+P: ¿Funciona en toda España?
+P: ¿En qué ciudades estáis?
+P: ¿Está disponible en mi ciudad?
+K: ciudades, españa, cobertura, zona
+R: Sí, en toda España. El mapa cubre todo el territorio, con especial actividad en Madrid, Barcelona, Valencia, Sevilla, Bilbao, Málaga, Granada, Zaragoza y Pamplona. Cuanta más gente haya en tu ciudad, mejores serán los resultados, así que si eres de los primeros, invita a gente conocida.
+
+[edad-minima]
+P: ¿Qué edad hay que tener?
+P: ¿Hay edad mínima?
+P: ¿Puedo usarla si soy menor?
+P: Tengo 15 años, ¿puedo entrar?
+P: ¿Puedo registrarme con 17 años?
+K: edad, minima, menor, 16, 18
+R: Hay que tener al menos 16 años cumplidos. Es un requisito obligatorio y se comprueba con la fecha de nacimiento que indicas al registrarte. Si detectamos cuentas de menores de 16 años, se eliminan.
+
+[cuanto-tardo]
+P: ¿Cuánto se tarda en encontrar piso?
+P: ¿En cuánto tiempo encuentro habitación?
+K: cuanto tarda, tiempo, rapido
+R: Depende de tu ciudad, tu presupuesto y de lo completo que tengas el perfil. En ciudades grandes hay gente que consigue sus primeras conversaciones el mismo día. Lo que más acelera el proceso: subir varias fotos, escribir una bio de verdad y contestar rápido a los mensajes.
+
+# =====================================================================
+# 2. MODALIDADES
+# =====================================================================
+
+[modalidades]
+P: ¿Qué modalidades hay?
+P: ¿Cuáles son los tipos de perfil?
+P: ¿Qué opciones de búsqueda tengo?
+K: modalidades, tipos, perfiles
+R: Hay tres: 1) "Busco habitación", si necesitas una habitación en un piso que ya existe. 2) "Ofrezco habitación", si tienes una habitación libre en tu piso. 3) "Busco gente para alquilar juntos", si quieres formar un grupo y alquilar un piso entero desde cero. Puedes cambiar de modalidad cuando quieras desde Configuración.
+
+[modalidad-busco]
+P: ¿Cómo funciona "Busco habitación"?
+P: Quiero encontrar una habitación, ¿qué hago?
+K: busco habitacion, seeker, buscar
+R: Indicas tu presupuesto máximo, las zonas que te interesan, desde cuándo la necesitas, cuánto tiempo te quedarías y tus preferencias de convivencia (orden, horarios, vida social, tabaco, mascotas). Con eso te enseñamos habitaciones y personas compatibles en RoomMatch, en el mapa y en Explorar.
+
+[modalidad-ofrezco]
+P: ¿Cómo funciona "Ofrezco habitación"?
+P: Tengo una habitación libre, ¿cómo la publico?
+K: ofrezco, publicar, anuncio, habitacion libre
+R: Rellenas la ficha del piso y de la habitación: precio, fianza, gastos incluidos, metros, planta, ascensor, orientación, certificado energético, si está amueblada, tipo de cama, baño propio, y desde cuándo está libre. Puedes añadir fotos y hasta un vídeo. A partir de ahí recibes likes y solicitudes de gente compatible, y decides con quién hablas.
+
+[modalidad-grupo]
+P: ¿Cómo funciona la modalidad de grupo?
+P: ¿Puedo buscar gente para alquilar un piso entero?
+K: grupo, juntos, piso entero, equipo
+R: Indicas tu presupuesto por persona, las zonas, la fecha de mudanza y cuánta gente sois o queréis ser. Puedes crear un grupo, invitar a gente con un enlace y tener un chat grupal donde organizar la búsqueda, las reglas de la casa y el reparto de gastos. También puedes unirte a grupos abiertos que ya existen.
+
+[cambiar-modalidad]
+P: ¿Puedo cambiar de modalidad?
+P: Me he equivocado de modalidad, ¿puedo cambiarla?
+K: cambiar modalidad, equivocado
+R: Sí, cuando quieras. Ve a Configuración y cambia tu modalidad. Se conserva tu cuenta, tus fotos y tus chats; solo cambia el tipo de ficha que rellenas y los perfiles que te enseñamos.
+
+[varias-modalidades]
+P: ¿Puedo estar en dos modalidades a la vez?
+P: ¿Puedo buscar habitación y ofrecer otra?
+K: dos modalidades, a la vez, simultaneo
+R: Cada cuenta tiene una modalidad activa a la vez, para que tu perfil sea claro para el resto. Puedes cambiar de modalidad todas las veces que necesites, pero no estar en dos a la vez.
+
+[grupos-invitar]
+P: ¿Cómo invito a alguien a mi grupo?
+P: ¿Cómo añado gente al grupo?
+K: invitar, enlace, grupo, añadir
+R: Desde tu grupo, pulsa en invitar y comparte el enlace que se genera. Quien lo abra entra directamente en el grupo, aunque todavía no tenga cuenta: se registra y se une automáticamente. El creador del grupo puede expulsar miembros y renombrar el grupo.
+
+[grupos-abiertos]
+P: ¿Puedo unirme a un grupo que ya existe?
+P: ¿Hay grupos abiertos?
+K: unirme, grupo abierto, entrar grupo
+R: Sí. En la modalidad de grupo verás grupos abiertos que están buscando gente, con su presupuesto por persona, zonas y fecha de mudanza. Puedes unirte directamente a los que estén abiertos, sin necesidad de invitación.
+
+# =====================================================================
+# 3. PLANES Y PRECIOS
+# =====================================================================
+
+[es-gratis]
+P: ¿Es gratis?
+P: ¿Tengo que pagar para usarla?
+P: ¿Cuesta dinero?
+K: gratis, gratuito, pagar, precio, coste
+R: Sí, puedes usarla gratis y sin tarjeta. El plan gratuito te deja crear tu perfil, publicar tu habitación, buscar en el mapa, hacer match y chatear, con unos límites diarios. Si quieres más volumen y quitar los anuncios, hay dos suscripciones opcionales desde 2,99 €/mes.
+
+[plan-free]
+P: ¿Qué incluye el plan gratuito?
+P: ¿Qué puedo hacer sin pagar?
+P: ¿Cuáles son los límites del plan gratis?
+P: ¿Cuántos likes tengo al día?
+P: ¿Cuántos chats puedo empezar al día?
+K: plan free, gratuito, limites, incluye
+R: El plan Free incluye: 10 likes al día en RoomMatch, 3 chats al día iniciados desde el listado o el mapa, 1 Super Like al día, y acceso completo al mapa, a Explorar, a los grupos, a los favoritos y al chat con tus matches. Verás algún anuncio. Los límites se reinician todos los días a las 11:00 (hora de España).
+
+[plan-plus]
+P: ¿Qué incluye el plan Plus?
+P: ¿Qué me da la suscripción de 2,99?
+K: plus, 2,99, plan 1, primero
+R: El plan Plus cuesta 2,99 €/mes o 29,99 €/año e incluye: navegación sin anuncios, 20 likes al día, 10 chats al día, 3 Super Likes al día, ver quién te ha dado like, un Boost al día para destacar 30 minutos, un Passport extra cada mes, insignia en tu perfil, más visibilidad y el asistente de perfil con inteligencia artificial.
+
+[plan-pro]
+P: ¿Qué incluye el plan Pro?
+P: ¿Qué me da la suscripción de 4,99?
+P: ¿Cuánto cuesta el plan Pro?
+P: ¿Qué precio tiene el Pro?
+K: pro, 4,99, plan 2, segundo, maximo, precio pro, cuanto cuesta pro
+R: El plan Pro cuesta 4,99 €/mes o 49,99 €/año e incluye todo lo del plan Plus pero ampliado: 50 likes al día, 20 chats al día, 6 Super Likes al día, sin anuncios, ver quién te ha dado like, Boost diario, Passport mensual, insignia, el asistente de perfil con IA y la máxima prioridad en el orden en que se muestran los perfiles.
+
+[diferencia-planes]
+P: ¿Qué diferencia hay entre Plus y Pro?
+P: ¿Cuál plan me conviene más?
+K: diferencia, comparar, plus pro, cual elegir
+R: La diferencia es de volumen y de visibilidad. Plus (2,99 €) te da 20 likes, 10 chats y 3 Super Likes al día. Pro (4,99 €) sube a 50 likes, 20 chats y 6 Super Likes, y además te coloca con la máxima prioridad entre los perfiles que se enseñan. Si buscas con urgencia en una ciudad grande, Pro compensa; si vas con calma, con Plus vas sobrado.
+
+[precio-anual]
+P: ¿Sale más barato pagar por año?
+P: ¿Hay descuento anual?
+K: anual, año, descuento, barato
+R: Sí. Plus cuesta 29,99 €/año en vez de 35,88 € pagando mes a mes, y Pro cuesta 49,99 €/año en vez de 59,88 €. Es aproximadamente un 16% de ahorro en los dos casos.
+
+[metodos-pago]
+P: ¿Cómo puedo pagar?
+P: ¿Qué métodos de pago aceptáis?
+K: pagar, tarjeta, metodo, visa
+R: Con tarjeta de crédito o débito, a través de una pasarela de pago segura. Nosotros nunca vemos ni guardamos el número completo de tu tarjeta: los datos van directamente al proveedor de pagos, que cumple los estándares de seguridad del sector.
+
+[cancelar-suscripcion]
+P: ¿Puedo cancelar la suscripción?
+P: ¿Cómo doy de baja el plan de pago?
+P: ¿Cómo cancelo el Pro?
+P: ¿Cómo cancelo el Plus?
+P: Quiero dejar de pagar la suscripción
+P: ¿Me atáis con permanencia?
+K: cancelar, baja, permanencia, anular
+R: Puedes cancelar cuando quieras, sin permanencia ni penalización, desde Configuración. Mantendrás las ventajas hasta el final del periodo que ya has pagado, y después tu cuenta pasa automáticamente al plan gratuito sin perder nada de tu perfil, tus matches ni tus chats.
+
+[devolucion]
+P: ¿Hacéis devoluciones?
+P: Quiero que me devolváis el dinero
+K: devolucion, reembolso, dinero
+R: Si has pagado por error o has tenido un problema con el servicio, escríbenos a searchroomie@gmail.com explicando el caso y lo revisamos. Como consumidor en España tienes 14 días de derecho de desistimiento desde la contratación, salvo que ya hayas empezado a disfrutar del servicio y lo hayas aceptado expresamente.
+
+[cobro-no-reconocido]
+P: Me habéis cobrado y no sé por qué
+P: Hay un cargo que no reconozco
+K: cobro, cargo, no reconozco, factura
+R: Sentimos el susto. Escríbenos a searchroomie@gmail.com desde el correo de tu cuenta, indicando la fecha y el importe del cargo, y lo revisamos lo antes posible. Si el cobro no corresponde, lo devolvemos.
+
+[cambiar-plan]
+P: ¿Puedo cambiar de plan?
+P: ¿Puedo pasar de Plus a Pro?
+K: cambiar plan, subir, mejorar, upgrade
+R: Sí, puedes subir o bajar de plan cuando quieras desde Configuración. Al subir de plan, las nuevas ventajas se aplican de inmediato. Al bajar, mantienes lo que has pagado hasta el final del periodo en curso.
+
+[porque-limites]
+P: ¿Por qué hay límites de likes?
+P: ¿Por qué no puedo dar likes ilimitados?
+K: limites, por que, likes, tope
+R: Por dos motivos. El primero es la calidad: sin límites la gente da like a todo el mundo, los matches dejan de significar nada y las conversaciones no llegan a ningún sitio. El segundo es que los límites frenan a los bots y a quien manda mensajes masivos. Con el plan gratuito tienes 10 likes al día, suficiente para una búsqueda tranquila.
+
+[cuando-resetean]
+P: ¿Cuándo se reinician mis likes?
+P: ¿A qué hora vuelvo a tener likes?
+K: reinician, resetean, hora, contador
+R: Todos los días a las 11:00 de la mañana, hora de España, para todo el mundo por igual. Ahí se reinician tus likes, tus chats y tus Super Likes según tu plan.
+
+[gratis-siempre]
+P: ¿Seguirá siendo gratis?
+P: ¿Vais a cobrar más adelante?
+K: siempre gratis, futuro, cobrar
+R: Las funciones esenciales (crear perfil, publicar habitación, buscar, hacer match y chatear) van a seguir siendo gratuitas. Las suscripciones son opcionales y sirven para sostener el proyecto junto con la publicidad.
+
+[anuncios]
+P: ¿Por qué hay anuncios?
+P: ¿Cómo quito la publicidad?
+K: anuncios, publicidad, ads
+R: Los anuncios son lo que permite que el plan gratuito exista. Intentamos que sean discretos y que no interrumpan lo importante. Si te molestan, cualquiera de los dos planes de pago (Plus o Pro) los elimina por completo.
+
+# =====================================================================
+# 4. ROOMMATCH Y ALGORITMO
+# =====================================================================
+
+[que-es-roommatch]
+P: ¿Qué es RoomMatch?
+P: ¿Cómo funciona lo de deslizar?
+K: roommatch, swipe, deslizar, tarjetas
+R: RoomMatch es la pantalla principal, donde te enseñamos perfiles de uno en uno ordenados por compatibilidad contigo. Deslizas a la derecha si te interesa, a la izquierda si no, y hacia arriba para dar un Super Like. Si la otra persona también te da like, hay match y se abre el chat.
+
+[como-funciona-algoritmo]
+P: ¿Cómo funciona el algoritmo?
+P: ¿Cómo decidís qué perfiles me enseñáis?
+P: ¿Por qué me sale esta persona?
+K: algoritmo, orden, compatibilidad, por que sale
+R: Funciona en dos fases. Primero descartamos lo imposible: fuera de presupuesto, fuera de tus zonas, incompatible con tus líneas rojas o con fechas que no encajan. Después puntuamos a los que quedan según presupuesto, zona, horarios, nivel de orden, vida social, tabaco, mascotas, ocupación, idiomas y preferencia de género, y te los enseñamos de mayor a menor afinidad.
+
+[porcentaje-compatibilidad]
+P: ¿Qué significa el porcentaje de compatibilidad?
+P: ¿De dónde sale el % que me sale en el perfil?
+K: porcentaje, compatibilidad, afinidad, %
+R: Es el resultado de comparar tus respuestas con las de la otra persona en todos los criterios de convivencia, cada uno con su peso. Un 90% no garantiza que os llevéis bien, pero sí que en lo práctico (dinero, zona, horarios, orden, hábitos) partís de una base muy parecida. Además te explicamos en qué coincidís y en qué no.
+
+[no-salen-perfiles]
+P: No me salen perfiles
+P: Se me han acabado las tarjetas
+P: ¿Por qué no veo a nadie?
+K: no salen, vacio, sin perfiles, acabado
+R: Suele deberse a filtros demasiado estrictos o a poca gente en tu zona. Prueba a ampliar el presupuesto, añadir zonas cercanas, relajar alguna línea roja o ampliar el rango de fechas. Si aun así no sale nadie, es que todavía hay poca gente en tu ciudad: vuelve en unos días, entran usuarios nuevos constantemente.
+
+[super-like]
+P: ¿Qué es el Super Like?
+P: ¿Para qué sirve el Super Like?
+K: super like, superlike, estrella
+R: Es una forma de destacar con alguien que te interesa de verdad: esa persona ve que le has dado Super Like antes de decidir, así que llamas mucho más la atención. Tienes 1 al día con el plan gratuito, 3 con Plus y 6 con Pro. Se reinician a las 11:00.
+
+[deshacer-swipe]
+P: ¿Puedo deshacer un swipe?
+P: Me he equivocado al deslizar, ¿puedo volver atrás?
+K: deshacer, atras, error, undo
+R: Sí, puedes deshacer el último swipe con el botón de deshacer. Ojo: solo el último, y si ya se ha producido un match no se puede revertir con esa acción; en ese caso tendrías que bloquear a la persona desde el chat.
+
+[que-es-boost]
+P: ¿Qué es el Boost?
+P: ¿Para qué sirve destacar mi perfil?
+K: boost, destacar, visibilidad
+R: El Boost coloca tu perfil por delante en la cola de la gente de tu zona durante 30 minutos, así que recibes muchas más visitas en poco tiempo. Está disponible en los planes de pago, con un Boost al día. Va mejor usarlo a las horas de más actividad, por la tarde-noche.
+
+[que-es-passport]
+P: ¿Qué es el Passport?
+P: ¿Puedo buscar en otra ciudad?
+K: passport, otra ciudad, mudarme, viajar
+R: El Passport te permite cambiar tu zona de búsqueda a otra ciudad y empezar a conocer gente allí antes de mudarte. Cada cuenta tiene uno gratis, y los planes de pago suman uno más cada mes. Es muy útil si te vas de Erasmus o te trasladan por trabajo.
+
+[top-picks]
+P: ¿Qué son los Top Picks?
+P: ¿Qué es la selección del día?
+K: top picks, seleccion, mejores
+R: Es una selección diaria de los perfiles con mayor afinidad contigo, calculada cada mañana. Es la forma rápida de ver lo mejor sin tener que deslizar durante media hora.
+
+[deal-breakers]
+P: ¿Qué son las líneas rojas o deal-breakers?
+P: ¿Puedo descartar perfiles con ciertas características?
+K: lineas rojas, deal breakers, descartar, filtros duros
+R: Son condiciones innegociables que marcas en tus preferencias: por ejemplo, sin fumadores, que admitan mascotas o solo perfiles LGTBI-friendly. Los perfiles que no las cumplan no vuelven a aparecerte, ni en RoomMatch ni en el listado.
+
+[quien-me-ha-dado-like]
+P: ¿Puedo ver quién me ha dado like?
+P: ¿Cómo sé a quién le gusto?
+K: quien me ha dado like, likes recibidos, gusto
+R: Con el plan gratuito ves cuántas personas te han dado like, pero no quiénes son. Con Plus o Pro ves sus perfiles y puedes devolver el like directamente para hacer match al instante.
+
+[como-hago-match]
+P: ¿Cómo se hace un match?
+P: ¿Cuándo se abre el chat?
+K: match, chat abierto, mutuo
+R: Cuando dos personas se dan like mutuamente. En ese momento aparece la celebración de match y se abre automáticamente el chat entre las dos. También puedes escribir sin match usando los chats directos desde el listado o el mapa, dentro de tu límite diario.
+
+[mas-matches]
+P: ¿Cómo consigo más matches?
+P: ¿Cómo mejoro mis resultados?
+K: mas matches, consejos, mejorar, resultados
+R: Lo que más funciona: sube al menos tres o cuatro fotos con buena luz y en las que se te vea la cara, escribe una bio real de dos o tres frases contando tus horarios y cómo eres conviviendo, rellena la ficha entera (los perfiles completos se enseñan más), verifica tu cuenta y contesta rápido. Si tienes plan de pago, el asistente de perfil con IA te ayuda con la bio y te da una nota con consejos concretos.
+
+# =====================================================================
+# 5. PERFIL, FOTOS Y DATOS
+# =====================================================================
+
+[cambiar-fotos]
+P: ¿Cómo cambio mis fotos?
+P: ¿Cómo añado más fotos?
+K: fotos, cambiar, subir, imagenes
+R: Ve a Configuración y a la sección de fotos. Ahí puedes añadir nuevas, borrar las que no quieras, reordenarlas y elegir cuál es tu foto principal, que es la que se ve en los chats y en las tarjetas.
+
+[cuantas-fotos]
+P: ¿Cuántas fotos puedo subir?
+P: ¿Cuántas fotos son recomendables?
+K: cuantas fotos, numero, cantidad
+R: Puedes subir varias fotos tuyas y, si ofreces habitación, también fotos del piso y de la habitación. Recomendamos un mínimo de tres o cuatro personales: los perfiles con una sola foto reciben muchos menos likes.
+
+[cambiar-nombre]
+P: ¿Puedo cambiar mi nombre?
+P: ¿Por qué no me deja cambiar el nombre?
+K: nombre, cambiar nombre, apellido
+R: Sí, pero con un límite: solo puedes cambiarlo una vez cada 14 días. Es una medida contra las cuentas que cambian de identidad constantemente para evitar denuncias.
+
+[cambiar-email]
+P: ¿Puedo cambiar mi correo electrónico?
+P: ¿Cómo cambio el email de mi cuenta?
+K: correo, email, cambiar
+R: Sí, desde Configuración. Ten en cuenta que al cambiar el correo tendrás que verificar el nuevo, igual que hiciste al registrarte, y que solo se permite una cuenta por dirección de correo.
+
+[bio-que-escribo]
+P: ¿Qué escribo en la biografía?
+P: No sé qué poner en mi perfil
+K: bio, biografia, descripcion, que escribo
+R: Cuenta lo práctico: a qué te dedicas, tus horarios (madrugador o nocturno), cómo eres en casa (ordenado, tranquilo, sociable), si fumas, si tienes mascota y qué buscas en un compañero de piso. Dos o tres frases honestas funcionan mejor que un párrafo genérico. Si tienes plan Plus o Pro, el asistente de perfil te la escribe a partir de cuatro ideas sueltas.
+
+[perfil-completo]
+P: ¿Qué es el porcentaje de perfil completo?
+P: ¿Por qué me dice que mi perfil está incompleto?
+K: perfil completo, porcentaje, incompleto
+R: Es un indicador de cuánta información has rellenado. Importa porque los perfiles completos se muestran antes que los incompletos y generan mucha más confianza. Te vamos indicando exactamente qué te falta para llegar al 100%.
+
+[insignias]
+P: ¿Qué son las insignias?
+P: ¿Cómo consigo las insignias?
+K: insignias, badges, medallas
+R: Son distintivos que se ven en tu perfil: verificado, veteranía según el tiempo que llevas con nosotros, buenas reseñas, popularidad, perfil completo, embajador por invitar gente, pareja y gustos musicales. Casi todas se ganan usando la app, no pagando. Puedes ver el catálogo completo y cómo se consigue cada una en Configuración.
+
+[borrar-cuenta]
+P: ¿Cómo borro mi cuenta?
+P: Quiero darme de baja
+P: ¿Cómo elimino mi perfil?
+K: borrar cuenta, eliminar, baja, darme de baja
+R: Desde Configuración puedes eliminar tu cuenta de forma permanente. Se borran tu perfil, tus fotos, tus matches y tus mensajes. Es irreversible, así que asegúrate antes. Si tienes una suscripción activa, cancélala primero.
+
+[pausar-cuenta]
+P: ¿Puedo pausar mi cuenta sin borrarla?
+P: ¿Puedo dejar de aparecer temporalmente?
+K: pausar, ocultar, temporal, descanso
+R: Sí. Si ya has encontrado piso puedes marcar la opción de "ya he encontrado roomie" para dejar de aparecer en las búsquedas, y también tienes el modo No molestar para dejar de recibir avisos. Tu cuenta y tus conversaciones se conservan.
+
+[recuperar-contraseña]
+P: He olvidado mi contraseña
+P: ¿Cómo recupero mi contraseña?
+K: contraseña, olvidado, recuperar, password
+R: En la pantalla de inicio de sesión pulsa en "he olvidado mi contraseña" y te enviaremos un correo con un enlace para crear una nueva. Si no te llega en unos minutos, revisa la carpeta de spam.
+
+[no-llega-correo]
+P: No me llega el correo de verificación
+P: No recibo vuestros emails
+K: no llega, correo, verificacion, spam
+R: Revisa primero la carpeta de spam o promociones y comprueba que la dirección esté bien escrita. Puedes pedir que te reenviemos el correo desde la propia pantalla de verificación. Si sigue sin llegar, escríbenos a searchroomie@gmail.com y lo resolvemos.
+
+[no-puedo-entrar]
+P: No puedo iniciar sesión
+P: No me deja entrar en mi cuenta
+K: no puedo entrar, login, iniciar sesion, error
+R: Comprueba que el correo esté bien escrito y prueba a restablecer la contraseña desde "he olvidado mi contraseña". Si te dice que la cuenta está bloqueada o suspendida, escríbenos a searchroomie@gmail.com y te explicamos el motivo.
+
+# =====================================================================
+# 6. VERIFICACIÓN Y SEGURIDAD
+# =====================================================================
+
+[verificacion-obligatoria]
+P: ¿Es obligatorio verificarse?
+P: ¿Tengo que verificar mi cuenta?
+K: verificar, obligatorio, verificacion
+R: Solo el correo electrónico es obligatorio. El teléfono es opcional, y verificarlo también. Subir el documento de identidad es totalmente voluntario, pero es lo que te da el nivel máximo de confianza y la insignia más visible.
+
+[niveles-verificacion]
+P: ¿Qué niveles de verificación hay?
+P: ¿Cómo consigo la insignia de verificado?
+K: niveles, verificado, insignia verde
+R: Hay tres niveles: correo verificado, teléfono verificado y documento de identidad verificado. Cuantos más tengas, más destacada es tu insignia y más confianza generas. Los perfiles verificados reciben notablemente más respuestas.
+
+[codigo-verificacion]
+P: ¿Cuánto dura el código de verificación?
+P: Mi código ha caducado
+K: codigo, caduca, expira, sms
+R: El código tiene 6 caracteres y caduca a los 15 minutos de generarse. Si ha caducado, simplemente pide uno nuevo desde la misma pantalla.
+
+[verificar-telefono]
+P: ¿Para qué verifico mi teléfono?
+P: ¿Es seguro darme de alta con mi móvil?
+K: telefono, movil, sms, verificar telefono
+R: Verificar el teléfono te da una insignia y hace que la gente confíe más en ti. Tu número nunca se muestra a otros usuarios: solo lo usamos para verificar y para evitar cuentas duplicadas, ya que solo se permite una cuenta por número.
+
+[dni-para-que]
+P: ¿Por qué me pedís el DNI?
+P: ¿Es seguro subir mi documento de identidad?
+K: dni, documento, identidad, pasaporte
+R: No te lo pedimos: es opcional y solo si tú quieres el nivel máximo de verificación. Si lo subes, se guarda en almacenamiento privado, no es visible para otros usuarios y solo lo revisa el equipo de moderación para aprobar tu verificación. Puedes usar la app perfectamente sin subirlo nunca.
+
+[cuentas-duplicadas]
+P: ¿Puedo tener dos cuentas?
+P: ¿Se permiten varias cuentas?
+K: dos cuentas, duplicadas, varias
+R: No. Solo se permite una cuenta por dirección de correo y una por número de teléfono. Las cuentas duplicadas se eliminan, entre otras cosas porque son la vía habitual para saltarse los límites diarios y las expulsiones.
+
+[bloquear-usuario]
+P: ¿Cómo bloqueo a alguien?
+P: No quiero que esta persona me escriba
+K: bloquear, bloqueo, no quiero hablar
+R: Desde el chat con esa persona tienes la opción de bloquear. Te pediremos un motivo, porque esa información nos sirve para detectar comportamientos repetidos y expulsar a quien lo merece. Al bloquear, esa persona deja de poder escribirte y de aparecerte.
+
+[denunciar-usuario]
+P: ¿Cómo denuncio a alguien?
+P: Quiero reportar un perfil
+K: denunciar, reportar, denuncia
+R: Puedes denunciar siempre, desde la propia tarjeta del perfil, desde el perfil completo o desde el chat, sin necesidad de haber hablado antes. Cuéntanos qué ha pasado con el mayor detalle posible. Todas las denuncias las revisa una persona del equipo.
+
+[que-pasa-denuncia]
+P: ¿Qué pasa cuando denuncio a alguien?
+P: ¿Sirve de algo denunciar?
+K: que pasa, denuncia, consecuencias
+R: Cada denuncia se convierte en un ticket que revisa el equipo de moderación. Según la gravedad, se avisa al usuario, se le suspende o se le expulsa de forma permanente. En los casos graves bloqueamos también su correo y su teléfono para que no pueda volver a registrarse. Tu denuncia es anónima para la otra persona.
+
+[estafas]
+P: ¿Cómo evito estafas?
+P: Me piden dinero por adelantado, ¿qué hago?
+K: estafa, timo, dinero por adelantado, fraude
+R: Regla de oro: nunca pagues nada por adelantado a alguien que no has conocido en persona y sin haber visto el piso. Desconfía de quien tenga prisa, de quien esté "en el extranjero y te envíe las llaves", de quien te saque enseguida de la app y de precios demasiado buenos. Nosotros nunca te pediremos dinero por una habitación. Si te pasa, denúncialo y escríbenos.
+
+[pedis-dinero]
+P: ¿BuscoRoomie pide dinero por una habitación?
+P: ¿Tengo que pagaros fianza?
+K: fianza, pagar habitacion, reserva
+R: Nunca. No gestionamos alquileres ni tocamos el dinero de nadie. Lo único que cobramos son las suscripciones opcionales, y siempre desde dentro de la app. Si alguien te pide un pago en nombre de BuscoRoomie, es una estafa: denúncialo.
+
+[moderacion-fotos]
+P: ¿Revisáis las fotos?
+P: ¿Qué fotos no puedo subir?
+K: moderacion, fotos prohibidas, revision
+R: Sí, hay moderación automática de imágenes y detección de fotos duplicadas o robadas dentro de la plataforma. No se permiten fotos con desnudos, violencia, menores en primer plano, datos personales visibles ni imágenes que no sean tuyas.
+
+[seguridad-quedadas]
+P: ¿Qué precauciones tomo al quedar con alguien?
+P: ¿Es seguro ir a ver un piso?
+K: quedar, visita, seguridad, precauciones
+R: Consejos básicos: queda de día, avisa a alguien de confianza de dónde vas y con quién, mantén la conversación dentro de la app hasta que tengas confianza, no compartas datos bancarios y no entregues dinero sin contrato ni sin haber visto el piso. Si algo te da mala espina, no vayas.
+
+[me-han-bloqueado]
+P: Me han bloqueado, ¿por qué?
+P: Mi cuenta está suspendida
+K: bloqueado, suspendida, expulsado, baneado
+R: Las suspensiones se deben a denuncias acumuladas o a un incumplimiento grave de las normas. Si crees que ha sido un error, escribe a searchroomie@gmail.com desde el correo de tu cuenta y el equipo revisará el caso.
+
+# =====================================================================
+# 7. CHAT Y COMUNICACIÓN
+# =====================================================================
+
+[como-chat]
+P: ¿Cómo funciona el chat?
+P: ¿Cuándo puedo escribir a alguien?
+K: chat, mensajes, escribir, hablar
+R: Con tus matches puedes chatear sin límite. Además puedes iniciar chats directos con personas del listado o del mapa sin haber hecho match, dentro de tu límite diario (3 al día en gratuito, 10 con Plus, 20 con Pro). Los mensajes llegan al instante y verás cuándo la otra persona está escribiendo y cuándo ha leído.
+
+[enviar-fotos-chat]
+P: ¿Puedo enviar fotos por el chat?
+K: fotos chat, imagenes, enviar foto
+R: Sí, puedes enviar imágenes dentro de la conversación. Ten cuidado con lo que compartes: no envíes documentos personales, datos bancarios ni nada que no quieras que salga de ahí.
+
+[traducir-mensajes]
+P: ¿Puedo traducir los mensajes?
+P: Me escriben en otro idioma
+K: traducir, traduccion, idioma mensaje
+R: Sí. Cualquier mensaje escrito se puede traducir a tu idioma con un toque. Es muy útil si buscas piso siendo Erasmus o si te escribe gente de fuera. La traducción funciona con mensajes de texto.
+
+[rompehielos]
+P: ¿Qué son los rompehielos?
+P: No sé cómo empezar la conversación
+K: rompehielos, primer mensaje, empezar conversacion
+R: Son sugerencias de primer mensaje basadas en lo que tenéis en común, para que no tengas que empezar con un "hola qué tal" que casi nadie contesta. Aparecen al abrir un chat nuevo.
+
+[proponer-visita]
+P: ¿Puedo quedar para ver el piso desde el chat?
+P: ¿Cómo organizo una visita?
+K: visita, quedar, ver piso, cita
+R: Sí, desde el propio chat puedes proponer día y hora de visita, y la otra persona acepta o propone otra. Así queda todo registrado en la conversación y no se lía por mensajes sueltos.
+
+[no-contestan]
+P: No me contestan los mensajes
+P: ¿Por qué nadie responde?
+K: no contestan, sin respuesta, ignoran
+R: Es normal que no responda todo el mundo, sobre todo en ciudades muy activas. Ayuda mucho escribir un primer mensaje concreto (menciona algo de su perfil y di claramente qué buscas y cuándo), tener el perfil completo y verificado, y escribir a horas de actividad. En el perfil de cada persona puedes ver su tiempo medio de respuesta y su última conexión.
+
+[ultima-conexion]
+P: ¿Qué significa "activo ahora"?
+P: ¿Puedo ver cuándo se conectó alguien?
+K: activo ahora, ultima conexion, en linea
+R: Indica si esa persona está usando la app en este momento o cuándo lo hizo por última vez. Sirve para no perder el tiempo escribiendo a cuentas abandonadas.
+
+[chat-grupal]
+P: ¿Hay chat de grupo?
+P: ¿Cómo hablo con todo mi grupo?
+K: chat grupal, grupo, conversacion grupo
+R: Sí. Cada grupo tiene su chat en tiempo real donde organizar la búsqueda, con reglas de la casa, reparto de gastos y contador de mensajes sin leer. El creador del grupo puede gestionar los miembros.
+
+[borrar-conversacion]
+P: ¿Puedo borrar una conversación?
+P: ¿Cómo elimino un chat?
+K: borrar chat, eliminar conversacion
+R: Puedes bloquear a la persona para que la conversación deje de estar activa y no pueda volver a escribirte. Si necesitas que se eliminen mensajes concretos por un motivo justificado, escríbenos a searchroomie@gmail.com.
+
+# =====================================================================
+# 8. MAPA, BÚSQUEDA Y ANUNCIOS
+# =====================================================================
+
+[como-mapa]
+P: ¿Cómo funciona el mapa?
+P: ¿Puedo buscar por zona en el mapa?
+K: mapa, zona, buscar mapa, ubicacion
+R: El mapa muestra las habitaciones disponibles por toda España, agrupadas cuando hay muchas juntas y con el precio en el propio marcador. Puedes buscar una ciudad o barrio, usar tu ubicación y aplicar todos los filtros. También puedes dibujar tu propia zona de búsqueda a mano.
+
+[dibujar-zona]
+P: ¿Puedo dibujar mi zona de búsqueda?
+P: ¿Cómo delimito un área en el mapa?
+K: dibujar, zona, poligono, area
+R: Sí. En el mapa tienes la herramienta para dibujar un polígono sobre el área que te interese, y solo verás los anuncios que caen dentro. Va muy bien cuando tu criterio es "a menos de 15 minutos andando de aquí" y no un barrio concreto.
+
+[filtros]
+P: ¿Qué filtros puedo usar?
+P: ¿Cómo afino la búsqueda?
+K: filtros, buscar, afinar, criterios
+R: Puedes filtrar por precio, zona, fecha de entrada, tipo de habitación, baño propio, amueblado, gastos incluidos, mascotas, tabaco, edad de los compañeros, idioma de la casa, ambiente LGTBI-friendly, temporada corta, cercanía al metro o a tu universidad, y más.
+
+[guardar-busqueda]
+P: ¿Puedo guardar una búsqueda?
+P: ¿Me avisáis si sale algo nuevo?
+K: guardar busqueda, alertas, avisos nuevos
+R: Sí. Guarda tus filtros como búsqueda y te avisamos cuando aparezca un anuncio que encaje o cuando alguno de tus favoritos baje de precio. Es la mejor forma de no estar todo el día mirando.
+
+[favoritos]
+P: ¿Cómo guardo un anuncio?
+P: ¿Dónde están mis favoritos?
+K: favoritos, guardar, marcadores
+R: Pulsa el icono de guardar en cualquier perfil o anuncio y lo tendrás en tu lista de favoritos, accesible desde Configuración. Desde ahí puedes también compararlos entre sí.
+
+[comparador]
+P: ¿Puedo comparar varios pisos?
+P: ¿Hay comparador?
+K: comparar, comparador, lado a lado
+R: Sí. Desde tus favoritos puedes poner varios anuncios uno al lado del otro y comparar precio, tamaño, extras y compatibilidad de un vistazo, sin ir abriendo y cerrando pestañas.
+
+[precio-medio]
+P: ¿Cómo sé si un precio es caro?
+P: ¿Cuánto se paga en mi zona?
+K: precio medio, caro, barato, mercado
+R: En cada anuncio te indicamos el precio medio de habitaciones parecidas en esa zona, para que sepas si está por encima o por debajo del mercado antes de negociar.
+
+[calculadora-gastos]
+P: ¿Qué es la calculadora de gastos?
+P: ¿Cómo sé cuánto me va a costar en total?
+K: gastos, calculadora, coste total, suministros
+R: Suma alquiler, suministros, gastos de comunidad y fianza para darte el coste real por persona al mes. Así comparas anuncios por lo que de verdad vas a pagar, no solo por el alquiler.
+
+[publicar-anuncio]
+P: ¿Cómo publico mi habitación?
+P: ¿Cómo pongo un anuncio?
+K: publicar, anuncio, poner habitacion
+R: Elige la modalidad "Ofrezco habitación" y rellena la ficha del piso: ubicación, precio, fianza, gastos, metros, planta, extras y detalles de la habitación. Añade fotos y, si puedes, un vídeo. Cuanto más completa esté, más solicitudes recibirás.
+
+[cuesta-publicar]
+P: ¿Cuesta dinero publicar un anuncio?
+P: ¿Cobráis por publicar?
+K: publicar precio, cuesta, gratis anuncio
+R: No, publicar es gratis. No cobramos por anuncio, ni por destacar de forma obligatoria, ni comisión cuando alquilas. Las suscripciones son opcionales y solo dan ventajas dentro de la app.
+
+[solicitudes]
+P: ¿Qué son las solicitudes?
+P: ¿Cómo gestiono quién quiere mi habitación?
+K: solicitudes, candidatos, gestionar
+R: Si ofreces habitación, la gente puede enviarte una solicitud formal con la documentación que pidas. Las ves ordenadas en un panel y puedes aceptar o rechazar; la persona recibe el aviso automáticamente. Así no se te pierde nadie entre los chats.
+
+[estadisticas-anuncio]
+P: ¿Puedo ver cuántas visitas tiene mi anuncio?
+P: ¿Hay estadísticas?
+K: estadisticas, visitas, views
+R: Sí. Si ofreces habitación tienes estadísticas de tu anuncio: visitas recibidas, likes y cómo evolucionan. Sirve para saber si el problema es el precio, las fotos o la descripción.
+
+[calendario-disponibilidad]
+P: ¿Cómo indico desde cuándo está libre la habitación?
+P: ¿Puedo marcar fechas no disponibles?
+K: disponibilidad, calendario, fechas, libre
+R: En la ficha indicas la fecha desde la que está disponible y puedes marcar periodos en los que no lo está. Así evitas que te escriban por fechas imposibles.
+
+[video-piso]
+P: ¿Puedo subir un vídeo del piso?
+P: ¿Se puede hacer un tour virtual?
+K: video, tour, virtual
+R: Sí, puedes añadir un vídeo del piso y también un vídeo de presentación tuyo. Los anuncios con vídeo generan bastante más confianza y menos visitas inútiles.
+
+# =====================================================================
+# 9. ASISTENTE DE PERFIL CON IA
+# =====================================================================
+
+[asistente-que-es]
+P: ¿Qué es el asistente de perfil?
+P: ¿Tenéis inteligencia artificial?
+K: asistente, ia, inteligencia artificial, bio automatica
+R: Es una ayuda con inteligencia artificial para escribir tu perfil. Le das cuatro ideas sueltas sobre ti y te devuelve varias propuestas de biografía en tu idioma, además de una nota a tu perfil con consejos concretos para mejorarlo. Tú eliges la que más te guste y la puedes editar antes de guardarla.
+
+[asistente-quien]
+P: ¿Quién puede usar el asistente de perfil?
+P: ¿El asistente es gratis?
+P: ¿La IA es gratis?
+P: ¿La inteligencia artificial cuesta dinero?
+P: ¿Tengo que pagar para usar la IA?
+K: asistente gratis, ia gratis, ia pago, quien puede, incluido
+R: El asistente de perfil está incluido en los planes de pago, Plus y Pro. Con el plan gratuito puedes escribir tu biografía a mano sin ningún problema, pero la ayuda de la IA es una de las ventajas de las suscripciones.
+
+[asistente-como]
+P: ¿Cómo uso el asistente de perfil?
+P: ¿Dónde está el botón de la IA?
+P: Acabo de pagar, ¿cómo activo la IA?
+P: ¿Cómo escribo mi bio con inteligencia artificial?
+K: usar asistente, donde esta, activar ia, boton ia, como funciona ia
+R: Está en Perfil (Configuración) → apartado "Bio", justo debajo del cuadro de texto: el botón "Escribir mi bio con IA". Escribe cuatro ideas sueltas sobre ti (por ejemplo: "enfermera, turnos de noche, ordenada, tengo un gato") y en unos segundos te propone tres biografías con tonos distintos, una nota de perfil de 0 a 100 y consejos concretos. Eliges la que más te guste, la editas si quieres y la guardas. Nada se publica hasta que le das a guardar. Si acabas de contratar un plan, también tienes una notificación con la explicación paso a paso.
+
+[asistente-datos]
+P: ¿Qué hace la IA con lo que escribo?
+P: ¿La inteligencia artificial guarda mis datos?
+K: ia datos, privacidad ia, entrena
+R: Solo enviamos el texto imprescindible para generar la propuesta, nunca tu correo, tu teléfono ni tu documento. El proveedor no usa esos textos para entrenar sus modelos, y nosotros solo guardamos la bio que tú decides guardar.
+
+[asistente-limite]
+P: ¿Cuántas veces puedo usar el asistente?
+K: limite asistente, cuantas veces, generaciones
+R: Tienes un número generoso de generaciones al día, más que suficiente para dejar tu bio a tu gusto. Si llegas al límite, se reinicia al día siguiente.
+
+[chatbot-que-es]
+P: ¿Con quién estoy hablando?
+P: ¿Eres una persona o un robot?
+K: robot, bot, persona, humano
+R: Soy el asistente automático de BuscoRoomie. Busco tu pregunta en nuestra base de preguntas frecuentes y te doy la respuesta que mejor encaja. No soy una persona, así que si tu caso es particular o no encuentro nada, lo mejor es escribir a searchroomie@gmail.com y te contesta el equipo.
+
+# =====================================================================
+# 10. DATOS PERSONALES Y PRIVACIDAD
+# =====================================================================
+
+[que-datos]
+P: ¿Qué datos guardáis de mí?
+P: ¿Qué información recopiláis?
+K: datos, informacion, guardais, recopilar
+R: Guardamos lo necesario para que la app funcione: los datos de tu perfil (nombre, edad, ubicación, preferencias de convivencia y fotos), tu correo, tu teléfono si decides darlo, tus mensajes y tu actividad dentro de la app. Está todo detallado en la política de privacidad, con el enlace en el pie de la web.
+
+[vendeis-datos]
+P: ¿Vendéis mis datos?
+P: ¿Compartís mi información con terceros?
+K: vender datos, terceros, compartir
+R: No vendemos tus datos personales. Solo compartimos lo imprescindible con los proveedores que hacen funcionar el servicio (alojamiento, envío de correos, pasarela de pago), y siempre con contrato de protección de datos. Nunca vendemos tu información a anunciantes.
+
+[quien-ve-mi-perfil]
+P: ¿Quién puede ver mi perfil?
+P: ¿Mi perfil es público?
+K: quien ve, publico, visible
+R: Tu perfil lo ven las personas registradas a las que se lo mostramos por compatibilidad, y quien abra el enlace de tu perfil si lo compartes tú. No mostramos nunca tu correo, tu teléfono, tu apellido completo ni tu dirección exacta: en el mapa la ubicación se muestra aproximada.
+
+[telefono-visible]
+P: ¿Se ve mi número de teléfono?
+K: telefono visible, numero, privado
+R: No. Tu teléfono no se muestra nunca a otros usuarios. Solo lo usamos para verificar tu cuenta y para impedir cuentas duplicadas.
+
+[ubicacion-exacta]
+P: ¿Se ve mi dirección exacta en el mapa?
+K: direccion, ubicacion exacta, mapa privacidad
+R: No. En el mapa la ubicación de los pisos se muestra de forma aproximada. La dirección exacta la compartes tú por chat con quien decidas, cuando decidas.
+
+[derechos-rgpd]
+P: ¿Puedo pedir mis datos?
+P: ¿Cuáles son mis derechos sobre mis datos?
+K: rgpd, derechos, acceso, portabilidad
+R: Sí. Tienes derecho a acceder a tus datos, corregirlos, borrarlos, limitar su tratamiento, oponerte y llevártelos a otro servicio. Puedes borrar tu cuenta directamente desde Configuración, y para cualquier otra solicitud escríbenos a searchroomie@gmail.com desde el correo de tu cuenta.
+
+[cuanto-guardais]
+P: ¿Cuánto tiempo guardáis mis datos?
+K: cuanto tiempo, conservacion, plazo
+R: Mientras tengas la cuenta activa. Si la eliminas, borramos tus datos personales, salvo lo que estemos obligados a conservar por ley (por ejemplo, facturación) o lo mínimo necesario para impedir que vuelva a registrarse alguien expulsado por motivos graves de seguridad.
+
+[cookies]
+P: ¿Qué cookies usáis?
+P: ¿Cómo cambio mi consentimiento de cookies?
+K: cookies, consentimiento, banner
+R: Usamos las cookies técnicas necesarias para que la sesión funcione y, solo si lo aceptas, las de analítica y publicidad. Puedes cambiar tu decisión cuando quieras desde el enlace de cookies del pie de página, donde está todo explicado en detalle.
+
+[donde-datos]
+P: ¿Dónde se guardan mis datos?
+K: donde, servidores, europa
+R: En servidores dentro de la Unión Europea, con cifrado en tránsito y control de acceso. La política de privacidad detalla los proveedores que utilizamos.
+
+[menores-datos]
+P: ¿Qué pasa con los datos de los menores?
+K: menores, 16, proteccion menores
+R: No permitimos cuentas de menores de 16 años. Si detectamos una, la eliminamos junto con sus datos. Si crees que existe una cuenta de un menor, denúnciala o escríbenos.
+
+# =====================================================================
+# 11. IDIOMAS, DISPOSITIVOS Y NOTIFICACIONES
+# =====================================================================
+
+[idiomas]
+P: ¿En qué idiomas está disponible?
+P: ¿Puedo cambiar el idioma?
+K: idiomas, lengua, traducida, cambiar idioma
+R: La app está completa en diez idiomas: inglés, castellano, francés, alemán, árabe, catalán, euskera, gallego, chino mandarín e italiano. Puedes cambiar el idioma desde el selector de la parte superior o desde Configuración, y se recuerda para la próxima vez.
+
+[idioma-arabe]
+P: ¿Funciona en árabe de derecha a izquierda?
+K: arabe, rtl, derecha izquierda
+R: Sí. Al elegir árabe, toda la interfaz se adapta a la lectura de derecha a izquierda.
+
+[hay-app-movil]
+P: ¿Tenéis app para el móvil?
+P: ¿Está en Google Play o en el App Store?
+P: ¿Hay app para Android?
+P: ¿Hay app para iPhone?
+P: ¿Cómo instalo la app?
+K: app, movil, descargar, play store
+R: BuscoRoomie funciona desde el navegador y se puede instalar en el móvil como una aplicación: abre la web en el móvil y elige "añadir a la pantalla de inicio". Ocupa muy poco, funciona igual que una app y admite notificaciones.
+
+[notificaciones]
+P: ¿Cómo activo las notificaciones?
+P: No recibo avisos
+K: notificaciones, avisos, push
+R: Al entrar te pedimos permiso para enviarte notificaciones; si lo rechazaste, puedes activarlo en los ajustes del navegador o del móvil para esta web. Dentro de la app, en Configuración eliges de qué quieres recibir avisos: likes, mensajes o alertas de búsqueda.
+
+[no-molestar]
+P: ¿Qué es el modo No molestar?
+P: ¿Cómo dejo de recibir notificaciones un rato?
+K: no molestar, silenciar, dnd
+R: Es un modo que silencia los avisos cuando lo activas. Se desactiva automáticamente a las 8:00 de la mañana del día siguiente, así que no se te queda encendido para siempre sin darte cuenta.
+
+[modo-oscuro]
+P: ¿Hay modo oscuro?
+K: modo oscuro, tema, dark
+R: Sí. Puedes cambiar entre tema claro y oscuro con el botón de la parte superior, y se guarda tu preferencia.
+
+[funciona-ordenador]
+P: ¿Funciona en el ordenador?
+P: ¿Puedo usarla desde el PC?
+K: ordenador, pc, escritorio, tablet
+R: Sí, funciona en móvil, tablet y ordenador, tanto en vertical como en horizontal. Está diseñada pensando sobre todo en el móvil, pero se adapta a cualquier pantalla.
+
+[sin-internet]
+P: ¿Funciona sin conexión?
+K: sin internet, offline, conexion
+R: Necesitas conexión para ver perfiles y chatear, ya que todo ocurre en tiempo real. Al estar instalada como app, algunas partes cargan más rápido, pero hace falta internet para usarla.
+
+# =====================================================================
+# 12. RESEÑAS, REFERIDOS Y OTRAS FUNCIONES
+# =====================================================================
+
+[reseñas]
+P: ¿Cómo funcionan las reseñas?
+P: ¿Puedo valorar a alguien?
+P: Quiero valorar a un compañero de piso
+P: ¿Cómo dejo una valoración?
+K: reseñas, valorar, estrellas, opiniones
+R: Puedes dejar una reseña de 1 a 5 estrellas y hasta 150 caracteres, pero solo a personas con las que hayas hecho match o con las que hayas hablado por el chat. Así evitamos reseñas falsas de gente que no te conoce de nada.
+
+[quitar-reseña]
+P: Me han dejado una reseña injusta
+P: ¿Puedo eliminar una reseña?
+K: reseña injusta, eliminar reseña, falsa
+R: Si una reseña incumple las normas (insultos, datos personales, mentiras evidentes), denúnciala o escríbenos a searchroomie@gmail.com con el detalle y la revisamos. No eliminamos reseñas solo por ser negativas si son legítimas.
+
+[referidos]
+P: ¿Qué gano invitando a amigos?
+P: ¿Hay programa de referidos?
+K: referidos, invitar amigos, recompensa
+R: Cada persona que se registre con tu enlace te suma días de ventajas premium y te acerca a la insignia de embajador. Encuentras tu enlace en Configuración.
+
+[modo-pareja]
+P: ¿Podemos buscar en pareja?
+P: ¿Qué es el modo pareja?
+K: pareja, dos personas, novio, novia
+R: Sí. Cada uno mantiene su propio perfil, uno envía el enlace de emparejamiento y el otro lo acepta. A partir de ahí podéis publicar anuncios juntos, ver los chats compartidos y aparecéis como pareja en las búsquedas, que es lo que necesitáis para que os ofrezcan pisos que admitan dos personas.
+
+[modo-erasmus]
+P: ¿Sirve para Erasmus?
+P: ¿Hay algo para estancias cortas?
+K: erasmus, temporada, corto plazo, estudiantes
+R: Sí. Puedes marcar tu perfil como Erasmus o de temporada corta e indicar el semestre, y filtrar por gente y pisos en la misma situación. Además tienes la traducción de mensajes y el filtro por idioma de la casa.
+
+[cerca-universidad]
+P: ¿Puedo buscar cerca de mi universidad?
+K: universidad, campus, metro, transporte
+R: Sí, puedes filtrar por cercanía a universidades y al metro, que suele ser el criterio que de verdad importa cuando vas a hacer ese trayecto todos los días.
+
+[prompts]
+P: ¿Qué son los prompts del perfil?
+K: prompts, preguntas perfil, frases
+R: Son preguntas cortas que puedes responder en tu perfil ("mi plan ideal un domingo es...") para que se te conozca más allá de los datos fríos. Ayudan mucho a que la gente rompa el hielo.
+
+[quiz]
+P: ¿Qué es el test de personalidad?
+K: quiz, test, personalidad
+R: Es un cuestionario breve sobre hábitos de convivencia que afina tu compatibilidad con el resto y le da a la gente una idea rápida de cómo eres en casa. Es opcional.
+
+[video-presentacion]
+P: ¿Puedo poner un vídeo de presentación?
+K: video presentacion, intro
+R: Sí, puedes añadir un vídeo corto presentándote. Genera bastante más confianza que las fotos solas, sobre todo si buscas piso desde otra ciudad.
+
+[encontre-piso]
+P: Ya he encontrado piso, ¿qué hago?
+P: ¿Cómo dejo de aparecer?
+K: encontrado, ya tengo piso, terminar
+R: Marca la opción de "ya he encontrado roomie" en Configuración y dejarás de aparecer en las búsquedas, conservando tu cuenta por si más adelante la necesitas. Y si te ha ido bien, deja una reseña a quien has conocido, que ayuda a los demás.
+
+# =====================================================================
+# 13. CONTACTO E INCIDENCIAS
+# =====================================================================
+
+[contacto]
+P: ¿Cómo os puedo contactar?
+P: ¿Tenéis un correo de contacto?
+P: ¿Cuál es vuestro correo electrónico?
+P: ¿A qué dirección os escribo?
+P: Quiero hablar con una persona
+P: ¿Dónde escribo si tengo un problema?
+K: contacto, contactar, vuestro correo, direccion, email, hablar equipo, soporte, atencion
+R: Escríbenos a searchroomie@gmail.com. Puedes hacerlo de lunes a domingo, las 24 horas del día, y el equipo se pondrá en contacto contigo. Es la vía directa para incidencias, dudas de cuenta, pagos, privacidad o sugerencias.
+
+[horario-atencion]
+P: ¿Qué horario tenéis?
+P: ¿Cuándo puedo escribiros?
+P: ¿Cuándo cierra el soporte?
+P: ¿Atendéis los fines de semana?
+P: ¿Trabajáis en festivos?
+K: horario, atencion, cuando, disponibilidad
+R: Puedes escribirnos a searchroomie@gmail.com a cualquier hora, de lunes a domingo, los 365 días del año. Leemos todos los correos y el equipo se pondrá en contacto contigo.
+
+[telefono-contacto]
+P: ¿Tenéis teléfono de atención al cliente?
+P: ¿Tenéis WhatsApp?
+P: ¿Estáis en redes sociales?
+P: ¿Hay chat con una persona?
+K: telefono, llamar, numero atencion
+R: De momento la atención es por correo electrónico, en searchroomie@gmail.com. Así queda todo por escrito y podemos revisar tu caso con calma y con la información delante.
+
+[reportar-error]
+P: He encontrado un error, ¿dónde lo digo?
+P: La app no funciona bien
+K: error, fallo, bug, no funciona
+R: Escríbenos a searchroomie@gmail.com contándonos qué ha pasado, en qué pantalla y con qué dispositivo y navegador. Si puedes adjuntar una captura, mucho mejor: nos ahorra un montón de tiempo para arreglarlo.
+
+[sugerencias]
+P: ¿Puedo proponer una mejora?
+P: Tengo una idea para la app
+K: sugerencia, idea, mejora, propuesta
+R: Sí, y nos encanta recibirlas. Escríbenos a searchroomie@gmail.com con tu idea. Buena parte de lo que hay en la app ha salido de propuestas de usuarios.
+
+[prensa]
+P: Soy periodista, ¿con quién hablo?
+P: ¿Tenéis contacto de prensa?
+K: prensa, medios, periodista, colaboracion
+R: Escribe a searchroomie@gmail.com indicando el medio y qué necesitas, y te respondemos.
+
+[app-no-carga]
+P: La web va lenta o no carga
+K: lenta, no carga, va mal, error carga
+R: Prueba a recargar la página, cerrar y abrir de nuevo la app y comprobar tu conexión. Si sigue igual, prueba en otro navegador y escríbenos a searchroomie@gmail.com contándonos el dispositivo y el navegador que usas.
+
+[no-resuelto]
+P: No has resuelto mi duda
+P: Esto no me sirve
+P: Quiero hablar con el equipo
+K: no resuelto, no sirve, otra cosa, humano
+R: Siento no haberte ayudado. Escribe a searchroomie@gmail.com contándome tu caso con detalle: puedes hacerlo de lunes a domingo, las 24 horas, y el equipo se pondrá en contacto contigo.
+
+[gracias]
+P: Gracias
+P: Perfecto, muchas gracias
+K: gracias, genial, perfecto, ok
+R: A ti. Si te surge cualquier otra duda, aquí estoy. Y si necesitas hablar con una persona del equipo, escribe a searchroomie@gmail.com.
+
+[hola]
+P: Hola
+P: Buenas
+P: Buenos días
+K: hola, buenas, saludos, hey
+R: Hola, soy el asistente de BuscoRoomie. Puedo ayudarte con dudas sobre los planes, las modalidades, tu perfil, la seguridad, la privacidad o cómo funciona la app. ¿Qué necesitas saber?

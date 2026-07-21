@@ -1,0 +1,463 @@
+import { supabase } from "../lib/supabase";
+import { one, ageFrom } from "../types/db";
+import { isPaidUser } from "../lib/badges";
+import type { Profile, Role, GenderPref, Match } from "../types/db";
+
+/* ============================================================
+ * ALGORITMO DE ROOMMATCH v2 (inspirado en Tinder)
+ * ============================================================
+ * Dos etapas, como Tinder:
+ *
+ * 1) FILTROS DUROS (elegibilidad):
+ *    - Roles compatibles (seeker↔provider, grupos↔grupos/seekers).
+ *    - Precio dentro de presupuesto (en ambas direcciones).
+ *    - Solape de zonas.
+ *    - Conflictos irreconciliables: fumador con quien no acepta
+ *      fumadores, mascota con quien no acepta mascotas, edad u
+ *      ocupación fuera de los filtros del anunciante.
+ *    - Exclusiones: yo, ya swipeados, bloqueados, baneados.
+ *
+ * 2) ORDENACIÓN PONDERADA por afinidad (lo que pediste: que los
+ *    patrones de los formularios pesen — fumadores con fumadores,
+ *    mascoteros con mascoteros, estudiantes con estudiantes...):
+ *
+ *      gender    0.65  sexo preferido (mandato del spec)
+ *      sliders   0.12  orden + vida social + horarios parecidos
+ *      habits    0.10  fumador↔fumador, mascotas↔pet-friendly
+ *      social    0.06  misma ocupación y edad cercana
+ *      budget    0.04  encaje holgado de presupuesto
+ *      fresh     0.02  usuarios activos recientemente
+ *      quality   0.01  perfil completo (bio + fotos)
+ *
+ *    CLAVE: si tu preferencia de sexo es "indiferente", su 65%
+ *    se reparte proporcionalmente entre el resto → los patrones
+ *    de convivencia pasan a dominar la ordenación por completo.
+ *    Además hay un jitter aleatorio pequeño para variar el mazo.
+ * ============================================================ */
+
+const W = {
+  gender: 0.65,
+  sliders: 0.12,
+  habits: 0.1,
+  social: 0.06,
+  budget: 0.04,
+  fresh: 0.02,
+  quality: 0.01,
+};
+const AFFINITY_TOTAL = W.sliders + W.habits + W.social + W.budget + W.fresh + W.quality; // 0.35
+
+const VISIBLE_ROLES: Record<Role, Role[]> = {
+  room_seeker: ["room_provider", "group_seeker"],
+  room_provider: ["room_seeker"],
+  group_seeker: ["group_seeker", "room_seeker"],
+};
+
+export interface ScoredCandidate {
+  profile: Profile;
+  score: number;
+}
+
+// ---------- lectura homogénea de los formularios por rol ----------
+
+function roleData(p: Profile) {
+  return {
+    seeker: one(p.seeker_profiles),
+    provider: one(p.provider_profiles),
+    group: one(p.group_profiles),
+  };
+}
+
+interface Habits {
+  tidiness: number;
+  social: number;
+  schedule: number | null;
+  smoker: boolean;
+  /** true = tiene mascota o necesita que las acepten */
+  hasOrNeedsPet: boolean;
+  /** true = acepta convivir con mascotas */
+  acceptsPets: boolean;
+  /** true = acepta convivir con fumadores */
+  acceptsSmokers: boolean;
+}
+
+function habitsOf(p: Profile): Habits | null {
+  const d = roleData(p);
+  if (d.seeker) {
+    return {
+      tidiness: d.seeker.tidiness, social: d.seeker.social_life, schedule: d.seeker.schedule,
+      smoker: d.seeker.smoker,
+      hasOrNeedsPet: d.seeker.accepts_pets, // "necesito que acepten mascotas" = tiene/quiere mascota
+      acceptsPets: true,
+      acceptsSmokers: true,
+    };
+  }
+  if (d.provider) {
+    return {
+      tidiness: d.provider.tidiness, social: d.provider.social_life, schedule: d.provider.schedule,
+      smoker: false,
+      hasOrNeedsPet: false,
+      acceptsPets: d.provider.accepts_pets,
+      acceptsSmokers: d.provider.accepts_smokers,
+    };
+  }
+  if (d.group) {
+    return {
+      tidiness: d.group.tidiness, social: d.group.social_life, schedule: null,
+      smoker: d.group.smoker,
+      hasOrNeedsPet: d.group.has_pet,
+      acceptsPets: true,
+      acceptsSmokers: true,
+    };
+  }
+  return null;
+}
+
+function genderPrefOf(p: Profile): GenderPref {
+  const d = roleData(p);
+  return d.seeker?.gender_pref ?? d.provider?.gender_pref ?? "indiferente";
+}
+
+function zonesOf(p: Profile): string[] {
+  const d = roleData(p);
+  const zones = d.seeker?.zones ?? d.group?.zones ?? (d.provider ? [d.provider.flat_location] : []);
+  return zones.map((z) => z.trim().toLowerCase()).filter(Boolean);
+}
+
+function priceOf(p: Profile): number | null {
+  return roleData(p).provider?.price ?? null;
+}
+
+function budgetOf(p: Profile): number | null {
+  const d = roleData(p);
+  return d.seeker?.budget_max ?? d.group?.budget_per_person ?? null;
+}
+
+// ---------- 1) filtros duros ----------
+
+/** Palabras que no identifican una zona y no deben contar para el solape. */
+const ZONE_STOPWORDS = new Set([
+  "calle", "carrer", "carrera", "avenida", "avinguda", "plaza", "plaça", "paseo",
+  "passeig", "camino", "cami", "de", "del", "la", "el", "los", "las", "y", "en",
+  "barrio", "zona", "distrito", "districte", "cerca", "centro", "centre", "n",
+]);
+
+/** Descompone una zona en palabras significativas (ciudad, barrio, calle…). */
+function zoneTokens(zone: string): string[] {
+  return zone
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .split(/[^a-z0-9]+/)
+    .filter((w) => w.length >= 3 && !ZONE_STOPWORDS.has(w));
+}
+
+/**
+ * ¿Se solapan las zonas? Comparamos por PALABRAS, no por la cadena entera, para
+ * que "Poblenou, Barcelona" y "Gràcia, Barcelona" se consideren compatibles
+ * (misma ciudad). El barrio concreto ya no excluye: puntúa en la afinidad.
+ */
+function zonesOverlap(a: string[], b: string[]): boolean {
+  if (a.length === 0 || b.length === 0) return true; // sin datos -> no filtramos
+  const tokensB = new Set(b.flatMap(zoneTokens));
+  if (tokensB.size === 0) return true;
+  return a.some((za) => zoneTokens(za).some((t) => tokensB.has(t)));
+}
+
+function passesHardFilters(me: Profile, cand: Profile, passportCity?: string | null): boolean {
+  // Passport: buscar en otra ciudad añade esa zona a las tuyas
+  const myZones = passportCity ? [...zonesOf(me), passportCity.trim().toLowerCase()] : zonesOf(me);
+  if (!zonesOverlap(myZones, zonesOf(cand))) return false;
+
+  // Precio vs presupuesto, en la dirección que aplique
+  const myBudget = budgetOf(me);
+  const candPrice = priceOf(cand);
+  if (myBudget != null && candPrice != null && candPrice > myBudget) return false;
+  const myPrice = priceOf(me);
+  const candBudget = budgetOf(cand);
+  if (myPrice != null && candBudget != null && myPrice > candBudget) return false;
+
+  const myHabits = habitsOf(me);
+  const candHabits = habitsOf(cand);
+
+  // Conflictos irreconciliables (en ambas direcciones):
+  if (myHabits && candHabits) {
+    if (candHabits.smoker && !myHabits.acceptsSmokers) return false;
+    if (myHabits.smoker && !candHabits.acceptsSmokers) return false;
+    if (candHabits.hasOrNeedsPet && !myHabits.acceptsPets) return false;
+    if (myHabits.hasOrNeedsPet && !candHabits.acceptsPets) return false;
+  }
+
+  // Filtros explícitos del anunciante (Ruta 2) sobre el candidato
+  const provider = roleData(me).provider;
+  if (provider) {
+    const age = ageFrom(cand.birth_date);
+    if (age < provider.age_min || age > provider.age_max) return false;
+    if (provider.occupation_pref?.length && !provider.occupation_pref.includes(cand.occupation)) return false;
+  }
+
+  // Deal-breakers DUROS del que busca (Ruta 1/3): filtran del todo
+  const myDb = roleData(me).seeker ?? roleData(me).group;
+  if (myDb) {
+    if (myDb.db_no_smokers && candHabits?.smoker) return false;
+    const candProvider = roleData(cand).provider;
+    if (myDb.db_pet_friendly && candProvider && !candProvider.accepts_pets) return false;
+  }
+  return true;
+}
+
+// ---------- 2) componentes de afinidad ----------
+
+function genderScore(myPref: GenderPref, cand: Profile): number {
+  if (myPref === "hombres") return cand.gender === "hombre" ? 1 : 0;
+  return cand.gender === "mujer" ? 1 : 0; // solo se llama si hay preferencia
+}
+
+/** Orden, vida social y horarios parecidos (distancia en los sliders 1-5) */
+function slidersScore(a: Habits, b: Habits): number {
+  const diffs = [Math.abs(a.tidiness - b.tidiness), Math.abs(a.social - b.social)];
+  if (a.schedule != null && b.schedule != null) diffs.push(Math.abs(a.schedule - b.schedule));
+  return 1 - diffs.reduce((s, d) => s + d, 0) / (diffs.length * 4);
+}
+
+/** Patrones de hábitos: fumadores entre fumadores, mascoteros juntos */
+function habitsScore(a: Habits, b: Habits): number {
+  // Tabaco: coincidir en el hábito puntúa alto; el conflicto real ya se filtró
+  const smoke = a.smoker === b.smoker ? 1 : 0.35;
+  // Mascotas: si uno tiene/necesita y el otro acepta -> encaje perfecto;
+  // dos mascoteros -> perfecto; ninguno con mascota -> neutro-alto
+  let pets: number;
+  if (a.hasOrNeedsPet && b.hasOrNeedsPet) pets = 1;
+  else if (a.hasOrNeedsPet || b.hasOrNeedsPet) pets = 0.9; // el otro acepta (filtrado)
+  else pets = 0.75;
+  return 0.55 * smoke + 0.45 * pets;
+}
+
+/** Afinidad social: misma ocupación (estudiantes con estudiantes...) y edad cercana */
+function socialScore(me: Profile, cand: Profile): number {
+  const occ = me.occupation === cand.occupation ? 1 : 0.55;
+  const ageDiff = Math.abs(ageFrom(me.birth_date) - ageFrom(cand.birth_date));
+  const age = 1 - Math.min(ageDiff, 15) / 15;
+  return 0.5 * occ + 0.5 * age;
+}
+
+function budgetScore(me: Profile, cand: Profile): number {
+  const budget = budgetOf(me) ?? budgetOf(cand);
+  const price = priceOf(cand) ?? priceOf(me);
+  if (budget == null || price == null || budget === 0) return 0.5;
+  const ratio = price / budget;
+  return ratio <= 0.7 ? 1 : Math.max(0, (1 - ratio) / 0.3);
+}
+
+function freshnessScore(cand: Profile): number {
+  const ts = cand.last_active_at ?? cand.updated_at;
+  const days = (Date.now() - new Date(ts).getTime()) / 86_400_000;
+  return Math.exp(-days / 21);
+}
+
+function qualityScore(cand: Profile): number {
+  const photoCount = cand.photos?.filter((p) => p.kind === "person").length ?? 0;
+  return 0.5 * Math.min(photoCount / 3, 1) + 0.5 * (cand.bio.trim().length > 30 ? 1 : 0.4);
+}
+
+export function scoreCandidate(me: Profile, cand: Profile): number {
+  const myHabits = habitsOf(me);
+  const candHabits = habitsOf(cand);
+
+  const affinity =
+    W.sliders * (myHabits && candHabits ? slidersScore(myHabits, candHabits) : 0.06) +
+    W.habits * (myHabits && candHabits ? habitsScore(myHabits, candHabits) : 0.05) +
+    W.social * socialScore(me, cand) +
+    W.budget * budgetScore(me, cand) +
+    W.fresh * freshnessScore(cand) +
+    W.quality * qualityScore(cand);
+
+  const pref = genderPrefOf(me);
+  const base =
+    pref === "indiferente"
+      ? affinity / AFFINITY_TOTAL // sin preferencia de sexo: mandan los patrones de convivencia
+      : W.gender * genderScore(pref, cand) + affinity;
+
+  // Boost: los perfiles con boost vigente aparecen primero
+  const boosted = cand.boost_until && new Date(cand.boost_until) > new Date() ? 0.5 : 0;
+  // Visibilidad premium: los miembros de pago aparecen antes (ventaja de plan)
+  const premium = isPaidUser(cand) ? 0.18 : 0;
+  // LGTBI-friendly: si lo prefieres, esos pisos suman
+  const lgbt = (roleData(me).seeker?.lgbt_pref && roleData(cand).provider?.lgbt_friendly) ? 0.12 : 0;
+
+  return base + boosted + premium + lgbt + (Math.random() - 0.5) * 0.04; // jitter
+}
+
+/* ============================================================
+ * INFORME DE COMPATIBILIDAD (para mostrar en la tarjeta)
+ * ============================================================
+ * Devuelve un % legible (independiente de la preferencia de sexo,
+ * que es una preferencia y no una compatibilidad de convivencia)
+ * y una lista de motivos concretos por los que encajáis.
+ * ============================================================ */
+
+export interface CompatHighlight {
+  key: "budget" | "zone" | "tidiness" | "social" | "schedule" | "smoke" | "pets" | "occupation" | "age";
+  label: string;
+  strong: boolean; // true = coincidencia fuerte (verde), false = compatible (neutro)
+}
+
+export interface CompatReport {
+  percent: number;
+  highlights: CompatHighlight[];
+}
+
+export function compatibility(me: Profile, cand: Profile): CompatReport {
+  const a = habitsOf(me);
+  const b = habitsOf(cand);
+
+  // % de afinidad de convivencia (sin el factor género): media ponderada 0..1
+  const parts: { w: number; v: number }[] = [
+    { w: 0.34, v: a && b ? slidersScore(a, b) : 0.5 },
+    { w: 0.28, v: a && b ? habitsScore(a, b) : 0.5 },
+    { w: 0.20, v: socialScore(me, cand) },
+    { w: 0.18, v: budgetScore(me, cand) },
+  ];
+  const raw = parts.reduce((s, p) => s + p.w * p.v, 0);
+  // Reescalado suave para que un encaje razonable no baje de ~55%
+  const percent = Math.round(Math.max(0, Math.min(100, 40 + raw * 60)));
+
+  const highlights: CompatHighlight[] = [];
+
+  // Presupuesto encaja
+  const budget = budgetOf(me) ?? budgetOf(cand);
+  const price = priceOf(cand) ?? priceOf(me);
+  if (budget != null && price != null && price <= budget) {
+    highlights.push({ key: "budget", label: "Encaja en tu presupuesto", strong: price <= budget * 0.85 });
+  }
+
+  // Zona en común
+  const zA = zonesOf(me), zB = zonesOf(cand);
+  if (zA.length && zB.length && zonesOverlap(zA, zB)) {
+    highlights.push({ key: "zone", label: "Buscáis en la misma zona", strong: true });
+  }
+
+  if (a && b) {
+    if (Math.abs(a.tidiness - b.tidiness) <= 1)
+      highlights.push({ key: "tidiness", label: "Mismo nivel de orden", strong: a.tidiness === b.tidiness });
+    if (Math.abs(a.social - b.social) <= 1)
+      highlights.push({ key: "social", label: "Vida social parecida", strong: a.social === b.social });
+    if (a.schedule != null && b.schedule != null && Math.abs(a.schedule - b.schedule) <= 1)
+      highlights.push({ key: "schedule", label: "Horarios compatibles", strong: a.schedule === b.schedule });
+    if (a.smoker === b.smoker)
+      highlights.push({ key: "smoke", label: a.smoker ? "Ambos fumáis" : "Ninguno fuma", strong: true });
+    if (a.hasOrNeedsPet && b.hasOrNeedsPet)
+      highlights.push({ key: "pets", label: "Los dos con mascota", strong: true });
+    else if (a.hasOrNeedsPet || b.hasOrNeedsPet)
+      highlights.push({ key: "pets", label: "Pet-friendly", strong: false });
+  }
+
+  // Ocupación y edad
+  if (me.occupation === cand.occupation)
+    highlights.push({ key: "occupation", label: "Misma ocupación", strong: false });
+  if (Math.abs(ageFrom(me.birth_date) - ageFrom(cand.birth_date)) <= 4)
+    highlights.push({ key: "age", label: "Edad similar", strong: false });
+
+  return { percent, highlights };
+}
+
+// ---------- API pública ----------
+
+/**
+ * Candidatos ordenados por afinidad.
+ *
+ * `mode`:
+ *   · "deck"  (RoomMatch) → aplica filtros duros: solo perfiles elegibles,
+ *      como el mazo de Tinder. Presupuesto, zona, conflictos, edad…
+ *   · "browse" (Explorar)  → NO excluye nada por tus preferencias: se ve TODO
+ *      (como Idealista/Badi), ordenado de más a menos compatible. Lo que se sale
+ *      de tu barrio, tu presupuesto o tus filtros aparece igual, solo que después.
+ */
+export async function fetchCandidates(
+  me: Profile,
+  passportCity?: string | null,
+  mode: "deck" | "browse" = "deck",
+): Promise<ScoredCandidate[]> {
+  if (!me.role) return [];
+  const visibleRoles = VISIBLE_ROLES[me.role];
+
+  const [candidatesRes, swipesRes, hiddenRes] = await Promise.all([
+    supabase
+      .from("profiles")
+      .select("*, seeker_profiles(*), provider_profiles(*), group_profiles(*), photos(*)")
+      .neq("id", me.id)
+      .in("role", visibleRoles)
+      .limit(mode === "browse" ? 400 : 200),
+    supabase.from("swipes").select("swiped_id").eq("swiper_id", me.id),
+    supabase.rpc("get_hidden_profile_ids"),
+  ]);
+
+  const swiped = new Set((swipesRes.data ?? []).map((s: { swiped_id: string }) => s.swiped_id));
+  const hidden = new Set<string>((hiddenRes.data as string[] | null) ?? []);
+
+  return ((candidatesRes.data as Profile[]) ?? [])
+    .filter((c) => !swiped.has(c.id) && !hidden.has(c.id))
+    // Anuncios marcados "ya encontré roomie" (available=false) no se muestran
+    .filter((c) => one(c.provider_profiles)?.available !== false)
+    // En "browse" no se descarta por preferencias: todo entra y se ordena.
+    .filter((c) => mode === "browse" || passesHardFilters(me, c, passportCity))
+    .map((profile) => ({ profile, score: scoreCandidate(me, profile) }))
+    .sort((a, b) => b.score - a.score);
+}
+
+/** Error lanzado cuando se agota el límite diario de swipes (no premium). */
+export class SwipeLimitError extends Error {}
+/** Error lanzado cuando ya se ha usado el Super Like del día. */
+export class SuperLikeLimitError extends Error {}
+
+/** Registra un swipe. Si es like mutuo, el trigger de la BD crea el match. */
+export async function swipe(
+  targetId: string,
+  liked: boolean,
+  origin: "match" | "feed" = "match",
+  isSuper = false
+): Promise<Match | null> {
+  const { data: auth } = await supabase.auth.getUser();
+  if (!auth.user) throw new Error("No hay sesión");
+  const { error } = await supabase
+    .from("swipes")
+    .upsert(
+      { swiper_id: auth.user.id, swiped_id: targetId, liked, origin, is_super: isSuper },
+      { onConflict: "swiper_id,swiped_id" }
+    );
+  if (error) {
+    if (error.message.includes("superlikes")) throw new SuperLikeLimitError(error.message);
+    if (error.message.includes("limite diario")) throw new SwipeLimitError(error.message);
+    throw error;
+  }
+  if (!liked) return null;
+
+  const [a, b] = [auth.user.id, targetId].sort();
+  const { data } = await supabase
+    .from("matches")
+    .select("*")
+    .eq("profile_a", a)
+    .eq("profile_b", b)
+    .maybeSingle();
+  return (data as Match) ?? null;
+}
+
+/** Deshace el último swipe (rewind estilo Tinder): borra el registro. */
+export async function undoSwipe(targetId: string) {
+  const { data: auth } = await supabase.auth.getUser();
+  if (!auth.user) return;
+  await supabase.from("swipes").delete().eq("swiper_id", auth.user.id).eq("swiped_id", targetId);
+}
+
+/** Swipes restantes hoy (-1 = ilimitado / premium). */
+export async function getSwipesRemaining(): Promise<number> {
+  const { data, error } = await supabase.rpc("get_swipes_remaining");
+  if (error) return 100;
+  return data as number;
+}
+
+/** Super likes restantes hoy (0 o 1; se reinicia a las 11:00). */
+export async function getSuperlikesRemaining(): Promise<number> {
+  const { data, error } = await supabase.rpc("get_superlikes_remaining");
+  if (error) return 1;
+  return data as number;
+}

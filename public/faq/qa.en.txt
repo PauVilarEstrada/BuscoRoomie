@@ -1,0 +1,866 @@
+# BuscoRoomie — Support chatbot knowledge base (English)
+#
+# FORMAT (do not change it, the chatbot parses this file):
+#   [id]           unique entry id
+#   P: ...         main question
+#   P: ...         (optional) alternative phrasings, the more the better
+#   K: a, b, c     (optional) loose keywords that reinforce matching
+#   R: ...         answer (may span several lines until the next entry)
+#
+# Lines starting with # are comments and are ignored.
+# To add another language: copy this file as qa.<code>.txt and translate it.
+
+# =====================================================================
+# 1. WHAT BUSCOROOMIE IS
+# =====================================================================
+
+[que-es]
+P: What is BuscoRoomie?
+P: What is this website about?
+P: What is this app for?
+P: What exactly do you do?
+K: what is, app, website, purpose
+R: BuscoRoomie is a Spanish app for finding a room, a flatmate, or people to rent a whole flat with. It works with a matching system similar to dating apps: we show you profiles that are compatible with you, you swipe, and when there is interest on both sides the chat opens. Unlike a classic property portal, we don't just show you rooms, we introduce you to people you would actually get along with.
+
+[como-empiezo]
+P: How do I get started?
+P: What do I need to do first?
+K: start, first steps, begin
+R: Four steps, about two minutes: 1) Sign up with your email. 2) Choose your mode (looking for a room, offering a room, or looking for people to rent with). 3) Fill in your profile and upload a few photos. 4) Start swiping in RoomMatch. As soon as you get a mutual match, the chat opens.
+
+[somos-inmobiliaria]
+P: Are you a real estate agency?
+P: Do you rent out flats yourselves?
+K: agency, estate agent, landlord
+R: No. BuscoRoomie only puts people in touch. We don't own flats, we don't manage rentals, we are not part of any contract and we never charge commission on a deal. Whatever you agree with the other person is entirely between you.
+
+[que-diferencia]
+P: How are you different from Idealista or Badi?
+P: Why should I use you instead of another portal?
+K: difference, competitors, better, why you
+R: Classic portals show you rooms and leave you guessing what living there would be like. We calculate real compatibility between people: budget, area, schedules, tidiness, social life, smoking, pets, occupation and languages. We also explain why you match instead of just showing a number. And everything essential is free.
+
+[para-quien]
+P: Who is this app for?
+P: Who can use it?
+K: who for, audience, users
+R: Anyone aged 16 or over who is looking for a room, wants to rent out a room in their flat, or wants to form a group to rent a whole flat. It's especially useful for students, Erasmus, people relocating for work, and anyone looking for short-term living arrangements.
+
+[donde-funciona]
+P: Does it work all over Spain?
+P: Which cities are you in?
+K: cities, spain, coverage, area
+R: Yes, across all of Spain. The map covers the whole country, with most activity in Madrid, Barcelona, Valencia, Seville, Bilbao, Malaga, Granada, Zaragoza and Pamplona. The more people there are in your city, the better the results, so if you're among the first, invite people you know.
+
+[edad-minima]
+P: What is the minimum age?
+P: Can I use it if I'm under 18?
+P: I'm 15, can I join?
+P: Can I sign up at 17?
+K: age, minimum, minor, 16
+R: You must be at least 16 years old. It's a hard requirement checked against the date of birth you give when signing up. Accounts belonging to under-16s are removed.
+
+[cuanto-tardo]
+P: How long does it take to find a flat?
+K: how long, time, fast
+R: It depends on your city, your budget and how complete your profile is. In big cities some people get their first conversations the same day. What speeds it up most: several photos, a real bio, and answering messages quickly.
+
+# =====================================================================
+# 2. MODES
+# =====================================================================
+
+[modalidades]
+P: What modes are there?
+P: What profile types can I choose?
+K: modes, types, profiles
+R: Three: 1) "Looking for a room", if you need a room in an existing flat. 2) "Offering a room", if you have a spare room in your flat. 3) "Looking for people to rent with", if you want to form a group and rent a whole flat from scratch. You can switch mode whenever you like from Settings.
+
+[modalidad-busco]
+P: How does "Looking for a room" work?
+K: looking for room, seeker, search
+R: You set your maximum budget, the areas you're interested in, your move-in date, how long you'd stay, and your living preferences (tidiness, schedules, social life, smoking, pets). With that we show you compatible rooms and people in RoomMatch, on the map and in Explore.
+
+[modalidad-ofrezco]
+P: How does "Offering a room" work?
+P: I have a spare room, how do I list it?
+K: offer room, listing, publish, advert
+R: You fill in the flat and room details: price, deposit, bills included, square metres, floor, lift, orientation, energy certificate, furnished or not, bed type, private bathroom, and availability date. You can add photos and even a video. From there you receive likes and applications from compatible people, and you choose who to talk to.
+
+[modalidad-grupo]
+P: How does the group mode work?
+P: Can I look for people to rent a whole flat?
+K: group, together, whole flat, team
+R: You set your budget per person, the areas, the move-in date and how many of you there are or want to be. You can create a group, invite people with a link, and use a group chat to organise the search, the house rules and how you split bills. You can also join existing open groups.
+
+[cambiar-modalidad]
+P: Can I change my mode?
+P: I picked the wrong mode
+K: change mode, wrong, switch
+R: Yes, whenever you want. Go to Settings and switch mode. Your account, photos and chats are kept; only the form you fill in and the profiles we show you change.
+
+[varias-modalidades]
+P: Can I use two modes at the same time?
+K: two modes, simultaneously, both
+R: Each account has one active mode at a time, so your profile stays clear to everyone else. You can switch as often as you need, but not be in two modes at once.
+
+[grupos-invitar]
+P: How do I invite someone to my group?
+K: invite, link, group, add people
+R: From your group, tap invite and share the link that is generated. Anyone who opens it joins the group directly, even if they don't have an account yet: they sign up and are added automatically. The group owner can remove members and rename the group.
+
+[grupos-abiertos]
+P: Can I join an existing group?
+P: Are there open groups?
+K: join, open group, enter group
+R: Yes. In group mode you'll see open groups looking for people, with their budget per person, areas and move-in date. You can join open ones directly, no invitation needed.
+
+# =====================================================================
+# 3. PLANS AND PRICING
+# =====================================================================
+
+[es-gratis]
+P: Is it free?
+P: Do I have to pay to use it?
+P: How much does it cost?
+K: free, cost, price, pay
+R: Yes, you can use it free and without a card. The free plan lets you create your profile, list your room, search the map, match and chat, with some daily limits. If you want more volume and no ads, there are two optional subscriptions starting at €2.99/month.
+
+[plan-free]
+P: What does the free plan include?
+P: What can I do without paying?
+P: What are the free plan limits?
+P: How many likes do I get per day?
+P: How many chats can I start per day?
+K: free plan, limits, includes
+R: The Free plan includes: 10 likes a day in RoomMatch, 3 chats a day started from the listing or the map, 1 Super Like a day, and full access to the map, Explore, groups, favourites and chatting with your matches. You'll see some ads. Limits reset every day at 11:00 (Spanish time).
+
+[plan-plus]
+P: What does the Plus plan include?
+P: What do I get for €2.99?
+K: plus, 2.99, first plan
+R: Plus costs €2.99/month or €29.99/year and includes: no ads, 20 likes a day, 10 chats a day, 3 Super Likes a day, seeing who liked you, one Boost a day to stand out for 30 minutes, an extra Passport every month, a badge on your profile, more visibility, and the AI profile assistant.
+
+[plan-pro]
+P: What does the Pro plan include?
+P: What do I get for €4.99?
+P: How much is Pro?
+P: What is the price of the Pro plan?
+K: pro, 4.99, second plan, maximum, pro price, how much pro
+R: Pro costs €4.99/month or €49.99/year and includes everything in Plus but expanded: 50 likes a day, 20 chats a day, 6 Super Likes a day, no ads, seeing who liked you, daily Boost, monthly Passport, badge, the AI profile assistant, and top priority in the order profiles are shown.
+
+[diferencia-planes]
+P: What's the difference between Plus and Pro?
+P: Which plan should I choose?
+K: difference, compare, which plan
+R: Volume and visibility. Plus (€2.99) gives you 20 likes, 10 chats and 3 Super Likes a day. Pro (€4.99) raises that to 50 likes, 20 chats and 6 Super Likes, and puts you at top priority among the profiles shown. If you're searching urgently in a big city, Pro pays off; if you're taking your time, Plus is plenty.
+
+[precio-anual]
+P: Is it cheaper to pay yearly?
+P: Is there an annual discount?
+K: annual, yearly, discount, cheaper
+R: Yes. Plus is €29.99/year instead of €35.88 paying monthly, and Pro is €49.99/year instead of €59.88. That's roughly 16% saved in both cases.
+
+[metodos-pago]
+P: How can I pay?
+P: What payment methods do you accept?
+K: pay, card, payment method, visa
+R: By credit or debit card, through a secure payment gateway. We never see or store your full card number: the details go straight to the payment provider, which meets industry security standards.
+
+[cancelar-suscripcion]
+P: Can I cancel my subscription?
+P: Is there a minimum contract?
+P: How do I cancel Pro?
+P: How do I cancel Plus?
+P: I want to stop paying the subscription
+K: cancel, unsubscribe, commitment
+R: You can cancel any time, with no minimum term and no penalty, from Settings. You keep the benefits until the end of the period you've already paid for, and then your account moves to the free plan without losing your profile, matches or chats.
+
+[devolucion]
+P: Do you give refunds?
+P: I want my money back
+K: refund, money back
+R: If you paid by mistake or had a problem with the service, write to searchroomie@gmail.com explaining the case and we'll look into it. As a consumer in Spain you have a 14-day right of withdrawal from purchase, unless you've already started using the service and expressly agreed to it.
+
+[cobro-no-reconocido]
+P: I've been charged and I don't know why
+P: There's a charge I don't recognise
+K: charge, billing, unknown charge
+R: Sorry for the scare. Write to searchroomie@gmail.com from your account email with the date and amount of the charge, and we'll review it as soon as possible. If the charge shouldn't have happened, we refund it.
+
+[cambiar-plan]
+P: Can I change plan?
+P: Can I upgrade from Plus to Pro?
+K: change plan, upgrade, downgrade
+R: Yes, you can move up or down whenever you like from Settings. Upgrading applies the new benefits immediately. Downgrading keeps what you've paid for until the end of the current period.
+
+[porque-limites]
+P: Why are there like limits?
+P: Why can't I have unlimited likes?
+K: limits, why, likes, cap
+R: Two reasons. Quality: without limits people like everyone, matches stop meaning anything and conversations go nowhere. And safety: limits slow down bots and mass messaging. The free plan gives you 10 likes a day, which is enough for a relaxed search.
+
+[cuando-resetean]
+P: When do my likes reset?
+P: What time do I get my likes back?
+K: reset, refresh, time, counter
+R: Every day at 11:00 in the morning, Spanish time, for everyone equally. That's when your likes, chats and Super Likes reset according to your plan.
+
+[gratis-siempre]
+P: Will it stay free?
+P: Are you going to start charging?
+K: always free, future, charge
+R: The essentials (creating a profile, listing a room, searching, matching and chatting) will stay free. Subscriptions are optional and, together with advertising, are what keeps the project running.
+
+[anuncios]
+P: Why are there ads?
+P: How do I remove the ads?
+K: ads, advertising, banners
+R: Ads are what makes the free plan possible. We try to keep them discreet and out of the way. If they bother you, either paid plan (Plus or Pro) removes them completely.
+
+# =====================================================================
+# 4. ROOMMATCH AND THE ALGORITHM
+# =====================================================================
+
+[que-es-roommatch]
+P: What is RoomMatch?
+P: How does the swiping work?
+K: roommatch, swipe, cards
+R: RoomMatch is the main screen, where we show you profiles one at a time sorted by compatibility with you. Swipe right if you're interested, left if not, and up for a Super Like. If the other person likes you back, it's a match and the chat opens.
+
+[como-funciona-algoritmo]
+P: How does the algorithm work?
+P: How do you decide which profiles to show me?
+P: Why am I seeing this person?
+K: algorithm, order, compatibility, why shown
+R: In two stages. First we rule out the impossible: out of budget, outside your areas, incompatible with your dealbreakers, or dates that don't work. Then we score everyone left on budget, area, schedules, tidiness, social life, smoking, pets, occupation, languages and gender preference, and show them highest affinity first.
+
+[porcentaje-compatibilidad]
+P: What does the compatibility percentage mean?
+K: percentage, compatibility, affinity
+R: It's the result of comparing your answers with the other person's across every living criterion, each with its own weight. 90% doesn't guarantee you'll be friends, but it does mean that on the practical side (money, area, schedules, tidiness, habits) you're starting from very similar ground. We also explain where you agree and where you don't.
+
+[no-salen-perfiles]
+P: No profiles are showing up
+P: I've run out of cards
+K: no profiles, empty, ran out
+R: That's usually down to filters that are too strict or few people in your area. Try widening your budget, adding nearby areas, relaxing a dealbreaker, or extending your date range. If still nobody appears, there just aren't many users in your city yet: come back in a few days, new people join constantly.
+
+[super-like]
+P: What is the Super Like?
+K: super like, star
+R: It's a way to stand out with someone you're really interested in: they see your Super Like before deciding, so you get far more attention. You get 1 a day on the free plan, 3 with Plus and 6 with Pro. They reset at 11:00.
+
+[deshacer-swipe]
+P: Can I undo a swipe?
+P: I swiped by mistake
+K: undo, rewind, mistake
+R: Yes, you can undo your last swipe with the undo button. Note: only the last one, and if a match has already happened it can't be reversed that way; you'd have to block the person from the chat.
+
+[que-es-boost]
+P: What is Boost?
+K: boost, stand out, visibility
+R: Boost puts your profile near the front of the queue for people in your area for 30 minutes, so you get many more views in a short time. It's available on paid plans, one Boost a day. It works best at peak hours, in the evening.
+
+[que-es-passport]
+P: What is Passport?
+P: Can I search in another city?
+K: passport, another city, moving, travel
+R: Passport lets you switch your search area to another city and start meeting people there before you move. Every account gets one free, and paid plans add one more each month. Very useful if you're going on Erasmus or being relocated for work.
+
+[top-picks]
+P: What are Top Picks?
+K: top picks, selection, best
+R: A daily selection of the profiles with the highest affinity with you, calculated each morning. It's the quick way to see the best without swiping for half an hour.
+
+[deal-breakers]
+P: What are dealbreakers?
+P: Can I rule out certain profiles?
+K: dealbreakers, hard filters, exclude
+R: They're non-negotiable conditions you set in your preferences: no smokers, must accept pets, LGBTQ+ friendly only, and so on. Profiles that don't meet them never appear again, neither in RoomMatch nor in the listing.
+
+[quien-me-ha-dado-like]
+P: Can I see who liked me?
+K: who liked me, likes received
+R: On the free plan you see how many people liked you, but not who. With Plus or Pro you see their profiles and can like them back to match instantly.
+
+[como-hago-match]
+P: How does a match happen?
+P: When does the chat open?
+K: match, chat opens, mutual
+R: When two people like each other. At that moment the match celebration appears and the chat between you opens automatically. You can also message without a match using direct chats from the listing or the map, within your daily limit.
+
+[mas-matches]
+P: How do I get more matches?
+P: How can I improve my results?
+K: more matches, tips, improve
+R: What works best: upload at least three or four well-lit photos where your face is visible, write a real two- or three-sentence bio about your schedule and what you're like to live with, fill in the whole form (complete profiles are shown more), verify your account, and reply quickly. On a paid plan, the AI profile assistant helps with your bio and gives you a score with concrete tips.
+
+# =====================================================================
+# 5. PROFILE, PHOTOS AND ACCOUNT
+# =====================================================================
+
+[cambiar-fotos]
+P: How do I change my photos?
+P: How do I add more photos?
+K: photos, change, upload, images
+R: Go to Settings and the photos section. There you can add new ones, delete the ones you don't want, reorder them and choose your main photo, which is the one shown in chats and on cards.
+
+[cuantas-fotos]
+P: How many photos can I upload?
+K: how many photos, number
+R: You can upload several photos of yourself and, if you're offering a room, photos of the flat and the room too. We recommend at least three or four personal ones: profiles with a single photo get far fewer likes.
+
+[cambiar-nombre]
+P: Can I change my name?
+P: Why won't it let me change my name?
+K: name, change name, surname
+R: Yes, but with a limit: only once every 14 days. It's a measure against accounts that constantly change identity to escape reports.
+
+[cambiar-email]
+P: Can I change my email address?
+K: email, change email
+R: Yes, from Settings. Bear in mind you'll have to verify the new address, just like when you signed up, and that only one account per email address is allowed.
+
+[bio-que-escribo]
+P: What should I write in my bio?
+P: I don't know what to put on my profile
+K: bio, description, what to write
+R: Keep it practical: what you do, your schedule (early bird or night owl), what you're like at home (tidy, quiet, sociable), whether you smoke, whether you have a pet, and what you want in a flatmate. Two or three honest sentences beat a generic paragraph. On Plus or Pro, the profile assistant writes it for you from four loose ideas.
+
+[perfil-completo]
+P: What is the profile completeness percentage?
+K: complete profile, percentage, incomplete
+R: It shows how much information you've filled in. It matters because complete profiles are shown before incomplete ones and inspire far more trust. We tell you exactly what's missing to reach 100%.
+
+[insignias]
+P: What are the badges?
+P: How do I earn badges?
+K: badges, medals, achievements
+R: They're markers shown on your profile: verified, seniority based on how long you've been with us, good reviews, popularity, complete profile, ambassador for inviting people, couple, and music taste. Almost all are earned by using the app well, not by paying. You can see the full catalogue and how to earn each one in Settings.
+
+[borrar-cuenta]
+P: How do I delete my account?
+K: delete account, remove, close account
+R: You can permanently delete your account from Settings. Your profile, photos, matches and messages are erased. It can't be undone, so be sure. If you have an active subscription, cancel it first.
+
+[pausar-cuenta]
+P: Can I pause my account without deleting it?
+K: pause, hide, temporarily, break
+R: Yes. If you've already found a place you can tick "I've found a roomie" to stop appearing in searches, and there's also Do Not Disturb to stop notifications. Your account and conversations are kept.
+
+[recuperar-contraseña]
+P: I forgot my password
+P: How do I reset my password?
+K: password, forgot, reset
+R: On the login screen tap "I forgot my password" and we'll email you a link to set a new one. If it doesn't arrive within a few minutes, check your spam folder.
+
+[no-llega-correo]
+P: I'm not receiving the verification email
+K: no email, verification, spam
+R: First check your spam or promotions folder and make sure the address is spelled correctly. You can request a new email from the verification screen itself. If it still doesn't arrive, write to searchroomie@gmail.com and we'll sort it out.
+
+[no-puedo-entrar]
+P: I can't log in
+P: It won't let me into my account
+K: cannot login, sign in, error
+R: Check the email is spelled correctly and try resetting your password from "I forgot my password". If it says your account is blocked or suspended, write to searchroomie@gmail.com and we'll explain why.
+
+# =====================================================================
+# 6. VERIFICATION AND SAFETY
+# =====================================================================
+
+[verificacion-obligatoria]
+P: Do I have to verify my account?
+P: Is verification mandatory?
+K: verify, mandatory, verification
+R: Only your email is mandatory. Your phone number is optional, and so is verifying it. Uploading an ID document is entirely voluntary, but it's what gives you the highest trust level and the most visible badge.
+
+[niveles-verificacion]
+P: What verification levels are there?
+P: How do I get the verified badge?
+K: levels, verified, badge
+R: Three levels: verified email, verified phone and verified ID document. The more you have, the more prominent your badge and the more trust you generate. Verified profiles get noticeably more replies.
+
+[codigo-verificacion]
+P: How long does the verification code last?
+P: My code expired
+K: code, expires, sms
+R: The code has 6 characters and expires 15 minutes after it's generated. If it's expired, just request a new one from the same screen.
+
+[verificar-telefono]
+P: Why should I verify my phone?
+K: phone, mobile, sms, verify phone
+R: Verifying your phone gives you a badge and makes people trust you more. Your number is never shown to other users: we only use it to verify you and to prevent duplicate accounts, since only one account per number is allowed.
+
+[dni-para-que]
+P: Why do you ask for my ID document?
+P: Is it safe to upload my ID?
+K: id, passport, document, dni
+R: We don't ask for it: it's optional and only if you want the highest verification level. If you upload it, it's stored in private storage, it's never visible to other users, and only the moderation team reviews it to approve your verification. You can use the app perfectly well without ever uploading it.
+
+[cuentas-duplicadas]
+P: Can I have two accounts?
+K: two accounts, duplicate, multiple
+R: No. Only one account per email address and one per phone number. Duplicate accounts are removed, not least because they're the usual way of dodging daily limits and bans.
+
+[bloquear-usuario]
+P: How do I block someone?
+K: block, don't want to talk
+R: From the chat with that person there's a block option. We'll ask you for a reason, because that information helps us spot repeat behaviour and remove people who deserve it. Once blocked, they can't message you or appear to you again.
+
+[denunciar-usuario]
+P: How do I report someone?
+K: report, flag, complaint
+R: You can report at any time, from the profile card, the full profile or the chat, without having spoken first. Tell us what happened in as much detail as you can. Every report is reviewed by a person on the team.
+
+[que-pasa-denuncia]
+P: What happens when I report someone?
+P: Does reporting actually do anything?
+K: what happens, report, consequences
+R: Each report becomes a ticket reviewed by the moderation team. Depending on severity, the user is warned, suspended or permanently removed. In serious cases we also block their email and phone so they can't sign up again. Your report is anonymous to the other person.
+
+[estafas]
+P: How do I avoid scams?
+P: Someone is asking me for money upfront
+K: scam, fraud, money upfront
+R: Golden rule: never pay anything upfront to someone you haven't met in person and without seeing the flat. Be suspicious of people in a hurry, of anyone "abroad who'll courier you the keys", of anyone rushing you off the app, and of prices that are too good. We will never ask you for money for a room. If it happens, report it and write to us.
+
+[pedis-dinero]
+P: Does BuscoRoomie ask for money for a room?
+P: Do I have to pay you a deposit?
+K: deposit, pay for room, booking
+R: Never. We don't manage rentals and we never handle anyone's rent money. The only thing we charge for is the optional subscriptions, always from inside the app. If someone asks you for a payment on behalf of BuscoRoomie, it's a scam: report it.
+
+[moderacion-fotos]
+P: Do you check the photos?
+P: What photos am I not allowed to upload?
+K: moderation, banned photos, review
+R: Yes, there's automatic image moderation and detection of duplicate or stolen photos within the platform. Nudity, violence, close-ups of minors, visible personal data and images that aren't yours are not allowed.
+
+[seguridad-quedadas]
+P: What precautions should I take when meeting someone?
+P: Is it safe to go and view a flat?
+K: meeting, viewing, safety, precautions
+R: The basics: meet during the day, tell someone you trust where you're going and with whom, keep the conversation inside the app until you trust them, never share bank details, and never hand over money without a contract or without seeing the flat. If something feels off, don't go.
+
+[me-han-bloqueado]
+P: I've been blocked, why?
+P: My account is suspended
+K: blocked, suspended, banned
+R: Suspensions come from accumulated reports or a serious breach of the rules. If you think it's a mistake, write to searchroomie@gmail.com from your account email and the team will review the case.
+
+# =====================================================================
+# 7. CHAT AND COMMUNICATION
+# =====================================================================
+
+[como-chat]
+P: How does the chat work?
+P: When can I message someone?
+K: chat, messages, talk, write
+R: You can chat with your matches without limit. You can also start direct chats with people from the listing or the map without matching, within your daily limit (3 a day on free, 10 with Plus, 20 with Pro). Messages arrive instantly and you'll see when the other person is typing and when they've read your message.
+
+[enviar-fotos-chat]
+P: Can I send photos in the chat?
+K: send photos, images, chat photo
+R: Yes, you can send images inside the conversation. Be careful what you share: don't send personal documents, bank details, or anything you wouldn't want passed on.
+
+[traducir-mensajes]
+P: Can I translate messages?
+P: Someone is writing to me in another language
+K: translate, translation, language
+R: Yes. Any written message can be translated into your language with one tap. Very handy if you're flat-hunting as an Erasmus student or people write to you from abroad. Translation works on text messages.
+
+[rompehielos]
+P: What are icebreakers?
+P: I don't know how to start the conversation
+K: icebreakers, first message, opener
+R: They're suggested opening messages based on what you have in common, so you don't have to start with a "hi how are you" that almost nobody answers. They appear when you open a new chat.
+
+[proponer-visita]
+P: Can I arrange a viewing from the chat?
+K: viewing, arrange, meet, appointment
+R: Yes, from the chat itself you can propose a day and time for a viewing, and the other person accepts or proposes another. That way it's all recorded in the conversation instead of getting lost in scattered messages.
+
+[no-contestan]
+P: Nobody replies to my messages
+K: no reply, ignored, no answer
+R: It's normal for not everyone to reply, especially in very busy cities. What helps a lot: a specific first message (mention something from their profile and say clearly what you're looking for and when), a complete and verified profile, and messaging at active hours. On each profile you can see their average response time and last seen.
+
+[ultima-conexion]
+P: What does "active now" mean?
+K: active now, last seen, online
+R: It shows whether that person is using the app right now, or when they last did. It saves you writing to abandoned accounts.
+
+[chat-grupal]
+P: Is there a group chat?
+K: group chat, group conversation
+R: Yes. Every group has its own real-time chat to organise the search, with house rules, expense splitting and an unread counter. The group owner manages the members.
+
+[borrar-conversacion]
+P: Can I delete a conversation?
+K: delete chat, remove conversation
+R: You can block the person so the conversation is no longer active and they can't write to you again. If you need specific messages removed for a justified reason, write to searchroomie@gmail.com.
+
+# =====================================================================
+# 8. MAP, SEARCH AND LISTINGS
+# =====================================================================
+
+[como-mapa]
+P: How does the map work?
+K: map, area, search map, location
+R: The map shows available rooms across Spain, clustered where there are many together and with the price on the marker itself. You can search a city or neighbourhood, use your location and apply all the filters. You can also draw your own search area by hand.
+
+[dibujar-zona]
+P: Can I draw my search area?
+K: draw, polygon, area, zone
+R: Yes. On the map there's a tool to draw a polygon over the area you care about, and you'll only see listings inside it. Great when your criterion is "less than 15 minutes' walk from here" rather than a specific neighbourhood.
+
+[filtros]
+P: What filters can I use?
+K: filters, refine, criteria
+R: You can filter by price, area, move-in date, room type, private bathroom, furnished, bills included, pets, smoking, flatmates' age, household language, LGBTQ+ friendly, short stays, proximity to the metro or your university, and more.
+
+[guardar-busqueda]
+P: Can I save a search?
+P: Will you notify me when something new appears?
+K: saved search, alerts, notify new
+R: Yes. Save your filters as a search and we'll alert you when a matching listing appears or when one of your favourites drops in price. It's the best way to avoid checking all day.
+
+[favoritos]
+P: How do I save a listing?
+P: Where are my favourites?
+K: favourites, save, bookmarks
+R: Tap the save icon on any profile or listing and it goes to your favourites list, reachable from Settings. From there you can also compare them.
+
+[comparador]
+P: Can I compare several flats?
+K: compare, comparison, side by side
+R: Yes. From your favourites you can put several listings side by side and compare price, size, extras and compatibility at a glance, without opening and closing tabs.
+
+[precio-medio]
+P: How do I know whether a price is expensive?
+P: What's the going rate in my area?
+K: average price, expensive, market
+R: On each listing we show the average price of similar rooms in that area, so you know whether it's above or below market before you negotiate.
+
+[calculadora-gastos]
+P: What is the expenses calculator?
+P: How do I know the total cost?
+K: expenses, calculator, total cost, bills
+R: It adds up rent, utilities, service charges and deposit to give you the real cost per person per month. That way you compare listings by what you'll actually pay, not just the rent.
+
+[publicar-anuncio]
+P: How do I list my room?
+K: publish, listing, post room
+R: Choose the "Offering a room" mode and fill in the flat details: location, price, deposit, bills, square metres, floor, extras and room details. Add photos and, if you can, a video. The more complete it is, the more applications you'll get.
+
+[cuesta-publicar]
+P: Does it cost money to post a listing?
+K: listing price, cost, free advert
+R: No, listing is free. We don't charge per advert, we don't force you to pay to be featured, and we take no commission when you rent. Subscriptions are optional and only give advantages inside the app.
+
+[solicitudes]
+P: What are applications?
+P: How do I manage who wants my room?
+K: applications, candidates, manage
+R: If you're offering a room, people can send you a formal application with whatever documentation you ask for. You see them all in an organised panel and can accept or reject; the person is notified automatically. Nobody gets lost among the chats.
+
+[estadisticas-anuncio]
+P: Can I see how many views my listing has?
+K: statistics, views, analytics
+R: Yes. If you're offering a room you get listing statistics: views received, likes and how they evolve. Useful for working out whether the problem is the price, the photos or the description.
+
+[calendario-disponibilidad]
+P: How do I set when the room is available?
+K: availability, calendar, dates, free from
+R: In the listing you set the date it's available from and you can mark periods when it isn't. That saves you being contacted about impossible dates.
+
+[video-piso]
+P: Can I upload a video of the flat?
+K: video, tour, virtual
+R: Yes, you can add a video of the flat and also a personal intro video. Listings with video generate noticeably more trust and fewer wasted viewings.
+
+# =====================================================================
+# 9. AI PROFILE ASSISTANT
+# =====================================================================
+
+[asistente-que-es]
+P: What is the profile assistant?
+P: Do you have artificial intelligence?
+K: assistant, ai, artificial intelligence, auto bio
+R: It's an AI-powered helper for writing your profile. You give it four loose ideas about yourself and it returns several bio proposals in your language, plus a score for your profile with concrete tips to improve it. You pick the one you like and can edit it before saving.
+
+[asistente-quien]
+P: Who can use the profile assistant?
+P: Is the assistant free?
+P: Is the AI free?
+P: Do I have to pay to use the AI?
+P: Does the artificial intelligence cost money?
+K: assistant free, ai free, ai paid, who can, included
+R: The profile assistant is included in the paid plans, Plus and Pro. On the free plan you can of course write your bio by hand, but the AI help is one of the subscription benefits.
+
+[asistente-como]
+P: How do I use the profile assistant?
+P: Where is the AI button?
+P: I just paid, how do I activate the AI?
+P: How do I write my bio with AI?
+K: use assistant, where is it, activate ai, ai button, how ai works
+R: It's in Profile (Settings) → the "Bio" section, right under the text box: the "Write my bio with AI" button. Write four loose ideas about yourself (for example: "nurse, night shifts, tidy, I have a cat") and within seconds it proposes three bios with different tones, a profile score from 0 to 100, and concrete tips. Pick the one you like, edit it if you want, and save. Nothing is published until you hit save. If you've just subscribed, you also have a notification with the step-by-step explanation.
+
+[asistente-datos]
+P: What does the AI do with what I write?
+P: Does the AI store my data?
+K: ai data, privacy ai, training
+R: We only send the minimum text needed to generate the proposal, never your email, phone or ID. The provider does not use those texts to train its models, and we only store the bio you decide to save.
+
+[asistente-limite]
+P: How many times can I use the assistant?
+K: assistant limit, how many times
+R: You get a generous number of generations per day, more than enough to get your bio right. If you hit the limit, it resets the next day.
+
+[chatbot-que-es]
+P: Who am I talking to?
+P: Are you a human or a bot?
+K: bot, robot, human, person
+R: I'm BuscoRoomie's automated assistant. I look your question up in our FAQ knowledge base and give you the closest matching answer. I'm not a person, so if your case is unusual or I can't find anything, the best move is to email searchroomie@gmail.com and the team will reply.
+
+# =====================================================================
+# 10. PERSONAL DATA AND PRIVACY
+# =====================================================================
+
+[que-datos]
+P: What data do you store about me?
+K: data, information, store, collect
+R: Only what's needed for the app to work: your profile data (name, age, location, living preferences and photos), your email, your phone if you choose to give it, your messages and your activity in the app. It's all detailed in the privacy policy, linked in the footer.
+
+[vendeis-datos]
+P: Do you sell my data?
+P: Do you share my information with third parties?
+K: sell data, third parties, share
+R: We do not sell your personal data. We only share the minimum necessary with the providers that run the service (hosting, email delivery, payment gateway), always under a data protection agreement. We never sell your information to advertisers.
+
+[quien-ve-mi-perfil]
+P: Who can see my profile?
+P: Is my profile public?
+K: who sees, public, visible
+R: Registered users we show it to based on compatibility, plus anyone who opens your profile link if you share it yourself. We never show your email, phone, full surname or exact address: locations on the map are approximate.
+
+[telefono-visible]
+P: Is my phone number visible?
+K: phone visible, number, private
+R: No. Your phone number is never shown to other users. We only use it to verify your account and to prevent duplicate accounts.
+
+[ubicacion-exacta]
+P: Is my exact address shown on the map?
+K: address, exact location, map privacy
+R: No. Flat locations on the map are shown approximately. You share the exact address yourself, by chat, with whoever you choose and whenever you choose.
+
+[derechos-rgpd]
+P: Can I request my data?
+P: What are my data rights?
+K: gdpr, rights, access, portability
+R: Yes. You have the right to access, correct, delete, restrict processing of, object to and port your data. You can delete your account directly from Settings, and for anything else write to searchroomie@gmail.com from your account email.
+
+[cuanto-guardais]
+P: How long do you keep my data?
+K: how long, retention, period
+R: For as long as your account is active. If you delete it, we erase your personal data, except what we're legally required to keep (billing, for example) or the bare minimum needed to stop someone removed for serious safety reasons from signing up again.
+
+[cookies]
+P: What cookies do you use?
+P: How do I change my cookie consent?
+K: cookies, consent, banner
+R: We use the technical cookies needed for your session to work and, only if you accept, analytics and advertising ones. You can change your choice at any time from the cookies link in the footer, where everything is explained in detail.
+
+[donde-datos]
+P: Where is my data stored?
+K: where, servers, europe
+R: On servers within the European Union, with encryption in transit and access control. The privacy policy lists the providers we use.
+
+[menores-datos]
+P: What about minors' data?
+K: minors, under 16, child protection
+R: We don't allow accounts for under-16s. If we find one, we delete it along with its data. If you believe an account belongs to a minor, report it or write to us.
+
+# =====================================================================
+# 11. LANGUAGES, DEVICES AND NOTIFICATIONS
+# =====================================================================
+
+[idiomas]
+P: What languages is it available in?
+P: Can I change the language?
+K: languages, translated, change language
+R: The app is fully available in ten languages: English, Spanish, French, German, Arabic, Catalan, Basque, Galician, Mandarin Chinese and Italian. You can change it from the selector at the top or in Settings, and it's remembered for next time.
+
+[idioma-arabe]
+P: Does it work right-to-left in Arabic?
+K: arabic, rtl, right to left
+R: Yes. When you choose Arabic, the whole interface switches to right-to-left reading.
+
+[hay-app-movil]
+P: Do you have a mobile app?
+P: Is it on Google Play or the App Store?
+P: Is there an Android app?
+P: Is there an iPhone app?
+P: How do I install the app?
+K: app, mobile, download, play store
+R: BuscoRoomie runs in the browser and can be installed on your phone like an app: open the site on your phone and choose "add to home screen". It takes up very little space, works just like an app and supports notifications.
+
+[notificaciones]
+P: How do I turn on notifications?
+P: I'm not getting alerts
+K: notifications, alerts, push
+R: When you first come in we ask permission to send notifications; if you declined, you can enable it in your browser or phone settings for this site. Inside the app, Settings lets you choose what to be notified about: likes, messages or search alerts.
+
+[no-molestar]
+P: What is Do Not Disturb mode?
+K: do not disturb, mute, dnd
+R: It's a mode that silences alerts while it's on. It switches itself off automatically at 8:00 the next morning, so you don't accidentally leave it on forever.
+
+[modo-oscuro]
+P: Is there a dark mode?
+K: dark mode, theme
+R: Yes. You can switch between light and dark themes with the button at the top, and your preference is saved.
+
+[funciona-ordenador]
+P: Does it work on a computer?
+K: computer, desktop, pc, tablet
+R: Yes, it works on phone, tablet and computer, in both portrait and landscape. It's designed mobile-first but adapts to any screen.
+
+[sin-internet]
+P: Does it work offline?
+K: offline, no internet, connection
+R: You need a connection to browse profiles and chat, since everything happens in real time. Installed as an app some parts load faster, but internet is required to use it.
+
+# =====================================================================
+# 12. REVIEWS, REFERRALS AND OTHER FEATURES
+# =====================================================================
+
+[reseñas]
+P: How do reviews work?
+P: Can I rate someone?
+P: I want to review a flatmate
+P: How do I leave a rating?
+K: reviews, rate, stars, ratings
+R: You can leave a review of 1 to 5 stars and up to 150 characters, but only for people you've matched with or spoken to in the chat. That stops fake reviews from people who don't know you at all.
+
+[quitar-reseña]
+P: Someone left me an unfair review
+P: Can a review be removed?
+K: unfair review, remove review, fake
+R: If a review breaks the rules (insults, personal data, obvious lies), report it or write to searchroomie@gmail.com with the details and we'll review it. We don't remove reviews just for being negative if they're legitimate.
+
+[referidos]
+P: What do I get for inviting friends?
+P: Is there a referral programme?
+K: referral, invite friends, reward
+R: Every person who signs up with your link earns you days of premium benefits and brings you closer to the ambassador badge. Your link is in Settings.
+
+[modo-pareja]
+P: Can we search as a couple?
+P: What is couple mode?
+K: couple, two people, partner
+R: Yes. You each keep your own profile, one sends the pairing link and the other accepts. From then on you can post listings together, see shared chats and appear as a couple in searches, which is what you need to be offered flats that accept two people.
+
+[modo-erasmus]
+P: Is it useful for Erasmus?
+P: Is there anything for short stays?
+K: erasmus, short term, season, students
+R: Yes. You can mark your profile as Erasmus or short-stay and set the semester, then filter for people and flats in the same situation. You also get message translation and the household-language filter.
+
+[cerca-universidad]
+P: Can I search near my university?
+K: university, campus, metro, transport
+R: Yes, you can filter by proximity to universities and to the metro, which is usually what really matters when you're making that trip every single day.
+
+[prompts]
+P: What are the profile prompts?
+K: prompts, profile questions
+R: They're short questions you can answer on your profile ("my ideal Sunday is...") so people get to know you beyond the raw data. They're great for breaking the ice.
+
+[quiz]
+P: What is the personality quiz?
+K: quiz, test, personality
+R: A short questionnaire about living habits that sharpens your compatibility with everyone else and gives people a quick idea of what you're like at home. It's optional.
+
+[video-presentacion]
+P: Can I add an intro video?
+K: intro video, presentation
+R: Yes, you can add a short video introducing yourself. It builds far more trust than photos alone, especially if you're flat-hunting from another city.
+
+[encontre-piso]
+P: I've already found a flat, what now?
+P: How do I stop appearing?
+K: found, already have flat, done
+R: Tick "I've found a roomie" in Settings and you'll stop appearing in searches while keeping your account in case you need it later. And if it went well, leave a review for the person you met — it helps everyone else.
+
+# =====================================================================
+# 13. CONTACT AND INCIDENTS
+# =====================================================================
+
+[contacto]
+P: How can I contact you?
+P: Do you have a contact email?
+P: I want to talk to a human
+K: contact, email, support, team
+R: Write to searchroomie@gmail.com. You can do so Monday to Sunday, 24 hours a day, and the team will get back to you. It's the direct line for incidents, account questions, payments, privacy or suggestions.
+
+[horario-atencion]
+P: What are your opening hours?
+P: When can I write to you?
+P: When does support close?
+P: Do you answer at weekends?
+P: Are you open on holidays?
+K: hours, availability, when, opening
+R: You can write to searchroomie@gmail.com at any time, Monday to Sunday, 365 days a year. We read every email and the team will get back to you.
+
+[telefono-contacto]
+P: Do you have a customer service phone number?
+P: Do you have WhatsApp?
+P: Are you on social media?
+P: Is there a live chat with a person?
+K: phone, call, number
+R: For now support is by email, at searchroomie@gmail.com. That way everything is in writing and we can review your case properly with the information in front of us.
+
+[reportar-error]
+P: I found a bug, where do I report it?
+P: The app isn't working properly
+K: bug, error, broken, not working
+R: Write to searchroomie@gmail.com telling us what happened, on which screen, and with which device and browser. A screenshot helps enormously and saves us a lot of time fixing it.
+
+[sugerencias]
+P: Can I suggest an improvement?
+P: I have an idea for the app
+K: suggestion, idea, feature request
+R: Yes, and we love getting them. Write to searchroomie@gmail.com with your idea. A good part of what's in the app came from user suggestions.
+
+[prensa]
+P: I'm a journalist, who do I talk to?
+P: Do you have a press contact?
+K: press, media, journalist, partnership
+R: Email searchroomie@gmail.com stating the outlet and what you need, and we'll get back to you.
+
+[app-no-carga]
+P: The site is slow or won't load
+K: slow, won't load, loading error
+R: Try reloading the page, closing and reopening the app, and checking your connection. If it persists, try another browser and write to searchroomie@gmail.com telling us your device and browser.
+
+[no-resuelto]
+P: You haven't answered my question
+P: This doesn't help
+P: I want to talk to the team
+K: not resolved, doesn't help, human, something else
+R: Sorry I couldn't help. Write to searchroomie@gmail.com with the details of your case: you can do it Monday to Sunday, 24 hours a day, and the team will get back to you.
+
+[gracias]
+P: Thanks
+P: Perfect, thank you very much
+K: thanks, thank you, great, ok
+R: You're welcome. If anything else comes up, I'm here. And if you need to speak to a person from the team, write to searchroomie@gmail.com.
+
+[hola]
+P: Hello
+P: Hi
+P: Good morning
+K: hi, hello, hey, greetings
+R: Hi, I'm the BuscoRoomie assistant. I can help with questions about plans, modes, your profile, safety, privacy or how the app works. What would you like to know?

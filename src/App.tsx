@@ -1,0 +1,86 @@
+import type { ComponentType } from "react";
+import { createBrowserRouter, Navigate, Outlet } from "react-router-dom";
+import Landing from "./pages/Landing";
+import CookieBanner from "./components/legal/CookieBanner";
+
+/**
+ * Code-splitting: cada vista se carga en su propio chunk bajo demanda.
+ * Solo la landing (y las librerías base) entran en el bundle inicial.
+ * Todo lo que toca Supabase (auth, guards, app) se difiere hasta que se
+ * navega, para que la portada cargue lo más ligera posible.
+ * `page` adapta un `export default`; `named` un export con nombre.
+ */
+const page = (loader: () => Promise<{ default: ComponentType }>) => async () => {
+  const m = await loader();
+  return { Component: m.default };
+};
+const named = (loader: () => Promise<Record<string, ComponentType>>, key: string) => async () => {
+  const m = await loader();
+  return { Component: m[key] };
+};
+const guards = () => import("./components/layout/Guards");
+
+export const router = createBrowserRouter([
+  {
+    element: (
+      <>
+        <Outlet />
+        <CookieBanner />
+      </>
+    ),
+    children: [
+      { path: "/", element: <Landing /> },
+      { path: "/auth/login", lazy: page(() => import("./pages/auth/Login")) },
+      { path: "/auth/register", lazy: page(() => import("./pages/auth/Register")) },
+      { path: "/auth/forgot", lazy: page(() => import("./pages/auth/ForgotPassword")) },
+      { path: "/auth/reset", lazy: page(() => import("./pages/auth/ResetPassword")) },
+      { path: "/legal/:doc", lazy: page(() => import("./pages/legal/LegalPage")) },
+      { path: "/pricing", lazy: page(() => import("./pages/Pricing")) },
+      { path: "/join/:token", lazy: page(() => import("./pages/JoinGroup")) },
+      { path: "/u/:id", lazy: page(() => import("./pages/PublicProfile")) },
+      { path: "/pair/:token", lazy: page(() => import("./pages/PairAccept")) },
+      {
+        lazy: named(guards, "RequireAuth"),
+        children: [
+          { path: "/onboarding", lazy: page(() => import("./pages/onboarding/Onboarding")) },
+          {
+            lazy: named(guards, "RequireAdmin"),
+            children: [{ path: "/admin", lazy: page(() => import("./pages/admin/AdminPanel")) }],
+          },
+          {
+            lazy: named(guards, "RequireProfile"),
+            children: [
+              {
+                path: "/app",
+                lazy: page(() => import("./components/layout/AppLayout")),
+                children: [
+                  { index: true, element: <Navigate to="match" replace /> },
+                  { path: "match", lazy: page(() => import("./pages/app/RoomMatch")) },
+                  { path: "feed", lazy: page(() => import("./pages/app/Feed")) },
+                  { path: "map", lazy: page(() => import("./pages/app/MapView")) },
+                  { path: "messages", lazy: page(() => import("./pages/app/Messages")) },
+                  { path: "messages/:matchId", lazy: page(() => import("./pages/app/Chat")) },
+                  { path: "groups/:groupId", lazy: page(() => import("./pages/app/GroupChat")) },
+                  { path: "discover-groups", lazy: page(() => import("./pages/app/DiscoverGroups")) },
+                  { path: "settings", lazy: page(() => import("./pages/app/Settings")) },
+                  { path: "settings/preferences", lazy: page(() => import("./pages/app/EditPreferences")) },
+                  { path: "ia", lazy: page(() => import("./pages/app/AiWelcome")) },
+                  { path: "likes", lazy: page(() => import("./pages/app/WhoLikedYou")) },
+                  { path: "favorites", lazy: page(() => import("./pages/app/FavoritesPage")) },
+                  { path: "searches", lazy: page(() => import("./pages/app/SavedSearches")) },
+                  { path: "stats", lazy: page(() => import("./pages/app/ProviderStats")) },
+                  { path: "top", lazy: page(() => import("./pages/app/TopPicks")) },
+                  { path: "calculator", lazy: page(() => import("./pages/app/ExpensesCalculator")) },
+                  { path: "compare", lazy: page(() => import("./pages/app/Compare")) },
+                  { path: "applications", lazy: page(() => import("./pages/app/Applications")) },
+                  { path: "quiz", lazy: page(() => import("./pages/app/RoomieQuiz")) },
+                ],
+              },
+            ],
+          },
+        ],
+      },
+      { path: "*", lazy: page(() => import("./pages/NotFound")) },
+    ],
+  },
+]);

@@ -1,0 +1,16 @@
+{
+  "name": "BuscoRoomie",
+  "short_name": "BuscoRoomie",
+  "description": "Encuentra habitación, ofrécela o forma un grupo para alquilar. Gratis.",
+  "start_url": "/app",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#ec4899",
+  "background_color": "#fafafa",
+  "lang": "es",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
