@@ -1,5 +1,6 @@
 import type { StayLength, GenderPref, GroupStatus, Occupation } from "../../types/db";
 import { Field, TextInput, Select, Toggle, Slider, ChipsInput } from "../../components/ui/forms";
+import DatePicker from "../../components/ui/DatePicker";
 import { STAY_LENGTHS, GENDER_PREFS, GROUP_STATUS, BED_TYPES, OCCUPATIONS } from "../../lib/labels";
 
 /* ================= Ruta 1: Busco habitación ================= */
@@ -55,8 +56,8 @@ export function SeekerForm({ data, onChange }: { data: SeekerData; onChange: (d:
       <ChipsInput label="Zonas donde buscas" values={data.zones}
         onChange={(v) => set("zones", v)} placeholder="Ej. Gràcia, Barcelona" />
       <Field label="Fecha de entrada">
-        <TextInput type="date" required value={data.move_in_date}
-          onChange={(e) => set("move_in_date", e.target.value)} />
+        <DatePicker required value={data.move_in_date}
+          onChange={(v) => set("move_in_date", v)} />
       </Field>
       <Field label="Duración de la estancia">
         <Select value={data.stay_length} onChange={(e) => set("stay_length", e.target.value as StayLength)}>
@@ -223,7 +224,7 @@ export function ProviderForm({ data, onChange }: { data: ProviderData; onChange:
             {["A", "B", "C", "D", "E", "F", "G"].map((c) => <option key={c} value={c}>{c}</option>)}
           </Select>
         </Field>
-        <Field label="Disponible desde"><TextInput type="date" value={data.available_from} onChange={(e) => set("available_from", e.target.value)} /></Field>
+        <Field label="Disponible desde"><DatePicker value={data.available_from} onChange={(v) => set("available_from", v)} /></Field>
       </div>
       <Field label="Vídeo o tour virtual (opcional)" hint="Enlace de YouTube o Vimeo (se incrusta en el anuncio).">
         <TextInput placeholder="https://..." value={data.video_url} onChange={(e) => set("video_url", e.target.value)} />
@@ -233,9 +234,9 @@ export function ProviderForm({ data, onChange }: { data: ProviderData; onChange:
         <div className="flex flex-col gap-2">
           {data.unavailable.map((r, i) => (
             <div key={i} className="flex items-center gap-2">
-              <TextInput type="date" value={r.from} onChange={(e) => set("unavailable", data.unavailable.map((x, j) => j === i ? { ...x, from: e.target.value } : x))} />
+              <DatePicker className="flex-1" value={r.from} onChange={(v) => set("unavailable", data.unavailable.map((x, j) => j === i ? { ...x, from: v } : x))} />
               <span className="text-zinc-400">–</span>
-              <TextInput type="date" value={r.to} onChange={(e) => set("unavailable", data.unavailable.map((x, j) => j === i ? { ...x, to: e.target.value } : x))} />
+              <DatePicker className="flex-1" value={r.to} onChange={(v) => set("unavailable", data.unavailable.map((x, j) => j === i ? { ...x, to: v } : x))} />
               <button type="button" onClick={() => set("unavailable", data.unavailable.filter((_, j) => j !== i))}
                 className="shrink-0 text-zinc-400 hover:text-red-500">✕</button>
             </div>
@@ -376,7 +377,7 @@ export function GroupForm({ data, onChange }: { data: GroupData; onChange: (d: G
       </Field>
       <ChipsInput label="Zonas donde buscáis" values={data.zones} onChange={(v) => set("zones", v)} placeholder="Ej. Ruzafa, Valencia" />
       <Field label="Fecha de mudanza objetivo">
-        <TextInput type="date" required value={data.move_date} onChange={(e) => set("move_date", e.target.value)} />
+        <DatePicker required value={data.move_date} onChange={(v) => set("move_date", v)} />
       </Field>
       <Field label="Tamaño del grupo que buscas formar">
         <Select value={data.group_size} onChange={(e) => set("group_size", Number(e.target.value))}>

@@ -2,7 +2,8 @@ import { useRef, useState } from "react";
 import { FileText, Paperclip } from "lucide-react";
 import Modal from "../ui/Modal";
 import Button from "../ui/Button";
-import { inputClass, TextInput } from "../ui/forms";
+import { inputClass } from "../ui/forms";
+import DatePicker from "../ui/DatePicker";
 import { applyToRoom } from "../../services/applicationService";
 
 /** Solicitud formal de una habitación (mensaje + fecha + documentación opcional). */
@@ -42,7 +43,7 @@ export default function ApplyModal({ providerId, onClose }: { providerId: string
             <textarea rows={3} maxLength={500} value={message} onChange={(e) => setMessage(e.target.value)}
               placeholder="Cuéntale por qué encajas y tu situación (máx. 500)" className={inputClass} />
             <label className="text-sm font-medium">Fecha de entrada deseada
-              <TextInput type="date" value={moveIn} onChange={(e) => setMoveIn(e.target.value)} className="mt-1" />
+              <div className="mt-1"><DatePicker value={moveIn} onChange={(v) => setMoveIn(v)} /></div>
             </label>
             <button onClick={() => fileRef.current?.click()}
               className="inline-flex items-center gap-2 self-start rounded-xl border border-zinc-200 px-3 py-2 text-sm font-medium text-zinc-600 dark:border-zinc-700 dark:text-zinc-400">

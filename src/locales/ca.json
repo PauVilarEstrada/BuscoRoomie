@@ -150,5 +150,383 @@
     "error": "No s'ha pogut generar ara mateix. Torna-ho a provar en un moment.",
     "limit": "Has arribat al límit d'avui. Es reinicia demà.",
     "editable": "Pots editar el text abans de desar-lo."
+  },
+  "date": {
+    "placeholder": "Selecciona una data",
+    "today": "Avui",
+    "clear": "Esborra",
+    "prevMonth": "Mes anterior",
+    "nextMonth": "Mes següent",
+    "month": "Mes",
+    "year": "Any"
+  },
+  "home": {
+    "phone": {
+      "badge": "Busco habitació",
+      "price": "fins a 450 €/mes",
+      "match": "És un match!",
+      "msg": "\"Quan la puc veure?\""
+    },
+    "nav": {
+      "modalidades": "Modalitats",
+      "funciones": "Funcions",
+      "ia": "IA",
+      "seguridad": "Seguretat",
+      "planes": "Plans",
+      "faq": "FAQ",
+      "contacto": "Contacte"
+    },
+    "theme_toggle": "Canviar tema",
+    "hero": {
+      "badge": "100% gratis · Espanya",
+      "title": "El match perfecte no és només l'habitació.",
+      "title_accent": "És el company de pis.",
+      "subtitle": "Fes swipe com a Tinder, però per trobar habitació, company de pis o grup amb qui llogar. El nostre algorisme creua pressupost, zona i estil de vida perquè convisquis amb gent que encaixa amb tu.",
+      "cta_register": "Registra't gratis",
+      "cta_login": "Inicia sessió",
+      "no_card": "Sense targeta",
+      "no_fees": "Sense comissions",
+      "cancel": "Cancel·la quan vulguis"
+    },
+    "modes": {
+      "title": "Tres maneres de trobar el teu lloc",
+      "subtitle": "Sigui quina sigui la teva situació, hi ha un camí per a tu. I si canvia, pots canviar de modalitat quan vulguis des del perfil."
+    },
+    "metrics": {
+      "modalidades": "modalitats",
+      "criteria": "criteris de compatibilitat",
+      "languages": "idiomes",
+      "commission": "de comissió"
+    },
+    "steps": {
+      "heading": "De zero a company de pis en 4 passos",
+      "items": [
+        {
+          "title": "Crea el perfil",
+          "desc": "2 minuts: qui ets, què busques i les teves fotos."
+        },
+        {
+          "title": "Fes swipe",
+          "desc": "Et proposem perfils ordenats per compatibilitat real."
+        },
+        {
+          "title": "Fes match",
+          "desc": "Like mutu = xat desbloquejat a l'instant."
+        },
+        {
+          "title": "Parla i decideix",
+          "desc": "Xat en temps real, quedeu i tanqueu la convivència."
+        }
+      ]
+    },
+    "features": {
+      "heading": "Tot el que fa BuscoRoomie",
+      "subtitle": "L'essencial és gratis per sempre. Això és, punt per punt, el que trobes a dins.",
+      "groups": [
+        {
+          "group": "Troba la persona correcta",
+          "blurb": "No és qüestió de sort: darrere de cada perfil que t'ensenyem hi ha un càlcul real de compatibilitat.",
+          "items": [
+            {
+              "title": "Compatibilitat explicada",
+              "desc": "Creuem pressupost, zona, ordre, horaris, vida social, tabac, mascotes, ocupació i idiomes — i et diem per què encaixeu, no només un número."
+            },
+            {
+              "title": "RoomMatch: swipe real",
+              "desc": "Llisca amb física natural, dreceres de teclat, totes les fotos de cada perfil i celebració en fer match. Desfés l'últim swipe si t'has equivocat."
+            },
+            {
+              "title": "Super Like",
+              "desc": "Un al dia per a tothom (més amb pla de pagament). Destaca de debò amb qui de debò t'interessa."
+            },
+            {
+              "title": "Deal-breakers",
+              "desc": "Marca les teves línies vermelles — sense fumadors, admet mascotes, només LGBT-friendly — i aquests perfils no tornaran a aparèixer."
+            },
+            {
+              "title": "Top Picks del dia",
+              "desc": "Una selecció diària dels perfils amb més afinitat amb tu, calculada cada matí."
+            },
+            {
+              "title": "Passport",
+              "desc": "Et mudes a una altra ciutat? Canvia la zona de cerca i comença a conèixer gent allà abans d'arribar."
+            }
+          ]
+        },
+        {
+          "group": "Anuncis d'habitació com cal",
+          "blurb": "Fitxes de debò completes, amb tot el que necessites saber abans de perdre una tarda en una visita.",
+          "items": [
+            {
+              "title": "Mapa de tota Espanya",
+              "desc": "Madrid, Barcelona, València, Sevilla, Bilbao, Màlaga, Granada, Pamplona… amb clústers, preu al pin, cercador i l'opció de dibuixar la teva zona de cerca."
+            },
+            {
+              "title": "Fitxa detallada",
+              "desc": "Metres quadrats, planta, ascensor, orientació, certificat energètic, despeses de comunitat, fiança, què inclou el lloguer i com és l'habitació."
+            },
+            {
+              "title": "Vídeo i tour virtual",
+              "desc": "Afegeix un vídeo del pis i una presentació teva en vídeo. Es veu molt millor com és realment el lloc."
+            },
+            {
+              "title": "Calendari de disponibilitat",
+              "desc": "Des de quan està lliure i quins períodes no ho està. Prou d'escriure perquè et diguin 'ja està llogada'."
+            },
+            {
+              "title": "Calculadora de despeses",
+              "desc": "Lloguer, subministraments, comunitat i fiança sumats per persona. Saps el cost real abans de decidir."
+            },
+            {
+              "title": "Preu mitjà de la zona",
+              "desc": "Et diem si aquell anunci està per sobre o per sota del que es paga al barri."
+            },
+            {
+              "title": "Comparador",
+              "desc": "Posa els favorits de costat i compara preu, mida, extres i compatibilitat d'un cop d'ull."
+            },
+            {
+              "title": "Favorits, cerques i alertes",
+              "desc": "Desa el que t'agrada, desa els filtres i rep un avís tan bon punt surti alguna cosa que encaixi o baixi de preu."
+            }
+          ]
+        },
+        {
+          "group": "Parla, coneix i decideix",
+          "blurb": "Del match a la convivència hi ha moltes converses. Te les posem fàcils.",
+          "items": [
+            {
+              "title": "Xat en temps real",
+              "desc": "Missatges a l'instant, 'escrivint…', doble verificació en llegir, enviament de fotos i estat actiu ara o recent."
+            },
+            {
+              "title": "Traducció de missatges",
+              "desc": "El teu possible company escriu en un altre idioma? Tradueix qualsevol missatge amb un toc. Ideal per a Erasmus."
+            },
+            {
+              "title": "Trencagels",
+              "desc": "S'ha acabat el 'hola què tal'. Et suggerim primeres frases segons el que teniu en comú."
+            },
+            {
+              "title": "Grups amb enllaç d'invitació",
+              "desc": "Munta el teu equip per llogar junts, convida compartint un enllaç, xat grupal, normes de la casa i repartiment de despeses."
+            },
+            {
+              "title": "Visites des del xat",
+              "desc": "Proposa dia i hora sense sortir de la conversa, i l'altra persona accepta o en proposa una altra."
+            },
+            {
+              "title": "Sol·licituds formals",
+              "desc": "Si ofereixes habitació, rep sol·licituds ordenades amb la documentació que demanis, i accepta o rebutja amb un avís automàtic."
+            },
+            {
+              "title": "Mode parella",
+              "desc": "Busqueu tots dos junts mantenint cadascú el seu perfil: anuncis conjunts, xats compartits i apareixeu com a parella."
+            },
+            {
+              "title": "Ressenyes",
+              "desc": "Valora d'1 a 5 estrelles qui hagis conegut de debò — només després de match o conversa, perquè cap ressenya sigui falsa."
+            }
+          ]
+        },
+        {
+          "group": "Teu i sota control",
+          "blurb": "Tu decideixes què es veu, quan et molestem i amb qui parles.",
+          "items": [
+            {
+              "title": "Notificacions i No molestar",
+              "desc": "Avisos immediats de likes, matches i missatges, i mode No molestar que es desactiva sol a les 8:00 del matí."
+            },
+            {
+              "title": "Funciona com una app",
+              "desc": "Instal·la-la al mòbil des del navegador i rep notificacions push. No ocupa res i no cal cap botiga d'aplicacions."
+            },
+            {
+              "title": "10 idiomes",
+              "desc": "Anglès, castellà, francès, alemany, àrab, català, èuscar, gallec, xinès mandarí i italià. Tot el flux, no només el menú."
+            },
+            {
+              "title": "Mode clar i fosc",
+              "desc": "Un disseny pensat per al mòbil, també horitzontal, amb tema clar o fosc segons el teu gust o el del sistema."
+            },
+            {
+              "title": "Insígnies",
+              "desc": "Perfil verificat, veterania, ressenyes, popularitat, ambaixador… es guanyen fent servir bé l'app, no pagant."
+            },
+            {
+              "title": "Ajuda a l'instant amb IA",
+              "desc": "Un assistent que respon els teus dubtes sobre l'app a qualsevol hora i en el teu idioma. Si no sap alguna cosa, t'ho diu i et posa en contacte amb l'equip."
+            },
+            {
+              "title": "Cerques a punt per a tu",
+              "desc": "Prop del metro, prop de la universitat, mode Erasmus, temporada curta, idioma de la casa, edat dels companys, LGBT-friendly."
+            }
+          ]
+        }
+      ]
+    },
+    "ai": {
+      "badge": "Intel·ligència artificial",
+      "title": "Amb IA on de debò",
+      "title_accent": "et serveix",
+      "subtitle": "Res de fum. Dues coses concretes: una que t'escriu el perfil i una que et resol els dubtes a l'instant.",
+      "assistant": {
+        "title": "Assistent de perfil",
+        "desc": "Et quedes en blanc davant del quadre de la bio? Deixa anar quatre idees soltes i t'escriu tres versions en el teu idioma, posa nota al perfil i et diu exactament què canviar per rebre més respostes.",
+        "bullets": [
+          "Tres propostes amb tons diferents",
+          "Nota de perfil de 0 a 100",
+          "Consells concrets, no genèrics",
+          "Tu edites i decideixes què es publica"
+        ],
+        "badge": "Inclòs a Plus i Pro"
+      },
+      "helper": {
+        "title": "Assistent d'ajuda",
+        "desc": "Pregunta-li el que vulguis sobre l'app i et contesta a l'instant, en el teu idioma i a qualsevol hora. I quan no sap alguna cosa, t'ho diu clarament i et posa en contacte amb l'equip en lloc d'inventar-s'ho.",
+        "bullets": [
+          "Resposta immediata, 24 h",
+          "En els 10 idiomes de l'app",
+          "Mai no s'inventa res",
+          "Et deriva a l'equip si cal"
+        ],
+        "badge": "Gratis per a tothom"
+      },
+      "disclaimer": "Les teves dades no entrenen cap model, i mai no enviem el teu correu, telèfon ni document. La IA proposa: publicar, publiques tu."
+    },
+    "security": {
+      "badge": "Confiança",
+      "title": "Viuràs amb aquesta gent",
+      "subtitle": "Per això ens prenem la seguretat de debò: verificació, moderació i normes clares perquè sàpigues amb qui parles.",
+      "items": [
+        {
+          "title": "Verificació per nivells",
+          "desc": "Correu, telèfon i document d'identitat. Com més verificat, més visible és la teva insígnia i més confiança generes. Només el correu és obligatori."
+        },
+        {
+          "title": "Un compte per persona",
+          "desc": "Un sol perfil per correu i per telèfon. Res de comptes duplicats ni de tornar a entrar després de ser expulsat."
+        },
+        {
+          "title": "Fotos revisades",
+          "desc": "Moderació automàtica d'imatges i detecció de fotos duplicades o robades dins de la plataforma."
+        },
+        {
+          "title": "Denúncia i bloqueig",
+          "desc": "Denunciar sempre està disponible, des de la targeta o el perfil. Bloquejar requereix indicar el motiu, i cada cas es revisa."
+        },
+        {
+          "title": "Mai demanem diners per un pis",
+          "desc": "No gestionem lloguers, ni fiances, ni reserves. Si algú et demana diners per avançat, denuncia-ho."
+        },
+        {
+          "title": "Temps de resposta visible",
+          "desc": "Veus quant triga cada persona a contestar i quan es va connectar per última vegada. Menys missatges al buit."
+        }
+      ]
+    },
+    "plans": {
+      "badge": "Comença gratis, millora si vols",
+      "title": "Tria el teu pla",
+      "subtitle": "El pla Free ja et deixa cercar, fer match i xatejar. Els de pagament et donen més likes, més xats, més Super Likes i treuen els anuncis.",
+      "popular": "MÉS POPULAR",
+      "free_price": "Gratis",
+      "per_month": "/mes",
+      "per_year": "o {{price}} €/any · estalvia {{pct}}%",
+      "with_ads": "Amb anuncis",
+      "no_ads": "Sense anuncis",
+      "likes": "{{n}} likes al dia",
+      "chats": "{{n}} inicis de xat al dia",
+      "supers": "{{n}} Super Likes al dia",
+      "boost": "Boost: destaca 30 min (1 al dia)",
+      "badge_feature": "Insígnia al perfil",
+      "ai_assistant": "Assistent de perfil amb IA",
+      "who_liked": "Veure qui t'ha fet like",
+      "passport": "Passport extra cada mes",
+      "visitors": "Exclusiu: mira qui ha visitat el teu perfil",
+      "priority": "Prioritat màxima en l'ordre de perfils",
+      "free_included": "Mapa, grups, favorits i xat inclosos",
+      "lite_no_ai": "Sense assistent d'IA (només Plus i Pro)",
+      "cta_register": "Registra't gratis",
+      "cta_choose": "Tria {{name}}",
+      "footnote": "Tots els plans inclouen match il·limitat, xat, mapa i grups. Els límits diaris es reinicien a les 11:00.",
+      "compare": "Veure la comparativa completa"
+    },
+    "free": {
+      "title": "Per què és gratis?",
+      "p1": "Perquè buscar pis ja és prou car. Amb el pla gratuït pots crear el perfil, publicar l'habitació, cercar al mapa, fer match i xatejar. <strong>Sense comissions i sense targeta.</strong>",
+      "p2": "Ens sostenim amb <strong>publicitat discreta</strong> i <strong>subscripcions opcionals</strong> des de 2,99 €/mes per a qui vulgui més likes, més xats i navegar sense anuncis. Nosaltres només posem en contacte les persones: no tenim pisos, no gestionem lloguers i no cobrem res per ells.",
+      "chip1": "Match il·limitat",
+      "chip2": "Xat sense restriccions",
+      "chip3": "Mapa complet",
+      "premium": "Premium: swipes il·limitats, sense anuncis"
+    },
+    "faq": {
+      "heading": "Preguntes freqüents",
+      "items": [
+        {
+          "q": "De debò és gratis?",
+          "a": "Sí. Crear el perfil, publicar l'habitació, cercar al mapa, fer match i xatejar són gratis, sense targeta. El pla gratuït té límits diaris (10 likes, 3 xats, 1 Super Like) i algun anunci. Si en vols més, hi ha subscripcions opcionals des de 2,99 €/mes."
+        },
+        {
+          "q": "En què es diferencia d'un portal de pisos?",
+          "a": "Els portals ensenyen habitacions; nosaltres et presentem persones. L'algorisme de RoomMatch creua pressupost, zona, horaris, ordre, tabac, mascotes i ocupació per proposar-te convivències que funcionin, no només llits lliures."
+        },
+        {
+          "q": "Com funciona el match?",
+          "a": "Com a Tinder: si fas like a algú i aquesta persona també te'n fa, es desbloqueja el xat. Des d'Explora també pots enviar un missatge directe sense esperar el match."
+        },
+        {
+          "q": "Què passa si algú es porta malament?",
+          "a": "El pots bloquejar des del xat indicant-nos el motiu. Aquestes denúncies alimenten la nostra moderació: els perfils amb denúncies acumulades són expulsats de la plataforma."
+        },
+        {
+          "q": "He de pagar fiança o alguna cosa a BuscoRoomie?",
+          "a": "Mai. No som part del lloguer ni toquem diners. Si algú et demana un pagament per avançat en nom de l'app, és una estafa: bloqueja'l i denuncia'l."
+        },
+        {
+          "q": "Funciona a tota Espanya?",
+          "a": "Sí, a qualsevol ciutat. El mapa i les zones cobreixen tot el territori; com més gent hi hagi a la teva ciutat, millors seran els matches."
+        },
+        {
+          "q": "Quina diferència hi ha entre els plans de pagament?",
+          "a": "Plus (2,99 €/mes) et dona 20 likes, 10 xats i 3 Super Likes al dia, sense anuncis. Pro (4,99 €/mes) puja a 50 likes, 20 xats i 6 Super Likes, amb màxima prioritat. Tots dos inclouen veure qui t'ha fet like, Boost diari, Passport mensual i insígnia. Pagant per any estalvies. Pots cancel·lar quan vulguis."
+        },
+        {
+          "q": "M'he de verificar per fer-la servir?",
+          "a": "Només el correu és obligatori. El telèfon és opcional, i verificar-lo també. Si a més puges el document d'identitat, aconsegueixes la insígnia màxima de confiança. Només un compte per correu i per telèfon."
+        },
+        {
+          "q": "La puc fer servir si no parlo espanyol?",
+          "a": "Sí. L'app està completa en anglès, castellà, francès, alemany, àrab, català, èuscar, gallec, xinès mandarí i italià. A més pots traduir els missatges del xat amb un toc."
+        },
+        {
+          "q": "Feu servir intel·ligència artificial?",
+          "a": "Sí, en dos llocs concrets. L'assistent de perfil (inclòs a Plus i Pro) converteix quatre idees soltes en una bio, puntua el perfil i et dona consells per millorar-lo. I l'assistent d'ajuda, gratis per a tothom, respon els teus dubtes sobre l'app a l'instant en el teu idioma. Les teves dades no entrenen cap model i mai no publiquem res al teu perfil sense que ho desis tu."
+        },
+        {
+          "q": "Com us contacto?",
+          "a": "Escriu a searchroomie@gmail.com. Ho pots fer de dilluns a diumenge, les 24 hores, i l'equip es posarà en contacte amb tu."
+        }
+      ]
+    },
+    "contact": {
+      "badge": "Contacte",
+      "title": "En parlem?",
+      "subtitle": "Dubtes, problemes amb el compte, suggeriments o qualsevol altra cosa. Escriu-nos i l'equip es posarà en contacte amb tu.",
+      "email_title": "Escriu-nos per correu",
+      "email_desc": "És la via directa amb l'equip. Digue'ns què necessites i et responem.",
+      "hours_title": "De dilluns a diumenge, 24 h",
+      "hours_desc": "Ens pots escriure a qualsevol hora, tots els dies de l'any. Llegim tots els correus i l'equip es posarà en contacte amb tu.",
+      "report_title": "Vols denunciar alguna cosa?",
+      "report_desc": "Si ja tens compte, és més ràpid fer servir el botó de denunciar dins de l'app. Si no, escriu-nos amb tot el detall que puguis."
+    },
+    "cta": {
+      "title": "La teva propera llar comença amb un",
+      "title_accent": "swipe",
+      "subtitle": "Crear el perfil dura 2 minuts. Trobar el company de pis adequat et pot canviar l'any.",
+      "button": "Crear el meu perfil gratis"
+    },
+    "footer_disclaimer": "BuscoRoomie posa en contacte persones que busquen pis o company de pis. No som una agència immobiliària: no gestionem lloguers, ni cobrem comissions, ni intervenim en els contractes. Les nostres subscripcions només donen avantatges dins de l'app."
   }
 }

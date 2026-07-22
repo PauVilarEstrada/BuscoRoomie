@@ -15,7 +15,7 @@ export default function LanguageSelect({ compact = false }: { compact?: boolean 
         className="rounded-full bg-transparent px-2 py-1.5 text-sm font-medium text-zinc-500 outline-none hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-zinc-800"
       >
         {LANGUAGES.map((l) => (
-          <option key={l.code} value={l.code}>{l.flag} {l.code.toUpperCase()}</option>
+          <option key={l.code} value={l.code}>{l.name}</option>
         ))}
       </select>
     );
@@ -33,7 +33,7 @@ export default function LanguageSelect({ compact = false }: { compact?: boolean 
               : "border-zinc-200 text-zinc-600 hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-400 dark:hover:bg-zinc-800/60"
           }`}
         >
-          <span className="text-base">{l.flag}</span> {l.name}
+          {l.name}
         </button>
       ))}
     </div>
