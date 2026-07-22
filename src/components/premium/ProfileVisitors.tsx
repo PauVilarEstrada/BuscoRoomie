@@ -4,7 +4,7 @@ import { Eye, Crown, Lock, MapPin } from "lucide-react";
 import Button from "../ui/Button";
 import { myVisitorCount, myVisitors, type Visitor } from "../../services/visitorsService";
 import { useProfileStore } from "../../stores/profileStore";
-import { ROLE_LABELS } from "../../lib/labels";
+import { roleLabel } from "../../lib/labels";
 import type { Role } from "../../types/db";
 
 /**
@@ -52,7 +52,7 @@ export default function ProfileVisitors() {
                   <span className="font-semibold">{v.name}</span>
                   <span className="ml-2 inline-flex items-center gap-1 text-xs text-zinc-400">
                     <MapPin size={11} /> {v.location}
-                    {v.role && ` · ${ROLE_LABELS[v.role as Role] ?? ""}`}
+                    {v.role && ` · ${roleLabel(v.role as Role)}`}
                   </span>
                 </span>
                 <span className="shrink-0 text-xs text-zinc-400">

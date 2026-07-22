@@ -1,4 +1,5 @@
 import { useState, useEffect, type ReactNode } from "react";
+import { useTranslation } from "react-i18next";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   MapPin, Euro, Cigarette, Sparkles, PartyPopper, ChevronDown, Check,
@@ -17,7 +18,7 @@ import ProfileBadges from "./ProfileBadges";
 import ResponseTime from "./ResponseTime";
 import { presenceOf } from "../../lib/presence";
 import { embedUrl } from "../../lib/videoEmbed";
-import { ROLE_LABELS, OCCUPATIONS, STAY_LENGTHS, GROUP_STATUS, PROMPTS } from "../../lib/labels";
+import { roleLabel, occupationLabel, stayLengthLabel, groupStatusLabel, bedTypeLabel, PROMPT_KEYS, promptLabel } from "../../lib/labels";
 
 /**
  * Tarjeta de perfil compartida por RoomMatch (swipe) y el Feed.
@@ -33,6 +34,7 @@ export default function ProfileCard({
   onReport?: () => void;
   extraAction?: { label: string; onClick: () => void };
 }) {
+  const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const seeker = one(profile.seeker_profiles);
   const provider = one(profile.provider_profiles);
@@ -80,7 +82,7 @@ export default function ProfileCard({
         )}
         <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-black/70 to-transparent p-4 pt-12">
           <span className="mb-1 inline-block rounded-full bg-brand-500 px-2.5 py-0.5 text-[11px] font-bold text-white">
-            {profile.role ? ROLE_LABELS[profile.role] : ""}
+            {profile.role ? roleLabel(profile.role) : ""}
           </span>
           <h2 className="flex items-center gap-1.5 text-xl font-bold text-white">
             {profile.name}, {ageFrom(profile.birth_date)}
@@ -89,7 +91,7 @@ export default function ProfileCard({
           <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
             {presenceOf(profile.last_active_at) === "now" && (
               <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-300">
-                <PresenceDot lastActiveAt={profile.last_active_at} /> Activo ahora
+                <PresenceDot lastActiveAt={profile.last_active_at} /> {t("pc.active_now")}
               </span>
             )}
             {(profile.rating_count ?? 0) > 0 && (
@@ -99,7 +101,7 @@ export default function ProfileCard({
             )}
             {profile.partner_name && (
               <span className="inline-flex items-center gap-1 rounded-full bg-white/20 px-2 py-0.5 text-[11px] font-bold text-white backdrop-blur">
-                💑 En pareja con {profile.partner_name}
+                💑 {t("pc.couple_with", { name: profile.partner_name })}
               </span>
             )}
           </div>
@@ -107,7 +109,7 @@ export default function ProfileCard({
         {onReport && (
           <button
             onClick={(e) => { e.stopPropagation(); onReport(); }}
-            aria-label="Reportar perfil"
+            aria-label={t("pc.report_profile")}
             className="absolute top-3 left-3 z-10 grid h-8 w-8 place-items-center rounded-full bg-black/35 text-white/90 backdrop-blur transition hover:bg-red-500"
           >
             <Flag size={15} />
@@ -124,12 +126,12 @@ export default function ProfileCard({
           </span>
           {price != null && (
             <span className="inline-flex items-center gap-1 font-semibold text-brand-500">
-              <Euro size={14} />{price}/mes
+              <Euro size={14} />{price}{t("pc.per_month")}
             </span>
           )}
           {budget != null && (
             <span className="inline-flex items-center gap-1">
-              <Euro size={14} />hasta {budget}/mes
+              <Euro size={14} />{t("pc.up_to", { n: budget })}
             </span>
           )}
         </div>
@@ -155,17 +157,17 @@ export default function ProfileCard({
           <div className="flex flex-wrap gap-1.5 text-[11px] font-medium">
             {tidiness != null && (
               <span className="inline-flex items-center gap-1 rounded-full bg-zinc-100 px-2.5 py-1 dark:bg-zinc-800">
-                <Sparkles size={12} /> Orden {tidiness}/5
+                <Sparkles size={12} /> {t("pc.order", { n: tidiness })}
               </span>
             )}
             {social != null && (
               <span className="inline-flex items-center gap-1 rounded-full bg-zinc-100 px-2.5 py-1 dark:bg-zinc-800">
-                <PartyPopper size={12} /> Social {social}/5
+                <PartyPopper size={12} /> {t("pc.social", { n: social })}
               </span>
             )}
             {smoker != null && (
               <span className="inline-flex items-center gap-1 rounded-full bg-zinc-100 px-2.5 py-1 dark:bg-zinc-800">
-                <Cigarette size={12} /> {smoker ? "Fumador/a" : "No fuma"}
+                <Cigarette size={12} /> {smoker ? t("pc.smoker") : t("pc.non_smoker")}
               </span>
             )}
           </div>
@@ -194,17 +196,17 @@ export default function ProfileCard({
         {/* Vídeo de presentación de la persona */}
         {!provider && profile.intro_video_url && embedUrl(profile.intro_video_url) && (
           <div className="overflow-hidden rounded-xl">
-            <iframe src={embedUrl(profile.intro_video_url)!} title="Presentación" allowFullScreen className="aspect-video w-full" loading="lazy" />
+            <iframe src={embedUrl(profile.intro_video_url)!} title={t("pc.intro_title")} allowFullScreen className="aspect-video w-full" loading="lazy" />
           </div>
         )}
 
         {/* Prompts (dan contexto extra) */}
         {profile.prompts && Object.keys(profile.prompts).length > 0 && (
           <div className="flex flex-col gap-1.5">
-            {PROMPTS.filter((p) => profile.prompts?.[p.key]?.trim()).slice(0, open ? 5 : 2).map((p) => (
-              <div key={p.key} className="rounded-xl bg-zinc-50 px-3 py-2 dark:bg-zinc-800/50">
-                <p className="text-[11px] font-semibold text-zinc-400">{p.label}</p>
-                <p className="text-sm text-zinc-700 dark:text-zinc-300">{profile.prompts![p.key]}</p>
+            {PROMPT_KEYS.filter((key) => profile.prompts?.[key]?.trim()).slice(0, open ? 5 : 2).map((key) => (
+              <div key={key} className="rounded-xl bg-zinc-50 px-3 py-2 dark:bg-zinc-800/50">
+                <p className="text-[11px] font-semibold text-zinc-400">{promptLabel(key)}</p>
+                <p className="text-sm text-zinc-700 dark:text-zinc-300">{profile.prompts![key]}</p>
               </div>
             ))}
           </div>
@@ -217,7 +219,7 @@ export default function ProfileCard({
               onClick={() => setOpen((v) => !v)}
               className="mt-1 inline-flex items-center gap-1 self-start text-sm font-semibold text-brand-500"
             >
-              {open ? "Ver menos" : "Ver más detalles"}
+              {open ? t("pc.see_less") : t("pc.see_more")}
               <motion.span animate={{ rotate: open ? 180 : 0 }}><ChevronDown size={16} /></motion.span>
             </button>
             <AnimatePresence initial={false}>
@@ -252,6 +254,8 @@ export default function ProfileCard({
 
 /* ---------- Detalle completo por rol ---------- */
 function Details({ profile }: { profile: Profile }) {
+  const { t, i18n } = useTranslation();
+  const fmtDate = (d: string) => new Date(d).toLocaleDateString(i18n.language);
   const seeker = one(profile.seeker_profiles);
   const provider = one(profile.provider_profiles);
   const group = one(profile.group_profiles);
@@ -265,62 +269,62 @@ function Details({ profile }: { profile: Profile }) {
 
   return (
     <div className="mt-3 grid grid-cols-1 gap-2 rounded-xl bg-zinc-50 p-3 dark:bg-zinc-800/50 sm:grid-cols-2">
-      <Row icon={Briefcase}>{OCCUPATIONS[profile.occupation]}</Row>
+      <Row icon={Briefcase}>{occupationLabel(profile.occupation)}</Row>
 
       {seeker && (
         <>
-          <Row icon={Calendar}>Entrada: {new Date(seeker.move_in_date).toLocaleDateString("es-ES")}</Row>
-          <Row icon={Clock}>{STAY_LENGTHS[seeker.stay_length]}</Row>
-          <Row icon={Bath}>{seeker.private_bathroom ? "Quiere baño privado" : "Baño compartido ok"}</Row>
-          <Row icon={Bed}>{seeker.furnished ? "Amueblada" : "Sin amueblar ok"}</Row>
+          <Row icon={Calendar}>{t("pc.move_in", { date: fmtDate(seeker.move_in_date) })}</Row>
+          <Row icon={Clock}>{stayLengthLabel(seeker.stay_length)}</Row>
+          <Row icon={Bath}>{seeker.private_bathroom ? t("pc.want_private_bath") : t("pc.shared_bath_ok")}</Row>
+          <Row icon={Bed}>{seeker.furnished ? t("pc.furnished") : t("pc.unfurnished_ok")}</Row>
         </>
       )}
 
       {provider && (
         <>
-          <Row icon={HomeIcon}>{provider.total_people} personas en el piso</Row>
-          <Row icon={Euro}>Fianza: {provider.deposit_months === 0 ? "sin fianza" : `${provider.deposit_months} mes(es)`}</Row>
+          <Row icon={HomeIcon}>{t("pc.people_in_flat", { n: provider.total_people })}</Row>
+          <Row icon={Euro}>{t("pc.deposit", { v: provider.deposit_months === 0 ? t("pc.no_deposit") : t("pc.deposit_months", { n: provider.deposit_months }) })}</Row>
           {provider.area_m2 && <Row icon={HomeIcon}>{provider.area_m2} m²</Row>}
-          {provider.floor && <Row icon={HomeIcon}>Planta: {provider.floor}</Row>}
-          {provider.orientation && <Row icon={HomeIcon}>Orientación: {provider.orientation}</Row>}
-          {provider.energy_cert && <Row icon={Briefcase}>Cert. energético: {provider.energy_cert}</Row>}
-          {provider.community_fees != null && <Row icon={Euro}>Comunidad: {provider.community_fees} €/mes</Row>}
-          {provider.available_from && <Row icon={Calendar}>Disponible: {new Date(provider.available_from).toLocaleDateString("es-ES")}</Row>}
-          <Row icon={Bed}>{provider.bed_type ?? "Cama"}</Row>
-          <Row icon={Dog}>{provider.accepts_pets ? "Acepta mascotas" : "Sin mascotas"}</Row>
-          <Row icon={Briefcase}>Edad: {provider.age_min}-{provider.age_max} años</Row>
+          {provider.floor && <Row icon={HomeIcon}>{t("pc.floor", { v: provider.floor })}</Row>}
+          {provider.orientation && <Row icon={HomeIcon}>{t("pc.orientation", { v: provider.orientation })}</Row>}
+          {provider.energy_cert && <Row icon={Briefcase}>{t("pc.energy_cert", { v: provider.energy_cert })}</Row>}
+          {provider.community_fees != null && <Row icon={Euro}>{t("pc.community", { n: provider.community_fees })}</Row>}
+          {provider.available_from && <Row icon={Calendar}>{t("pc.available", { date: fmtDate(provider.available_from) })}</Row>}
+          <Row icon={Bed}>{provider.bed_type ? bedTypeLabel(provider.bed_type) : t("pc.bed")}</Row>
+          <Row icon={Dog}>{provider.accepts_pets ? t("pc.accepts_pets") : t("pc.no_pets")}</Row>
+          <Row icon={Briefcase}>{t("pc.age_range", { min: provider.age_min, max: provider.age_max })}</Row>
           {provider.video_url && (embedUrl(provider.video_url) ? (
             <div className="col-span-full mt-1 overflow-hidden rounded-xl">
-              <iframe src={embedUrl(provider.video_url)!} title="Tour del piso" allowFullScreen
+              <iframe src={embedUrl(provider.video_url)!} title={t("pc.flat_tour_title")} allowFullScreen
                 className="aspect-video w-full" loading="lazy" />
             </div>
           ) : (
             <a href={provider.video_url} target="_blank" rel="noreferrer" className="col-span-full inline-flex items-center gap-2 text-sm font-medium text-brand-500 hover:underline">
-              <Video size={14} /> Ver vídeo / tour del piso
+              <Video size={14} /> {t("pc.see_video")}
             </a>
           ))}
           {provider.unavailable && provider.unavailable.length > 0 && (
             <div className="col-span-full">
-              <p className="mb-1 text-[11px] font-semibold text-zinc-400">No disponible</p>
+              <p className="mb-1 text-[11px] font-semibold text-zinc-400">{t("pc.not_available")}</p>
               <div className="flex flex-wrap gap-1.5">
                 {provider.unavailable.map((r, i) => (
                   <span key={i} className="rounded-full bg-red-50 px-2.5 py-1 text-[11px] font-medium text-red-500 dark:bg-red-500/10">
-                    {new Date(r.from).toLocaleDateString("es-ES")} – {new Date(r.to).toLocaleDateString("es-ES")}
+                    {fmtDate(r.from)} – {fmtDate(r.to)}
                   </span>
                 ))}
               </div>
             </div>
           )}
           {[
-            ["Ascensor", provider.has_elevator], ["Terraza", provider.has_terrace],
-            ["A/C", provider.has_ac], ["Calefacción", provider.has_heating],
-            ["Lavavajillas", provider.has_dishwasher],
+            [t("pc.amn_elevator"), provider.has_elevator], [t("pc.amn_terrace"), provider.has_terrace],
+            [t("pc.amn_ac"), provider.has_ac], [t("pc.amn_heating"), provider.has_heating],
+            [t("pc.amn_dishwasher"), provider.has_dishwasher], [t("pc.amn_private_bath"), provider.room_has_bathroom],
           ].filter(([, v]) => v).length > 0 && (
             <div className="col-span-full flex flex-wrap gap-1.5 pt-1">
               {[
-                ["Ascensor", provider.has_elevator], ["Terraza", provider.has_terrace],
-                ["A/C", provider.has_ac], ["Calefacción", provider.has_heating],
-                ["Lavavajillas", provider.has_dishwasher], ["Baño privado", provider.room_has_bathroom],
+                [t("pc.amn_elevator"), provider.has_elevator], [t("pc.amn_terrace"), provider.has_terrace],
+                [t("pc.amn_ac"), provider.has_ac], [t("pc.amn_heating"), provider.has_heating],
+                [t("pc.amn_dishwasher"), provider.has_dishwasher], [t("pc.amn_private_bath"), provider.room_has_bathroom],
               ].filter(([, v]) => v).map(([label]) => (
                 <span key={label as string} className="rounded-full bg-white px-2.5 py-1 text-[11px] font-medium dark:bg-zinc-900">
                   {label as string}
@@ -333,10 +337,10 @@ function Details({ profile }: { profile: Profile }) {
 
       {group && (
         <>
-          <Row icon={PartyPopper}>Grupo de {group.group_size}{group.group_size >= 4 ? "+" : ""}</Row>
-          <Row icon={Calendar}>Mudanza: {new Date(group.move_date).toLocaleDateString("es-ES")}</Row>
-          <Row icon={HomeIcon}>{GROUP_STATUS[group.status]}</Row>
-          {group.expense_split && <Row icon={Euro}>Gastos: {group.expense_split}</Row>}
+          <Row icon={PartyPopper}>{t("pc.group_of", { n: `${group.group_size}${group.group_size >= 4 ? "+" : ""}` })}</Row>
+          <Row icon={Calendar}>{t("pc.move", { date: fmtDate(group.move_date) })}</Row>
+          <Row icon={HomeIcon}>{groupStatusLabel(group.status)}</Row>
+          {group.expense_split && <Row icon={Euro}>{t("pc.expenses", { v: group.expense_split })}</Row>}
         </>
       )}
     </div>

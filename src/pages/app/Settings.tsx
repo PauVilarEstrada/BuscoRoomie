@@ -27,7 +27,7 @@ import { useAuthStore } from "../../stores/authStore";
 import {
   updateProfileFields, resetRole, addPhotos, deletePhoto, setAvatar, photoUrl, deleteAccount,
 } from "../../services/profileService";
-import { ROLE_LABELS } from "../../lib/labels";
+import { roleLabel } from "../../lib/labels";
 
 const cardClass =
   "rounded-2xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900";
@@ -70,19 +70,17 @@ export default function Settings() {
     try {
       const hidden = await foundRoomie();
       setListingHidden(hidden);
-      setFoundMsg(hidden
-        ? "¡Enhorabuena! Tu anuncio se ha ocultado de las búsquedas."
-        : "Hecho. Marca cada habitación como alquilada arriba; el anuncio sigue publicado mientras quede alguna libre.");
+      setFoundMsg(hidden ? t("settings.found_hidden") : t("settings.found_multi"));
       await refresh();
     } catch {
-      setFoundMsg("No se pudo actualizar. Inténtalo de nuevo.");
+      setFoundMsg(t("settings.found_error"));
     }
   }
 
   async function handleRepublish() {
     await setListingAvailable(true).catch(() => {});
     setListingHidden(false);
-    setFoundMsg("Anuncio publicado de nuevo.");
+    setFoundMsg(t("settings.republished"));
     await refresh();
   }
 
@@ -140,10 +138,10 @@ export default function Settings() {
         spotify_artists: form.music.split(",").map((s) => s.trim()).filter(Boolean),
       });
       await refresh();
-      setMsg("Guardado ✓");
+      setMsg(t("settings.saved_ok"));
     } catch (e) {
       // El trigger de la BD lanza error si el nombre se cambió hace <14 días
-      setMsg(e instanceof Error ? e.message : "Error al guardar");
+      setMsg(e instanceof Error ? e.message : t("settings.save_error"));
     } finally {
       setSaving(false);
     }
@@ -226,11 +224,11 @@ export default function Settings() {
         <div className="grid grid-cols-2 gap-3">
           <Link to="/app/stats" className={`${cardClass} flex flex-col items-start gap-2`}>
             <span className="grid h-10 w-10 place-items-center rounded-xl bg-sky-50 text-sky-500 dark:bg-sky-500/10"><BarChart3 size={20} /></span>
-            <span className="text-sm font-semibold">Estadísticas</span>
+            <span className="text-sm font-semibold">{t("settings.stats")}</span>
           </Link>
           <Link to="/app/applications" className={`${cardClass} flex flex-col items-start gap-2`}>
             <span className="grid h-10 w-10 place-items-center rounded-xl bg-brand-50 text-brand-500 dark:bg-brand-500/10"><FileText size={20} /></span>
-            <span className="text-sm font-semibold">Solicitudes</span>
+            <span className="text-sm font-semibold">{t("settings.applications")}</span>
           </Link>
         </div>
       )}
@@ -238,16 +236,16 @@ export default function Settings() {
       <Link to="/app/calculator" className={`${cardClass} flex items-center gap-3 transition hover:border-brand-300`}>
         <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-500 dark:bg-brand-500/10"><Calculator size={22} /></span>
         <div className="text-left">
-          <h2 className="text-sm font-semibold">Calculadora de gastos</h2>
-          <p className="text-sm text-zinc-500 dark:text-zinc-400">Reparte alquiler y facturas entre roomies.</p>
+          <h2 className="text-sm font-semibold">{t("settings.calculator")}</h2>
+          <p className="text-sm text-zinc-500 dark:text-zinc-400">{t("settings.calc_desc")}</p>
         </div>
       </Link>
 
       {/* Mis fotos */}
       <section className={cardClass}>
-        <h2 className="mb-1 text-sm font-semibold text-zinc-500 dark:text-zinc-400">Mis fotos</h2>
+        <h2 className="mb-1 text-sm font-semibold text-zinc-500 dark:text-zinc-400">{t("settings.my_photos")}</h2>
         <p className="mb-3 text-xs text-zinc-400">
-          Toca la estrella para elegir tu foto de perfil: es la que verán en los chats y notificaciones.
+          {t("settings.photos_hint")}
         </p>
         <div className="grid grid-cols-3 gap-2 sm:grid-cols-5">
           {personPhotos.map((p) => (
@@ -255,18 +253,18 @@ export default function Settings() {
               <img src={photoUrl(p.storage_path)} alt="" className="h-full w-full object-cover" />
               {p.is_avatar && (
                 <span className="absolute top-1 left-1 rounded-full bg-brand-500 px-1.5 py-0.5 text-[9px] font-bold text-white">
-                  PERFIL
+                  {t("settings.avatar_badge")}
                 </span>
               )}
               <div className="absolute right-1 bottom-1 flex gap-1">
                 {!p.is_avatar && (
-                  <button onClick={() => onSetAvatar(p.id)} disabled={photoBusy} aria-label="Hacer foto de perfil"
+                  <button onClick={() => onSetAvatar(p.id)} disabled={photoBusy} aria-label={t("settings.make_avatar")}
                     className="grid h-6 w-6 place-items-center rounded-full bg-black/60 text-white hover:bg-brand-500">
                     <Star size={13} />
                   </button>
                 )}
                 {personPhotos.length > 1 && (
-                  <button onClick={() => onDeletePhoto(p)} disabled={photoBusy} aria-label="Borrar foto"
+                  <button onClick={() => onDeletePhoto(p)} disabled={photoBusy} aria-label={t("settings.delete_photo")}
                     className="grid h-6 w-6 place-items-center rounded-full bg-black/60 text-white hover:bg-red-500">
                     <Trash2 size={13} />
                   </button>
@@ -292,17 +290,17 @@ export default function Settings() {
         </h2>
         <div className="flex flex-col gap-3">
           <div className="grid grid-cols-2 gap-3">
-            <Field label="Nombre" hint="Máx. 1 cambio cada 14 días">
+            <Field label={t("settings.f_name")} hint={t("settings.f_name_hint")}>
               <TextInput value={form.name} onChange={(e) => set("name", e.target.value)} />
             </Field>
-            <Field label="Apellidos">
+            <Field label={t("settings.f_lastname")}>
               <TextInput value={form.last_name} onChange={(e) => set("last_name", e.target.value)} />
             </Field>
           </div>
-          <Field label="Ciudad">
+          <Field label={t("settings.f_city")}>
             <TextInput value={form.location} onChange={(e) => set("location", e.target.value)} />
           </Field>
-          <Field label="Bio">
+          <Field label={t("settings.f_bio")}>
             <textarea rows={3} value={form.bio} onChange={(e) => set("bio", e.target.value)} className={inputClass} />
             {profile && (
               <div className="mt-2">
@@ -314,21 +312,21 @@ export default function Settings() {
             <Field label="Instagram">
               <TextInput placeholder="@usuario" value={form.instagram} onChange={(e) => set("instagram", e.target.value)} />
             </Field>
-            <Field label="Teléfono">
+            <Field label={t("settings.f_phone")}>
               <TextInput type="tel" placeholder="+34 ..." value={form.phone} onChange={(e) => set("phone", e.target.value)} />
             </Field>
           </div>
-          <Field label="Idiomas que hablas" hint="Separados por comas (ej. Español, Inglés, Francés).">
-            <TextInput placeholder="Español, Inglés" value={form.languages} onChange={(e) => set("languages", e.target.value)} />
+          <Field label={t("settings.f_languages")} hint={t("settings.f_languages_hint")}>
+            <TextInput placeholder={t("settings.languages_ph")} value={form.languages} onChange={(e) => set("languages", e.target.value)} />
           </Field>
-          <Field label="Artistas o música favorita 🎧" hint="Separados por comas. Desbloquea la insignia Melómano (integración Spotify: próximamente).">
-            <TextInput placeholder="Ej. Rosalía, Arctic Monkeys" value={form.music} onChange={(e) => set("music", e.target.value)} />
+          <Field label={t("settings.f_music")} hint={t("settings.f_music_hint")}>
+            <TextInput placeholder={t("settings.music_ph")} value={form.music} onChange={(e) => set("music", e.target.value)} />
           </Field>
-          <Field label="Vídeo de presentación (opcional)" hint="Enlace de YouTube/Vimeo. Se incrusta en tu perfil.">
+          <Field label={t("settings.f_video")} hint={t("settings.f_video_hint")}>
             <TextInput placeholder="https://..." value={form.intro_video_url} onChange={(e) => set("intro_video_url", e.target.value)} />
           </Field>
           {msg && <p className={`text-sm ${msg.includes("✓") ? "text-emerald-500" : "text-red-500"}`}>{msg}</p>}
-          <Button disabled={saving} onClick={save}>{saving ? "Guardando…" : "Guardar cambios"}</Button>
+          <Button disabled={saving} onClick={save}>{saving ? t("settings.saving") : t("settings.save_changes")}</Button>
         </div>
       </section>
 
@@ -336,21 +334,21 @@ export default function Settings() {
       <section className={cardClass}>
         <div className="flex items-center justify-between gap-4">
           <div>
-            <h2 className="text-sm font-semibold">Tu situación</h2>
+            <h2 className="text-sm font-semibold">{t("settings.situation")}</h2>
             <p className="text-sm text-zinc-500 dark:text-zinc-400">
-              {profile?.role ? ROLE_LABELS[profile.role] : "—"}
+              {profile?.role ? roleLabel(profile.role) : "—"}
             </p>
           </div>
           <Button variant="secondary" onClick={() => setRoleModal(true)}>
             <RefreshCcw size={16} />
-            Cambiar
+            {t("settings.change")}
           </Button>
         </div>
         <Link to="/app/settings/preferences"
           className="mt-3 flex items-center justify-between rounded-xl border border-zinc-200 px-4 py-3 text-sm font-medium transition hover:border-brand-300 hover:bg-brand-50/50 dark:border-zinc-700 dark:hover:bg-brand-500/5">
           <span className="flex items-center gap-2">
             <SlidersHorizontal size={16} className="text-brand-500" />
-            {profile?.role === "room_provider" ? "Editar mi anuncio (precio, piso, filtros…)" : "Editar mis preferencias (presupuesto, zonas, filtros…)"}
+            {profile?.role === "room_provider" ? t("settings.edit_listing") : t("settings.edit_prefs_long")}
           </span>
           <ChevronRight size={16} className="text-zinc-400" />
         </Link>
@@ -360,30 +358,28 @@ export default function Settings() {
       {profile?.role === "room_provider" && (
         <section className={cardClass}>
           <h2 className="mb-1 flex items-center gap-2 text-sm font-semibold">
-            <DoorOpen size={16} className="text-brand-500" /> Habitaciones del piso
+            <DoorOpen size={16} className="text-brand-500" /> {t("settings.rooms_title")}
           </h2>
           <RoomsManager />
 
           <div className="mt-4 border-t border-zinc-200 pt-4 dark:border-zinc-800">
-            <p className="text-sm font-semibold">¿Ya has encontrado roomie?</p>
+            <p className="text-sm font-semibold">{t("settings.found_q")}</p>
             <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
-              Márcalo cuando alquiles. Si el piso era de una sola plaza, el anuncio se oculta
-              automáticamente. Si tienes varias habitaciones, marca cada una arriba y el anuncio
-              seguirá visible mientras quede alguna libre.
+              {t("settings.found_body")}
             </p>
             {foundMsg && <p className="mt-2 text-sm text-emerald-500">{foundMsg}</p>}
             <div className="mt-3 flex flex-wrap gap-2">
               <Button variant="secondary" onClick={handleFoundRoomie}>
-                <CircleCheck size={16} /> He encontrado roomie
+                <CircleCheck size={16} /> {t("settings.found_btn")}
               </Button>
               {listingHidden && (
                 <Button variant="secondary" onClick={handleRepublish}>
-                  <RefreshCcw size={16} /> Volver a publicar
+                  <RefreshCcw size={16} /> {t("settings.republish")}
                 </Button>
               )}
               <Button variant="secondary" onClick={() => setRemoveListingModal(true)}
                 className="!text-red-500">
-                <Trash2 size={16} /> Eliminar anuncio
+                <Trash2 size={16} /> {t("settings.delete_listing")}
               </Button>
             </div>
           </div>
@@ -406,10 +402,10 @@ export default function Settings() {
               </span>
               <div>
                 <h2 className="text-sm font-semibold">
-                  {plan === "free" ? "BuscoRoomie Premium" : `Plan ${planName} 👑`}
+                  {plan === "free" ? t("settings.premium") : t("settings.plan_name", { name: planName })}
                 </h2>
                 <p className="text-sm text-zinc-500 dark:text-zinc-400">
-                  {plan === "free" ? "Más likes, más chats, sin anuncios" : "Gestiona tu plan"}
+                  {plan === "free" ? t("settings.premium_desc") : t("settings.manage_plan")}
                 </p>
               </div>
             </div>
@@ -424,23 +420,23 @@ export default function Settings() {
           <span className="grid h-10 w-10 place-items-center rounded-xl bg-brand-50 text-brand-500 dark:bg-brand-500/10">
             <Heart size={20} fill="currentColor" />
           </span>
-          <span className="text-sm font-semibold">Te han dado like</span>
+          <span className="text-sm font-semibold">{t("settings.liked_you")}</span>
         </Link>
         <Link to="/app/favorites" className={`${cardClass} flex flex-col items-start gap-2`}>
           <span className="grid h-10 w-10 place-items-center rounded-xl bg-brand-50 text-brand-500 dark:bg-brand-500/10">
             <Heart size={20} fill="currentColor" />
           </span>
-          <span className="text-sm font-semibold">Mis likes</span>
+          <span className="text-sm font-semibold">{t("settings.my_likes")}</span>
         </Link>
       </div>
       <div className="grid grid-cols-2 gap-3">
         <Link to="/app/top" className={`${cardClass} flex flex-col items-start gap-2`}>
           <span className="grid h-10 w-10 place-items-center rounded-xl bg-brand-50 text-brand-500 dark:bg-brand-500/10"><Sparkles size={20} /></span>
-          <span className="text-sm font-semibold">Top Picks de hoy</span>
+          <span className="text-sm font-semibold">{t("settings.top_picks")}</span>
         </Link>
         <Link to="/app/quiz" className={`${cardClass} flex flex-col items-start gap-2`}>
           <span className="grid h-10 w-10 place-items-center rounded-xl bg-brand-50 text-brand-500 dark:bg-brand-500/10"><Sparkles size={20} /></span>
-          <span className="text-sm font-semibold">¿Qué roomie eres?</span>
+          <span className="text-sm font-semibold">{t("settings.quiz")}</span>
         </Link>
       </div>
 
@@ -449,8 +445,8 @@ export default function Settings() {
         <button
           onClick={async () => {
             const url = `${window.location.origin}/u/${profile.id}`;
-            if (navigator.share) { void navigator.share({ title: "Mi perfil en BuscoRoomie", url }); }
-            else { await navigator.clipboard.writeText(url).catch(() => {}); setMsg("Enlace copiado ✓"); }
+            if (navigator.share) { void navigator.share({ title: t("settings.share_native_title"), url }); }
+            else { await navigator.clipboard.writeText(url).catch(() => {}); setMsg(t("settings.link_copied")); }
           }}
           className={`${cardClass} flex items-center gap-3 transition hover:border-brand-300`}
         >
@@ -458,8 +454,8 @@ export default function Settings() {
             <Share2 size={22} />
           </span>
           <div className="text-left">
-            <h2 className="text-sm font-semibold">Compartir mi perfil</h2>
-            <p className="text-sm text-zinc-500 dark:text-zinc-400">Envía tu enlace público a quien quieras.</p>
+            <h2 className="text-sm font-semibold">{t("settings.share_profile")}</h2>
+            <p className="text-sm text-zinc-500 dark:text-zinc-400">{t("settings.share_desc")}</p>
           </div>
         </button>
       )}
@@ -478,13 +474,13 @@ export default function Settings() {
             <Bell size={22} />
           </span>
           <div>
-            <h2 className="text-sm font-semibold">Notificaciones</h2>
+            <h2 className="text-sm font-semibold">{t("settings.notifications")}</h2>
             <p className="text-sm text-zinc-500 dark:text-zinc-400">
               {notifPerm === "granted"
-                ? "Activadas: te avisamos de likes, matches y mensajes"
+                ? t("settings.notif_on")
                 : notifPerm === "denied"
-                  ? "Bloqueadas en el navegador (actívalas en su configuración)"
-                  : "Recibe avisos aunque no tengas la app abierta"}
+                  ? t("settings.notif_denied")
+                  : t("settings.notif_default")}
             </p>
           </div>
         </div>
@@ -495,7 +491,7 @@ export default function Settings() {
                 setNotifPerm(typeof Notification !== "undefined" ? Notification.permission : "unsupported")
               );
             }}>
-            Activar
+            {t("settings.activate")}
           </Button>
         )}
       </section>
@@ -507,28 +503,28 @@ export default function Settings() {
             <BellOff size={22} />
           </span>
           <div className="flex-1">
-            <h2 className="text-sm font-semibold">No molestar</h2>
+            <h2 className="text-sm font-semibold">{t("settings.dnd")}</h2>
             <p className="text-sm text-zinc-500 dark:text-zinc-400">
-              Silencia las notificaciones. Se desactiva solo cada día a las 8:00; puedes quitarlo antes cuando quieras.
+              {t("settings.dnd_desc")}
             </p>
           </div>
         </div>
         <div className="mt-3">
-          <Toggle label={dnd ? "Silenciado hasta las 8:00" : "Silenciar notificaciones"} checked={dnd} onChange={toggleDnd} />
+          <Toggle label={dnd ? t("settings.dnd_on") : t("settings.dnd_off")} checked={dnd} onChange={toggleDnd} />
         </div>
       </section>
 
       {/* Preferencias de notificaciones y email */}
       <section className={cardClass}>
-        <h2 className="mb-3 text-sm font-semibold text-zinc-500 dark:text-zinc-400">Qué te avisamos</h2>
+        <h2 className="mb-3 text-sm font-semibold text-zinc-500 dark:text-zinc-400">{t("settings.what_notify")}</h2>
         <div className="flex flex-col gap-2">
-          <Toggle label="Likes y matches" checked={profile?.notify_likes ?? true} onChange={(v) => togglePref("notify_likes", v)} />
-          <Toggle label="Mensajes" checked={profile?.notify_messages ?? true} onChange={(v) => togglePref("notify_messages", v)} />
-          <Toggle label="Alertas de búsquedas guardadas" checked={profile?.notify_alerts ?? true} onChange={(v) => togglePref("notify_alerts", v)} />
-          <Toggle label="Resumen semanal por email" checked={profile?.weekly_email ?? false} onChange={(v) => togglePref("weekly_email", v)} />
+          <Toggle label={t("settings.notif_likes")} checked={profile?.notify_likes ?? true} onChange={(v) => togglePref("notify_likes", v)} />
+          <Toggle label={t("settings.notif_msgs")} checked={profile?.notify_messages ?? true} onChange={(v) => togglePref("notify_messages", v)} />
+          <Toggle label={t("settings.notif_alerts")} checked={profile?.notify_alerts ?? true} onChange={(v) => togglePref("notify_alerts", v)} />
+          <Toggle label={t("settings.notif_email")} checked={profile?.weekly_email ?? false} onChange={(v) => togglePref("weekly_email", v)} />
         </div>
         <Link to="/app/searches" className="mt-3 flex items-center justify-between rounded-xl border border-zinc-200 px-4 py-3 text-sm font-medium transition hover:border-brand-300 dark:border-zinc-700">
-          <span className="flex items-center gap-2"><SlidersHorizontal size={16} className="text-brand-500" /> Mis búsquedas guardadas</span>
+          <span className="flex items-center gap-2"><SlidersHorizontal size={16} className="text-brand-500" /> {t("settings.saved_searches")}</span>
           <ChevronRight size={16} className="text-zinc-400" />
         </Link>
       </section>
@@ -540,8 +536,8 @@ export default function Settings() {
             <ShieldCheck size={22} />
           </span>
           <div>
-            <h2 className="text-sm font-semibold">Panel de administración</h2>
-            <p className="text-sm text-zinc-500 dark:text-zinc-400">Estadísticas, denuncias y baneos</p>
+            <h2 className="text-sm font-semibold">{t("settings.admin_panel")}</h2>
+            <p className="text-sm text-zinc-500 dark:text-zinc-400">{t("settings.admin_desc")}</p>
           </div>
         </Link>
       )}
@@ -577,27 +573,25 @@ export default function Settings() {
       <div className="flex items-center justify-between">
         <Button variant="ghost" className="!text-red-500" onClick={logout}>
           <LogOut size={16} />
-          Cerrar sesión
+          {t("settings.logout")}
         </Button>
         <button onClick={() => setDeleteModal(true)}
           className="text-xs text-zinc-400 underline-offset-2 hover:text-red-500 hover:underline">
-          Eliminar mi cuenta
+          {t("settings.delete_account")}
         </button>
       </div>
 
 
       {/* Modal cambio de situación */}
       <Modal open={roleModal} onClose={() => setRoleModal(false)}>
-        <h2 className="text-lg font-bold">¿Cambiar de situación?</h2>
+        <h2 className="text-lg font-bold">{t("settings.role_modal_title")}</h2>
         <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">
-          Al cambiar de situación <strong>se borrarán los datos de tu situación actual</strong>
-          {" "}({profile?.role ? ROLE_LABELS[profile.role] : ""}): preferencias, filtros y fotos del piso.
-          Tu perfil base (nombre, bio, fotos personales) se mantiene.
+          {t("settings.role_modal_body", { role: profile?.role ? roleLabel(profile.role) : "" })}
         </p>
         <div className="mt-5 flex gap-3">
-          <Button variant="secondary" className="flex-1" onClick={() => setRoleModal(false)}>Cancelar</Button>
+          <Button variant="secondary" className="flex-1" onClick={() => setRoleModal(false)}>{t("common.cancel")}</Button>
           <Button className="flex-1" disabled={changingRole} onClick={confirmRoleChange}>
-            {changingRole ? "Cambiando…" : "Sí, cambiar"}
+            {changingRole ? t("settings.changing") : t("settings.yes_change")}
           </Button>
         </div>
       </Modal>
@@ -606,17 +600,15 @@ export default function Settings() {
       <Modal open={removeListingModal} onClose={() => setRemoveListingModal(false)}>
         <div className="mb-3 flex items-center gap-2 text-red-500">
           <AlertTriangle size={20} />
-          <h2 className="text-lg font-bold">Eliminar anuncio</h2>
+          <h2 className="text-lg font-bold">{t("settings.delete_listing")}</h2>
         </div>
         <p className="text-sm text-zinc-500 dark:text-zinc-400">
-          Se borrarán la ficha del piso, sus habitaciones y las fotos del piso. Tu cuenta y tu
-          perfil personal se mantienen; volverás a elegir situación. Si solo quieres ocultarlo
-          temporalmente, usa <strong>«He encontrado roomie»</strong> en su lugar.
+          {t("settings.remove_listing_body")}
         </p>
         <div className="mt-5 flex gap-3">
-          <Button variant="secondary" className="flex-1" onClick={() => setRemoveListingModal(false)}>Cancelar</Button>
+          <Button variant="secondary" className="flex-1" onClick={() => setRemoveListingModal(false)}>{t("common.cancel")}</Button>
           <Button className="flex-1 !bg-red-500 hover:!bg-red-600" onClick={confirmRemoveListing}>
-            Eliminar anuncio
+            {t("settings.delete_listing")}
           </Button>
         </div>
       </Modal>
@@ -625,16 +617,15 @@ export default function Settings() {
       <Modal open={deleteModal} onClose={() => setDeleteModal(false)}>
         <div className="mb-3 flex items-center gap-2 text-red-500">
           <AlertTriangle size={20} />
-          <h2 className="text-lg font-bold">Eliminar cuenta</h2>
+          <h2 className="text-lg font-bold">{t("settings.delete_account_title")}</h2>
         </div>
         <p className="text-sm text-zinc-500 dark:text-zinc-400">
-          Esta acción es <strong>irreversible</strong>: se borrarán tu perfil, fotos, matches,
-          mensajes y notificaciones, tal y como exige el RGPD.
+          {t("settings.delete_account_body")}
         </p>
         <div className="mt-5 flex gap-3">
-          <Button variant="secondary" className="flex-1" onClick={() => setDeleteModal(false)}>Cancelar</Button>
+          <Button variant="secondary" className="flex-1" onClick={() => setDeleteModal(false)}>{t("common.cancel")}</Button>
           <Button className="flex-1 !bg-red-500 hover:!bg-red-600" disabled={deleting} onClick={confirmDeleteAccount}>
-            {deleting ? "Eliminando…" : "Eliminar para siempre"}
+            {deleting ? t("settings.deleting") : t("settings.delete_forever")}
           </Button>
         </div>
       </Modal>

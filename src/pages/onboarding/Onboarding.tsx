@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { motion, AnimatePresence } from "framer-motion";
 import { Search, DoorOpen, Users } from "lucide-react";
 import Logo from "../../components/ui/Logo";
@@ -8,7 +9,10 @@ import Modal from "../../components/ui/Modal";
 import ImageUploader from "../../components/ui/ImageUploader";
 import { Field, TextInput, Select, inputClass } from "../../components/ui/forms";
 import DatePicker from "../../components/ui/DatePicker";
-import { GENDERS, OCCUPATIONS, ROLE_LABELS, PROMPTS } from "../../lib/labels";
+import {
+  GENDER_KEYS, OCCUPATION_KEYS, PROMPT_KEYS,
+  genderLabel, occupationLabel, roleLabel, promptLabel,
+} from "../../lib/labels";
 import { geocode } from "../../lib/geocode";
 import { saveBaseProfile, saveRole, uploadPhotos, updateProfileFields } from "../../services/profileService";
 import { useProfileStore } from "../../stores/profileStore";
@@ -25,10 +29,10 @@ const MAX_BIRTH = (() => {
   return d.toISOString().slice(0, 10);
 })();
 
-const ROLE_OPTIONS: { role: Role; icon: typeof Search; desc: string }[] = [
-  { role: "room_seeker", icon: Search, desc: "Estoy buscando una habitación en un piso compartido." },
-  { role: "room_provider", icon: DoorOpen, desc: "Tengo una habitación libre y busco roomie." },
-  { role: "group_seeker", icon: Users, desc: "Quiero formar un grupo para alquilar un piso desde cero." },
+const ROLE_OPTIONS: { role: Role; icon: typeof Search }[] = [
+  { role: "room_seeker", icon: Search },
+  { role: "room_provider", icon: DoorOpen },
+  { role: "group_seeker", icon: Users },
 ];
 
 interface BaseData {
@@ -42,6 +46,7 @@ interface BaseData {
 }
 
 export default function Onboarding() {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const refreshProfile = useProfileStore((s) => s.refresh);
   const adminProfile = useProfileStore((s) => s.profile);
@@ -86,8 +91,8 @@ export default function Onboarding() {
 
   async function finish() {
     if (!role) return;
-    if (personPhotos.length < 1) { setError("Sube al menos 1 foto tuya."); return; }
-    if (role === "room_provider" && flatPhotos.length < 3) { setError("Sube al menos 3 fotos del piso."); return; }
+    if (personPhotos.length < 1) { setError(t("onb.err_photo_person")); return; }
+    if (role === "room_provider" && flatPhotos.length < 3) { setError(t("onb.err_photo_flat")); return; }
     setSaving(true);
     setError(null);
     try {
@@ -130,13 +135,13 @@ export default function Onboarding() {
       const err = e as { message?: string; details?: string; hint?: string; code?: string };
       const parts = [err?.message, err?.details, err?.hint, err?.code].filter(Boolean);
       console.error("[onboarding] error al guardar:", e);
-      setError(parts.length ? parts.join(" · ") : "Error al guardar el perfil");
+      setError(parts.length ? parts.join(" · ") : t("onb.err_save"));
     } finally {
       setSaving(false);
     }
   }
 
-  const steps = ["Sobre ti", "Tu situación", "Detalles", "Fotos"];
+  const steps = [t("onb.step_about"), t("onb.step_situation"), t("onb.step_details"), t("onb.step_photos")];
 
   return (
     <div className="mx-auto min-h-dvh max-w-lg px-4 py-6">
@@ -156,55 +161,55 @@ export default function Onboarding() {
         <motion.div key={step} initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -24 }} transition={{ duration: 0.25 }}>
           {step === 0 && (
             <div className="flex flex-col gap-4">
-              <h1 className="text-2xl font-bold">Cuéntanos sobre ti</h1>
+              <h1 className="text-2xl font-bold">{t("onb.title_about")}</h1>
               <div className="grid grid-cols-2 gap-3">
-                <Field label="Nombre">
+                <Field label={t("onb.field_name")}>
                   <TextInput required value={base.name} onChange={(e) => setB("name", e.target.value)} />
                 </Field>
-                <Field label="Apellidos">
+                <Field label={t("onb.field_lastname")}>
                   <TextInput value={base.last_name} onChange={(e) => setB("last_name", e.target.value)} />
                 </Field>
               </div>
-              <Field label="Fecha de nacimiento" hint="Debes tener al menos 16 años.">
+              <Field label={t("onb.field_birth")} hint={t("onb.birth_hint")}>
                 <DatePicker required max={MAX_BIRTH} value={base.birth_date} onChange={(v) => setB("birth_date", v)} />
               </Field>
-              <Field label="¿Dónde vives ahora?">
-                <TextInput required placeholder="Ciudad" value={base.location} onChange={(e) => setB("location", e.target.value)} />
+              <Field label={t("onb.field_location")}>
+                <TextInput required placeholder={t("onb.location_ph")} value={base.location} onChange={(e) => setB("location", e.target.value)} />
               </Field>
-              <Field label="Sexo">
+              <Field label={t("onb.field_gender")}>
                 <Select required value={base.gender} onChange={(e) => setB("gender", e.target.value as Gender)}>
-                  <option value="" disabled>Selecciona…</option>
-                  {Object.entries(GENDERS).map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+                  <option value="" disabled>{t("onb.select_ph")}</option>
+                  {GENDER_KEYS.map((v) => <option key={v} value={v}>{genderLabel(v)}</option>)}
                 </Select>
               </Field>
-              <Field label="Ocupación">
+              <Field label={t("onb.field_occupation")}>
                 <Select required value={base.occupation} onChange={(e) => setB("occupation", e.target.value as Occupation)}>
-                  <option value="" disabled>Selecciona…</option>
-                  {Object.entries(OCCUPATIONS).map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+                  <option value="" disabled>{t("onb.select_ph")}</option>
+                  {OCCUPATION_KEYS.map((v) => <option key={v} value={v}>{occupationLabel(v)}</option>)}
                 </Select>
               </Field>
-              <Field label="Bio" hint="Preséntate: aficiones, rutina, qué buscas en la convivencia…">
+              <Field label={t("onb.field_bio")} hint={t("onb.bio_hint")}>
                 <textarea rows={3} value={base.bio} onChange={(e) => setB("bio", e.target.value)} className={inputClass} />
               </Field>
 
               <div>
-                <p className="text-sm font-medium">Cuéntate un poco más <span className="text-zinc-400">(opcional, ayuda a conectar)</span></p>
+                <p className="text-sm font-medium">{t("onb.more_title")} <span className="text-zinc-400">{t("onb.more_optional")}</span></p>
                 <div className="mt-2 flex flex-col gap-2">
-                  {PROMPTS.map((p) => (
-                    <input key={p.key} value={prompts[p.key] ?? ""} placeholder={p.label}
-                      onChange={(e) => setPrompts({ ...prompts, [p.key]: e.target.value })} className={inputClass} />
+                  {PROMPT_KEYS.map((key) => (
+                    <input key={key} value={prompts[key] ?? ""} placeholder={promptLabel(key)}
+                      onChange={(e) => setPrompts({ ...prompts, [key]: e.target.value })} className={inputClass} />
                   ))}
                 </div>
               </div>
 
-              <Button disabled={!baseValid()} onClick={() => setStep(1)}>Continuar</Button>
+              <Button disabled={!baseValid()} onClick={() => setStep(1)}>{t("common.continue")}</Button>
             </div>
           )}
 
           {step === 1 && (
             <div className="flex flex-col gap-4">
-              <h1 className="text-2xl font-bold">¿Qué buscas?</h1>
-              {ROLE_OPTIONS.map(({ role: r, icon: Icon, desc }) => (
+              <h1 className="text-2xl font-bold">{t("onb.title_role")}</h1>
+              {ROLE_OPTIONS.map(({ role: r, icon: Icon }) => (
                 <button key={r} onClick={() => setRole(r)}
                   className={`flex items-start gap-4 rounded-2xl border-2 p-4 text-left transition ${
                     role === r
@@ -215,35 +220,35 @@ export default function Onboarding() {
                     <Icon size={22} />
                   </span>
                   <span>
-                    <span className="block font-bold">{ROLE_LABELS[r]}</span>
-                    <span className="text-sm text-zinc-500 dark:text-zinc-400">{desc}</span>
+                    <span className="block font-bold">{roleLabel(r)}</span>
+                    <span className="text-sm text-zinc-500 dark:text-zinc-400">{t(`onb.role_desc.${r}`)}</span>
                   </span>
                 </button>
               ))}
-              <Button disabled={!role} onClick={() => setConfirmOpen(true)}>Continuar</Button>
+              <Button disabled={!role} onClick={() => setConfirmOpen(true)}>{t("common.continue")}</Button>
             </div>
           )}
 
           {step === 2 && role && (
             <div className="flex flex-col gap-4">
-              <h1 className="text-2xl font-bold">{ROLE_LABELS[role]}</h1>
+              <h1 className="text-2xl font-bold">{roleLabel(role)}</h1>
               {role === "room_seeker" && <SeekerForm data={seeker} onChange={setSeeker} />}
               {role === "room_provider" && <ProviderForm data={provider} onChange={setProvider} />}
               {role === "group_seeker" && <GroupForm data={group} onChange={setGroup} />}
-              <Button onClick={() => setStep(3)}>Continuar</Button>
+              <Button onClick={() => setStep(3)}>{t("common.continue")}</Button>
             </div>
           )}
 
           {step === 3 && (
             <div className="flex flex-col gap-5">
-              <h1 className="text-2xl font-bold">Tus fotos</h1>
-              <ImageUploader label="Fotos tuyas" min={1} max={5} files={personPhotos} onChange={setPersonPhotos} />
+              <h1 className="text-2xl font-bold">{t("onb.title_photos")}</h1>
+              <ImageUploader label={t("onb.photos_person")} min={1} max={5} files={personPhotos} onChange={setPersonPhotos} />
               {role === "room_provider" && (
-                <ImageUploader label="Fotos del piso y la habitación" min={3} max={10} files={flatPhotos} onChange={setFlatPhotos} />
+                <ImageUploader label={t("onb.photos_flat")} min={3} max={10} files={flatPhotos} onChange={setFlatPhotos} />
               )}
               {error && <p className="text-sm text-red-500">{error}</p>}
               <Button disabled={saving} onClick={finish}>
-                {saving ? "Guardando…" : "Terminar y empezar"}
+                {saving ? t("onb.saving") : t("onb.finish")}
               </Button>
             </div>
           )}
@@ -252,14 +257,13 @@ export default function Onboarding() {
 
       {/* Modal de confirmación de rol */}
       <Modal open={confirmOpen} onClose={() => setConfirmOpen(false)}>
-        <h2 className="text-lg font-bold">¿Estás seguro de tu elección?</h2>
+        <h2 className="text-lg font-bold">{t("onb.confirm_title")}</h2>
         <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">
-          Has elegido <strong>{role ? ROLE_LABELS[role] : ""}</strong>. Podrás cambiar de situación
-          más adelante desde Configuración, pero al hacerlo se borrarán los datos de tu situación actual.
+          {t("onb.confirm_chosen_pre")} <strong>{role ? roleLabel(role) : ""}</strong>. {t("onb.confirm_note")}
         </p>
         <div className="mt-5 flex gap-3">
-          <Button variant="secondary" className="flex-1" onClick={() => setConfirmOpen(false)}>Volver</Button>
-          <Button className="flex-1" onClick={() => { setConfirmOpen(false); setStep(2); }}>Sí, continuar</Button>
+          <Button variant="secondary" className="flex-1" onClick={() => setConfirmOpen(false)}>{t("common.back")}</Button>
+          <Button className="flex-1" onClick={() => { setConfirmOpen(false); setStep(2); }}>{t("onb.confirm_yes")}</Button>
         </div>
       </Modal>
     </div>

@@ -123,7 +123,7 @@ P: Is it free?
 P: Do I have to pay to use it?
 P: How much does it cost?
 K: free, cost, price, pay
-R: Yes, you can use it free and without a card. The free plan lets you create your profile, list your room, search the map, match and chat, with some daily limits. If you want more volume and no ads, there are two optional subscriptions starting at €2.99/month.
+R: Yes, you can use it free and without a card. The free plan lets you create your profile, list your room, search the map, match and chat, with some daily limits. If you want more volume, there are three optional subscriptions: Lite from €0.99/month (more likes and chats, with ads), and Plus and Pro from €2.99/month (which also remove the ads).
 
 [plan-free]
 P: What does the free plan include?
@@ -133,6 +133,14 @@ P: How many likes do I get per day?
 P: How many chats can I start per day?
 K: free plan, limits, includes
 R: The Free plan includes: 10 likes a day in RoomMatch, 3 chats a day started from the listing or the map, 1 Super Like a day, and full access to the map, Explore, groups, favourites and chatting with your matches. You'll see some ads. Limits reset every day at 11:00 (Spanish time).
+
+[plan-lite]
+P: What does the Lite plan include?
+P: What do I get for €0.99?
+P: How much is Lite?
+P: Is there a cheaper plan than Plus?
+K: lite, 0.99, cheap plan, cheaper
+R: Lite costs €0.99/month or €9.99/year. It's the cheapest one, for people who want a bit more than free without paying much: 20 likes a day, 5 chats a day, 2 Super Likes a day, one Boost a day to stand out for 30 minutes, and a badge on your profile. It still shows ads (if you want ad-free browsing and the AI profile assistant, you need Plus or Pro).
 
 [plan-plus]
 P: What does the Plus plan include?
@@ -149,10 +157,11 @@ K: pro, 4.99, second plan, maximum, pro price, how much pro
 R: Pro costs €4.99/month or €49.99/year and includes everything in Plus but expanded: 50 likes a day, 20 chats a day, 6 Super Likes a day, no ads, seeing who liked you, daily Boost, monthly Passport, badge, the AI profile assistant, and top priority in the order profiles are shown.
 
 [diferencia-planes]
-P: What's the difference between Plus and Pro?
+P: What's the difference between the plans?
+P: What's the difference between Lite, Plus and Pro?
 P: Which plan should I choose?
-K: difference, compare, which plan
-R: Volume and visibility. Plus (€2.99) gives you 20 likes, 10 chats and 3 Super Likes a day. Pro (€4.99) raises that to 50 likes, 20 chats and 6 Super Likes, and puts you at top priority among the profiles shown. If you're searching urgently in a big city, Pro pays off; if you're taking your time, Plus is plenty.
+K: difference, compare, lite plus pro, which plan
+R: Lite (€0.99) is the budget step: 20 likes, 5 chats and 2 Super Likes a day, with ads. Plus (€2.99) gives you 20 likes, 10 chats and 3 Super Likes a day, removes ads, and adds the AI profile assistant, seeing who liked you and a monthly Passport. Pro (€4.99) raises that to 50 likes, 20 chats and 6 Super Likes, and puts you at top priority among the profiles shown. If you're searching urgently in a big city, Pro pays off; if you're taking your time, Lite or Plus is plenty.
 
 [precio-anual]
 P: Is it cheaper to pay yearly?
@@ -690,7 +699,7 @@ R: We don't allow accounts for under-16s. If we find one, we delete it along wit
 P: What languages is it available in?
 P: Can I change the language?
 K: languages, translated, change language
-R: The app is fully available in ten languages: English, Spanish, French, German, Arabic, Catalan, Basque, Galician, Mandarin Chinese and Italian. You can change it from the selector at the top or in Settings, and it's remembered for next time.
+R: The app is fully available in eleven languages: English, Spanish, Portuguese, French, German, Arabic, Catalan, Basque, Galician, Mandarin Chinese and Italian. You can change it from the selector at the top or in Settings, and it's remembered for next time.
 
 [idioma-arabe]
 P: Does it work right-to-left in Arabic?
@@ -864,3 +873,35 @@ P: Hi
 P: Good morning
 K: hi, hello, hey, greetings
 R: Hi, I'm the BuscoRoomie assistant. I can help with questions about plans, modes, your profile, safety, privacy or how the app works. What would you like to know?
+
+# =====================================================================
+# 12. NEW FEATURES AND ACCOUNT
+# =====================================================================
+
+[mostrar-contrasena]
+P: Can I see the password I'm typing?
+P: How do I show the password?
+P: Is there a button to reveal the password?
+K: show password, reveal password, eye, hide password
+R: Yes. On the log in, sign up and reset password screens there's an eye icon inside the password field. Tap it to show or hide what you type, so you can make sure there are no typos before continuing.
+
+[requisitos-contrasena]
+P: What are the password requirements?
+P: Why won't it let me register with my password?
+P: What password can I use?
+K: password requirements, secure password, uppercase number, register
+R: When you sign up we ask for a password of at least 6 characters that contains at least one uppercase letter, one lowercase letter and one number. You also have to type it twice and both must match. You'll see a checklist that turns green as you meet each requirement.
+
+[notas-de-voz]
+P: Can I send voice notes?
+P: How do I send audio in the chat?
+P: Can I send voice messages?
+K: voice note, audio, record, microphone, voice message
+R: Yes. In the chat, when the message field is empty, the button on the right is a microphone: tap to record your voice note (up to 2 minutes) and send it. You can cancel it before sending with the trash icon. The other person listens to it with a player inside the conversation.
+
+[no-inicio-sesion-google]
+P: I can't log in with Google
+P: The Google button gives me an error
+P: I get "provider is not enabled" with Google
+K: google, log in, provider is not enabled, login error
+R: If tapping "Continue with Google" shows an error like "provider is not enabled", it means Google sign-in isn't turned on yet in the server configuration. In the meantime you can create your account and log in with your email and password as normal; Google sign-in will be enabled later.

@@ -8,7 +8,7 @@ import { getPublicProfile, getReviews, submitReview, canReview, type PublicProfi
 import { photoUrl } from "../services/profileService";
 import { useAuthStore } from "../stores/authStore";
 import { ageFrom } from "../types/db";
-import { ROLE_LABELS } from "../lib/labels";
+import { roleLabel } from "../lib/labels";
 import { inputClass } from "../components/ui/forms";
 
 export default function PublicProfilePage() {
@@ -65,7 +65,7 @@ export default function PublicProfilePage() {
             ? <img src={photoUrl(photos[0].storage_path)} alt={p.name} className="h-full w-full object-cover" />
             : <div className="grid h-full place-items-center text-5xl">🏠</div>}
           <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-4 pt-12">
-            {p.role && <span className="mb-1 inline-block rounded-full bg-brand-500 px-2.5 py-0.5 text-[11px] font-bold text-white">{ROLE_LABELS[p.role as keyof typeof ROLE_LABELS]}</span>}
+            {p.role && <span className="mb-1 inline-block rounded-full bg-brand-500 px-2.5 py-0.5 text-[11px] font-bold text-white">{roleLabel(p.role as "room_seeker" | "room_provider" | "group_seeker")}</span>}
             <h1 className="flex items-center gap-1.5 text-xl font-bold text-white">
               {p.name}, {ageFrom(p.birth_date)}
               {p.phone_verified && <BadgeCheck size={18} className="text-sky-300" fill="currentColor" fillOpacity={0.25} />}

@@ -133,7 +133,7 @@ P: ¿Es gratis?
 P: ¿Tengo que pagar para usarla?
 P: ¿Cuesta dinero?
 K: gratis, gratuito, pagar, precio, coste
-R: Sí, puedes usarla gratis y sin tarjeta. El plan gratuito te deja crear tu perfil, publicar tu habitación, buscar en el mapa, hacer match y chatear, con unos límites diarios. Si quieres más volumen y quitar los anuncios, hay dos suscripciones opcionales desde 2,99 €/mes.
+R: Sí, puedes usarla gratis y sin tarjeta. El plan gratuito te deja crear tu perfil, publicar tu habitación, buscar en el mapa, hacer match y chatear, con unos límites diarios. Si quieres más volumen, hay tres suscripciones opcionales: Lite desde 0,99 €/mes (más likes y chats, con anuncios), y Plus y Pro desde 2,99 €/mes (que además quitan los anuncios).
 
 [plan-free]
 P: ¿Qué incluye el plan gratuito?
@@ -143,6 +143,14 @@ P: ¿Cuántos likes tengo al día?
 P: ¿Cuántos chats puedo empezar al día?
 K: plan free, gratuito, limites, incluye
 R: El plan Free incluye: 10 likes al día en RoomMatch, 3 chats al día iniciados desde el listado o el mapa, 1 Super Like al día, y acceso completo al mapa, a Explorar, a los grupos, a los favoritos y al chat con tus matches. Verás algún anuncio. Los límites se reinician todos los días a las 11:00 (hora de España).
+
+[plan-lite]
+P: ¿Qué incluye el plan Lite?
+P: ¿Qué me da la suscripción de 0,99?
+P: ¿Cuánto cuesta el plan Lite?
+P: ¿Hay un plan más barato que Plus?
+K: lite, 0,99, plan barato, economico, mas barato
+R: El plan Lite cuesta 0,99 €/mes o 9,99 €/año. Es el más económico y está pensado para quien quiere un poco más que el gratis sin pagar tanto: 20 likes al día, 5 chats al día, 2 Super Likes al día, 1 Boost al día para destacar 30 minutos e insignia en tu perfil. Sigue mostrando anuncios (si quieres navegar sin anuncios y tener el asistente de perfil con IA, necesitas Plus o Pro).
 
 [plan-plus]
 P: ¿Qué incluye el plan Plus?
@@ -159,10 +167,11 @@ K: pro, 4,99, plan 2, segundo, maximo, precio pro, cuanto cuesta pro
 R: El plan Pro cuesta 4,99 €/mes o 49,99 €/año e incluye todo lo del plan Plus pero ampliado: 50 likes al día, 20 chats al día, 6 Super Likes al día, sin anuncios, ver quién te ha dado like, Boost diario, Passport mensual, insignia, el asistente de perfil con IA y la máxima prioridad en el orden en que se muestran los perfiles.
 
 [diferencia-planes]
-P: ¿Qué diferencia hay entre Plus y Pro?
+P: ¿Qué diferencia hay entre los planes?
+P: ¿Qué diferencia hay entre Lite, Plus y Pro?
 P: ¿Cuál plan me conviene más?
-K: diferencia, comparar, plus pro, cual elegir
-R: La diferencia es de volumen y de visibilidad. Plus (2,99 €) te da 20 likes, 10 chats y 3 Super Likes al día. Pro (4,99 €) sube a 50 likes, 20 chats y 6 Super Likes, y además te coloca con la máxima prioridad entre los perfiles que se enseñan. Si buscas con urgencia en una ciudad grande, Pro compensa; si vas con calma, con Plus vas sobrado.
+K: diferencia, comparar, lite plus pro, cual elegir
+R: Lite (0,99 €) es el escalón económico: 20 likes, 5 chats y 2 Super Likes al día, con anuncios. Plus (2,99 €) te da 20 likes, 10 chats y 3 Super Likes al día, quita los anuncios y añade el asistente de perfil con IA, ver quién te ha dado like y un Passport al mes. Pro (4,99 €) sube a 50 likes, 20 chats y 6 Super Likes, y te coloca con la máxima prioridad entre los perfiles que se enseñan. Si buscas con urgencia en una ciudad grande, Pro compensa; si vas con calma, con Lite o Plus vas sobrado.
 
 [precio-anual]
 P: ¿Sale más barato pagar por año?
@@ -733,7 +742,7 @@ R: No permitimos cuentas de menores de 16 años. Si detectamos una, la eliminamo
 P: ¿En qué idiomas está disponible?
 P: ¿Puedo cambiar el idioma?
 K: idiomas, lengua, traducida, cambiar idioma
-R: La app está completa en diez idiomas: inglés, castellano, francés, alemán, árabe, catalán, euskera, gallego, chino mandarín e italiano. Puedes cambiar el idioma desde el selector de la parte superior o desde Configuración, y se recuerda para la próxima vez.
+R: La app está completa en once idiomas: inglés, castellano, portugués, francés, alemán, árabe, catalán, euskera, gallego, chino mandarín e italiano. Puedes cambiar el idioma desde el selector de la parte superior o desde Configuración, y se recuerda para la próxima vez.
 
 [idioma-arabe]
 P: ¿Funciona en árabe de derecha a izquierda?
@@ -912,3 +921,35 @@ P: Buenas
 P: Buenos días
 K: hola, buenas, saludos, hey
 R: Hola, soy el asistente de BuscoRoomie. Puedo ayudarte con dudas sobre los planes, las modalidades, tu perfil, la seguridad, la privacidad o cómo funciona la app. ¿Qué necesitas saber?
+
+# =====================================================================
+# 12. FUNCIONES NUEVAS Y CUENTA
+# =====================================================================
+
+[mostrar-contrasena]
+P: ¿Puedo ver la contraseña que escribo?
+P: ¿Cómo muestro la contraseña?
+P: Hay un botón para ver la contraseña
+K: mostrar contraseña, ver contraseña, ojo, ocultar contraseña
+R: Sí. En las pantallas de iniciar sesión, registro y restablecer contraseña tienes un icono de ojo dentro del campo de la contraseña. Púlsalo para mostrar u ocultar lo que escribes, así te aseguras de que no hay erratas antes de continuar.
+
+[requisitos-contrasena]
+P: ¿Qué requisitos tiene la contraseña?
+P: ¿Por qué no me deja registrarme con mi contraseña?
+P: ¿Qué contraseña puedo poner?
+K: requisitos contraseña, contraseña segura, mayuscula numero, registrarme
+R: Al registrarte pedimos una contraseña de al menos 6 caracteres que contenga como mínimo una mayúscula, una minúscula y un número. Además tienes que escribirla dos veces y que las dos coincidan. Verás una lista de requisitos que se van marcando en verde a medida que los cumples.
+
+[notas-de-voz]
+P: ¿Puedo enviar notas de voz?
+P: ¿Cómo mando un audio en el chat?
+P: ¿Se pueden enviar audios?
+K: nota de voz, audio, grabar, microfono, mensaje de voz
+R: Sí. En el chat, cuando el campo de mensaje está vacío, el botón de la derecha es un micrófono: mantén o pulsa para grabar tu nota de voz (hasta 2 minutos) y envíala. Puedes cancelarla antes de mandarla con el icono de la papelera. La otra persona la escucha con un reproductor dentro de la conversación.
+
+[no-inicio-sesion-google]
+P: No puedo iniciar sesión con Google
+P: El botón de Google me da un error
+P: Me sale "provider is not enabled" con Google
+K: google, iniciar sesion, provider is not enabled, error login
+R: Si al pulsar "Continuar con Google" ves un error de tipo "provider is not enabled", es que el acceso con Google todavía no está activado en la configuración del servidor. Mientras tanto puedes crear tu cuenta e iniciar sesión con tu correo electrónico y contraseña con total normalidad; el acceso con Google se habilitará más adelante.

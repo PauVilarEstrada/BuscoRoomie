@@ -1,4 +1,5 @@
 import { useEffect, useState, useCallback, useRef } from "react";
+import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { motion, useMotionValue, useTransform, AnimatePresence, animate } from "framer-motion";
 import { X, Heart, Flame, RotateCcw, Star, Plane, Zap, Info } from "lucide-react";
@@ -39,6 +40,7 @@ function SwipeCard({
   onDecide: (d: Decision) => void;
   onInfo: () => void;
 }) {
+  const { t } = useTranslation();
   const x = useMotionValue(0);
   const y = useMotionValue(0);
   const rotate = useTransform(x, [-260, 260], [-16, 16]);
@@ -104,7 +106,7 @@ function SwipeCard({
               SUPER LIKE
             </motion.span>
             {/* Botón de detalle estilo Badi */}
-            <button onClick={(e) => { e.stopPropagation(); onInfo(); }} aria-label="Ver perfil completo"
+            <button onClick={(e) => { e.stopPropagation(); onInfo(); }} aria-label={t("rm.view_full")}
               className="absolute right-4 bottom-4 z-20 grid h-10 w-10 place-items-center rounded-full bg-white/90 text-brand-500 shadow-lg backdrop-blur dark:bg-zinc-900/90">
               <Info size={20} />
             </button>
@@ -160,6 +162,7 @@ function MatchAvatar({ url, name, from }: { url: string | null; name: string; fr
 
 /* ---------- Vista principal ---------- */
 export default function RoomMatch() {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const profile = useProfileStore((s) => s.profile);
   const [deck, setDeck] = useState<ScoredCandidate[]>([]);
@@ -306,23 +309,23 @@ export default function RoomMatch() {
             className={`rounded-full px-3 py-1 text-xs font-bold transition ${
               likesLeft <= 3 ? "bg-red-50 text-red-500 dark:bg-red-500/10" : "bg-zinc-100 text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400"
             }`}>
-            🔥 {likesLeft} likes hoy{usage.plan === "free" ? " · sube de plan" : ""}
+            🔥 {t("rm.likes_today", { n: likesLeft })}{usage.plan === "free" ? ` · ${t("rm.upgrade_plan")}` : ""}
           </button>
         )}
         {passport?.city ? (
           <button onClick={turnOffPassport}
             className="inline-flex items-center gap-1 rounded-full bg-sky-100 px-3 py-1 text-xs font-bold text-sky-600 dark:bg-sky-500/10 dark:text-sky-400">
-            <Plane size={12} /> {passport.city} · quitar
+            <Plane size={12} /> {passport.city} · {t("rm.remove")}
           </button>
         ) : (
           <button onClick={() => setPassportOpen(true)}
             className="inline-flex items-center gap-1 rounded-full bg-zinc-100 px-3 py-1 text-xs font-bold text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400">
-            <Plane size={12} /> Passport{passport ? ` (${passport.left})` : ""}
+            <Plane size={12} /> {t("match.passport")}{passport ? ` (${passport.left})` : ""}
           </button>
         )}
         {(() => {
           const active = boost?.active_until && new Date(boost.active_until) > new Date();
-          const label = active ? "Boost activo" : boost?.used_today ? "Boost usado hoy" : !boost?.paying ? "Boost · PRO" : "Boost";
+          const label = active ? t("rm.boost_active") : boost?.used_today ? t("rm.boost_used") : !boost?.paying ? t("rm.boost_pro") : t("match.boost");
           return (
             <button onClick={doBoost} disabled={Boolean(boost?.used_today && !active)}
               className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-bold transition ${
@@ -344,14 +347,14 @@ export default function RoomMatch() {
                 <Flame size={30} />
               </span>
               <div>
-                <h2 className="text-lg font-bold">No hay más perfiles por hoy</h2>
+                <h2 className="text-lg font-bold">{t("match.no_more")}</h2>
                 <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
-                  Vuelve más tarde o amplía tus zonas y presupuesto.
+                  {t("match.no_more_hint")}
                 </p>
               </div>
               {history.length > 0 && (
                 <Button variant="secondary" onClick={rewind}>
-                  <RotateCcw size={16} /> Deshacer último
+                  <RotateCcw size={16} /> {t("rm.undo_last")}
                 </Button>
               )}
             </motion.div>
@@ -377,15 +380,15 @@ export default function RoomMatch() {
       {/* Botones de acción */}
       {deck.length > 0 && (
         <div className="mt-5 flex items-center gap-4">
-          <button onClick={rewind} disabled={history.length === 0} aria-label="Deshacer"
+          <button onClick={rewind} disabled={history.length === 0} aria-label={t("match.undo")}
             className="grid h-12 w-12 place-items-center rounded-full border-2 border-amber-400 text-amber-500 transition hover:scale-110 hover:bg-amber-50 disabled:opacity-30 disabled:hover:scale-100 dark:hover:bg-amber-500/10">
             <RotateCcw size={20} strokeWidth={2.5} />
           </button>
-          <button onClick={() => decide("nope")} aria-label="Nope"
+          <button onClick={() => decide("nope")} aria-label={t("rm.nope")}
             className="grid h-14 w-14 place-items-center rounded-full border-2 border-red-400 text-red-400 transition hover:scale-110 hover:bg-red-50 dark:hover:bg-red-500/10">
             <X size={26} strokeWidth={3} />
           </button>
-          <button onClick={() => decide("superlike")} aria-label="Super like"
+          <button onClick={() => decide("superlike")} aria-label={t("match.super_like")}
             className={`relative grid h-12 w-12 place-items-center rounded-full border-2 transition hover:scale-110 ${
               superLeft > 0
                 ? "border-sky-400 text-sky-500 hover:bg-sky-50 dark:hover:bg-sky-500/10"
@@ -398,7 +401,7 @@ export default function RoomMatch() {
               </span>
             )}
           </button>
-          <button onClick={() => decide("like")} aria-label="Like"
+          <button onClick={() => decide("like")} aria-label={t("rm.like")}
             className="grid h-14 w-14 place-items-center rounded-full bg-gradient-to-br from-brand-400 to-brand-600 text-white shadow-lg shadow-brand-500/30 transition hover:scale-110">
             <Heart size={26} fill="currentColor" />
           </button>
@@ -408,7 +411,7 @@ export default function RoomMatch() {
       {/* Pista de atajos (solo desktop) */}
       {deck.length > 0 && (
         <p className="mt-3 hidden text-center text-xs text-zinc-400 md:block">
-          ← Nope · → Like · ↑ Super like · ↓ Deshacer · arrastra la tarjeta
+          {t("rm.shortcuts")}
         </p>
       )}
 
@@ -432,12 +435,11 @@ export default function RoomMatch() {
             className="mx-auto mb-3 grid h-14 w-14 place-items-center rounded-2xl bg-sky-100 text-sky-500 dark:bg-sky-500/10">
             <Star size={28} fill="currentColor" />
           </motion.span>
-          <h2 className="text-xl font-extrabold">Ya usaste tu Super Like de hoy</h2>
+          <h2 className="text-xl font-extrabold">{t("rm.super_used_title")}</h2>
           <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">
-            Solo hay <strong>1 Super Like al día</strong> para todo el mundo. El contador se
-            reinicia cada día a las <strong>11:00</strong>. ¡Guárdalo para quien de verdad encaje contigo!
+            {t("rm.super_used_body")}
           </p>
-          <Button className="mt-5 w-full" onClick={() => setSuperNotice(false)}>Entendido</Button>
+          <Button className="mt-5 w-full" onClick={() => setSuperNotice(false)}>{t("rm.understood")}</Button>
         </div>
       </Modal>
 
@@ -448,10 +450,10 @@ export default function RoomMatch() {
             <ProfileCard profile={detail} me={profile} expandable />
             <div className="sticky bottom-0 flex gap-3 border-t border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
               <Button variant="secondary" className="flex-1" onClick={() => { setDetail(null); decide("nope"); }}>
-                <X size={16} /> Paso
+                <X size={16} /> {t("rm.pass")}
               </Button>
               <Button className="flex-1" onClick={() => { setDetail(null); decide("like"); }}>
-                <Heart size={16} fill="currentColor" /> Me gusta
+                <Heart size={16} fill="currentColor" /> {t("rm.like_verb")}
               </Button>
             </div>
           </div>
@@ -462,10 +464,10 @@ export default function RoomMatch() {
       <Modal open={passportOpen} onClose={() => setPassportOpen(false)}>
         <div className="text-center">
           <span className="mx-auto mb-3 grid h-14 w-14 place-items-center rounded-2xl bg-sky-100 text-sky-500 dark:bg-sky-500/10"><Plane size={26} /></span>
-          <h2 className="text-xl font-extrabold">Passport</h2>
+          <h2 className="text-xl font-extrabold">{t("match.passport")}</h2>
           <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
-            Busca roomies en otra ciudad antes de mudarte. Te queda{passport?.left === 1 ? "" : "n"} <strong>{passport?.left ?? 0}</strong>.
-            {passport && !passport.paying && " (1 gratis; con Plus o Pro consigues 1 cada mes)"}
+            {t("rm.passport_desc")} {t("rm.passport_left", { count: passport?.left ?? 0 })}
+            {passport && !passport.paying && ` ${t("rm.passport_free")}`}
           </p>
         </div>
         {passport && passport.left > 0 ? (
@@ -479,7 +481,7 @@ export default function RoomMatch() {
           </div>
         ) : (
           <Button className="mt-4 w-full" onClick={() => { setPassportOpen(false); setShowPremium(true); }}>
-            Consíguelo con Plus o Pro
+            {t("rm.get_plus_pro")}
           </Button>
         )}
       </Modal>
@@ -494,10 +496,10 @@ export default function RoomMatch() {
             transition={{ type: "spring", damping: 12, stiffness: 200 }}
             className="bg-gradient-to-r from-brand-400 to-brand-600 bg-clip-text text-3xl font-extrabold text-transparent"
           >
-            ¡Es un match!
+            {t("match.its_match")}
           </motion.h2>
           <div className="mt-5 flex items-center justify-center gap-3">
-            <MatchAvatar url={avatarUrl(profile?.photos)} name={profile?.name ?? "Tú"} from="left" />
+            <MatchAvatar url={avatarUrl(profile?.photos)} name={profile?.name ?? t("rm.you")} from="left" />
             <motion.span
               animate={{ scale: [1, 1.25, 1] }}
               transition={{ duration: 0.9, repeat: Infinity }}
@@ -513,14 +515,14 @@ export default function RoomMatch() {
             transition={{ delay: 0.35 }}
             className="mt-4 text-sm text-zinc-500 dark:text-zinc-400"
           >
-            A <strong>{matched?.other.name}</strong> también le interesas. Ya podéis hablar.
+            {t("rm.match_body", { name: matched?.other.name })}
           </motion.p>
           <div className="mt-5 flex gap-3">
             <Button variant="secondary" className="flex-1" onClick={() => setMatched(null)}>
-              Seguir mirando
+              {t("match.keep_looking")}
             </Button>
             <Button className="flex-1" onClick={() => navigate(`/app/messages/${matched?.match.id}`)}>
-              Enviar mensaje
+              {t("match.send_message")}
             </Button>
           </div>
         </div>

@@ -17,7 +17,7 @@ import {
 import { avatarUrl } from "../../lib/avatar";
 import PresenceDot from "../../components/ui/PresenceDot";
 import { useProfileStore } from "../../stores/profileStore";
-import { BLOCK_REASONS } from "../../lib/labels";
+import { BLOCK_REASON_KEYS, blockReasonLabel } from "../../lib/labels";
 import { LANGUAGES } from "../../lib/i18n";
 import { closeChannel } from "../../lib/realtime";
 import type { Message, BlockReason, Photo } from "../../types/db";
@@ -27,7 +27,7 @@ interface Other { id: string; name: string; photos?: Photo[]; last_active_at?: s
 export default function Chat() {
   const { matchId } = useParams<{ matchId: string }>();
   const navigate = useNavigate();
-  const { i18n } = useTranslation();
+  const { t, i18n } = useTranslation();
   const profile = useProfileStore((s) => s.profile);
 
   const [other, setOther] = useState<Other | null>(null);
@@ -155,7 +155,7 @@ export default function Chat() {
         return s + 1;
       }), 1000);
     } catch {
-      alert("No se pudo acceder al micrófono. Revisa los permisos del navegador.");
+      alert(t("ch.mic_error"));
     }
   }
 
@@ -180,7 +180,7 @@ export default function Chat() {
     await proposeVisit(matchId, visitWhen, visitNote).catch(() => {});
     setVisitOpen(false);
     setVisitNote("");
-    await sendMessage(matchId, profile!.id, `📅 Te he propuesto una visita: ${new Date(visitWhen).toLocaleString("es-ES")}${visitNote ? ` — ${visitNote}` : ""}`).catch(() => {});
+    await sendMessage(matchId, profile!.id, `📅 ${t("ch.visit_msg", { date: new Date(visitWhen).toLocaleString(i18n.language) })}${visitNote ? ` — ${visitNote}` : ""}`).catch(() => {});
   }
 
   // Idioma al que traducir: el del usuario por defecto, o el que elija (guardado)
@@ -196,11 +196,11 @@ export default function Chat() {
     setTranslating((s) => new Set(s).add(m.id));
     const res = await translateText(m.content, to);
     setTranslating((s) => { const n = new Set(s); n.delete(m.id); return n; });
-    setTranslations((t) => ({ ...t, [m.id]: res ?? "No se pudo traducir el mensaje." }));
+    setTranslations((prev) => ({ ...prev, [m.id]: res ?? t("ch.translate_error") }));
   }
 
   const icebreakers = other
-    ? [`¡Hola ${other.name}! ¿Sigue disponible?`, "¿Cómo es la convivencia en el piso?", "¿Podríamos vernos para una visita?"]
+    ? [t("ch.ice_1", { name: other.name }), t("ch.ice_2"), t("ch.ice_3")]
     : [];
 
   async function confirmBlock() {
@@ -234,11 +234,11 @@ export default function Chat() {
           <span className="font-semibold">{other?.name ?? "…"}</span>
           <div><PresenceDot lastActiveAt={other?.last_active_at} showLabel /></div>
         </div>
-        <button onClick={() => setVisitOpen(true)} aria-label="Proponer visita"
+        <button onClick={() => setVisitOpen(true)} aria-label={t("chat.propose_visit")}
           className="grid h-9 w-9 place-items-center rounded-full text-zinc-400 transition hover:bg-brand-50 hover:text-brand-500 dark:hover:bg-brand-500/10">
           <CalendarPlus size={19} />
         </button>
-        <button onClick={() => setBlockOpen(true)} aria-label="Bloquear usuario"
+        <button onClick={() => setBlockOpen(true)} aria-label={t("chat.block")}
           className="grid h-9 w-9 place-items-center rounded-full text-zinc-400 transition hover:bg-red-50 hover:text-red-500 dark:hover:bg-red-500/10">
           <ShieldBan size={19} />
         </button>
@@ -248,12 +248,12 @@ export default function Chat() {
       <div className="flex-1 space-y-2 overflow-y-auto py-4">
         {messages.length === 0 && (
           <div className="flex flex-col items-center gap-2 py-8 text-center">
-            <p className="text-sm text-zinc-400">Rompe el hielo 👇</p>
+            <p className="text-sm text-zinc-400">{t("chat.icebreaker")}</p>
             <div className="flex flex-wrap justify-center gap-2">
-              {icebreakers.map((t) => (
-                <button key={t} onClick={() => setDraft(t)}
+              {icebreakers.map((ib) => (
+                <button key={ib} onClick={() => setDraft(ib)}
                   className="rounded-full border border-zinc-200 px-3 py-1.5 text-xs font-medium text-zinc-600 hover:border-brand-400 hover:text-brand-500 dark:border-zinc-700 dark:text-zinc-400">
-                  {t}
+                  {ib}
                 </button>
               ))}
             </div>
@@ -287,11 +287,11 @@ export default function Chat() {
                 <span className={`flex items-center justify-end gap-1 text-[10px] ${m.image_path ? "px-2 pb-1" : "mt-0.5"} ${mine ? "text-white/70" : "text-zinc-400"}`}>
                   {!mine && m.content && (
                     <span className="relative mr-auto inline-flex items-center gap-0.5">
-                      <button onClick={() => translate(m)} disabled={translating.has(m.id)} className="inline-flex items-center gap-0.5 hover:text-brand-500 disabled:opacity-60" aria-label="Traducir">
-                        <Languages size={12} /> {translating.has(m.id) ? "Traduciendo…" : translations[m.id] ? "Original" : "Traducir"}
+                      <button onClick={() => translate(m)} disabled={translating.has(m.id)} className="inline-flex items-center gap-0.5 hover:text-brand-500 disabled:opacity-60" aria-label={t("chat.translate")}>
+                        <Languages size={12} /> {translating.has(m.id) ? t("ch.translating") : translations[m.id] ? t("chat.original") : t("chat.translate")}
                       </button>
                       {/* Elegir otro idioma */}
-                      <button onClick={() => setLangMenuFor(langMenuFor === m.id ? null : m.id)} className="rounded px-0.5 text-sm hover:text-brand-500" aria-label="Cambiar idioma de traducción">
+                      <button onClick={() => setLangMenuFor(langMenuFor === m.id ? null : m.id)} className="rounded px-0.5 text-sm hover:text-brand-500" aria-label={t("ch.change_lang")}>
                         {LANGUAGES.find((l) => l.code === transLang)?.flag ?? "🌐"} ▾
                       </button>
                       {langMenuFor === m.id && (
@@ -299,7 +299,7 @@ export default function Chat() {
                           {/* Fondo para cerrar al tocar fuera */}
                           <div className="fixed inset-0 z-40" onClick={() => setLangMenuFor(null)} />
                           <div className="absolute bottom-6 left-0 z-50 w-56 overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-2xl dark:border-zinc-700 dark:bg-zinc-800">
-                            <p className="border-b border-zinc-100 px-3 py-2 text-xs font-bold text-zinc-500 dark:border-zinc-700 dark:text-zinc-400">Traducir a…</p>
+                            <p className="border-b border-zinc-100 px-3 py-2 text-xs font-bold text-zinc-500 dark:border-zinc-700 dark:text-zinc-400">{t("ch.translate_to")}</p>
                             <div className="max-h-72 overflow-y-auto p-1">
                               {LANGUAGES.map((l) => (
                                 <button key={l.code} onClick={() => translate(m, l.code)}
@@ -314,7 +314,7 @@ export default function Chat() {
                       )}
                     </span>
                   )}
-                  {new Date(m.created_at).toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" })}
+                  {new Date(m.created_at).toLocaleTimeString(i18n.language, { hour: "2-digit", minute: "2-digit" })}
                   {mine && (m.read ? <CheckCheck size={13} className="text-sky-200" /> : <Check size={13} />)}
                 </span>
               </div>
@@ -338,7 +338,7 @@ export default function Chat() {
         {recording ? (
           /* Modo grabación: cancelar · tiempo · enviar */
           <div className="flex flex-1 items-center gap-3 rounded-xl border border-red-300 bg-red-50 px-4 dark:border-red-500/40 dark:bg-red-500/10">
-            <button onClick={cancelRecording} aria-label="Cancelar" className="text-red-500 hover:text-red-600">
+            <button onClick={cancelRecording} aria-label={t("common.cancel")} className="text-red-500 hover:text-red-600">
               <Trash2 size={18} />
             </button>
             <span className="flex items-center gap-2 text-sm font-semibold text-red-500">
@@ -346,14 +346,14 @@ export default function Chat() {
               {Math.floor(recSecs / 60)}:{(recSecs % 60).toString().padStart(2, "0")}
             </span>
             <span className="flex-1" />
-            <button onClick={stopRecording} aria-label="Enviar nota de voz"
+            <button onClick={stopRecording} aria-label={t("ch.send_voice")}
               className="grid h-9 w-9 place-items-center rounded-full bg-brand-500 text-white hover:bg-brand-600">
               <Send size={16} />
             </button>
           </div>
         ) : (
           <>
-            <button onClick={() => imgInputRef.current?.click()} aria-label="Enviar imagen" disabled={sendingImg}
+            <button onClick={() => imgInputRef.current?.click()} aria-label={t("ch.send_image")} disabled={sendingImg}
               className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-zinc-200 text-zinc-500 transition hover:text-brand-500 disabled:opacity-50 dark:border-zinc-700">
               {sendingImg ? <span className="h-4 w-4 animate-spin rounded-full border-2 border-brand-500 border-t-transparent" /> : <ImagePlus size={18} />}
             </button>
@@ -363,16 +363,16 @@ export default function Chat() {
               value={draft}
               onChange={(e) => { setDraft(e.target.value); typingRef.current?.(); }}
               onKeyDown={(e) => e.key === "Enter" && send()}
-              placeholder="Escribe un mensaje…"
+              placeholder={t("chat.placeholder")}
               className={inputClass}
             />
             {draft.trim() ? (
-              <button onClick={send} aria-label="Enviar"
+              <button onClick={send} aria-label={t("common.send")}
                 className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-brand-500 text-white transition hover:bg-brand-600">
                 <Send size={18} />
               </button>
             ) : (
-              <button onClick={startRecording} aria-label="Grabar nota de voz" disabled={sendingImg}
+              <button onClick={startRecording} aria-label={t("ch.record_voice")} disabled={sendingImg}
                 className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-brand-500 text-white transition hover:bg-brand-600 disabled:opacity-50">
                 <Mic size={18} />
               </button>
@@ -392,49 +392,47 @@ export default function Chat() {
             setCaption={setEditCaption}
             onSend={sendEdited}
             onCancel={cancelEdit}
-            sendLabel={editIndex + 1 < editQueue.length ? "Siguiente" : "Enviar"}
+            sendLabel={editIndex + 1 < editQueue.length ? t("ch.next") : t("common.send")}
           />
         )}
       </AnimatePresence>
 
       {/* Modal proponer visita */}
       <Modal open={visitOpen} onClose={() => setVisitOpen(false)}>
-        <h2 className="flex items-center gap-2 text-lg font-bold"><CalendarPlus size={18} /> Proponer una visita</h2>
-        <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">Acordad día y hora para ver el piso o conoceros.</p>
+        <h2 className="flex items-center gap-2 text-lg font-bold"><CalendarPlus size={18} /> {t("chat.propose_visit")}</h2>
+        <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">{t("ch.visit_desc")}</p>
         <div className="mt-4 flex flex-col gap-3">
           <TextInput type="datetime-local" value={visitWhen} onChange={(e) => setVisitWhen(e.target.value)} />
-          <TextInput value={visitNote} onChange={(e) => setVisitNote(e.target.value)} placeholder="Nota (ej. en la puerta del portal)" />
+          <TextInput value={visitNote} onChange={(e) => setVisitNote(e.target.value)} placeholder={t("ch.visit_note_ph")} />
         </div>
         <div className="mt-5 flex gap-3">
-          <Button variant="secondary" className="flex-1" onClick={() => setVisitOpen(false)}>Cancelar</Button>
-          <Button className="flex-1" disabled={!visitWhen} onClick={scheduleVisit}>Proponer</Button>
+          <Button variant="secondary" className="flex-1" onClick={() => setVisitOpen(false)}>{t("common.cancel")}</Button>
+          <Button className="flex-1" disabled={!visitWhen} onClick={scheduleVisit}>{t("ch.propose")}</Button>
         </div>
       </Modal>
 
       {/* Modal de bloqueo (con motivo obligatorio) */}
       <Modal open={blockOpen} onClose={() => setBlockOpen(false)}>
-        <h2 className="text-lg font-bold">Bloquear a {other?.name}</h2>
+        <h2 className="text-lg font-bold">{t("ch.block_title", { name: other?.name })}</h2>
         <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">
-          No podréis escribiros y dejaréis de aparecer el uno al otro.
-          Cuéntanos el motivo: <strong>esta información nos ayuda a detectar y expulsar
-          a usuarios que incumplen las normas</strong> y a mejorar la seguridad de BuscoRoomie.
+          {t("ch.block_body")}
         </p>
         <div className="mt-4 flex flex-col gap-3">
           <Select value={blockReason} onChange={(e) => setBlockReason(e.target.value as BlockReason)}>
-            {Object.entries(BLOCK_REASONS).map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+            {BLOCK_REASON_KEYS.map((v) => <option key={v} value={v}>{blockReasonLabel(v)}</option>)}
           </Select>
           <textarea
             rows={3}
             value={blockDetails}
             onChange={(e) => setBlockDetails(e.target.value)}
-            placeholder="Explica brevemente qué ha pasado (opcional pero muy útil)"
+            placeholder={t("ch.block_details_ph")}
             className={inputClass}
           />
         </div>
         <div className="mt-5 flex gap-3">
-          <Button variant="secondary" className="flex-1" onClick={() => setBlockOpen(false)}>Cancelar</Button>
+          <Button variant="secondary" className="flex-1" onClick={() => setBlockOpen(false)}>{t("common.cancel")}</Button>
           <Button className="flex-1 !bg-red-500 hover:!bg-red-600" disabled={blocking} onClick={confirmBlock}>
-            {blocking ? "Bloqueando…" : "Bloquear"}
+            {blocking ? t("ch.blocking") : t("ch.block_btn")}
           </Button>
         </div>
       </Modal>

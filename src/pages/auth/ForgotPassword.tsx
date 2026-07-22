@@ -1,11 +1,13 @@
 import { useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { ArrowLeft, MailCheck } from "lucide-react";
 import Logo from "../../components/ui/Logo";
 import Button from "../../components/ui/Button";
 import { supabase, isSupabaseConfigured } from "../../lib/supabase";
 
 export default function ForgotPassword() {
+  const { t } = useTranslation();
   const [email, setEmail] = useState("");
   const [sent, setSent] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -14,7 +16,7 @@ export default function ForgotPassword() {
   async function submit(e: FormEvent) {
     e.preventDefault();
     setError(null);
-    if (!isSupabaseConfigured) { setError("Configura Supabase en el .env (ver README)."); return; }
+    if (!isSupabaseConfigured) { setError(t("auth.err_not_configured")); return; }
     setLoading(true);
     const { error } = await supabase.auth.resetPasswordForEmail(email, {
       redirectTo: `${window.location.origin}/auth/reset`,
@@ -34,31 +36,30 @@ export default function ForgotPassword() {
         {sent ? (
           <div className="text-center">
             <MailCheck size={40} className="mx-auto text-brand-500" />
-            <h1 className="mt-3 text-2xl font-bold">Revisa tu correo</h1>
+            <h1 className="mt-3 text-2xl font-bold">{t("auth.check_email_title")}</h1>
             <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">
-              Si <strong>{email}</strong> tiene cuenta, te hemos enviado un enlace para
-              restablecer la contraseña. Caduca en 1 hora.
+              {t("auth.check_email_body", { email })}
             </p>
             <Link to="/auth/login" className="mt-6 inline-block text-sm font-semibold text-brand-500 hover:underline">
-              Volver a iniciar sesión
+              {t("auth.back_to_login")}
             </Link>
           </div>
         ) : (
           <>
-            <h1 className="mb-2 text-center text-2xl font-bold">¿Olvidaste tu contraseña?</h1>
+            <h1 className="mb-2 text-center text-2xl font-bold">{t("auth.forgot_title")}</h1>
             <p className="mb-6 text-center text-sm text-zinc-500 dark:text-zinc-400">
-              Te enviaremos un enlace para crear una nueva.
+              {t("auth.forgot_subtitle")}
             </p>
             <form onSubmit={submit} className="flex flex-col gap-3">
-              <input type="email" required placeholder="Tu correo electrónico" value={email}
+              <input type="email" required placeholder={t("auth.email")} value={email}
                 onChange={(e) => setEmail(e.target.value)} className={inputClass} />
               {error && <p className="text-sm text-red-500">{error}</p>}
               <Button type="submit" disabled={loading} className="w-full">
-                {loading ? "Enviando…" : "Enviar enlace"}
+                {loading ? t("auth.sending") : t("auth.send_link")}
               </Button>
             </form>
             <Link to="/auth/login" className="mt-6 inline-flex items-center gap-1.5 text-sm text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100">
-              <ArrowLeft size={16} /> Volver
+              <ArrowLeft size={16} /> {t("common.back")}
             </Link>
           </>
         )}

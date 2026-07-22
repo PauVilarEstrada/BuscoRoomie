@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import {
   ArrowLeft, ShieldCheck, Ban, RotateCcw, Check, X, LayoutDashboard, Users, BadgeCheck,
@@ -8,7 +9,7 @@ import Logo from "../../components/ui/Logo";
 import Modal from "../../components/ui/Modal";
 import Button from "../../components/ui/Button";
 import { TextInput, Select, inputClass } from "../../components/ui/forms";
-import { BLOCK_REASONS } from "../../lib/labels";
+import { blockReasonLabel } from "../../lib/labels";
 import { LineChart, Donut, BarChart } from "../../components/admin/Charts";
 import {
   getOverview, getBlockStats, getBlockDetails, setBan, getPendingIds, reviewId,
@@ -30,19 +31,20 @@ const card = "rounded-2xl border border-zinc-200 bg-white p-4 dark:border-zinc-8
 
 type Section = "resumen" | "usuarios" | "verificaciones" | "denuncias" | "soporte" | "ingresos" | "actividad" | "mapa" | "admins";
 
-const SECTIONS: { id: Section; label: string; icon: typeof Users }[] = [
-  { id: "resumen", label: "Resumen", icon: LayoutDashboard },
-  { id: "usuarios", label: "Usuarios", icon: Users },
-  { id: "verificaciones", label: "Verificaciones", icon: BadgeCheck },
-  { id: "denuncias", label: "Denuncias", icon: Flag },
-  { id: "soporte", label: "Soporte", icon: LifeBuoy },
-  { id: "ingresos", label: "Ingresos", icon: Euro },
-  { id: "actividad", label: "Actividad", icon: MousePointerClick },
-  { id: "mapa", label: "Conexiones", icon: MapPin },
-  { id: "admins", label: "Administradores", icon: UserCog },
+const SECTIONS: { id: Section; labelKey: string; icon: typeof Users }[] = [
+  { id: "resumen", labelKey: "adm.sec_summary", icon: LayoutDashboard },
+  { id: "usuarios", labelKey: "adm.sec_users", icon: Users },
+  { id: "verificaciones", labelKey: "adm.sec_verifications", icon: BadgeCheck },
+  { id: "denuncias", labelKey: "adm.sec_reports", icon: Flag },
+  { id: "soporte", labelKey: "adm.sec_support", icon: LifeBuoy },
+  { id: "ingresos", labelKey: "adm.sec_revenue", icon: Euro },
+  { id: "actividad", labelKey: "adm.sec_activity", icon: MousePointerClick },
+  { id: "mapa", labelKey: "adm.sec_connections", icon: MapPin },
+  { id: "admins", labelKey: "adm.sec_admins", icon: UserCog },
 ];
 
 export default function AdminPanel() {
+  const { t } = useTranslation();
   const profile = useProfileStore((s) => s.profile);
   const [section, setSection] = useState<Section>("resumen");
   const [error, setError] = useState<string | null>(null);
@@ -79,8 +81,8 @@ export default function AdminPanel() {
   }
   useEffect(() => {
     if (section !== "usuarios") return;
-    const t = setTimeout(() => void runUserSearch(userQuery), 250);
-    return () => clearTimeout(t);
+    const timer = setTimeout(() => void runUserSearch(userQuery), 250);
+    return () => clearTimeout(timer);
   }, [userQuery, section]);
 
   async function openUser(u: AdminUserRow) {
@@ -109,7 +111,7 @@ export default function AdminPanel() {
       setTickets(tk); setBanned(bn); setRevenue(rv); setGeo(g); setEvents(ev); setAdmins(ad);
       setSupport(sup); setGaps(gp);
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Error");
+      setError(e instanceof Error ? e.message : t("adm.error"));
     }
   }
   useEffect(() => { void loadAll(); }, []);
@@ -132,8 +134,8 @@ export default function AdminPanel() {
     setTicketOpen(null); setTicketNotes("");
     await loadAll();
   }
-  async function banFull(t: Ticket) {
-    await banIdentity(t.reported_id, `Denuncia: ${t.reason}`).catch(() => {});
+  async function banFull(tk: Ticket) {
+    await banIdentity(tk.reported_id, `${t("adm.report")}: ${tk.reason}`).catch(() => {});
     setTicketOpen(null);
     await loadAll();
   }
@@ -141,11 +143,11 @@ export default function AdminPanel() {
     setAdminMsg(null);
     try {
       const ok = await setAdminByEmail(newAdmin.trim(), grant);
-      setAdminMsg(ok ? (grant ? "Acceso concedido ✓" : "Acceso retirado ✓") : "No existe ningún usuario con ese email");
+      setAdminMsg(ok ? (grant ? t("adm.access_granted") : t("adm.access_revoked")) : t("adm.no_user_email"));
       setNewAdmin("");
       await loadAll();
     } catch (e) {
-      setAdminMsg(e instanceof Error ? e.message : "Error");
+      setAdminMsg(e instanceof Error ? e.message : t("adm.error"));
     }
   }
 
@@ -164,29 +166,29 @@ export default function AdminPanel() {
       <div className="mb-6 flex items-center justify-between">
         <Logo to="/app" />
         <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-50 px-3 py-1 text-xs font-bold text-brand-600 dark:bg-brand-500/10 dark:text-brand-400">
-          <ShieldCheck size={14} /> {isRoot ? "ADMIN PRINCIPAL" : "ADMIN"}
+          <ShieldCheck size={14} /> {isRoot ? t("adm.admin_root") : t("adm.admin")}
         </span>
       </div>
       <Link to="/app" className="mb-4 inline-flex items-center gap-1.5 text-sm text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100">
-        <ArrowLeft size={16} /> Volver a la app
+        <ArrowLeft size={16} /> {t("adm.back_to_app")}
       </Link>
 
-      <h1 className="mb-4 text-2xl font-bold">Panel de administración</h1>
+      <h1 className="mb-4 text-2xl font-bold">{t("adm.title")}</h1>
 
       {error && (
         <p className="mb-4 rounded-xl bg-red-50 p-4 text-sm text-red-600 dark:bg-red-500/10">
-          {error} — ¿Has ejecutado los SQL y marcado tu perfil como admin?
+          {error} — {t("adm.error_hint")}
         </p>
       )}
 
       {/* Navegación por secciones */}
       <div className="mb-6 flex gap-2 overflow-x-auto pb-1">
-        {SECTIONS.map(({ id, label, icon: Icon }) => (
+        {SECTIONS.map(({ id, labelKey, icon: Icon }) => (
           <button key={id} onClick={() => setSection(id)}
             className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-semibold transition ${
               section === id ? "bg-brand-500 text-white" : "bg-zinc-100 text-zinc-600 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-400"
             }`}>
-            <Icon size={16} /> {label}
+            <Icon size={16} /> {t(labelKey)}
             {id === "denuncias" && (overview?.open_tickets ?? 0) > 0 && (
               <span className="ml-1 rounded-full bg-red-500 px-1.5 text-[10px] text-white">{overview?.open_tickets}</span>
             )}
@@ -201,29 +203,29 @@ export default function AdminPanel() {
       {section === "resumen" && (
         <div className="flex flex-col gap-4">
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <Metric label="Usuarios" value={overview?.users_total} icon={Users} />
-            <Metric label="Activos 24 h" value={overview?.active_24h} icon={Activity} color="text-emerald-500" />
-            <Metric label="Activos 7 días" value={overview?.active_7d} icon={Activity} color="text-emerald-500" />
-            <Metric label="De pago" value={overview?.premium} icon={Euro} color="text-amber-500" />
-            <Metric label="Anuncios" value={overview?.listings} />
-            <Metric label="Visitas a anuncios" value={overview?.listing_views} icon={Eye} color="text-sky-500" />
-            <Metric label="Matches" value={overview?.matches_total} />
-            <Metric label="Mensajes hoy" value={overview?.messages_today} />
-            <Metric label="Grupos" value={overview?.groups_total} />
-            <Metric label="Reseñas" value={overview?.reviews_total} />
-            <Metric label="Denuncias abiertas" value={overview?.open_tickets} icon={Flag} color="text-red-500" />
-            <Metric label="Baneados" value={overview?.banned} icon={Ban} color="text-red-500" />
+            <Metric label={t("adm.m_users")} value={overview?.users_total} icon={Users} />
+            <Metric label={t("adm.m_active_24h")} value={overview?.active_24h} icon={Activity} color="text-emerald-500" />
+            <Metric label={t("adm.m_active_7d")} value={overview?.active_7d} icon={Activity} color="text-emerald-500" />
+            <Metric label={t("adm.m_paying")} value={overview?.premium} icon={Euro} color="text-amber-500" />
+            <Metric label={t("adm.m_listings")} value={overview?.listings} />
+            <Metric label={t("adm.m_listing_views")} value={overview?.listing_views} icon={Eye} color="text-sky-500" />
+            <Metric label={t("adm.m_matches")} value={overview?.matches_total} />
+            <Metric label={t("adm.m_messages_today")} value={overview?.messages_today} />
+            <Metric label={t("adm.m_groups")} value={overview?.groups_total} />
+            <Metric label={t("adm.m_reviews")} value={overview?.reviews_total} />
+            <Metric label={t("adm.m_open_reports")} value={overview?.open_tickets} icon={Flag} color="text-red-500" />
+            <Metric label={t("adm.m_banned")} value={overview?.banned} icon={Ban} color="text-red-500" />
           </div>
           <div className={card}>
-            <h2 className="mb-2 text-sm font-semibold text-zinc-500 dark:text-zinc-400">Actividad (30 días)</h2>
+            <h2 className="mb-2 text-sm font-semibold text-zinc-500 dark:text-zinc-400">{t("adm.activity_30d")}</h2>
             <LineChart data={series as unknown as { day: string; [k: string]: string | number }[]}
               keys={["signups", "matches", "messages", "likes"]} />
           </div>
           {dist && (
             <div className="grid gap-4 md:grid-cols-3">
-              <div className={card}><h2 className="mb-3 text-sm font-semibold text-zinc-500">Planes</h2><Donut data={dist.plans} /></div>
-              <div className={card}><h2 className="mb-3 text-sm font-semibold text-zinc-500">Verificación</h2><Donut data={dist.verification} /></div>
-              <div className={card}><h2 className="mb-3 text-sm font-semibold text-zinc-500">Modalidades</h2><BarChart data={dist.roles} /></div>
+              <div className={card}><h2 className="mb-3 text-sm font-semibold text-zinc-500">{t("adm.plans")}</h2><Donut data={dist.plans} /></div>
+              <div className={card}><h2 className="mb-3 text-sm font-semibold text-zinc-500">{t("adm.verification")}</h2><Donut data={dist.verification} /></div>
+              <div className={card}><h2 className="mb-3 text-sm font-semibold text-zinc-500">{t("adm.modes")}</h2><BarChart data={dist.roles} /></div>
             </div>
           )}
         </div>
@@ -233,32 +235,32 @@ export default function AdminPanel() {
       {section === "usuarios" && (
         <div className="flex flex-col gap-4">
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <Metric label="Buscan habitación" value={overview?.seekers} />
-            <Metric label="Ofrecen habitación" value={overview?.providers} />
-            <Metric label="Grupos" value={overview?.groups} />
-            <Metric label="Teléfono verificado" value={overview?.verified_phone} />
+            <Metric label={t("adm.m_seekers")} value={overview?.seekers} />
+            <Metric label={t("adm.m_providers")} value={overview?.providers} />
+            <Metric label={t("adm.m_groups")} value={overview?.groups} />
+            <Metric label={t("adm.m_verified_phone")} value={overview?.verified_phone} />
           </div>
 
           {/* Buscador de usuarios + gestión de plan */}
           <div>
-            <h2 className="mb-2 text-lg font-bold">Todos los usuarios</h2>
+            <h2 className="mb-2 text-lg font-bold">{t("adm.all_users")}</h2>
             <TextInput
               value={userQuery}
               onChange={(e) => setUserQuery(e.target.value)}
-              placeholder="Buscar por nombre, apellidos, correo o teléfono…"
+              placeholder={t("adm.user_search_ph")}
             />
             <div className="mt-3 overflow-hidden rounded-2xl border border-zinc-200 dark:border-zinc-800">
               {users.length === 0 ? (
                 <p className="p-4 text-sm text-zinc-400">
-                  {userQuery ? "Sin resultados." : "Escribe para buscar, o deja vacío para ver los últimos registrados."}
+                  {userQuery ? t("adm.no_results") : t("adm.search_hint")}
                 </p>
               ) : (
                 <table className="w-full text-sm">
                   <thead className="border-b border-zinc-200 text-left text-xs text-zinc-400 dark:border-zinc-800">
                     <tr>
-                      <th className="p-3 font-semibold">Usuario</th>
-                      <th className="hidden p-3 font-semibold sm:table-cell">Contacto</th>
-                      <th className="p-3 font-semibold">Plan</th>
+                      <th className="p-3 font-semibold">{t("adm.col_user")}</th>
+                      <th className="hidden p-3 font-semibold sm:table-cell">{t("adm.col_contact")}</th>
+                      <th className="p-3 font-semibold">{t("adm.col_plan")}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -267,13 +269,13 @@ export default function AdminPanel() {
                         <td className="p-3">
                           <button onClick={() => openUser(u)} className="text-left hover:text-brand-500">
                             <span className="font-semibold">{u.name} {u.last_name ?? ""}</span>
-                            {u.is_banned && <span className="ml-2 rounded-full bg-red-100 px-1.5 text-[10px] font-bold text-red-600 dark:bg-red-500/10">BANEADO</span>}
-                            {u.is_admin && <span className="ml-1 rounded-full bg-brand-100 px-1.5 text-[10px] font-bold text-brand-600 dark:bg-brand-500/10">ADMIN</span>}
-                            <span className="block text-xs text-zinc-400">{u.location} · {u.role ?? "sin modalidad"}</span>
+                            {u.is_banned && <span className="ml-2 rounded-full bg-red-100 px-1.5 text-[10px] font-bold text-red-600 dark:bg-red-500/10">{t("adm.banned_badge")}</span>}
+                            {u.is_admin && <span className="ml-1 rounded-full bg-brand-100 px-1.5 text-[10px] font-bold text-brand-600 dark:bg-brand-500/10">{t("adm.admin")}</span>}
+                            <span className="block text-xs text-zinc-400">{u.location} · {u.role ?? t("adm.no_mode")}</span>
                           </button>
                         </td>
                         <td className="hidden p-3 text-xs text-zinc-400 sm:table-cell">
-                          {u.email}<br />{u.phone ?? "sin teléfono"}
+                          {u.email}<br />{u.phone ?? t("adm.no_phone")}
                         </td>
                         <td className="p-3">
                           <Select value={u.plan} onChange={(e) => changePlan(u, e.target.value)}>
@@ -291,35 +293,35 @@ export default function AdminPanel() {
             </div>
           </div>
 
-          <h2 className="mt-2 text-lg font-bold">Usuarios más denunciados</h2>
-          {stats.length === 0 ? <p className="text-sm text-zinc-400">Sin denuncias. 🎉</p> : (
+          <h2 className="mt-2 text-lg font-bold">{t("adm.most_reported")}</h2>
+          {stats.length === 0 ? <p className="text-sm text-zinc-400">{t("adm.no_reports_emoji")}</p> : (
             <div className="overflow-hidden rounded-2xl border border-zinc-200 dark:border-zinc-800">
               {stats.map((s) => (
                 <button key={s.blocked_id} onClick={() => openDetail(s)}
                   className="flex w-full items-center gap-3 border-b border-zinc-100 bg-white px-4 py-3 text-left last:border-0 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:bg-zinc-800/60">
                   <div className="min-w-0 flex-1">
                     <p className="font-semibold">{s.name}
-                      {s.banned && <span className="ml-2 rounded-full bg-red-100 px-2 py-0.5 text-[10px] font-bold text-red-600 dark:bg-red-500/10">BANEADO</span>}
+                      {s.banned && <span className="ml-2 rounded-full bg-red-100 px-2 py-0.5 text-[10px] font-bold text-red-600 dark:bg-red-500/10">{t("adm.banned_badge")}</span>}
                     </p>
-                    <p className="truncate text-xs text-zinc-400">{s.reasons.map((r) => BLOCK_REASONS[r as BlockReason] ?? r).join(" · ")}</p>
+                    <p className="truncate text-xs text-zinc-400">{s.reasons.map((r) => blockReasonLabel(r as BlockReason)).join(" · ")}</p>
                   </div>
                   <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-red-50 text-sm font-bold text-red-500 dark:bg-red-500/10">{s.reports}</span>
                 </button>
               ))}
             </div>
           )}
-          <h2 className="mt-2 text-lg font-bold">Identidades bloqueadas permanentemente</h2>
-          {banned.length === 0 ? <p className="text-sm text-zinc-400">Ninguna.</p> : (
+          <h2 className="mt-2 text-lg font-bold">{t("adm.perma_banned")}</h2>
+          {banned.length === 0 ? <p className="text-sm text-zinc-400">{t("adm.none")}</p> : (
             <div className="flex flex-col gap-2">
               {banned.map((b) => (
                 <div key={b.id} className={`${card} flex items-center gap-3`}>
                   <div className="min-w-0 flex-1">
-                    <p className="font-semibold">{b.full_name || "Sin nombre"} {!b.active && <span className="text-xs text-emerald-500">(desbloqueado)</span>}</p>
-                    <p className="truncate text-xs text-zinc-400">{b.email} · {b.phone ?? "sin teléfono"} · {b.reason}</p>
+                    <p className="font-semibold">{b.full_name || t("adm.no_name")} {!b.active && <span className="text-xs text-emerald-500">{t("adm.unblocked")}</span>}</p>
+                    <p className="truncate text-xs text-zinc-400">{b.email} · {b.phone ?? t("adm.no_phone")} · {b.reason}</p>
                   </div>
                   {b.active && (
                     <Button variant="secondary" onClick={async () => { await unbanIdentity(b.id); await loadAll(); }}>
-                      <RotateCcw size={16} /> Desbloquear
+                      <RotateCcw size={16} /> {t("adm.unblock")}
                     </Button>
                   )}
                 </div>
@@ -333,24 +335,24 @@ export default function AdminPanel() {
       {section === "verificaciones" && (
         <div className="flex flex-col gap-4">
           <div className="grid grid-cols-3 gap-3">
-            <Metric label="Teléfono verificado" value={overview?.verified_phone} />
-            <Metric label="Identidad verificada" value={overview?.verified_id} />
-            <Metric label="Pendientes" value={overview?.pending_ids} color="text-amber-500" />
+            <Metric label={t("adm.m_verified_phone")} value={overview?.verified_phone} />
+            <Metric label={t("adm.m_verified_id")} value={overview?.verified_id} />
+            <Metric label={t("adm.m_pending")} value={overview?.pending_ids} color="text-amber-500" />
           </div>
-          <h2 className="text-lg font-bold">Solicitudes pendientes</h2>
-          {pendingIds.length === 0 ? <p className="text-sm text-zinc-400">No hay verificaciones pendientes.</p> : (
+          <h2 className="text-lg font-bold">{t("adm.pending_requests")}</h2>
+          {pendingIds.length === 0 ? <p className="text-sm text-zinc-400">{t("adm.no_pending_verifs")}</p> : (
             pendingIds.map((u) => (
               <div key={u.id} className={`${card} flex items-center gap-3`}>
                 <span className="grid h-9 w-9 place-items-center rounded-full bg-brand-50 font-bold text-brand-500 dark:bg-brand-500/10">{u.name[0]}</span>
                 <div className="min-w-0 flex-1">
                   <p className="font-semibold">{u.name}</p>
                   <button onClick={async () => setDocUrl(await getIdDocUrl(u.id))} className="text-xs font-medium text-brand-500 hover:underline">
-                    Ver documento de identidad
+                    {t("adm.view_id_doc")}
                   </button>
                 </div>
-                <button onClick={() => decideId(u.id, true)} aria-label="Aprobar"
+                <button onClick={() => decideId(u.id, true)} aria-label={t("adm.approve")}
                   className="grid h-9 w-9 place-items-center rounded-full text-emerald-500 hover:bg-emerald-50 dark:hover:bg-emerald-500/10"><Check size={18} /></button>
-                <button onClick={() => decideId(u.id, false)} aria-label="Rechazar"
+                <button onClick={() => decideId(u.id, false)} aria-label={t("adm.reject")}
                   className="grid h-9 w-9 place-items-center rounded-full text-red-500 hover:bg-red-50 dark:hover:bg-red-500/10"><X size={18} /></button>
               </div>
             ))
@@ -361,24 +363,24 @@ export default function AdminPanel() {
       {/* ---------- DENUNCIAS (TICKETING) ---------- */}
       {section === "denuncias" && (
         <div className="flex flex-col gap-3">
-          <h2 className="text-lg font-bold">Tickets de denuncias</h2>
-          {tickets.length === 0 ? <p className="text-sm text-zinc-400">No hay denuncias.</p> : (
-            tickets.map((t) => (
-              <button key={t.id} onClick={() => { setTicketOpen(t); setTicketNotes(t.admin_notes ?? ""); }}
+          <h2 className="text-lg font-bold">{t("adm.report_tickets")}</h2>
+          {tickets.length === 0 ? <p className="text-sm text-zinc-400">{t("adm.no_reports")}</p> : (
+            tickets.map((tk) => (
+              <button key={tk.id} onClick={() => { setTicketOpen(tk); setTicketNotes(tk.admin_notes ?? ""); }}
                 className={`${card} flex items-center gap-3 text-left transition hover:border-brand-300`}>
                 <span className={`h-2.5 w-2.5 shrink-0 rounded-full ${
-                  t.status === "open" ? "bg-red-500" : t.status === "in_review" ? "bg-amber-500" : "bg-emerald-500"
+                  tk.status === "open" ? "bg-red-500" : tk.status === "in_review" ? "bg-amber-500" : "bg-emerald-500"
                 }`} />
                 <div className="min-w-0 flex-1">
                   <p className="font-semibold">
-                    {t.reported_name} {t.reported_last_name ?? ""}
-                    {t.is_banned && <span className="ml-2 rounded-full bg-red-100 px-2 py-0.5 text-[10px] font-bold text-red-600 dark:bg-red-500/10">BANEADO</span>}
+                    {tk.reported_name} {tk.reported_last_name ?? ""}
+                    {tk.is_banned && <span className="ml-2 rounded-full bg-red-100 px-2 py-0.5 text-[10px] font-bold text-red-600 dark:bg-red-500/10">{t("adm.banned_badge")}</span>}
                   </p>
                   <p className="truncate text-xs text-zinc-400">
-                    {BLOCK_REASONS[t.reason as BlockReason] ?? t.reason} · {t.total_reports} denuncia(s) · {new Date(t.created_at).toLocaleDateString("es-ES")}
+                    {blockReasonLabel(tk.reason as BlockReason)} · {t("adm.reports_count", { n: tk.total_reports })} · {new Date(tk.created_at).toLocaleDateString()}
                   </p>
                 </div>
-                <span className="shrink-0 text-xs font-semibold text-zinc-400">{t.status}</span>
+                <span className="shrink-0 text-xs font-semibold text-zinc-400">{tk.status}</span>
               </button>
             ))
           )}
@@ -390,13 +392,13 @@ export default function AdminPanel() {
         <div className="flex flex-col gap-6">
           {/* Tickets escalados desde el chatbot */}
           <div>
-            <h2 className="mb-1 text-lg font-bold">Tickets de soporte</h2>
+            <h2 className="mb-1 text-lg font-bold">{t("adm.support_tickets")}</h2>
             <p className="mb-3 text-sm text-zinc-500 dark:text-zinc-400">
-              Consultas que el chatbot no pudo resolver y el usuario escaló al equipo.
+              {t("adm.support_desc")}
             </p>
             <div className="flex flex-col gap-2">
               {support.length === 0 ? (
-                <p className={card + " text-sm text-zinc-400"}>No hay tickets pendientes.</p>
+                <p className={card + " text-sm text-zinc-400"}>{t("adm.no_support_tickets")}</p>
               ) : (
                 support.map((s) => (
                   <button key={s.id} onClick={() => { setSupportOpen(s); setSupportNotes(s.admin_notes ?? ""); }}
@@ -410,7 +412,7 @@ export default function AdminPanel() {
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-sm font-semibold">{s.subject}</p>
                       <p className="truncate text-xs text-zinc-500 dark:text-zinc-400">
-                        {s.name ?? "Sin cuenta"} · {s.email} · {s.lang.toUpperCase()} ·{" "}
+                        {s.name ?? t("adm.no_account")} · {s.email} · {s.lang.toUpperCase()} ·{" "}
                         {new Date(s.created_at).toLocaleDateString()}
                       </p>
                     </div>
@@ -424,23 +426,23 @@ export default function AdminPanel() {
           {/* Preguntas que el chatbot no supo responder */}
           <div>
             <h2 className="mb-1 flex items-center gap-2 text-lg font-bold">
-              <HelpCircle size={18} className="text-brand-500" /> Preguntas sin respuesta
+              <HelpCircle size={18} className="text-brand-500" /> {t("adm.unanswered_q")}
             </h2>
             <p className="mb-3 text-sm text-zinc-500 dark:text-zinc-400">
-              Lo que más se pregunta y el bot no sabe contestar. Añade estas preguntas a{" "}
+              {t("adm.unanswered_desc_1")}{" "}
               <code className="rounded bg-zinc-100 px-1 text-xs dark:bg-zinc-800">public/faq/qa.*.txt</code>{" "}
-              y el bot mejora sin coste alguno.
+              {t("adm.unanswered_desc_2")}
             </p>
             <div className={card + " overflow-x-auto p-0"}>
               {gaps.length === 0 ? (
-                <p className="p-4 text-sm text-zinc-400">Nada por ahora: el bot está respondiendo a todo.</p>
+                <p className="p-4 text-sm text-zinc-400">{t("adm.no_gaps")}</p>
               ) : (
                 <table className="w-full text-sm">
                   <thead className="border-b border-zinc-200 text-left text-xs text-zinc-400 dark:border-zinc-800">
                     <tr>
-                      <th className="p-3 font-semibold">Pregunta</th>
-                      <th className="p-3 font-semibold">Idioma</th>
-                      <th className="p-3 text-right font-semibold">Veces</th>
+                      <th className="p-3 font-semibold">{t("adm.col_question")}</th>
+                      <th className="p-3 font-semibold">{t("adm.col_language")}</th>
+                      <th className="p-3 text-right font-semibold">{t("adm.col_times")}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -463,25 +465,24 @@ export default function AdminPanel() {
       {section === "ingresos" && (
         <div className="flex flex-col gap-4">
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <Metric label="Usuarios de pago" value={revenue?.paying_users} icon={Euro} color="text-amber-500" />
-            <Metric label="MRR estimado" value={revenue ? `${revenue.mrr} €` : undefined} />
-            <Metric label="ARR estimado" value={revenue ? `${revenue.arr} €` : undefined} />
-            <Metric label="Conversión" value={overview && overview.users_total > 0 ? `${Math.round(((revenue?.paying_users ?? 0) / overview.users_total) * 100)}%` : undefined} />
+            <Metric label={t("adm.m_paying_users")} value={revenue?.paying_users} icon={Euro} color="text-amber-500" />
+            <Metric label={t("adm.m_mrr")} value={revenue ? `${revenue.mrr} €` : undefined} />
+            <Metric label={t("adm.m_arr")} value={revenue ? `${revenue.arr} €` : undefined} />
+            <Metric label={t("adm.m_conversion")} value={overview && overview.users_total > 0 ? `${Math.round(((revenue?.paying_users ?? 0) / overview.users_total) * 100)}%` : undefined} />
           </div>
           {revenue && (
             <div className={card}>
-              <h2 className="mb-3 text-sm font-semibold text-zinc-500 dark:text-zinc-400">Suscripciones por tipo</h2>
+              <h2 className="mb-3 text-sm font-semibold text-zinc-500 dark:text-zinc-400">{t("adm.subs_by_type")}</h2>
               <BarChart data={[
-                { key: "Plus mes", value: revenue.plus_monthly },
-                { key: "Plus año", value: revenue.plus_annual },
-                { key: "Pro mes", value: revenue.pro_monthly },
-                { key: "Pro año", value: revenue.pro_annual },
+                { key: t("adm.plus_month"), value: revenue.plus_monthly },
+                { key: t("adm.plus_year"), value: revenue.plus_annual },
+                { key: t("adm.pro_month"), value: revenue.pro_monthly },
+                { key: t("adm.pro_year"), value: revenue.pro_annual },
               ]} />
             </div>
           )}
           <p className="text-xs text-zinc-400">
-            Estimación a partir de los planes activos (Plus 2,99 €/mes o 29,99 €/año · Pro 4,99 €/mes o 49,99 €/año).
-            Los cobros reales los verás en Stripe cuando esté conectado.
+            {t("adm.revenue_note")}
           </p>
         </div>
       )}
@@ -490,16 +491,16 @@ export default function AdminPanel() {
       {section === "actividad" && (
         <div className="flex flex-col gap-4">
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <Metric label="Swipes hoy" value={overview?.swipes_today} />
-            <Metric label="Likes desde Match" value={overview?.swipes_match} />
-            <Metric label="Likes desde Feed" value={overview?.swipes_feed} />
-            <Metric label="Sesiones 7 días" value={overview?.sessions_7d} />
+            <Metric label={t("adm.m_swipes_today")} value={overview?.swipes_today} />
+            <Metric label={t("adm.m_likes_match")} value={overview?.swipes_match} />
+            <Metric label={t("adm.m_likes_feed")} value={overview?.swipes_feed} />
+            <Metric label={t("adm.m_sessions_7d")} value={overview?.sessions_7d} />
           </div>
           <div className={card}>
-            <h2 className="mb-3 text-sm font-semibold text-zinc-500 dark:text-zinc-400">Eventos y clicks (30 días)</h2>
-            {events.length === 0 ? <p className="text-sm text-zinc-400">Sin eventos registrados todavía.</p> : (
+            <h2 className="mb-3 text-sm font-semibold text-zinc-500 dark:text-zinc-400">{t("adm.events_30d")}</h2>
+            {events.length === 0 ? <p className="text-sm text-zinc-400">{t("adm.no_events")}</p> : (
               <table className="w-full text-sm">
-                <thead><tr className="text-xs text-zinc-400"><th className="py-1 text-left">Tipo</th><th className="text-left">Elemento</th><th className="text-right">Total</th></tr></thead>
+                <thead><tr className="text-xs text-zinc-400"><th className="py-1 text-left">{t("adm.col_type")}</th><th className="text-left">{t("adm.col_element")}</th><th className="text-right">{t("adm.col_total")}</th></tr></thead>
                 <tbody>
                   {events.map((e, i) => (
                     <tr key={i} className="border-t border-zinc-100 dark:border-zinc-800">
@@ -519,12 +520,12 @@ export default function AdminPanel() {
       {section === "mapa" && (
         <div className="flex flex-col gap-4">
           <div className={card}>
-            <h2 className="mb-3 text-sm font-semibold text-zinc-500 dark:text-zinc-400">Conexiones por ciudad (30 días)</h2>
-            {geo.length === 0 ? <p className="text-sm text-zinc-400">Sin conexiones registradas todavía.</p> : (
+            <h2 className="mb-3 text-sm font-semibold text-zinc-500 dark:text-zinc-400">{t("adm.connections_by_city")}</h2>
+            {geo.length === 0 ? <p className="text-sm text-zinc-400">{t("adm.no_connections")}</p> : (
               <>
                 <BarChart data={geo.slice(0, 8).map((g) => ({ key: g.city, value: g.sessions }))} />
                 <table className="mt-4 w-full text-sm">
-                  <thead><tr className="text-xs text-zinc-400"><th className="py-1 text-left">Ciudad</th><th className="text-right">Sesiones</th><th className="text-right">Usuarios</th></tr></thead>
+                  <thead><tr className="text-xs text-zinc-400"><th className="py-1 text-left">{t("adm.col_city")}</th><th className="text-right">{t("adm.col_sessions")}</th><th className="text-right">{t("adm.col_users")}</th></tr></thead>
                   <tbody>
                     {geo.map((g, i) => (
                       <tr key={i} className="border-t border-zinc-100 dark:border-zinc-800">
@@ -544,12 +545,12 @@ export default function AdminPanel() {
       {/* ---------- ADMINISTRADORES ---------- */}
       {section === "admins" && (
         <div className="flex flex-col gap-4">
-          <h2 className="text-lg font-bold">Acceso al panel</h2>
+          <h2 className="text-lg font-bold">{t("adm.panel_access")}</h2>
           {admins.map((a) => (
             <div key={a.id} className={`${card} flex items-center gap-3`}>
               <span className="grid h-9 w-9 place-items-center rounded-full bg-brand-50 font-bold text-brand-500 dark:bg-brand-500/10">{a.name?.[0] ?? "?"}</span>
               <div className="min-w-0 flex-1">
-                <p className="font-semibold">{a.name} {a.is_root && <span className="ml-1 rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-600 dark:bg-amber-500/15">PRINCIPAL</span>}</p>
+                <p className="font-semibold">{a.name} {a.is_root && <span className="ml-1 rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-600 dark:bg-amber-500/15">{t("adm.root_badge")}</span>}</p>
                 <p className="truncate text-xs text-zinc-400">{a.email}</p>
               </div>
             </div>
@@ -557,28 +558,28 @@ export default function AdminPanel() {
 
           {isRoot ? (
             <div className={card}>
-              <h3 className="mb-2 text-sm font-semibold">Dar o quitar acceso</h3>
-              <p className="mb-3 text-xs text-zinc-400">Introduce el email de un usuario ya registrado.</p>
+              <h3 className="mb-2 text-sm font-semibold">{t("adm.grant_revoke")}</h3>
+              <p className="mb-3 text-xs text-zinc-400">{t("adm.grant_hint")}</p>
               <TextInput placeholder="email@ejemplo.com" value={newAdmin} onChange={(e) => setNewAdmin(e.target.value)} />
               {adminMsg && <p className="mt-2 text-sm text-brand-500">{adminMsg}</p>}
               <div className="mt-3 flex gap-2">
-                <Button className="flex-1" disabled={!newAdmin.trim()} onClick={() => grantAdmin(true)}>Dar acceso</Button>
-                <Button variant="secondary" className="flex-1" disabled={!newAdmin.trim()} onClick={() => grantAdmin(false)}>Quitar acceso</Button>
+                <Button className="flex-1" disabled={!newAdmin.trim()} onClick={() => grantAdmin(true)}>{t("adm.grant")}</Button>
+                <Button variant="secondary" className="flex-1" disabled={!newAdmin.trim()} onClick={() => grantAdmin(false)}>{t("adm.revoke")}</Button>
               </div>
             </div>
           ) : (
-            <p className="text-sm text-zinc-400">Solo el administrador principal puede gestionar los accesos al panel.</p>
+            <p className="text-sm text-zinc-400">{t("adm.only_root")}</p>
           )}
         </div>
       )}
 
       {/* ---------- MODALES ---------- */}
       <Modal open={docUrl !== null} onClose={() => setDocUrl(null)}>
-        <h2 className="mb-3 text-lg font-bold">Documento de identidad</h2>
+        <h2 className="mb-3 text-lg font-bold">{t("adm.id_document")}</h2>
         {docUrl && (docUrl.includes(".pdf")
-          ? <iframe src={docUrl} title="Documento" className="h-[60vh] w-full rounded-xl" />
-          : <img src={docUrl} alt="Documento" className="max-h-[60vh] w-full rounded-xl object-contain" />)}
-        <Button className="mt-4 w-full" onClick={() => setDocUrl(null)}>Cerrar</Button>
+          ? <iframe src={docUrl} title={t("adm.document")} className="h-[60vh] w-full rounded-xl" />
+          : <img src={docUrl} alt={t("adm.document")} className="max-h-[60vh] w-full rounded-xl object-contain" />)}
+        <Button className="mt-4 w-full" onClick={() => setDocUrl(null)}>{t("common.close")}</Button>
       </Modal>
 
       {/* Ticket de denuncia */}
@@ -587,36 +588,36 @@ export default function AdminPanel() {
           <>
             <h2 className="text-lg font-bold">{ticket.reported_name} {ticket.reported_last_name ?? ""}</h2>
             <div className="mt-3 rounded-xl bg-zinc-50 p-3 text-sm dark:bg-zinc-800/50">
-              <p><strong>Motivo:</strong> {BLOCK_REASONS[ticket.reason as BlockReason] ?? ticket.reason}</p>
+              <p><strong>{t("adm.reason")}:</strong> {blockReasonLabel(ticket.reason as BlockReason)}</p>
               {ticket.details && <p className="mt-1 text-zinc-500">"{ticket.details}"</p>}
               <p className="mt-2 text-xs text-zinc-400">
-                Email: {ticket.reported_email ?? "—"} · Tel.: {ticket.reported_phone ?? "—"}
-                {ticket.id_doc_path ? " · DNI subido" : " · sin DNI"}
+                Email: {ticket.reported_email ?? "—"} · {t("adm.phone_abbr")}: {ticket.reported_phone ?? "—"}
+                {ticket.id_doc_path ? ` · ${t("adm.id_uploaded")}` : ` · ${t("adm.no_id")}`}
               </p>
-              <p className="text-xs text-zinc-400">Denuncias totales: {ticket.total_reports}</p>
+              <p className="text-xs text-zinc-400">{t("adm.total_reports")}: {ticket.total_reports}</p>
             </div>
             {ticket.id_doc_path && (
               <button onClick={async () => setDocUrl(await getIdDocUrl(ticket.reported_id))}
-                className="mt-2 text-sm font-medium text-brand-500 hover:underline">Ver documento de identidad</button>
+                className="mt-2 text-sm font-medium text-brand-500 hover:underline">{t("adm.view_id_doc")}</button>
             )}
             <textarea rows={2} value={ticketNotes} onChange={(e) => setTicketNotes(e.target.value)}
-              placeholder="Notas internas" className={`${inputClass} mt-3`} />
+              placeholder={t("adm.internal_notes")} className={`${inputClass} mt-3`} />
             <div className="mt-3 flex flex-wrap gap-2">
               <Select value={ticket.status} onChange={(e) => saveTicket(e.target.value)}>
-                <option value="open">Abierta</option>
-                <option value="in_review">En revisión</option>
-                <option value="resolved">Resuelta</option>
-                <option value="dismissed">Descartada</option>
+                <option value="open">{t("adm.status_open")}</option>
+                <option value="in_review">{t("adm.status_in_review")}</option>
+                <option value="resolved">{t("adm.status_resolved")}</option>
+                <option value="dismissed">{t("adm.status_dismissed")}</option>
               </Select>
             </div>
             <div className="mt-4 flex gap-2">
-              <Button variant="secondary" className="flex-1" onClick={() => saveTicket(ticket.status)}>Guardar notas</Button>
+              <Button variant="secondary" className="flex-1" onClick={() => saveTicket(ticket.status)}>{t("adm.save_notes")}</Button>
               <Button className="flex-1 !bg-red-500 hover:!bg-red-600" onClick={() => banFull(ticket)}>
-                <Ban size={16} /> Bloquear identidad
+                <Ban size={16} /> {t("adm.block_identity")}
               </Button>
             </div>
             <p className="mt-2 text-[11px] text-zinc-400">
-              El bloqueo permanente veta email, teléfono, DNI y nombre hasta que tú lo levantes desde Usuarios.
+              {t("adm.perma_ban_note")}
             </p>
           </>
         )}
@@ -633,13 +634,13 @@ export default function AdminPanel() {
               {userDetail.email} · {userDetail.phone ?? "sin teléfono"}
             </p>
             <p className="text-xs text-zinc-400">
-              {userDetail.location} · {userDetail.role ?? "sin modalidad"} · alta {new Date(userDetail.created_at).toLocaleDateString()}
+              {userDetail.location} · {userDetail.role ?? t("adm.no_mode")} · {t("adm.joined")} {new Date(userDetail.created_at).toLocaleDateString()}
               {userDetail.rating_count ? ` · ⭐ ${(userDetail.rating_avg ?? 0).toFixed(1)} (${userDetail.rating_count})` : ""}
             </p>
 
             {/* Cambiar plan */}
             <div className="mt-4 flex items-center gap-2">
-              <span className="text-sm font-semibold">Plan:</span>
+              <span className="text-sm font-semibold">{t("adm.col_plan")}:</span>
               <Select value={userDetail.plan} onChange={(e) => changePlan(userDetail, e.target.value)} className="max-w-[140px]">
                 <option value="free">Free</option>
                 <option value="lite">Lite</option>
@@ -652,13 +653,13 @@ export default function AdminPanel() {
             {userStats ? (
               <div className="mt-4 grid grid-cols-3 gap-2">
                 {([
-                  ["Likes dados", userStats.likes_given],
-                  ["Super Likes", userStats.super_likes],
-                  ["Matches", userStats.matches],
-                  ["Mensajes", userStats.messages],
-                  ["Visitas a su perfil", userStats.profile_visits],
-                  ["Fotos", userStats.photos],
-                  ["Reseñas", userStats.reviews],
+                  [t("adm.us_likes_given"), userStats.likes_given],
+                  [t("adm.us_super_likes"), userStats.super_likes],
+                  [t("adm.us_matches"), userStats.matches],
+                  [t("adm.us_messages"), userStats.messages],
+                  [t("adm.us_profile_visits"), userStats.profile_visits],
+                  [t("adm.us_photos"), userStats.photos],
+                  [t("adm.us_reviews"), userStats.reviews],
                 ] as [string, number][]).map(([label, val]) => (
                   <div key={label} className="rounded-xl bg-zinc-50 p-3 text-center dark:bg-zinc-800/60">
                     <p className="text-xl font-extrabold text-brand-500">{val}</p>
@@ -667,12 +668,12 @@ export default function AdminPanel() {
                 ))}
               </div>
             ) : (
-              <p className="mt-4 text-sm text-zinc-400">Cargando estadísticas…</p>
+              <p className="mt-4 text-sm text-zinc-400">{t("adm.loading_stats")}</p>
             )}
 
             <Link to={`/u/${userDetail.id}`} onClick={() => setUserDetail(null)}
               className="mt-4 block text-center text-sm font-semibold text-brand-500 hover:underline">
-              Ver perfil público
+              {t("adm.view_public_profile")}
             </Link>
           </>
         )}
@@ -684,7 +685,7 @@ export default function AdminPanel() {
           <>
             <h2 className="text-lg font-bold">{supportOpen.subject}</h2>
             <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
-              {supportOpen.name ?? "Sin cuenta"} · {supportOpen.email} ·{" "}
+              {supportOpen.name ?? t("adm.no_account")} · {supportOpen.email} ·{" "}
               {supportOpen.lang.toUpperCase()} · {new Date(supportOpen.created_at).toLocaleString()}
             </p>
 
@@ -694,7 +695,7 @@ export default function AdminPanel() {
 
             {supportOpen.bot_context && (
               <>
-                <p className="mt-4 text-xs font-semibold text-zinc-400">Lo que preguntó al chatbot</p>
+                <p className="mt-4 text-xs font-semibold text-zinc-400">{t("adm.bot_context")}</p>
                 <div className="mt-1 max-h-32 overflow-y-auto rounded-xl bg-zinc-50 p-3 text-xs whitespace-pre-wrap text-zinc-500 dark:bg-zinc-800/60 dark:text-zinc-400">
                   {supportOpen.bot_context}
                 </div>
@@ -705,7 +706,7 @@ export default function AdminPanel() {
               rows={3}
               value={supportNotes}
               onChange={(e) => setSupportNotes(e.target.value)}
-              placeholder="Notas internas…"
+              placeholder={t("adm.internal_notes_dots")}
               className={inputClass + " mt-4"}
             />
 
@@ -717,14 +718,14 @@ export default function AdminPanel() {
                     setSupportOpen(null); setSupportNotes("");
                     setSupport(await listSupportTickets().catch(() => []));
                   }}>
-                  {st === "in_review" ? "En revisión" : st === "answered" ? "Respondido" : "Cerrar"}
+                  {st === "in_review" ? t("adm.status_in_review") : st === "answered" ? t("adm.status_answered") : t("adm.status_close")}
                 </Button>
               ))}
             </div>
 
             <a href={`mailto:${supportOpen.email}?subject=Re: ${encodeURIComponent(supportOpen.subject)}`}
               className="mt-3 block text-center text-sm font-semibold text-brand-500 hover:underline">
-              Responder por correo
+              {t("adm.reply_email")}
             </a>
           </>
         )}
@@ -735,20 +736,20 @@ export default function AdminPanel() {
         {detail && (
           <>
             <h2 className="text-lg font-bold">{detail.stat.name}</h2>
-            <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">{detail.stat.reports} denuncia(s)</p>
+            <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">{t("adm.reports_count", { n: detail.stat.reports })}</p>
             <div className="mt-4 max-h-64 overflow-y-auto rounded-xl bg-zinc-50 p-3 dark:bg-zinc-800/60">
               {detail.rows.map((r, i) => (
                 <div key={i} className="border-b border-zinc-200 py-2 text-sm last:border-0 dark:border-zinc-700">
-                  <p className="font-semibold">{BLOCK_REASONS[r.reason as BlockReason] ?? r.reason}</p>
+                  <p className="font-semibold">{blockReasonLabel(r.reason as BlockReason)}</p>
                   {r.details && <p className="text-zinc-500 dark:text-zinc-400">"{r.details}"</p>}
                 </div>
               ))}
             </div>
             <div className="mt-5 flex gap-3">
-              <Button variant="secondary" className="flex-1" onClick={() => setDetail(null)}>Cerrar</Button>
+              <Button variant="secondary" className="flex-1" onClick={() => setDetail(null)}>{t("common.close")}</Button>
               <Button className={`flex-1 ${detail.stat.banned ? "" : "!bg-red-500 hover:!bg-red-600"}`} onClick={() => toggleBan(detail.stat)}>
                 {detail.stat.banned ? <RotateCcw size={16} /> : <Ban size={16} />}
-                {detail.stat.banned ? "Quitar baneo" : "Banear"}
+                {detail.stat.banned ? t("adm.unban") : t("adm.ban")}
               </Button>
             </div>
           </>

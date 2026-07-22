@@ -6,7 +6,7 @@ import { useProfileStore } from "../../stores/profileStore";
 import { saveRole } from "../../services/profileService";
 import { geocode } from "../../lib/geocode";
 import { one } from "../../types/db";
-import { ROLE_LABELS } from "../../lib/labels";
+import { roleLabel } from "../../lib/labels";
 import {
   SeekerForm, ProviderForm, GroupForm,
   defaultSeeker, defaultProvider, defaultGroup,
@@ -105,7 +105,7 @@ export default function EditPreferences() {
       </Link>
       <div>
         <h1 className="text-2xl font-bold">Mis preferencias</h1>
-        <p className="text-sm text-zinc-500 dark:text-zinc-400">{ROLE_LABELS[profile.role]}</p>
+        <p className="text-sm text-zinc-500 dark:text-zinc-400">{roleLabel(profile.role)}</p>
       </div>
 
       {msg && (

@@ -11,11 +11,13 @@ import zh from "../locales/zh.json";
 import it from "../locales/it.json";
 import eu from "../locales/eu.json";
 import gl from "../locales/gl.json";
+import pt from "../locales/pt.json";
 
 /** Idiomas soportados, en el orden en que se muestran al usuario. */
 export const LANGUAGES = [
   { code: "en", name: "English", flag: "🇬🇧" },
   { code: "es", name: "Español", flag: "🇪🇸" },
+  { code: "pt", name: "Português", flag: "🇵🇹" },
   { code: "fr", name: "Français", flag: "🇫🇷" },
   { code: "de", name: "Deutsch", flag: "🇩🇪" },
   { code: "ar", name: "العربية", flag: "🇸🇦" },
@@ -51,6 +53,7 @@ i18n
       it: { translation: it },
       eu: { translation: eu },
       gl: { translation: gl },
+      pt: { translation: pt },
     },
     fallbackLng: "en", // el idioma principal es el inglés
     supportedLngs: LANGUAGES.map((l) => l.code),

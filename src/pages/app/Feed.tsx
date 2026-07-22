@@ -1,4 +1,5 @@
 import { Fragment, useEffect, useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Heart, MessageCircle, LayoutGrid, SlidersHorizontal, Bookmark, BellRing } from "lucide-react";
@@ -20,7 +21,7 @@ import ReportModal from "../../components/match/ReportModal";
 import ApplyModal from "../../components/match/ApplyModal";
 import { CardSkeleton } from "../../components/ui/Skeleton";
 import { isPaidUser } from "../../lib/badges";
-import { ROLE_LABELS } from "../../lib/labels";
+import { roleLabel } from "../../lib/labels";
 
 const AD_EVERY = 3;
 
@@ -73,6 +74,7 @@ function matchesFilters(p: Profile, f: Filters): boolean {
 }
 
 export default function Feed() {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const profile = useProfileStore((s) => s.profile);
   const [items, setItems] = useState<ScoredCandidate[]>([]);
@@ -164,10 +166,10 @@ export default function Feed() {
       {/* Barra de filtros */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold">Explorar</h1>
+          <h1 className="text-2xl font-bold">{t("nav.feed")}</h1>
           {usage && (
             <p className="text-xs text-zinc-400">
-              {usage.chats_left} inicios de chat · {usage.likes_left} likes
+              {t("feed.usage", { chats: usage.chats_left, likes: usage.likes_left })}
             </p>
           )}
         </div>
@@ -180,7 +182,7 @@ export default function Feed() {
           }`}
         >
           <SlidersHorizontal size={16} />
-          Filtros{activeCount > 0 ? ` (${activeCount})` : ""}
+          {t("common.filters")}{activeCount > 0 ? ` (${activeCount})` : ""}
         </button>
       </div>
 
@@ -193,12 +195,12 @@ export default function Feed() {
           <div className="flex flex-col gap-3">
             <div className="grid grid-cols-2 gap-3">
               <input
-                type="number" placeholder="Precio máx. €" value={filters.maxPrice}
+                type="number" placeholder={t("feed.max_price")} value={filters.maxPrice}
                 onChange={(e) => setF("maxPrice", e.target.value === "" ? "" : Number(e.target.value))}
                 className="rounded-xl border border-zinc-300 bg-white px-3 py-2 text-sm outline-none focus:border-brand-500 dark:border-zinc-700 dark:bg-zinc-900"
               />
               <input
-                placeholder="Zona (ej. Gràcia)" value={filters.zone}
+                placeholder={t("feed.zone_ph")} value={filters.zone}
                 onChange={(e) => setF("zone", e.target.value)}
                 className="rounded-xl border border-zinc-300 bg-white px-3 py-2 text-sm outline-none focus:border-brand-500 dark:border-zinc-700 dark:bg-zinc-900"
               />
@@ -206,34 +208,34 @@ export default function Feed() {
             {roleOptions.length > 1 && (
               <div className="flex flex-wrap gap-1.5">
                 <button onClick={() => setF("role", "all")} className={`${chipBase} ${filters.role === "all" ? chipOn : chipOff}`}>
-                  Todos
+                  {t("feed.all")}
                 </button>
                 {roleOptions.map((r) => (
                   <button key={r} onClick={() => setF("role", r)} className={`${chipBase} ${filters.role === r ? chipOn : chipOff}`}>
-                    {ROLE_LABELS[r]}
+                    {roleLabel(r)}
                   </button>
                 ))}
               </div>
             )}
             <div className="flex flex-wrap gap-1.5">
               <button onClick={() => setF("noSmokers", !filters.noSmokers)} className={`${chipBase} ${filters.noSmokers ? chipOn : chipOff}`}>
-                🚭 Sin fumadores
+                🚭 {t("feed.no_smokers")}
               </button>
               <button onClick={() => setF("petFriendly", !filters.petFriendly)} className={`${chipBase} ${filters.petFriendly ? chipOn : chipOff}`}>
-                🐾 Pet-friendly
+                🐾 {t("feed.pet_friendly")}
               </button>
               <button onClick={() => setF("lgbt", !filters.lgbt)} className={`${chipBase} ${filters.lgbt ? chipOn : chipOff}`}>
-                🏳️‍🌈 LGTBI-friendly
+                🏳️‍🌈 {t("feed.lgbt")}
               </button>
               <button onClick={() => setF("shortTerm", !filters.shortTerm)} className={`${chipBase} ${filters.shortTerm ? chipOn : chipOff}`}>
-                📅 Temporada
+                📅 {t("feed.short_term")}
               </button>
               <button onClick={() => setF("premiumOnly", !filters.premiumOnly)} className={`${chipBase} ${filters.premiumOnly ? chipOn : chipOff}`}>
-                👑 Solo verificados/premium
+                👑 {t("feed.premium_only")}
               </button>
               {activeCount > 0 && (
                 <button onClick={() => setFilters(DEFAULT_FILTERS)} className={`${chipBase} ${chipOff}`}>
-                  Limpiar
+                  {t("common.clear")}
                 </button>
               )}
             </div>
@@ -242,14 +244,14 @@ export default function Feed() {
                 onClick={async () => {
                   const name = filters.zone
                     ? `${filters.zone}${filters.maxPrice ? ` · ${filters.maxPrice}€` : ""}`
-                    : `Hasta ${filters.maxPrice}€`;
+                    : t("feed.up_to_price", { price: filters.maxPrice });
                   await saveSearch(name, "feed", { zone: filters.zone, maxPrice: filters.maxPrice }).catch(() => {});
                   setSaved(true);
                   setTimeout(() => setSaved(false), 2000);
                 }}
                 className="mt-1 inline-flex items-center gap-1.5 self-start rounded-full bg-brand-50 px-3 py-1.5 text-xs font-semibold text-brand-600 dark:bg-brand-500/10 dark:text-brand-400"
               >
-                <BellRing size={14} /> {saved ? "¡Búsqueda guardada!" : "Guardar búsqueda y recibir alertas"}
+                <BellRing size={14} /> {saved ? t("feed.search_saved") : t("feed.save_search")}
               </button>
             )}
           </div>
@@ -262,9 +264,9 @@ export default function Feed() {
             <LayoutGrid size={30} />
           </span>
           <div>
-            <h2 className="text-lg font-bold">Nada que mostrar</h2>
+            <h2 className="text-lg font-bold">{t("feed.empty_title")}</h2>
             <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
-              {activeCount > 0 ? "Prueba a relajar los filtros." : "Amplía tus zonas o presupuesto para ver más perfiles."}
+              {activeCount > 0 ? t("feed.empty_filters") : t("feed.empty_widen")}
             </p>
           </div>
         </div>
@@ -284,12 +286,12 @@ export default function Feed() {
                     <Button variant={liked.has(c.profile.id) ? "secondary" : "primary"} className="flex-1"
                       disabled={liked.has(c.profile.id)} onClick={() => like(c.profile.id)}>
                       <Heart size={16} fill={liked.has(c.profile.id) ? "currentColor" : "none"} />
-                      {liked.has(c.profile.id) ? "Enviado" : "Like"}
+                      {liked.has(c.profile.id) ? t("feed.sent") : t("feed.like")}
                     </Button>
                     <Button variant="secondary" className="flex-1" onClick={() => message(c.profile.id)}>
-                      <MessageCircle size={16} /> Mensaje
+                      <MessageCircle size={16} /> {t("feed.message")}
                     </Button>
-                    <button onClick={() => toggleFav(c.profile.id)} aria-label="Guardar en favoritos"
+                    <button onClick={() => toggleFav(c.profile.id)} aria-label={t("feed.save_fav")}
                       className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl border transition ${
                         favs.has(c.profile.id) ? "border-brand-500 bg-brand-50 text-brand-500 dark:bg-brand-500/10" : "border-zinc-200 text-zinc-400 hover:text-brand-500 dark:border-zinc-700"
                       }`}>
@@ -298,7 +300,7 @@ export default function Feed() {
                   </div>
                 );
                 const applyAction = c.profile.role === "room_provider"
-                  ? { label: "Solicitar habitación", onClick: () => setApplyTarget(c.profile.id) } : undefined;
+                  ? { label: t("feed.apply_room"), onClick: () => setApplyTarget(c.profile.id) } : undefined;
                 return c.profile.role === "room_provider" ? (
                   <ListingCard profile={c.profile} me={profile} onReport={() => setReportTarget(c.profile.id)} extraAction={applyAction} footer={cardFooter} />
                 ) : (

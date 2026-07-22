@@ -1,7 +1,17 @@
+import { useTranslation } from "react-i18next";
 import type { StayLength, GenderPref, GroupStatus, Occupation } from "../../types/db";
 import { Field, TextInput, Select, Toggle, Slider, ChipsInput } from "../../components/ui/forms";
 import DatePicker from "../../components/ui/DatePicker";
-import { STAY_LENGTHS, GENDER_PREFS, GROUP_STATUS, BED_TYPES, OCCUPATIONS } from "../../lib/labels";
+import {
+  STAY_LENGTH_KEYS, GENDER_PREF_KEYS, GROUP_STATUS_KEYS, BED_TYPES, OCCUPATION_KEYS,
+  stayLengthLabel, genderPrefLabel, groupStatusLabel, bedTypeLabel, occupationLabel,
+} from "../../lib/labels";
+
+const ORIENTATIONS = ["Exterior", "Interior", "Norte", "Sur", "Este", "Oeste"];
+const ORIENTATION_I18N: Record<string, string> = {
+  Exterior: "rf.orient.exterior", Interior: "rf.orient.interior", Norte: "rf.orient.north",
+  Sur: "rf.orient.south", Este: "rf.orient.east", Oeste: "rf.orient.west",
+};
 
 /* ================= Ruta 1: Busco habitación ================= */
 
@@ -46,43 +56,44 @@ export const defaultSeeker: SeekerData = {
 };
 
 export function SeekerForm({ data, onChange }: { data: SeekerData; onChange: (d: SeekerData) => void }) {
+  const { t } = useTranslation();
   const set = <K extends keyof SeekerData>(k: K, v: SeekerData[K]) => onChange({ ...data, [k]: v });
   return (
     <div className="flex flex-col gap-4">
-      <Field label="Presupuesto máximo (€/mes)">
+      <Field label={t("rf.budget_max")}>
         <TextInput type="number" min={50} required value={data.budget_max}
           onChange={(e) => set("budget_max", Number(e.target.value))} />
       </Field>
-      <ChipsInput label="Zonas donde buscas" values={data.zones}
-        onChange={(v) => set("zones", v)} placeholder="Ej. Gràcia, Barcelona" />
-      <Field label="Fecha de entrada">
+      <ChipsInput label={t("rf.zones_seek")} values={data.zones}
+        onChange={(v) => set("zones", v)} placeholder={t("rf.zones_ph_seek")} />
+      <Field label={t("rf.move_in")}>
         <DatePicker required value={data.move_in_date}
           onChange={(v) => set("move_in_date", v)} />
       </Field>
-      <Field label="Duración de la estancia">
+      <Field label={t("rf.stay_length")}>
         <Select value={data.stay_length} onChange={(e) => set("stay_length", e.target.value as StayLength)}>
-          {Object.entries(STAY_LENGTHS).map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+          {STAY_LENGTH_KEYS.map((v) => <option key={v} value={v}>{stayLengthLabel(v)}</option>)}
         </Select>
       </Field>
-      <Toggle label="Necesito que acepten mascotas" checked={data.accepts_pets} onChange={(v) => set("accepts_pets", v)} />
-      <Toggle label="Quiero baño privado" checked={data.private_bathroom} onChange={(v) => set("private_bathroom", v)} />
-      <Toggle label="Quiero habitación amueblada" checked={data.furnished} onChange={(v) => set("furnished", v)} />
-      <Toggle label="Soy fumador/a" checked={data.smoker} onChange={(v) => set("smoker", v)} />
-      <Field label="Preferencia de sexo para convivir">
+      <Toggle label={t("rf.need_pets")} checked={data.accepts_pets} onChange={(v) => set("accepts_pets", v)} />
+      <Toggle label={t("rf.want_private_bath")} checked={data.private_bathroom} onChange={(v) => set("private_bathroom", v)} />
+      <Toggle label={t("rf.want_furnished")} checked={data.furnished} onChange={(v) => set("furnished", v)} />
+      <Toggle label={t("rf.im_smoker")} checked={data.smoker} onChange={(v) => set("smoker", v)} />
+      <Field label={t("rf.gender_pref_live")}>
         <Select value={data.gender_pref} onChange={(e) => set("gender_pref", e.target.value as GenderPref)}>
-          {Object.entries(GENDER_PREFS).map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+          {GENDER_PREF_KEYS.map((v) => <option key={v} value={v}>{genderPrefLabel(v)}</option>)}
         </Select>
       </Field>
-      <Slider label="Orden y limpieza" value={data.tidiness} onChange={(v) => set("tidiness", v)} minLabel="Relajado" maxLabel="Muy ordenado" />
-      <Slider label="Vida social en casa" value={data.social_life} onChange={(v) => set("social_life", v)} minLabel="Tranquila" maxLabel="Muy social" />
-      <Slider label="Horarios" value={data.schedule} onChange={(v) => set("schedule", v)} minLabel="Diurno" maxLabel="Nocturno" />
+      <Slider label={t("rf.tidiness")} value={data.tidiness} onChange={(v) => set("tidiness", v)} minLabel={t("rf.tidy_min")} maxLabel={t("rf.tidy_max")} />
+      <Slider label={t("rf.social")} value={data.social_life} onChange={(v) => set("social_life", v)} minLabel={t("rf.social_min")} maxLabel={t("rf.social_max")} />
+      <Slider label={t("rf.schedule")} value={data.schedule} onChange={(v) => set("schedule", v)} minLabel={t("rf.sched_min")} maxLabel={t("rf.sched_max")} />
 
-      <p className="mt-2 text-sm font-semibold text-zinc-500">Imprescindibles (filtran del todo)</p>
-      <Toggle label="🚭 No fumadores (imprescindible)" checked={data.db_no_smokers} onChange={(v) => set("db_no_smokers", v)} />
-      <Toggle label="🐾 Que acepten mascotas (imprescindible)" checked={data.db_pet_friendly} onChange={(v) => set("db_pet_friendly", v)} />
-      <Toggle label="🏳️‍🌈 Prefiero ambiente LGTBI-friendly" checked={data.lgbt_pref} onChange={(v) => set("lgbt_pref", v)} />
-      <Toggle label="🎓 Soy Erasmus / estudiante internacional" checked={data.is_erasmus} onChange={(v) => set("is_erasmus", v)} />
-      <Toggle label="📅 Busco temporada / estancia corta" checked={data.short_term} onChange={(v) => set("short_term", v)} />
+      <p className="mt-2 text-sm font-semibold text-zinc-500">{t("rf.dealbreakers")}</p>
+      <Toggle label={t("rf.db_no_smokers")} checked={data.db_no_smokers} onChange={(v) => set("db_no_smokers", v)} />
+      <Toggle label={t("rf.db_pet_friendly")} checked={data.db_pet_friendly} onChange={(v) => set("db_pet_friendly", v)} />
+      <Toggle label={t("rf.lgbt_pref")} checked={data.lgbt_pref} onChange={(v) => set("lgbt_pref", v)} />
+      <Toggle label={t("rf.erasmus")} checked={data.is_erasmus} onChange={(v) => set("is_erasmus", v)} />
+      <Toggle label={t("rf.short_term_seek")} checked={data.short_term} onChange={(v) => set("short_term", v)} />
     </div>
   );
 }
@@ -177,6 +188,7 @@ export const defaultProvider: ProviderData = {
 };
 
 export function ProviderForm({ data, onChange }: { data: ProviderData; onChange: (d: ProviderData) => void }) {
+  const { t } = useTranslation();
   const set = <K extends keyof ProviderData>(k: K, v: ProviderData[K]) => onChange({ ...data, [k]: v });
   const toggleOcc = (o: Occupation) =>
     set("occupation_pref", data.occupation_pref.includes(o)
@@ -185,52 +197,52 @@ export function ProviderForm({ data, onChange }: { data: ProviderData; onChange:
 
   return (
     <div className="flex flex-col gap-4">
-      <Field label="Ubicación del piso" hint="Calle o barrio + ciudad. La usaremos para situarlo en el mapa.">
-        <TextInput required placeholder="Ej. Carrer de Sants, Barcelona" value={data.flat_location}
+      <Field label={t("rf.flat_location")} hint={t("rf.flat_location_hint")}>
+        <TextInput required placeholder={t("rf.flat_location_ph")} value={data.flat_location}
           onChange={(e) => set("flat_location", e.target.value)} />
       </Field>
       <div className="grid grid-cols-2 gap-3">
-        <Field label="Precio (€/mes)">
+        <Field label={t("rf.price")}>
           <TextInput type="number" min={50} required value={data.price} onChange={(e) => set("price", Number(e.target.value))} />
         </Field>
-        <Field label="Fianza (meses)">
+        <Field label={t("rf.deposit")}>
           <Select value={data.deposit_months} onChange={(e) => set("deposit_months", Number(e.target.value))}>
-            <option value={0}>Sin fianza</option>
-            <option value={1}>1 mes</option>
-            <option value={2}>2 meses</option>
+            <option value={0}>{t("rf.deposit_0")}</option>
+            <option value={1}>{t("rf.deposit_1")}</option>
+            <option value={2}>{t("rf.deposit_2")}</option>
           </Select>
         </Field>
       </div>
-      <Toggle label="Gastos incluidos en el precio" checked={data.bills_included} onChange={(v) => set("bills_included", v)} />
+      <Toggle label={t("rf.bills_included")} checked={data.bills_included} onChange={(v) => set("bills_included", v)} />
       <div className="grid grid-cols-2 gap-3">
-        <Field label="Metros² del piso"><TextInput type="number" min={10} placeholder="m²" value={data.area_m2}
+        <Field label={t("rf.area_m2")}><TextInput type="number" min={10} placeholder="m²" value={data.area_m2}
           onChange={(e) => set("area_m2", e.target.value === "" ? "" : Number(e.target.value))} /></Field>
-        <Field label="Gastos de comunidad (€/mes)"><TextInput type="number" min={0} placeholder="opcional" value={data.community_fees}
+        <Field label={t("rf.community_fees")}><TextInput type="number" min={0} placeholder={t("rf.optional")} value={data.community_fees}
           onChange={(e) => set("community_fees", e.target.value === "" ? "" : Number(e.target.value))} /></Field>
       </div>
       <div className="grid grid-cols-2 gap-3">
-        <Field label="Planta"><TextInput placeholder="Ej. 3º, Bajo, Ático" value={data.floor} onChange={(e) => set("floor", e.target.value)} /></Field>
-        <Field label="Orientación">
+        <Field label={t("rf.floor")}><TextInput placeholder={t("rf.floor_ph")} value={data.floor} onChange={(e) => set("floor", e.target.value)} /></Field>
+        <Field label={t("rf.orientation")}>
           <Select value={data.orientation} onChange={(e) => set("orientation", e.target.value)}>
-            <option value="">Sin especificar</option>
-            {["Exterior", "Interior", "Norte", "Sur", "Este", "Oeste"].map((o) => <option key={o} value={o}>{o}</option>)}
+            <option value="">{t("rf.unspecified")}</option>
+            {ORIENTATIONS.map((o) => <option key={o} value={o}>{t(ORIENTATION_I18N[o])}</option>)}
           </Select>
         </Field>
       </div>
       <div className="grid grid-cols-2 gap-3">
-        <Field label="Certificado energético">
+        <Field label={t("rf.energy_cert")}>
           <Select value={data.energy_cert} onChange={(e) => set("energy_cert", e.target.value)}>
-            <option value="">Sin especificar</option>
+            <option value="">{t("rf.unspecified")}</option>
             {["A", "B", "C", "D", "E", "F", "G"].map((c) => <option key={c} value={c}>{c}</option>)}
           </Select>
         </Field>
-        <Field label="Disponible desde"><DatePicker value={data.available_from} onChange={(v) => set("available_from", v)} /></Field>
+        <Field label={t("rf.available_from")}><DatePicker value={data.available_from} onChange={(v) => set("available_from", v)} /></Field>
       </div>
-      <Field label="Vídeo o tour virtual (opcional)" hint="Enlace de YouTube o Vimeo (se incrusta en el anuncio).">
+      <Field label={t("rf.video")} hint={t("rf.video_hint")}>
         <TextInput placeholder="https://..." value={data.video_url} onChange={(e) => set("video_url", e.target.value)} />
       </Field>
       <div>
-        <span className="mb-1.5 block text-sm font-medium">Periodos NO disponibles <span className="text-zinc-400">(opcional)</span></span>
+        <span className="mb-1.5 block text-sm font-medium">{t("rf.unavailable")} <span className="text-zinc-400">{t("rf.unavailable_opt")}</span></span>
         <div className="flex flex-col gap-2">
           {data.unavailable.map((r, i) => (
             <div key={i} className="flex items-center gap-2">
@@ -244,86 +256,86 @@ export function ProviderForm({ data, onChange }: { data: ProviderData; onChange:
         </div>
         <button type="button" onClick={() => set("unavailable", [...data.unavailable, { from: "", to: "" }])}
           className="mt-2 rounded-full border border-zinc-300 px-3 py-1.5 text-xs font-medium text-zinc-500 dark:border-zinc-700">
-          + Añadir periodo ocupado
+          {t("rf.add_period")}
         </button>
       </div>
 
-      <p className="mt-2 text-sm font-semibold text-zinc-500">El piso</p>
+      <p className="mt-2 text-sm font-semibold text-zinc-500">{t("rf.flat_section")}</p>
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-        <Toggle label="Ascensor" checked={data.has_elevator} onChange={(v) => set("has_elevator", v)} />
-        <Toggle label="Terraza / balcón" checked={data.has_terrace} onChange={(v) => set("has_terrace", v)} />
-        <Toggle label="Aire acondicionado" checked={data.has_ac} onChange={(v) => set("has_ac", v)} />
-        <Toggle label="Calefacción" checked={data.has_heating} onChange={(v) => set("has_heating", v)} />
-        <Toggle label="Lavavajillas" checked={data.has_dishwasher} onChange={(v) => set("has_dishwasher", v)} />
+        <Toggle label={t("rf.elevator")} checked={data.has_elevator} onChange={(v) => set("has_elevator", v)} />
+        <Toggle label={t("rf.terrace")} checked={data.has_terrace} onChange={(v) => set("has_terrace", v)} />
+        <Toggle label={t("rf.ac")} checked={data.has_ac} onChange={(v) => set("has_ac", v)} />
+        <Toggle label={t("rf.heating")} checked={data.has_heating} onChange={(v) => set("has_heating", v)} />
+        <Toggle label={t("rf.dishwasher")} checked={data.has_dishwasher} onChange={(v) => set("has_dishwasher", v)} />
       </div>
-      <Field label="Personas que vivirán en total (contándote)">
+      <Field label={t("rf.total_people")}>
         <TextInput type="number" min={1} max={12} value={data.total_people} onChange={(e) => set("total_people", Number(e.target.value))} />
       </Field>
 
-      <p className="mt-2 text-sm font-semibold text-zinc-500">La habitación</p>
-      <Toggle label="Amueblada" checked={data.room_furnished} onChange={(v) => set("room_furnished", v)} />
-      <Field label="Tipo de cama">
+      <p className="mt-2 text-sm font-semibold text-zinc-500">{t("rf.room_section")}</p>
+      <Toggle label={t("rf.furnished")} checked={data.room_furnished} onChange={(v) => set("room_furnished", v)} />
+      <Field label={t("rf.bed_type")}>
         <Select value={data.bed_type} onChange={(e) => set("bed_type", e.target.value)}>
-          {BED_TYPES.map((b) => <option key={b} value={b}>{b}</option>)}
+          {BED_TYPES.map((b) => <option key={b} value={b}>{bedTypeLabel(b)}</option>)}
         </Select>
       </Field>
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-        <Toggle label="Ventana exterior" checked={data.room_has_window} onChange={(v) => set("room_has_window", v)} />
-        <Toggle label="Baño propio" checked={data.room_has_bathroom} onChange={(v) => set("room_has_bathroom", v)} />
-        <Toggle label="Escritorio" checked={data.room_has_desk} onChange={(v) => set("room_has_desk", v)} />
+        <Toggle label={t("rf.window_ext")} checked={data.room_has_window} onChange={(v) => set("room_has_window", v)} />
+        <Toggle label={t("rf.own_bath")} checked={data.room_has_bathroom} onChange={(v) => set("room_has_bathroom", v)} />
+        <Toggle label={t("rf.desk")} checked={data.room_has_desk} onChange={(v) => set("room_has_desk", v)} />
       </div>
 
-      <p className="mt-2 text-sm font-semibold text-zinc-500">A quién buscas</p>
+      <p className="mt-2 text-sm font-semibold text-zinc-500">{t("rf.who_section")}</p>
       <div className="grid grid-cols-2 gap-3">
-        <Field label="Edad mínima">
+        <Field label={t("rf.age_min")}>
           <TextInput type="number" min={16} max={99} value={data.age_min} onChange={(e) => set("age_min", Number(e.target.value))} />
         </Field>
-        <Field label="Edad máxima">
+        <Field label={t("rf.age_max")}>
           <TextInput type="number" min={16} max={99} value={data.age_max} onChange={(e) => set("age_max", Number(e.target.value))} />
         </Field>
       </div>
       <div>
-        <span className="mb-1.5 block text-sm font-medium">Ocupación (vacío = cualquiera)</span>
+        <span className="mb-1.5 block text-sm font-medium">{t("rf.occupation_any")}</span>
         <div className="flex flex-wrap gap-1.5">
-          {(Object.entries(OCCUPATIONS) as [Occupation, string][]).map(([v, l]) => (
+          {OCCUPATION_KEYS.map((v) => (
             <button key={v} type="button" onClick={() => toggleOcc(v)}
               className={`rounded-full border px-3 py-1.5 text-xs font-medium transition ${
                 data.occupation_pref.includes(v)
                   ? "border-brand-500 bg-brand-50 text-brand-600 dark:bg-brand-500/10 dark:text-brand-400"
                   : "border-zinc-300 text-zinc-500 dark:border-zinc-700"
               }`}>
-              {l}
+              {occupationLabel(v)}
             </button>
           ))}
         </div>
       </div>
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-        <Toggle label="Acepto parejas" checked={data.accepts_couples} onChange={(v) => set("accepts_couples", v)} />
-        <Toggle label="Acepto mascotas" checked={data.accepts_pets} onChange={(v) => set("accepts_pets", v)} />
-        <Toggle label="Acepto fumadores" checked={data.accepts_smokers} onChange={(v) => set("accepts_smokers", v)} />
+        <Toggle label={t("rf.accept_couples")} checked={data.accepts_couples} onChange={(v) => set("accepts_couples", v)} />
+        <Toggle label={t("rf.accept_pets")} checked={data.accepts_pets} onChange={(v) => set("accepts_pets", v)} />
+        <Toggle label={t("rf.accept_smokers")} checked={data.accepts_smokers} onChange={(v) => set("accepts_smokers", v)} />
       </div>
-      <Field label="Preferencia de sexo">
+      <Field label={t("rf.gender_pref")}>
         <Select value={data.gender_pref} onChange={(e) => set("gender_pref", e.target.value as GenderPref)}>
-          {Object.entries(GENDER_PREFS).map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+          {GENDER_PREF_KEYS.map((v) => <option key={v} value={v}>{genderPrefLabel(v)}</option>)}
         </Select>
       </Field>
-      <p className="mt-2 text-sm font-semibold text-zinc-500">Ambiente del piso</p>
+      <p className="mt-2 text-sm font-semibold text-zinc-500">{t("rf.env_section")}</p>
       <div className="grid grid-cols-2 gap-3">
-        <Field label="Idioma principal en casa"><TextInput placeholder="Ej. Español, Inglés" value={data.home_language} onChange={(e) => set("home_language", e.target.value)} /></Field>
-        <Field label="Edad de los convivientes">
+        <Field label={t("rf.home_language")}><TextInput placeholder={t("rf.home_language_ph")} value={data.home_language} onChange={(e) => set("home_language", e.target.value)} /></Field>
+        <Field label={t("rf.housemates_age")}>
           <div className="flex items-center gap-1">
-            <TextInput type="number" placeholder="mín" value={data.housemates_age_min} onChange={(e) => set("housemates_age_min", e.target.value === "" ? "" : Number(e.target.value))} />
-            <TextInput type="number" placeholder="máx" value={data.housemates_age_max} onChange={(e) => set("housemates_age_max", e.target.value === "" ? "" : Number(e.target.value))} />
+            <TextInput type="number" placeholder={t("rf.min")} value={data.housemates_age_min} onChange={(e) => set("housemates_age_min", e.target.value === "" ? "" : Number(e.target.value))} />
+            <TextInput type="number" placeholder={t("rf.max")} value={data.housemates_age_max} onChange={(e) => set("housemates_age_max", e.target.value === "" ? "" : Number(e.target.value))} />
           </div>
         </Field>
       </div>
-      <Toggle label="🏳️‍🌈 Piso LGTBI-friendly" checked={data.lgbt_friendly} onChange={(v) => set("lgbt_friendly", v)} />
-      <Toggle label="👫 Ya vive una pareja en el piso" checked={data.has_couple} onChange={(v) => set("has_couple", v)} />
-      <Toggle label="📅 Disponible para temporada / estancia corta" checked={data.short_term} onChange={(v) => set("short_term", v)} />
-      <Slider label="Orden y limpieza en el piso" value={data.tidiness} onChange={(v) => set("tidiness", v)} minLabel="Relajado" maxLabel="Muy ordenado" />
-      <Slider label="Vida social en casa" value={data.social_life} onChange={(v) => set("social_life", v)} minLabel="Tranquila" maxLabel="Muy social" />
-      <Slider label="Horarios de la casa" value={data.schedule} onChange={(v) => set("schedule", v)} minLabel="Diurno" maxLabel="Nocturno" />
-      <Field label="Describe el piso y el ambiente">
+      <Toggle label={t("rf.lgbt_flat")} checked={data.lgbt_friendly} onChange={(v) => set("lgbt_friendly", v)} />
+      <Toggle label={t("rf.has_couple")} checked={data.has_couple} onChange={(v) => set("has_couple", v)} />
+      <Toggle label={t("rf.short_term_provide")} checked={data.short_term} onChange={(v) => set("short_term", v)} />
+      <Slider label={t("rf.tidiness_flat")} value={data.tidiness} onChange={(v) => set("tidiness", v)} minLabel={t("rf.tidy_min")} maxLabel={t("rf.tidy_max")} />
+      <Slider label={t("rf.social")} value={data.social_life} onChange={(v) => set("social_life", v)} minLabel={t("rf.social_min")} maxLabel={t("rf.social_max")} />
+      <Slider label={t("rf.schedule_flat")} value={data.schedule} onChange={(v) => set("schedule", v)} minLabel={t("rf.sched_min")} maxLabel={t("rf.sched_max")} />
+      <Field label={t("rf.describe_flat")}>
         <textarea rows={3} required value={data.flat_bio} onChange={(e) => set("flat_bio", e.target.value)}
           className="w-full rounded-xl border border-zinc-300 bg-white px-4 py-2.5 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 dark:border-zinc-700 dark:bg-zinc-900" />
       </Field>
@@ -368,40 +380,41 @@ export const defaultGroup: GroupData = {
 };
 
 export function GroupForm({ data, onChange }: { data: GroupData; onChange: (d: GroupData) => void }) {
+  const { t } = useTranslation();
   const set = <K extends keyof GroupData>(k: K, v: GroupData[K]) => onChange({ ...data, [k]: v });
   return (
     <div className="flex flex-col gap-4">
-      <Field label="Presupuesto máximo por persona (€/mes)">
+      <Field label={t("rf.budget_person")}>
         <TextInput type="number" min={50} required value={data.budget_per_person}
           onChange={(e) => set("budget_per_person", Number(e.target.value))} />
       </Field>
-      <ChipsInput label="Zonas donde buscáis" values={data.zones} onChange={(v) => set("zones", v)} placeholder="Ej. Ruzafa, Valencia" />
-      <Field label="Fecha de mudanza objetivo">
+      <ChipsInput label={t("rf.zones_group")} values={data.zones} onChange={(v) => set("zones", v)} placeholder={t("rf.zones_ph_group")} />
+      <Field label={t("rf.move_date")}>
         <DatePicker required value={data.move_date} onChange={(v) => set("move_date", v)} />
       </Field>
-      <Field label="Tamaño del grupo que buscas formar">
+      <Field label={t("rf.group_size")}>
         <Select value={data.group_size} onChange={(e) => set("group_size", Number(e.target.value))}>
-          <option value={2}>2 personas</option>
-          <option value={3}>3 personas</option>
-          <option value={4}>4 o más</option>
+          <option value={2}>{t("rf.people_2")}</option>
+          <option value={3}>{t("rf.people_3")}</option>
+          <option value={4}>{t("rf.people_4")}</option>
         </Select>
       </Field>
-      <Field label="Estado de la búsqueda">
+      <Field label={t("rf.search_status")}>
         <Select value={data.status} onChange={(e) => set("status", e.target.value as GroupStatus)}>
-          {Object.entries(GROUP_STATUS).map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+          {GROUP_STATUS_KEYS.map((v) => <option key={v} value={v}>{groupStatusLabel(v)}</option>)}
         </Select>
       </Field>
-      <Toggle label="Tengo mascota" checked={data.has_pet} onChange={(v) => set("has_pet", v)} />
-      <Toggle label="Fumo" checked={data.smoker} onChange={(v) => set("smoker", v)} />
-      <Slider label="Limpieza" value={data.tidiness} onChange={(v) => set("tidiness", v)} minLabel="Relajado" maxLabel="Muy ordenado" />
-      <Slider label="Vida social" value={data.social_life} onChange={(v) => set("social_life", v)} minLabel="Tranquila" maxLabel="Muy social" />
-      <Field label="¿Cómo repartiríais los gastos?">
-        <TextInput value={data.expense_split} onChange={(e) => set("expense_split", e.target.value)} placeholder="Ej. A partes iguales" />
+      <Toggle label={t("rf.have_pet")} checked={data.has_pet} onChange={(v) => set("has_pet", v)} />
+      <Toggle label={t("rf.i_smoke")} checked={data.smoker} onChange={(v) => set("smoker", v)} />
+      <Slider label={t("rf.cleanliness")} value={data.tidiness} onChange={(v) => set("tidiness", v)} minLabel={t("rf.tidy_min")} maxLabel={t("rf.tidy_max")} />
+      <Slider label={t("rf.social_group")} value={data.social_life} onChange={(v) => set("social_life", v)} minLabel={t("rf.social_min")} maxLabel={t("rf.social_max")} />
+      <Field label={t("rf.expense_split_q")}>
+        <TextInput value={data.expense_split} onChange={(e) => set("expense_split", e.target.value)} placeholder={t("rf.expense_split_ph")} />
       </Field>
-      <Toggle label="🚭 No fumadores (imprescindible)" checked={data.db_no_smokers} onChange={(v) => set("db_no_smokers", v)} />
-      <Toggle label="🐾 Pet-friendly (imprescindible)" checked={data.db_pet_friendly} onChange={(v) => set("db_pet_friendly", v)} />
-      <Toggle label="🎓 Grupo Erasmus / internacional" checked={data.is_erasmus} onChange={(v) => set("is_erasmus", v)} />
-      <Toggle label="📅 Buscamos temporada / estancia corta" checked={data.short_term} onChange={(v) => set("short_term", v)} />
+      <Toggle label={t("rf.db_no_smokers")} checked={data.db_no_smokers} onChange={(v) => set("db_no_smokers", v)} />
+      <Toggle label={t("rf.pet_friendly_db")} checked={data.db_pet_friendly} onChange={(v) => set("db_pet_friendly", v)} />
+      <Toggle label={t("rf.erasmus_group")} checked={data.is_erasmus} onChange={(v) => set("is_erasmus", v)} />
+      <Toggle label={t("rf.short_term_group")} checked={data.short_term} onChange={(v) => set("short_term", v)} />
     </div>
   );
 }
