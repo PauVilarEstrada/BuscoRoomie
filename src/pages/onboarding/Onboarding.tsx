@@ -44,6 +44,14 @@ interface BaseData {
 export default function Onboarding() {
   const navigate = useNavigate();
   const refreshProfile = useProfileStore((s) => s.refresh);
+  const adminProfile = useProfileStore((s) => s.profile);
+  const loadProfile = useProfileStore((s) => s.load);
+
+  // Un admin no tiene perfil de roomie: si llega aquí, directo al panel.
+  useEffect(() => { void loadProfile(); }, [loadProfile]);
+  useEffect(() => {
+    if (adminProfile?.is_admin) navigate("/admin", { replace: true });
+  }, [adminProfile, navigate]);
 
   // Recupera el borrador guardado (texto, no fotos) para no perder el progreso
   const draft = (() => {

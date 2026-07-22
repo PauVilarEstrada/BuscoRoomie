@@ -385,6 +385,7 @@ export async function fetchCandidates(
       .from("profiles")
       .select("*, seeker_profiles(*), provider_profiles(*), group_profiles(*), photos(*)")
       .neq("id", me.id)
+      .eq("is_admin", false) // los admins no son roomies: nunca en el deck/feed
       .in("role", visibleRoles)
       .limit(mode === "browse" ? 400 : 200),
     supabase.from("swipes").select("swiped_id").eq("swiper_id", me.id),

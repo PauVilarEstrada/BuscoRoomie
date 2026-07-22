@@ -41,6 +41,9 @@ export function RequireProfile() {
 
   if (!isSupabaseConfigured) return <Outlet />;
   if (!loaded) return <Spinner />;
+  // Los admins son solo admins: no tienen perfil de roomie, así que su sitio
+  // es el panel, no la app ni el onboarding.
+  if (profile?.is_admin) return <Navigate to="/admin" replace />;
   if (!profile || !profile.role) return <Navigate to="/onboarding" replace />;
   return <Outlet />;
 }
