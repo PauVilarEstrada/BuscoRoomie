@@ -129,6 +129,16 @@ Para los envíos reales (push, emails, SMS), el cobro (Stripe) y los recordatori
 
 Vercel, Netlify o Cloudflare Pages: conecta el repo, framework "Vite", añade las dos variables de entorno y listo. Único gasto real: el dominio (~10 €/año).
 
+#### Vercel + Supabase (recomendado para testing con el equipo)
+
+1. En Vercel: **Add New → Project** e importa el repo. Framework detectado: **Vite** (ya hay `vercel.json`, incluye el rewrite SPA para que refrescar en `/login` no dé 404).
+2. **Integrations → Supabase**: conéctala. Inyecta automáticamente `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_PUBLISHABLE_KEY`, etc. **No hace falta renombrarlas** a `VITE_*`: `vite.config.ts` hace de puente y las reconoce (Vite solo expone al navegador las `VITE_*`, por eso mapeamos las de Supabase en el build).
+   - Si prefieres definirlas a mano, añade `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY` (o `VITE_SUPABASE_PUBLISHABLE_KEY`) en **Settings → Environment Variables**.
+3. **Redeploy** después de conectar la integración o cambiar variables (Vercel las hornea en el build; un deploy antiguo no las tiene).
+4. En Supabase → **Authentication → URL Configuration**: pon tu dominio de Vercel en **Site URL** y en **Redirect URLs** (necesario para el login por email y el OAuth de Google).
+
+> La clave de **Groq** (`gsk_...`) es un secreto de servidor y va en las Edge Functions de Supabase, **nunca** en variables `VITE_*` (esas acaban en el JavaScript del navegador). Ver `AI_SETUP.md`.
+
 ## Estructura del código
 
 ```
