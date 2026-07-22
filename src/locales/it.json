@@ -150,5 +150,14 @@
     "error": "Non è stato possibile generare ora. Riprova tra un attimo.",
     "limit": "Hai raggiunto il limite di oggi. Si azzera domani.",
     "editable": "Puoi modificare il testo prima di salvarlo."
+  },
+  "date": {
+    "placeholder": "Seleziona una data",
+    "today": "Oggi",
+    "clear": "Cancella",
+    "prevMonth": "Mese precedente",
+    "nextMonth": "Mese successivo",
+    "month": "Mese",
+    "year": "Anno"
   }
 }

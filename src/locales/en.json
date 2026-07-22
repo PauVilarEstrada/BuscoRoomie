@@ -150,5 +150,14 @@
     "error": "Couldn't generate right now. Try again in a moment.",
     "limit": "You've reached today's limit. It resets tomorrow.",
     "editable": "You can edit the text before saving."
+  },
+  "date": {
+    "placeholder": "Select a date",
+    "today": "Today",
+    "clear": "Clear",
+    "prevMonth": "Previous month",
+    "nextMonth": "Next month",
+    "month": "Month",
+    "year": "Year"
   }
 }

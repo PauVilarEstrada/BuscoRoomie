@@ -150,5 +150,14 @@
     "error": "Impossible de générer pour l'instant. Réessayez dans un moment.",
     "limit": "Vous avez atteint la limite du jour. Elle se réinitialise demain.",
     "editable": "Vous pouvez modifier le texte avant d'enregistrer."
+  },
+  "date": {
+    "placeholder": "Sélectionnez une date",
+    "today": "Aujourd'hui",
+    "clear": "Effacer",
+    "prevMonth": "Mois précédent",
+    "nextMonth": "Mois suivant",
+    "month": "Mois",
+    "year": "Année"
   }
 }

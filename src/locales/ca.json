@@ -150,5 +150,14 @@
     "error": "No s'ha pogut generar ara mateix. Torna-ho a provar en un moment.",
     "limit": "Has arribat al límit d'avui. Es reinicia demà.",
     "editable": "Pots editar el text abans de desar-lo."
+  },
+  "date": {
+    "placeholder": "Selecciona una data",
+    "today": "Avui",
+    "clear": "Esborra",
+    "prevMonth": "Mes anterior",
+    "nextMonth": "Mes següent",
+    "month": "Mes",
+    "year": "Any"
   }
 }

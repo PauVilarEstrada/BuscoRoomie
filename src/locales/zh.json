@@ -150,5 +150,14 @@
     "error": "暂时无法生成，请稍后再试。",
     "limit": "已达今日上限，明天重置。",
     "editable": "保存前你可以修改文字。"
+  },
+  "date": {
+    "placeholder": "选择日期",
+    "today": "今天",
+    "clear": "清除",
+    "prevMonth": "上个月",
+    "nextMonth": "下个月",
+    "month": "月",
+    "year": "年"
   }
 }

@@ -150,5 +150,14 @@
     "error": "Ezin izan da orain sortu. Saiatu berriro momentu batean.",
     "limit": "Gaurko mugara iritsi zara. Bihar berrezarriko da.",
     "editable": "Testua editatu dezakezu gorde aurretik."
+  },
+  "date": {
+    "placeholder": "Aukeratu data bat",
+    "today": "Gaur",
+    "clear": "Garbitu",
+    "prevMonth": "Aurreko hilabetea",
+    "nextMonth": "Hurrengo hilabetea",
+    "month": "Hilabetea",
+    "year": "Urtea"
   }
 }

@@ -150,5 +150,14 @@
     "error": "No se ha podido generar ahora mismo. Inténtalo en un momento.",
     "limit": "Has llegado al límite de hoy. Se reinicia mañana.",
     "editable": "Puedes editar el texto antes de guardarlo."
+  },
+  "date": {
+    "placeholder": "Selecciona una fecha",
+    "today": "Hoy",
+    "clear": "Borrar",
+    "prevMonth": "Mes anterior",
+    "nextMonth": "Mes siguiente",
+    "month": "Mes",
+    "year": "Año"
   }
 }

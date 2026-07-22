@@ -150,5 +150,14 @@
     "error": "Non se puido xerar agora mesmo. Téntao nun momento.",
     "limit": "Chegaches ao límite de hoxe. Reiníciase mañá.",
     "editable": "Podes editar o texto antes de gardalo."
+  },
+  "date": {
+    "placeholder": "Selecciona unha data",
+    "today": "Hoxe",
+    "clear": "Borrar",
+    "prevMonth": "Mes anterior",
+    "nextMonth": "Mes seguinte",
+    "month": "Mes",
+    "year": "Ano"
   }
 }

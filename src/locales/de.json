@@ -150,5 +150,14 @@
     "error": "Gerade nicht möglich. Versuch es gleich noch einmal.",
     "limit": "Tageslimit erreicht. Morgen geht es weiter.",
     "editable": "Du kannst den Text vor dem Speichern bearbeiten."
+  },
+  "date": {
+    "placeholder": "Datum auswählen",
+    "today": "Heute",
+    "clear": "Löschen",
+    "prevMonth": "Voriger Monat",
+    "nextMonth": "Nächster Monat",
+    "month": "Monat",
+    "year": "Jahr"
   }
 }

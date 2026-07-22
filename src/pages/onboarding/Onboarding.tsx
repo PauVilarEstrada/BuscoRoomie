@@ -7,6 +7,7 @@ import Button from "../../components/ui/Button";
 import Modal from "../../components/ui/Modal";
 import ImageUploader from "../../components/ui/ImageUploader";
 import { Field, TextInput, Select, inputClass } from "../../components/ui/forms";
+import DatePicker from "../../components/ui/DatePicker";
 import { GENDERS, OCCUPATIONS, ROLE_LABELS, PROMPTS } from "../../lib/labels";
 import { geocode } from "../../lib/geocode";
 import { saveBaseProfile, saveRole, uploadPhotos, updateProfileFields } from "../../services/profileService";
@@ -157,7 +158,7 @@ export default function Onboarding() {
                 </Field>
               </div>
               <Field label="Fecha de nacimiento" hint="Debes tener al menos 16 años.">
-                <TextInput type="date" required max={MAX_BIRTH} value={base.birth_date} onChange={(e) => setB("birth_date", e.target.value)} />
+                <DatePicker required max={MAX_BIRTH} value={base.birth_date} onChange={(v) => setB("birth_date", v)} />
               </Field>
               <Field label="¿Dónde vives ahora?">
                 <TextInput required placeholder="Ciudad" value={base.location} onChange={(e) => setB("location", e.target.value)} />
