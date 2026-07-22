@@ -159,5 +159,374 @@
     "nextMonth": "Next month",
     "month": "Month",
     "year": "Year"
+  },
+  "home": {
+    "phone": {
+      "badge": "Looking for a room",
+      "price": "up to €450/mo",
+      "match": "It's a match!",
+      "msg": "\"When can I see it?\""
+    },
+    "nav": {
+      "modalidades": "Modes",
+      "funciones": "Features",
+      "ia": "AI",
+      "seguridad": "Safety",
+      "planes": "Plans",
+      "faq": "FAQ",
+      "contacto": "Contact"
+    },
+    "theme_toggle": "Toggle theme",
+    "hero": {
+      "badge": "100% free · Spain",
+      "title": "The perfect match isn't just the room.",
+      "title_accent": "It's the roomie.",
+      "subtitle": "Swipe like on Tinder, but to find a room, a roomie, or a group to rent with. Our algorithm blends budget, area, and lifestyle so you live with people who truly fit you.",
+      "cta_register": "Sign up free",
+      "cta_login": "Log in",
+      "no_card": "No card",
+      "no_fees": "No fees",
+      "cancel": "Cancel anytime"
+    },
+    "modes": {
+      "title": "Three ways to find your place",
+      "subtitle": "Whatever your situation, there's a path for you. And if it changes, you can switch mode anytime from your profile."
+    },
+    "metrics": {
+      "modalidades": "modes",
+      "criteria": "compatibility criteria",
+      "languages": "languages",
+      "commission": "commission"
+    },
+    "steps": {
+      "heading": "From zero to roomie in 4 steps",
+      "items": [
+        {
+          "title": "Create your profile",
+          "desc": "2 minutes: who you are, what you're after, and your photos."
+        },
+        {
+          "title": "Swipe",
+          "desc": "We show you profiles ranked by real compatibility."
+        },
+        {
+          "title": "Match",
+          "desc": "Mutual like = chat unlocked instantly."
+        },
+        {
+          "title": "Talk and decide",
+          "desc": "Real-time chat, meet up, and lock in who you'll live with."
+        }
+      ]
+    },
+    "features": {
+      "heading": "Everything BuscoRoomie does",
+      "subtitle": "The essentials are free forever. Here's exactly what you'll find inside, point by point.",
+      "groups": [
+        {
+          "group": "Find the right person",
+          "blurb": "It's not luck: behind every profile we show you there's a real compatibility calculation.",
+          "items": [
+            {
+              "title": "Compatibility explained",
+              "desc": "We blend budget, area, tidiness, schedules, social life, smoking, pets, occupation, and languages — and tell you why you fit, not just a number."
+            },
+            {
+              "title": "RoomMatch: real swipe",
+              "desc": "Swipe with natural physics, keyboard shortcuts, every photo of each profile, and a celebration on a match. Undo your last swipe if you slipped."
+            },
+            {
+              "title": "Super Like",
+              "desc": "One a day for everyone (more with a paid plan). Really stand out with someone you're really into."
+            },
+            {
+              "title": "Deal-breakers",
+              "desc": "Set your red lines — no smokers, pets allowed, LGBTQ-friendly only — and those profiles won't show up again."
+            },
+            {
+              "title": "Daily Top Picks",
+              "desc": "A daily selection of the profiles with the highest affinity for you, calculated every morning."
+            },
+            {
+              "title": "Passport",
+              "desc": "Moving to another city? Change your search area and start meeting people there before you arrive."
+            }
+          ]
+        },
+        {
+          "group": "Room listings done right",
+          "blurb": "Genuinely complete listings, with everything you need to know before wasting an afternoon on a viewing.",
+          "items": [
+            {
+              "title": "Map of all of Spain",
+              "desc": "Madrid, Barcelona, Valencia, Seville, Bilbao, Málaga, Granada, Pamplona… with clusters, price on the pin, search, and the option to draw your own search area."
+            },
+            {
+              "title": "Detailed listing",
+              "desc": "Square meters, floor, elevator, orientation, energy rating, community fees, deposit, what the rent includes, and what the room is like."
+            },
+            {
+              "title": "Video and virtual tour",
+              "desc": "Add a video of the flat and a video intro of yourself. You get a far better sense of what the place really is."
+            },
+            {
+              "title": "Availability calendar",
+              "desc": "From when it's free and which periods it isn't. No more messaging only to hear 'it's already rented'."
+            },
+            {
+              "title": "Cost calculator",
+              "desc": "Rent, utilities, community fees, and deposit added up per person. You know the real cost before deciding."
+            },
+            {
+              "title": "Average area price",
+              "desc": "We tell you whether that listing is above or below what's paid in the neighborhood."
+            },
+            {
+              "title": "Comparator",
+              "desc": "Put your favorites side by side and compare price, size, extras, and compatibility at a glance."
+            },
+            {
+              "title": "Favorites, searches, and alerts",
+              "desc": "Save what you like, save your filters, and get notified the moment something fitting comes up or drops in price."
+            }
+          ]
+        },
+        {
+          "group": "Talk, get to know, and decide",
+          "blurb": "From match to moving in there are many conversations. We make them easy.",
+          "items": [
+            {
+              "title": "Real-time chat",
+              "desc": "Instant messages, 'typing…', read receipts, photo sharing, and active-now or recently-active status."
+            },
+            {
+              "title": "Message translation",
+              "desc": "Your potential roomie writes in another language? Translate any message with a tap. Ideal for Erasmus."
+            },
+            {
+              "title": "Icebreakers",
+              "desc": "No more 'hey, how's it going'. We suggest opening lines based on what you have in common."
+            },
+            {
+              "title": "Groups with invite link",
+              "desc": "Build your team to rent together, invite by sharing a link, group chat, house rules, and cost splitting."
+            },
+            {
+              "title": "Viewings from chat",
+              "desc": "Propose a day and time without leaving the conversation, and the other person accepts or proposes another."
+            },
+            {
+              "title": "Formal applications",
+              "desc": "If you offer a room, receive tidy applications with the documents you ask for, and accept or reject with an automatic notice."
+            },
+            {
+              "title": "Couple mode",
+              "desc": "You both search together while each keeps their own profile: joint listings, shared chats, and you appear as a couple."
+            },
+            {
+              "title": "Reviews",
+              "desc": "Rate people you've actually met 1 to 5 stars — only after a match or conversation, so no review is fake."
+            }
+          ]
+        },
+        {
+          "group": "Yours and under control",
+          "blurb": "You decide what's shown, when we bother you, and who you talk to.",
+          "items": [
+            {
+              "title": "Notifications and Do Not Disturb",
+              "desc": "Instant alerts for likes, matches, and messages, plus a Do Not Disturb mode that turns itself off at 8:00 in the morning."
+            },
+            {
+              "title": "Works like an app",
+              "desc": "Install it on your phone from the browser and get push notifications. It takes up nothing and needs no app store."
+            },
+            {
+              "title": "10 languages",
+              "desc": "English, Spanish, French, German, Arabic, Catalan, Basque, Galician, Mandarin Chinese, and Italian. The whole flow, not just the menu."
+            },
+            {
+              "title": "Light and dark mode",
+              "desc": "A design built for mobile, landscape too, with a light or dark theme to match your taste or your system."
+            },
+            {
+              "title": "Badges",
+              "desc": "Verified profile, seniority, reviews, popularity, ambassador… earned by using the app well, not by paying."
+            },
+            {
+              "title": "Instant AI help",
+              "desc": "An assistant that answers your questions about the app at any hour and in your language. If it doesn't know something, it says so and connects you with the team."
+            },
+            {
+              "title": "Searches ready for you",
+              "desc": "Near the metro, near your university, Erasmus mode, short season, house language, flatmate age, LGBTQ-friendly."
+            }
+          ]
+        }
+      ]
+    },
+    "ai": {
+      "badge": "Artificial intelligence",
+      "title": "AI where it actually",
+      "title_accent": "helps you",
+      "subtitle": "No hype. Two concrete things: one that writes your profile and one that answers your questions on the spot.",
+      "assistant": {
+        "title": "Profile assistant",
+        "desc": "Blanking in front of the bio box? Drop four loose ideas and it writes three versions in your language, scores your profile, and tells you exactly what to change to get more replies.",
+        "bullets": [
+          "Three proposals with different tones",
+          "Profile score from 0 to 100",
+          "Concrete tips, not generic ones",
+          "You edit and decide what's published"
+        ],
+        "badge": "Included in Plus and Pro"
+      },
+      "helper": {
+        "title": "Help assistant",
+        "desc": "Ask it anything about the app and it answers instantly, in your language and at any hour. And when it doesn't know something, it says so clearly and connects you with the team instead of making up an answer.",
+        "bullets": [
+          "Instant answer, 24/7",
+          "In the app's 10 languages",
+          "Never makes anything up",
+          "Refers you to the team if needed"
+        ],
+        "badge": "Free for everyone"
+      },
+      "disclaimer": "Your data is never used to train any model, and we never send your email, phone, or ID document. The AI proposes: you're the one who publishes."
+    },
+    "security": {
+      "badge": "Trust",
+      "title": "You're going to live with these people",
+      "subtitle": "That's why we take safety seriously: verification, moderation, and clear rules so you know who you're talking to.",
+      "items": [
+        {
+          "title": "Tiered verification",
+          "desc": "Email, phone, and ID document. The more verified, the more visible your badge and the more trust you build. Only email is required."
+        },
+        {
+          "title": "One account per person",
+          "desc": "A single profile per email and per phone. No duplicate accounts and no coming back after being removed."
+        },
+        {
+          "title": "Reviewed photos",
+          "desc": "Automatic image moderation and detection of duplicate or stolen photos within the platform."
+        },
+        {
+          "title": "Report and block",
+          "desc": "Reporting is always available, from the card or the profile. Blocking requires a reason, and every case is reviewed."
+        },
+        {
+          "title": "We never ask for money for a flat",
+          "desc": "We don't manage rentals, deposits, or reservations. If someone asks you for money up front, report it."
+        },
+        {
+          "title": "Visible response time",
+          "desc": "You see how long each person takes to reply and when they last connected. Fewer messages into the void."
+        }
+      ]
+    },
+    "plans": {
+      "badge": "Start free, upgrade if you want",
+      "title": "Choose your plan",
+      "subtitle": "The Free plan already lets you search, match, and chat. Paid plans give you more likes, more chats, more Super Likes, and remove ads.",
+      "popular": "MOST POPULAR",
+      "free_price": "Free",
+      "per_month": "/mo",
+      "per_year": "or €{{price}}/yr · save {{pct}}%",
+      "with_ads": "With ads",
+      "no_ads": "No ads",
+      "likes": "{{n}} likes a day",
+      "chats": "{{n}} chat starts a day",
+      "supers": "{{n}} Super Likes a day",
+      "boost": "Boost: stand out 30 min (1 a day)",
+      "badge_feature": "Badge on your profile",
+      "ai_assistant": "AI profile assistant",
+      "who_liked": "See who liked you",
+      "passport": "Extra Passport every month",
+      "visitors": "Exclusive: see who visited your profile",
+      "priority": "Top priority in the profile order",
+      "free_included": "Map, groups, favorites, and chat included",
+      "lite_no_ai": "No AI assistant (Plus and Pro only)",
+      "cta_register": "Sign up free",
+      "cta_choose": "Choose {{name}}",
+      "footnote": "All plans include unlimited matching, chat, map, and groups. Daily limits reset at 11:00.",
+      "compare": "See full comparison"
+    },
+    "free": {
+      "title": "Why is it free?",
+      "p1": "Because finding a home is already expensive enough. With the free plan you can create your profile, list your room, search the map, match, and chat. <strong>No fees and no card.</strong>",
+      "p2": "We sustain ourselves with <strong>discreet advertising</strong> and <strong>optional subscriptions</strong> from €2.99/mo for anyone who wants more likes, more chats, and ad-free browsing. We only connect people: we don't own flats, we don't manage rentals, and we don't charge for them.",
+      "chip1": "Unlimited matching",
+      "chip2": "Unrestricted chat",
+      "chip3": "Full map",
+      "premium": "Premium: unlimited swipes, no ads"
+    },
+    "faq": {
+      "heading": "Frequently asked questions",
+      "items": [
+        {
+          "q": "Is it really free?",
+          "a": "Yes. Creating your profile, listing your room, searching the map, matching, and chatting are free, no card. The free plan has daily limits (10 likes, 3 chats, 1 Super Like) and some ads. If you want more, there are optional subscriptions from €2.99/mo."
+        },
+        {
+          "q": "How is it different from a property portal?",
+          "a": "Portals show rooms; we introduce you to people. The RoomMatch algorithm blends budget, area, schedules, tidiness, smoking, pets, and occupation to propose living arrangements that work, not just free beds."
+        },
+        {
+          "q": "How does the match work?",
+          "a": "Like on Tinder: if you like someone and they like you back, the chat unlocks. From Explore you can also send a direct message without waiting for a match."
+        },
+        {
+          "q": "What if someone behaves badly?",
+          "a": "You can block them from the chat by telling us the reason. Those reports feed our moderation system: profiles with accumulated reports are removed from the platform."
+        },
+        {
+          "q": "Do I have to pay a deposit or anything to BuscoRoomie?",
+          "a": "Never. We're not part of the rental and we never touch money. If someone asks you for an advance payment in the app's name, it's a scam: block and report them."
+        },
+        {
+          "q": "Does it work all over Spain?",
+          "a": "Yes, in any city. The map and areas cover the whole country; the more people in your city, the better the matches."
+        },
+        {
+          "q": "What's the difference between the paid plans?",
+          "a": "Plus (€2.99/mo) gives you 20 likes, 10 chats, and 3 Super Likes a day, ad-free. Pro (€4.99/mo) goes up to 50 likes, 20 chats, and 6 Super Likes, with top priority. Both include seeing who liked you, daily Boost, monthly Passport, and a badge. Paying yearly saves money. You can cancel anytime."
+        },
+        {
+          "q": "Do I have to verify to use it?",
+          "a": "Only email is required. Phone is optional, and verifying it too. If you also upload your ID document, you get the highest trust badge. Only one account per email and per phone is allowed."
+        },
+        {
+          "q": "Can I use it if I don't speak Spanish?",
+          "a": "Yes. The app is fully available in English, Spanish, French, German, Arabic, Catalan, Basque, Galician, Mandarin Chinese, and Italian. You can also translate chat messages with a tap."
+        },
+        {
+          "q": "Do you use artificial intelligence?",
+          "a": "Yes, in two specific places. The profile assistant (included in Plus and Pro) turns four loose ideas into a bio, scores your profile, and gives tips to improve it. And the help assistant, free for everyone, answers your questions about the app instantly in your language. Your data isn't used to train any model and we never publish anything on your profile unless you save it."
+        },
+        {
+          "q": "How do I contact you?",
+          "a": "Write to searchroomie@gmail.com. You can do it Monday to Sunday, 24 hours a day, and the team will get back to you."
+        }
+      ]
+    },
+    "contact": {
+      "badge": "Contact",
+      "title": "Shall we talk?",
+      "subtitle": "Questions, account issues, suggestions, or anything else. Write to us and the team will get back to you.",
+      "email_title": "Write to us by email",
+      "email_desc": "It's the direct line to the team. Tell us what you need and we'll reply.",
+      "hours_title": "Monday to Sunday, 24h",
+      "hours_desc": "You can write to us any time, every day of the year. We read every email and the team will get back to you.",
+      "report_title": "Want to report something?",
+      "report_desc": "If you already have an account, it's faster to use the report button inside the app. If not, write to us with all the detail you can."
+    },
+    "cta": {
+      "title": "Your next home starts with a",
+      "title_accent": "swipe",
+      "subtitle": "Creating your profile takes 2 minutes. Finding the right roomie can change your year.",
+      "button": "Create my free profile"
+    },
+    "footer_disclaimer": "BuscoRoomie connects people looking for a flat or a flatmate. We're not a real estate agency: we don't manage rentals, charge commissions, or take part in contracts. Our subscriptions only give perks inside the app."
   }
 }

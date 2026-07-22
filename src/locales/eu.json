@@ -159,5 +159,374 @@
     "nextMonth": "Hurrengo hilabetea",
     "month": "Hilabetea",
     "year": "Urtea"
+  },
+  "home": {
+    "phone": {
+      "badge": "Gela bila nabil",
+      "price": "450 €/hil arte",
+      "match": "Match bat da!",
+      "msg": "\"Noiz ikus dezaket?\""
+    },
+    "nav": {
+      "modalidades": "Modalitateak",
+      "funciones": "Funtzioak",
+      "ia": "AA",
+      "seguridad": "Segurtasuna",
+      "planes": "Planak",
+      "faq": "FAQ",
+      "contacto": "Kontaktua"
+    },
+    "theme_toggle": "Gaia aldatu",
+    "hero": {
+      "badge": "% 100 doan · Espainia",
+      "title": "Match perfektua ez da gela soilik.",
+      "title_accent": "Pisukidea da.",
+      "subtitle": "Egin swipe Tinderen bezala, baina gela, pisukide edo alokatzeko talde bat aurkitzeko. Gure algoritmoak aurrekontua, zona eta bizimodua gurutzatzen ditu zurekin bat datorren jendearekin bizi zaitezen.",
+      "cta_register": "Izena eman doan",
+      "cta_login": "Saioa hasi",
+      "no_card": "Txartelik gabe",
+      "no_fees": "Komisiorik gabe",
+      "cancel": "Utzi nahi duzunean"
+    },
+    "modes": {
+      "title": "Zure lekua aurkitzeko hiru modu",
+      "subtitle": "Zure egoera edozein dela ere, badago bide bat zuretzat. Eta aldatzen bada, modalitatez alda dezakezu nahi duzunean profiletik."
+    },
+    "metrics": {
+      "modalidades": "modalitate",
+      "criteria": "bateragarritasun irizpide",
+      "languages": "hizkuntza",
+      "commission": "komisio"
+    },
+    "steps": {
+      "heading": "Zerotik pisukidera 4 urratsetan",
+      "items": [
+        {
+          "title": "Sortu profila",
+          "desc": "2 minutu: nor zaren, zer bilatzen duzun eta zure argazkiak."
+        },
+        {
+          "title": "Egin swipe",
+          "desc": "Benetako bateragarritasunaren arabera ordenatutako profilak proposatzen dizkizugu."
+        },
+        {
+          "title": "Egin match",
+          "desc": "Elkarrekiko like-a = txata berehala desblokeatuta."
+        },
+        {
+          "title": "Hitz egin eta erabaki",
+          "desc": "Denbora errealeko txata, elkar ikusi eta itxi bizikidetza."
+        }
+      ]
+    },
+    "features": {
+      "heading": "BuscoRoomie-k egiten duen guztia",
+      "subtitle": "Funtsezkoa doan da betiko. Hau da, puntuz puntu, barruan aurkitzen duzuna.",
+      "groups": [
+        {
+          "group": "Aurkitu pertsona egokia",
+          "blurb": "Ez da zorte kontua: erakusten dizugun profil bakoitzaren atzean benetako bateragarritasun kalkulua dago.",
+          "items": [
+            {
+              "title": "Bateragarritasuna azalduta",
+              "desc": "Aurrekontua, zona, ordena, ordutegiak, gizarte-bizitza, tabakoa, maskotak, okupazioa eta hizkuntzak gurutzatzen ditugu — eta zergatik zaudeten bat esaten dizugu, ez zenbaki bat soilik."
+            },
+            {
+              "title": "RoomMatch: benetako swipe-a",
+              "desc": "Irristatu fisika naturalarekin, teklatuko lasterbideak, profil bakoitzaren argazki guztiak eta ospakizuna match egitean. Desegin azken swipe-a oker egin baduzu."
+            },
+            {
+              "title": "Super Like",
+              "desc": "Bat egunean guztientzat (gehiago ordainpeko planarekin). Nabarmendu benetan interesatzen zaizunarekin."
+            },
+            {
+              "title": "Muga gorriak",
+              "desc": "Markatu zure muga gorriak — erretzailerik gabe, maskotak onartuta, LGBT-friendly soilik — eta profil horiek ez dira berriro agertuko."
+            },
+            {
+              "title": "Eguneko Top Pick-ak",
+              "desc": "Zurekin afinitate handiena duten profilen eguneroko hautaketa, goizero kalkulatua."
+            },
+            {
+              "title": "Passport",
+              "desc": "Beste hiri batera zoaz? Aldatu bilaketa zona eta hasi han jendea ezagutzen iritsi baino lehen."
+            }
+          ]
+        },
+        {
+          "group": "Gelen iragarkiak behar bezala",
+          "blurb": "Benetan osatuak diren fitxak, bisita batean arratsalde bat galdu aurretik jakin behar duzun guztiarekin.",
+          "items": [
+            {
+              "title": "Espainia osoko mapa",
+              "desc": "Madril, Bartzelona, Valentzia, Sevilla, Bilbo, Malaga, Granada, Iruñea… kluster-ekin, prezioa pin-ean, bilatzailea eta zeure bilaketa zona marrazteko aukera."
+            },
+            {
+              "title": "Fitxa xehatua",
+              "desc": "Metro koadroak, solairua, igogailua, orientazioa, ziurtagiri energetikoa, komunitate gastuak, fidantza, alokairuak zer barne hartzen duen eta gela nolakoa den."
+            },
+            {
+              "title": "Bideoa eta bisita birtuala",
+              "desc": "Gehitu pisuaren bideo bat eta zure aurkezpen bat bideoan. Askoz hobeto ikusten da lekua benetan nolakoa den."
+            },
+            {
+              "title": "Erabilgarritasun egutegia",
+              "desc": "Noiztik dagoen libre eta zein alditan ez. Ez idatzi 'jada alokatuta dago' entzuteko soilik."
+            },
+            {
+              "title": "Gastuen kalkulagailua",
+              "desc": "Alokairua, hornidurak, komunitatea eta fidantza pertsonako batuta. Benetako kostua ezagutzen duzu erabaki aurretik."
+            },
+            {
+              "title": "Zonaren batez besteko prezioa",
+              "desc": "Esaten dizugu iragarki hori auzoan ordaintzen denaren gainetik ala azpitik dagoen."
+            },
+            {
+              "title": "Konparatzailea",
+              "desc": "Jarri zure gogokoenak elkarren ondoan eta konparatu prezioa, tamaina, extrak eta bateragarritasuna begiratu batean."
+            },
+            {
+              "title": "Gogokoak, bilaketak eta alertak",
+              "desc": "Gorde gustatzen zaizuna, gorde zure iragazkiak eta jaso abisua bat datorren zerbait ateratzen denean edo prezioa jaisten denean."
+            }
+          ]
+        },
+        {
+          "group": "Hitz egin, ezagutu eta erabaki",
+          "blurb": "Match-etik bizikidetzara elkarrizketa asko daude. Errazten dizkizugu.",
+          "items": [
+            {
+              "title": "Denbora errealeko txata",
+              "desc": "Berehalako mezuak, 'idazten…', irakurtzean check bikoitza, argazkiak bidaltzea eta orain edo duela gutxi aktibo egoera."
+            },
+            {
+              "title": "Mezuen itzulpena",
+              "desc": "Zure balizko pisukideak beste hizkuntza batean idazten du? Itzuli edozein mezu ukitu batez. Ezin hobea Erasmuserako."
+            },
+            {
+              "title": "Izotz-hausleak",
+              "desc": "Amaitu da 'kaixo zer moduz'. Komunean duzuenean oinarritutako lehen esaldiak proposatzen dizkizugu."
+            },
+            {
+              "title": "Gonbidapen-esteka duten taldeak",
+              "desc": "Osatu zure taldea elkarrekin alokatzeko, gonbidatu esteka bat partekatuz, talde-txata, etxeko arauak eta gastuen banaketa."
+            },
+            {
+              "title": "Bisitak txatetik",
+              "desc": "Proposatu eguna eta ordua elkarrizketatik atera gabe, eta beste pertsonak onartu edo beste bat proposatzen du."
+            },
+            {
+              "title": "Eskaera formalak",
+              "desc": "Gela eskaintzen baduzu, jaso eskaera ordenatuak eskatzen duzun dokumentazioarekin, eta onartu edo baztertu abisu automatiko batekin."
+            },
+            {
+              "title": "Bikote modua",
+              "desc": "Biok batera bilatzen duzue bakoitzak bere profila mantenduz: iragarki bateratuak, txat partekatuak eta bikote gisa agertzen zarete."
+            },
+            {
+              "title": "Iritziak",
+              "desc": "Baloratu 1etik 5 izarrera benetan ezagutu duzuna — match edo elkarrizketa ondoren soilik, iritzirik faltsua izan ez dadin."
+            }
+          ]
+        },
+        {
+          "group": "Zurea eta kontrolpean",
+          "blurb": "Zuk erabakitzen duzu zer ikusten den, noiz molestatzen zaitugun eta norekin hitz egiten duzun.",
+          "items": [
+            {
+              "title": "Jakinarazpenak eta Ez molestatu",
+              "desc": "Like, match eta mezuen berehalako abisuak, eta goizeko 8:00etan bakarrik desaktibatzen den Ez molestatu modua."
+            },
+            {
+              "title": "App baten moduan dabil",
+              "desc": "Instalatu mugikorrean nabigatzailetik eta jaso push jakinarazpenak. Ez du ezer okupatzen eta ez da aplikazio-dendarik behar."
+            },
+            {
+              "title": "10 hizkuntza",
+              "desc": "Ingelesa, gaztelania, frantsesa, alemana, arabiera, katalana, euskara, galiziera, txinera mandarina eta italiera. Fluxu osoa, ez menua soilik."
+            },
+            {
+              "title": "Modu argia eta iluna",
+              "desc": "Mugikorrerako pentsatutako diseinua, horizontalean ere bai, gai argi edo ilunarekin zure gustuaren edo sistemaren arabera."
+            },
+            {
+              "title": "Bereizgarriak",
+              "desc": "Profil egiaztatua, beteranotasuna, iritziak, ospea, enbaxadore… appa ondo erabiliz irabazten dira, ez ordainduz."
+            },
+            {
+              "title": "Berehalako laguntza AArekin",
+              "desc": "Appari buruzko zure zalantzak edozein ordutan eta zure hizkuntzan erantzuten dituen laguntzailea. Zerbait ez badaki, esan eta taldearekin harremanetan jartzen zaitu."
+            },
+            {
+              "title": "Zuretzat prest dauden bilaketak",
+              "desc": "Metrotik gertu, unibertsitatetik gertu, Erasmus modua, denboraldi laburra, etxeko hizkuntza, kideen adina, LGBT-friendly."
+            }
+          ]
+        }
+      ]
+    },
+    "ai": {
+      "badge": "Adimen artifiziala",
+      "title": "AA benetan",
+      "title_accent": "balio dizun tokian",
+      "subtitle": "Kerik gabe. Bi gauza zehatz: bat profila idazten dizuna eta bestea zalantzak berehala argitzen dizkizuna.",
+      "assistant": {
+        "title": "Profil laguntzailea",
+        "desc": "Biografia koadroaren aurrean zurituta? Bota lau ideia solte eta zure hizkuntzan hiru bertsio idazten dizu, profilari nota jartzen dio eta erantzun gehiago jasotzeko zer aldatu esaten dizu zehazki.",
+        "bullets": [
+          "Hiru proposamen ton desberdinekin",
+          "Profil-nota 0tik 100era",
+          "Aholku zehatzak, ez orokorrak",
+          "Zuk editatu eta zer argitaratu erabakitzen duzu"
+        ],
+        "badge": "Plus eta Pro-n barne"
+      },
+      "helper": {
+        "title": "Laguntza laguntzailea",
+        "desc": "Galdetu nahi duzuna appari buruz eta berehala erantzuten dizu, zure hizkuntzan eta edozein ordutan. Eta zerbait ez dakienean, argi esaten du eta taldearekin harremanetan jartzen zaitu asmatu beharrean.",
+        "bullets": [
+          "Berehalako erantzuna, 24 h",
+          "Appeko 10 hizkuntzetan",
+          "Ez du inoiz ezer asmatzen",
+          "Taldera bideratzen zaitu behar bada"
+        ],
+        "badge": "Doan guztientzat"
+      },
+      "disclaimer": "Zure datuak ez dira eredurik entrenatzeko erabiltzen, eta ez dugu inoiz zure posta, telefonoa edo dokumentua bidaltzen. AAk proposatzen du: argitaratu, zuk argitaratzen duzu."
+    },
+    "security": {
+      "badge": "Konfiantza",
+      "title": "Jende honekin biziko zara",
+      "subtitle": "Horregatik hartzen dugu segurtasuna serio: egiaztapena, moderazioa eta arau argiak norekin ari zaren jakiteko.",
+      "items": [
+        {
+          "title": "Mailakako egiaztapena",
+          "desc": "Posta, telefonoa eta nortasun agiria. Zenbat eta egiaztatuago, orduan eta ikusgaiago zure bereizgarria eta konfiantza handiagoa. Posta soilik da nahitaezkoa."
+        },
+        {
+          "title": "Kontu bat pertsonako",
+          "desc": "Profil bakarra posta eta telefono bakoitzeko. Kontu bikoiztuak ez eta kanporatu ondoren berriro sartzea ere ez."
+        },
+        {
+          "title": "Argazki berrikusiak",
+          "desc": "Irudien moderazio automatikoa eta plataformaren barruan bikoiztutako edo lapurtutako argazkien detekzioa."
+        },
+        {
+          "title": "Salaketa eta blokeoa",
+          "desc": "Salatzea beti dago eskuragarri, txarteletik edo profiletik. Blokeatzeak arrazoia adieraztea eskatzen du, eta kasu bakoitza berrikusten da."
+        },
+        {
+          "title": "Ez dugu inoiz dirurik eskatzen pisu batengatik",
+          "desc": "Ez dugu alokairurik, fidantzarik ez erreserbarik kudeatzen. Norbaitek aurrez dirua eskatzen badizu, salatu."
+        },
+        {
+          "title": "Erantzun denbora ikusgai",
+          "desc": "Ikusten duzu pertsona bakoitzak zenbat behar duen erantzuteko eta noiz konektatu zen azkenekoz. Mezu gutxiago hutsera."
+        }
+      ]
+    },
+    "plans": {
+      "badge": "Hasi doan, hobetu nahi baduzu",
+      "title": "Aukeratu zure plana",
+      "subtitle": "Free planak bilatzen, match egiten eta txateatzen uzten dizu jada. Ordainpekoek like gehiago, txat gehiago, Super Like gehiago ematen dizute eta iragarkiak kentzen dituzte.",
+      "popular": "EZAGUNENA",
+      "free_price": "Doan",
+      "per_month": "/hil",
+      "per_year": "edo {{price}} €/urte · aurreztu % {{pct}}",
+      "with_ads": "Iragarkiekin",
+      "no_ads": "Iragarkirik gabe",
+      "likes": "{{n}} like eguneko",
+      "chats": "{{n}} txat-hasiera eguneko",
+      "supers": "{{n}} Super Like eguneko",
+      "boost": "Boost: nabarmendu 30 min (1 eguneko)",
+      "badge_feature": "Bereizgarria profilean",
+      "ai_assistant": "Profil laguntzailea AArekin",
+      "who_liked": "Ikusi nork eman dizun like",
+      "passport": "Passport gehigarria hilero",
+      "visitors": "Esklusiboa: ikusi nork bisitatu duen zure profila",
+      "priority": "Lehentasun handiena profilen ordenan",
+      "free_included": "Mapa, taldeak, gogokoak eta txata barne",
+      "lite_no_ai": "AA laguntzailerik gabe (Plus eta Pro soilik)",
+      "cta_register": "Izena eman doan",
+      "cta_choose": "Aukeratu {{name}}",
+      "footnote": "Plan guztiek match mugagabea, txata, mapa eta taldeak dituzte. Eguneko mugak 11:00etan berrabiarazten dira.",
+      "compare": "Ikusi konparazio osoa"
+    },
+    "free": {
+      "title": "Zergatik da doan?",
+      "p1": "Etxebizitza bilatzea nahikoa garestia delako jada. Doako planarekin profila sortu, gela argitaratu, mapan bilatu, match egin eta txateatu dezakezu. <strong>Komisiorik gabe eta txartelik gabe.</strong>",
+      "p2": "<strong>Publizitate diskretuarekin</strong> eta <strong>hileko 2,99 €-tik hasitako harpidetza aukerakoekin</strong> eusten diogu geure buruari, like gehiago, txat gehiago eta iragarkirik gabe nabigatu nahi dutenentzat. Guk jendea harremanetan jartzen dugu soilik: ez dugu pisurik, ez dugu alokairurik kudeatzen eta ez dugu ezer kobratzen horiengatik.",
+      "chip1": "Match mugagabea",
+      "chip2": "Txata mugarik gabe",
+      "chip3": "Mapa osoa",
+      "premium": "Premium: swipe mugagabeak, iragarkirik gabe"
+    },
+    "faq": {
+      "heading": "Ohiko galderak",
+      "items": [
+        {
+          "q": "Benetan doan da?",
+          "a": "Bai. Profila sortu, gela argitaratu, mapan bilatu, match egin eta txateatu doan dira, txartelik gabe. Doako planak eguneko mugak ditu (10 like, 3 txat, 1 Super Like) eta iragarkiren bat. Gehiago nahi baduzu, hileko 2,99 €-tik hasitako harpidetza aukerakoak daude."
+        },
+        {
+          "q": "Zertan bereizten da pisu-ataritik?",
+          "a": "Atariek gelak erakusten dituzte; guk pertsonak aurkezten dizkizugu. RoomMatch algoritmoak aurrekontua, zona, ordutegiak, ordena, tabakoa, maskotak eta okupazioa gurutzatzen ditu funtzionatzen duten bizikidetzak proposatzeko, ez ohe libreak soilik."
+        },
+        {
+          "q": "Nola funtzionatzen du match-ak?",
+          "a": "Tinderen bezala: norbaiti like ematen badiozu eta pertsona horrek ere ematen badizu, txata desblokeatzen da. Arakatzetik ere mezu zuzena bidal dezakezu match-aren zain egon gabe."
+        },
+        {
+          "q": "Zer gertatzen da norbaitek gaizki jokatzen badu?",
+          "a": "Txatetik blokea dezakezu arrazoia adieraziz. Salaketa horiek gure moderazioa elikatzen dute: salaketa metatuak dituzten profilak plataformatik kanporatzen dira."
+        },
+        {
+          "q": "Fidantzarik edo ezer ordaindu behar diot BuscoRoomie-ri?",
+          "a": "Inoiz ez. Ez gara alokairuaren parte eta ez dugu dirurik ukitzen. Norbaitek appen izenean aurrez ordaintzeko eskatzen badizu, iruzurra da: blokeatu eta salatu."
+        },
+        {
+          "q": "Espainia osoan funtzionatzen du?",
+          "a": "Bai, edozein hiritan. Mapak eta zonek lurralde osoa hartzen dute; zure hirian jende gehiago egon, orduan eta match hobeak."
+        },
+        {
+          "q": "Zer alde dago ordainpeko planen artean?",
+          "a": "Plus-ek (2,99 €/hil) 20 like, 10 txat eta 3 Super Like ematen ditu egunean, iragarkirik gabe. Pro-k (4,99 €/hil) 50 like, 20 txat eta 6 Super Likera igotzen da, lehentasun handienarekin. Biek nork eman dizun like ikustea, eguneko Boost, hileko Passport eta bereizgarria dituzte. Urteko ordainduz aurrezten duzu. Nahi duzunean utz dezakezu."
+        },
+        {
+          "q": "Egiaztatu behar dut erabiltzeko?",
+          "a": "Posta soilik da nahitaezkoa. Telefonoa aukerakoa da, eta egiaztatzea ere bai. Nortasun agiria ere igotzen baduzu, konfiantzako bereizgarri gorena lortzen duzu. Kontu bat soilik posta eta telefono bakoitzeko."
+        },
+        {
+          "q": "Erabil dezaket gaztelaniaz hitz egiten ez badut?",
+          "a": "Bai. Appa osorik dago ingelesez, gaztelaniaz, frantsesez, alemanez, arabieraz, katalanez, euskaraz, galizieraz, txinera mandarinez eta italieraz. Gainera txateko mezuak ukitu batez itzul ditzakezu."
+        },
+        {
+          "q": "Adimen artifiziala erabiltzen duzue?",
+          "a": "Bai, bi toki zehatzetan. Profil laguntzaileak (Plus eta Pro-n barne) lau ideia solte bio bihurtzen ditu, profilari nota jartzen dio eta hobetzeko aholkuak ematen ditu. Eta laguntza laguntzaileak, guztientzat doan, appari buruzko zure zalantzak berehala erantzuten ditu zure hizkuntzan. Zure datuak ez dira eredurik entrenatzeko erabiltzen eta ez dugu inoiz ezer argitaratzen zure profilean zuk gorde gabe."
+        },
+        {
+          "q": "Nola jar naiteke zuekin harremanetan?",
+          "a": "Idatzi searchroomie@gmail.com helbidera. Astelehenetik igandera egin dezakezu, 24 orduz, eta taldea zurekin harremanetan jarriko da."
+        }
+      ]
+    },
+    "contact": {
+      "badge": "Kontaktua",
+      "title": "Hitz egingo dugu?",
+      "subtitle": "Zalantzak, konturako arazoak, iradokizunak edo beste edozer. Idatzi eta taldea zurekin harremanetan jarriko da.",
+      "email_title": "Idatzi postaz",
+      "email_desc": "Taldearekiko bide zuzena da. Esan zer behar duzun eta erantzungo dizugu.",
+      "hours_title": "Astelehenetik igandera, 24 h",
+      "hours_desc": "Edozein ordutan idatz diezagukezu, urteko egun guztietan. Posta guztiak irakurtzen ditugu eta taldea zurekin harremanetan jarriko da.",
+      "report_title": "Zerbait salatu nahi duzu?",
+      "report_desc": "Jada kontua baduzu, azkarragoa da appeko salatzeko botoia erabiltzea. Bestela, idatzi ahalik eta xehetasun gehienekin."
+    },
+    "cta": {
+      "title": "Zure hurrengo etxea swipe batekin",
+      "title_accent": "hasten da",
+      "subtitle": "Profila sortzeak 2 minutu behar ditu. Pisukide egokia aurkitzeak urtea alda diezazuke.",
+      "button": "Sortu nire profila doan"
+    },
+    "footer_disclaimer": "BuscoRoomie-k pisua edo pisukidea bilatzen duten pertsonak jartzen ditu harremanetan. Ez gara higiezinen agentzia: ez dugu alokairurik kudeatzen, ez dugu komisiorik kobratzen, ez dugu kontratuetan parte hartzen. Gure harpidetzek appeko abantailak soilik ematen dituzte."
   }
 }

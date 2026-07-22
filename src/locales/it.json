@@ -159,5 +159,374 @@
     "nextMonth": "Mese successivo",
     "month": "Mese",
     "year": "Anno"
+  },
+  "home": {
+    "phone": {
+      "badge": "Cerco una stanza",
+      "price": "fino a 450 €/mese",
+      "match": "È un match!",
+      "msg": "\"Quando posso vederla?\""
+    },
+    "nav": {
+      "modalidades": "Modalità",
+      "funciones": "Funzioni",
+      "ia": "IA",
+      "seguridad": "Sicurezza",
+      "planes": "Piani",
+      "faq": "FAQ",
+      "contacto": "Contatti"
+    },
+    "theme_toggle": "Cambia tema",
+    "hero": {
+      "badge": "100% gratis · Spagna",
+      "title": "Il match perfetto non è solo la stanza.",
+      "title_accent": "È il coinquilino.",
+      "subtitle": "Fai swipe come su Tinder, ma per trovare una stanza, un coinquilino o un gruppo con cui affittare. Il nostro algoritmo incrocia budget, zona e stile di vita per farti convivere con persone che ti somigliano.",
+      "cta_register": "Registrati gratis",
+      "cta_login": "Accedi",
+      "no_card": "Senza carta",
+      "no_fees": "Senza commissioni",
+      "cancel": "Disdici quando vuoi"
+    },
+    "modes": {
+      "title": "Tre modi per trovare il tuo posto",
+      "subtitle": "Qualunque sia la tua situazione, c'è una strada per te. E se cambia, puoi cambiare modalità quando vuoi dal profilo."
+    },
+    "metrics": {
+      "modalidades": "modalità",
+      "criteria": "criteri di compatibilità",
+      "languages": "lingue",
+      "commission": "di commissione"
+    },
+    "steps": {
+      "heading": "Da zero a coinquilino in 4 passi",
+      "items": [
+        {
+          "title": "Crea il profilo",
+          "desc": "2 minuti: chi sei, cosa cerchi e le tue foto."
+        },
+        {
+          "title": "Fai swipe",
+          "desc": "Ti proponiamo profili ordinati per compatibilità reale."
+        },
+        {
+          "title": "Fai match",
+          "desc": "Like reciproco = chat sbloccata all'istante."
+        },
+        {
+          "title": "Parla e decidi",
+          "desc": "Chat in tempo reale, vedetevi e chiudete la convivenza."
+        }
+      ]
+    },
+    "features": {
+      "heading": "Tutto ciò che fa BuscoRoomie",
+      "subtitle": "L'essenziale è gratis per sempre. Ecco, punto per punto, cosa trovi dentro.",
+      "groups": [
+        {
+          "group": "Trova la persona giusta",
+          "blurb": "Non è fortuna: dietro ogni profilo che ti mostriamo c'è un vero calcolo di compatibilità.",
+          "items": [
+            {
+              "title": "Compatibilità spiegata",
+              "desc": "Incrociamo budget, zona, ordine, orari, vita sociale, fumo, animali, occupazione e lingue — e ti diciamo perché combaciate, non solo un numero."
+            },
+            {
+              "title": "RoomMatch: swipe vero",
+              "desc": "Scorri con fisica naturale, scorciatoie da tastiera, tutte le foto di ogni profilo e festa al match. Annulla l'ultimo swipe se hai sbagliato."
+            },
+            {
+              "title": "Super Like",
+              "desc": "Uno al giorno per tutti (di più con un piano a pagamento). Fatti notare davvero con chi ti interessa davvero."
+            },
+            {
+              "title": "Deal-breaker",
+              "desc": "Segna le tue linee rosse — niente fumatori, animali ammessi, solo LGBT-friendly — e quei profili non ricompaiono più."
+            },
+            {
+              "title": "Top Picks del giorno",
+              "desc": "Una selezione giornaliera dei profili con la maggiore affinità con te, calcolata ogni mattina."
+            },
+            {
+              "title": "Passport",
+              "desc": "Ti trasferisci in un'altra città? Cambia la zona di ricerca e inizia a conoscere gente lì prima di arrivare."
+            }
+          ]
+        },
+        {
+          "group": "Annunci di stanza come si deve",
+          "blurb": "Schede davvero complete, con tutto quello che devi sapere prima di perdere un pomeriggio in una visita.",
+          "items": [
+            {
+              "title": "Mappa di tutta la Spagna",
+              "desc": "Madrid, Barcellona, Valencia, Siviglia, Bilbao, Málaga, Granada, Pamplona… con cluster, prezzo sul segnaposto, ricerca e l'opzione di disegnare la tua zona."
+            },
+            {
+              "title": "Scheda dettagliata",
+              "desc": "Metri quadri, piano, ascensore, esposizione, classe energetica, spese condominiali, cauzione, cosa include l'affitto e com'è la stanza."
+            },
+            {
+              "title": "Video e tour virtuale",
+              "desc": "Aggiungi un video della casa e una presentazione video di te. Si capisce molto meglio com'è davvero il posto."
+            },
+            {
+              "title": "Calendario di disponibilità",
+              "desc": "Da quando è libera e quali periodi no. Basta scrivere per sentirsi dire 'è già affittata'."
+            },
+            {
+              "title": "Calcolatore di spese",
+              "desc": "Affitto, utenze, condominio e cauzione sommati a persona. Conosci il costo reale prima di decidere."
+            },
+            {
+              "title": "Prezzo medio della zona",
+              "desc": "Ti diciamo se quell'annuncio è sopra o sotto quello che si paga in quartiere."
+            },
+            {
+              "title": "Comparatore",
+              "desc": "Metti i preferiti fianco a fianco e confronta prezzo, dimensione, extra e compatibilità a colpo d'occhio."
+            },
+            {
+              "title": "Preferiti, ricerche e avvisi",
+              "desc": "Salva ciò che ti piace, salva i filtri e ricevi un avviso appena esce qualcosa che combacia o cala di prezzo."
+            }
+          ]
+        },
+        {
+          "group": "Parla, conosci e decidi",
+          "blurb": "Dal match alla convivenza ci sono tante conversazioni. Te le rendiamo facili.",
+          "items": [
+            {
+              "title": "Chat in tempo reale",
+              "desc": "Messaggi istantanei, 'sta scrivendo…', doppia spunta alla lettura, invio foto e stato attivo ora o di recente."
+            },
+            {
+              "title": "Traduzione dei messaggi",
+              "desc": "Il tuo possibile coinquilino scrive in un'altra lingua? Traduci qualsiasi messaggio con un tocco. Ideale per Erasmus."
+            },
+            {
+              "title": "Rompighiaccio",
+              "desc": "Basta 'ciao come va'. Ti suggeriamo le prime frasi in base a ciò che avete in comune."
+            },
+            {
+              "title": "Gruppi con link d'invito",
+              "desc": "Crea la tua squadra per affittare insieme, invita condividendo un link, chat di gruppo, regole di casa e divisione spese."
+            },
+            {
+              "title": "Visite dalla chat",
+              "desc": "Proponi giorno e ora senza uscire dalla conversazione, e l'altra persona accetta o ne propone un'altra."
+            },
+            {
+              "title": "Candidature formali",
+              "desc": "Se offri una stanza, ricevi candidature ordinate con i documenti che richiedi, e accetta o rifiuta con un avviso automatico."
+            },
+            {
+              "title": "Modalità coppia",
+              "desc": "Cercate in due mantenendo ognuno il proprio profilo: annunci congiunti, chat condivise e apparite come coppia."
+            },
+            {
+              "title": "Recensioni",
+              "desc": "Valuta da 1 a 5 stelle chi hai conosciuto davvero — solo dopo un match o una conversazione, così nessuna recensione è falsa."
+            }
+          ]
+        },
+        {
+          "group": "Tuo e sotto controllo",
+          "blurb": "Decidi tu cosa si vede, quando ti disturbiamo e con chi parli.",
+          "items": [
+            {
+              "title": "Notifiche e Non disturbare",
+              "desc": "Avvisi immediati di like, match e messaggi, più una modalità Non disturbare che si disattiva da sola alle 8:00 del mattino."
+            },
+            {
+              "title": "Funziona come app",
+              "desc": "Installala sul telefono dal browser e ricevi notifiche push. Non occupa nulla e non serve lo store."
+            },
+            {
+              "title": "10 lingue",
+              "desc": "Inglese, spagnolo, francese, tedesco, arabo, catalano, basco, galiziano, cinese mandarino e italiano. Tutto il flusso, non solo il menu."
+            },
+            {
+              "title": "Modalità chiara e scura",
+              "desc": "Un design pensato per il mobile, anche in orizzontale, con tema chiaro o scuro secondo il tuo gusto o il sistema."
+            },
+            {
+              "title": "Distintivi",
+              "desc": "Profilo verificato, anzianità, recensioni, popolarità, ambasciatore… si guadagnano usando bene l'app, non pagando."
+            },
+            {
+              "title": "Aiuto istantaneo con IA",
+              "desc": "Un assistente che risponde alle tue domande sull'app a qualsiasi ora e nella tua lingua. Se non sa qualcosa, te lo dice e ti mette in contatto col team."
+            },
+            {
+              "title": "Ricerche pronte per te",
+              "desc": "Vicino alla metro, vicino all'università, modalità Erasmus, breve stagione, lingua di casa, età dei coinquilini, LGBT-friendly."
+            }
+          ]
+        }
+      ]
+    },
+    "ai": {
+      "badge": "Intelligenza artificiale",
+      "title": "IA dove davvero",
+      "title_accent": "ti serve",
+      "subtitle": "Niente fumo. Due cose concrete: una che ti scrive il profilo e una che ti risolve i dubbi sul momento.",
+      "assistant": {
+        "title": "Assistente di profilo",
+        "desc": "Nel vuoto davanti al riquadro della bio? Butta giù quattro idee sparse e lui scrive tre versioni nella tua lingua, dà un voto al profilo e ti dice esattamente cosa cambiare per ricevere più risposte.",
+        "bullets": [
+          "Tre proposte con toni diversi",
+          "Voto del profilo da 0 a 100",
+          "Consigli concreti, non generici",
+          "Modifichi tu e decidi cosa pubblicare"
+        ],
+        "badge": "Incluso in Plus e Pro"
+      },
+      "helper": {
+        "title": "Assistente di aiuto",
+        "desc": "Chiedigli quello che vuoi sull'app e ti risponde all'istante, nella tua lingua e a qualsiasi ora. E quando non sa qualcosa, te lo dice chiaramente e ti mette in contatto col team invece di inventare.",
+        "bullets": [
+          "Risposta immediata, 24 h",
+          "Nelle 10 lingue dell'app",
+          "Non inventa mai nulla",
+          "Ti indirizza al team se serve"
+        ],
+        "badge": "Gratis per tutti"
+      },
+      "disclaimer": "I tuoi dati non addestrano alcun modello, e non inviamo mai la tua email, il telefono o il documento. L'IA propone: a pubblicare sei tu."
+    },
+    "security": {
+      "badge": "Fiducia",
+      "title": "Vivrai con queste persone",
+      "subtitle": "Per questo prendiamo sul serio la sicurezza: verifica, moderazione e regole chiare per sapere con chi stai parlando.",
+      "items": [
+        {
+          "title": "Verifica a livelli",
+          "desc": "Email, telefono e documento. Più sei verificato, più il distintivo è visibile e più fiducia trasmetti. Solo l'email è obbligatoria."
+        },
+        {
+          "title": "Un account a persona",
+          "desc": "Un solo profilo per email e per telefono. Niente account doppi né rientri dopo l'espulsione."
+        },
+        {
+          "title": "Foto controllate",
+          "desc": "Moderazione automatica delle immagini e rilevamento di foto duplicate o rubate nella piattaforma."
+        },
+        {
+          "title": "Segnala e blocca",
+          "desc": "Segnalare è sempre possibile, dalla scheda o dal profilo. Bloccare richiede un motivo, e ogni caso viene esaminato."
+        },
+        {
+          "title": "Non chiediamo mai soldi per una casa",
+          "desc": "Non gestiamo affitti, cauzioni o prenotazioni. Se qualcuno ti chiede un pagamento anticipato, segnalalo."
+        },
+        {
+          "title": "Tempo di risposta visibile",
+          "desc": "Vedi quanto ci mette ognuno a rispondere e quando si è connesso l'ultima volta. Meno messaggi nel vuoto."
+        }
+      ]
+    },
+    "plans": {
+      "badge": "Inizia gratis, migliora se vuoi",
+      "title": "Scegli il tuo piano",
+      "subtitle": "Il piano Free ti fa già cercare, fare match e chattare. Quelli a pagamento danno più like, più chat, più Super Like e tolgono la pubblicità.",
+      "popular": "PIÙ POPOLARE",
+      "free_price": "Gratis",
+      "per_month": "/mese",
+      "per_year": "o {{price}} €/anno · risparmia {{pct}}%",
+      "with_ads": "Con pubblicità",
+      "no_ads": "Senza pubblicità",
+      "likes": "{{n}} like al giorno",
+      "chats": "{{n}} avvii di chat al giorno",
+      "supers": "{{n}} Super Like al giorno",
+      "boost": "Boost: mettiti in risalto 30 min (1/giorno)",
+      "badge_feature": "Distintivo sul profilo",
+      "ai_assistant": "Assistente di profilo con IA",
+      "who_liked": "Vedi chi ti ha messo like",
+      "passport": "Passport extra ogni mese",
+      "visitors": "Esclusivo: vedi chi ha visitato il tuo profilo",
+      "priority": "Massima priorità nell'ordine dei profili",
+      "free_included": "Mappa, gruppi, preferiti e chat inclusi",
+      "lite_no_ai": "Senza assistente IA (solo Plus e Pro)",
+      "cta_register": "Registrati gratis",
+      "cta_choose": "Scegli {{name}}",
+      "footnote": "Tutti i piani includono match illimitato, chat, mappa e gruppi. I limiti giornalieri si azzerano alle 11:00.",
+      "compare": "Vedi il confronto completo"
+    },
+    "free": {
+      "title": "Perché è gratis?",
+      "p1": "Perché cercare casa è già abbastanza caro. Col piano gratuito puoi creare il profilo, pubblicare la stanza, cercare sulla mappa, fare match e chattare. <strong>Senza commissioni e senza carta.</strong>",
+      "p2": "Ci sosteniamo con <strong>pubblicità discreta</strong> e <strong>abbonamenti opzionali</strong> da 2,99 €/mese per chi vuole più like, più chat e navigare senza pubblicità. Noi mettiamo solo in contatto le persone: non abbiamo case, non gestiamo affitti e non incassiamo nulla su di essi.",
+      "chip1": "Match illimitato",
+      "chip2": "Chat senza restrizioni",
+      "chip3": "Mappa completa",
+      "premium": "Premium: swipe illimitati, senza pubblicità"
+    },
+    "faq": {
+      "heading": "Domande frequenti",
+      "items": [
+        {
+          "q": "È davvero gratis?",
+          "a": "Sì. Creare il profilo, pubblicare la stanza, cercare sulla mappa, fare match e chattare sono gratis, senza carta. Il piano gratuito ha limiti giornalieri (10 like, 3 chat, 1 Super Like) e qualche pubblicità. Se vuoi di più, ci sono abbonamenti opzionali da 2,99 €/mese."
+        },
+        {
+          "q": "In cosa si differenzia da un portale immobiliare?",
+          "a": "I portali mostrano stanze; noi ti presentiamo persone. L'algoritmo di RoomMatch incrocia budget, zona, orari, ordine, fumo, animali e occupazione per proporti convivenze che funzionano, non solo letti liberi."
+        },
+        {
+          "q": "Come funziona il match?",
+          "a": "Come su Tinder: se metti like a qualcuno e quella persona lo mette a te, la chat si sblocca. Da Esplora puoi anche inviare un messaggio diretto senza aspettare il match."
+        },
+        {
+          "q": "Cosa succede se qualcuno si comporta male?",
+          "a": "Puoi bloccarlo dalla chat indicandoci il motivo. Quelle segnalazioni alimentano la nostra moderazione: i profili con segnalazioni accumulate vengono espulsi dalla piattaforma."
+        },
+        {
+          "q": "Devo pagare una cauzione o altro a BuscoRoomie?",
+          "a": "Mai. Non facciamo parte dell'affitto e non tocchiamo denaro. Se qualcuno ti chiede un pagamento anticipato a nome dell'app, è una truffa: bloccalo e segnalalo."
+        },
+        {
+          "q": "Funziona in tutta la Spagna?",
+          "a": "Sì, in qualsiasi città. Mappa e zone coprono tutto il territorio; più gente c'è nella tua città, migliori sono i match."
+        },
+        {
+          "q": "Che differenza c'è tra i piani a pagamento?",
+          "a": "Plus (2,99 €/mese) dà 20 like, 10 chat e 3 Super Like al giorno, senza pubblicità. Pro (4,99 €/mese) sale a 50 like, 20 chat e 6 Super Like, con massima priorità. Entrambi includono vedere chi ti ha messo like, Boost giornaliero, Passport mensile e distintivo. Pagando all'anno risparmi. Disdici quando vuoi."
+        },
+        {
+          "q": "Devo verificarmi per usarla?",
+          "a": "Solo l'email è obbligatoria. Il telefono è opzionale, e verificarlo pure. Se carichi anche il documento, ottieni il distintivo di fiducia massimo. Un solo account per email e per telefono."
+        },
+        {
+          "q": "Posso usarla se non parlo spagnolo?",
+          "a": "Sì. L'app è completa in inglese, spagnolo, francese, tedesco, arabo, catalano, basco, galiziano, cinese mandarino e italiano. Puoi anche tradurre i messaggi della chat con un tocco."
+        },
+        {
+          "q": "Usate l'intelligenza artificiale?",
+          "a": "Sì, in due punti precisi. L'assistente di profilo (incluso in Plus e Pro) trasforma quattro idee sparse in una bio, dà un voto al profilo e dà consigli per migliorarlo. E l'assistente di aiuto, gratis per tutti, risponde alle tue domande sull'app all'istante nella tua lingua. I tuoi dati non addestrano alcun modello e non pubblichiamo mai nulla sul profilo senza che lo salvi tu."
+        },
+        {
+          "q": "Come vi contatto?",
+          "a": "Scrivi a searchroomie@gmail.com. Puoi farlo da lunedì a domenica, 24 ore su 24, e il team ti ricontatterà."
+        }
+      ]
+    },
+    "contact": {
+      "badge": "Contatti",
+      "title": "Ci parliamo?",
+      "subtitle": "Dubbi, problemi con l'account, suggerimenti o altro. Scrivici e il team ti ricontatterà.",
+      "email_title": "Scrivici via email",
+      "email_desc": "È la via diretta col team. Dicci cosa ti serve e rispondiamo.",
+      "hours_title": "Da lunedì a domenica, 24 h",
+      "hours_desc": "Puoi scriverci a qualsiasi ora, tutti i giorni dell'anno. Leggiamo tutte le email e il team ti ricontatterà.",
+      "report_title": "Vuoi segnalare qualcosa?",
+      "report_desc": "Se hai già un account, è più veloce usare il pulsante segnala nell'app. Altrimenti, scrivici con tutti i dettagli possibili."
+    },
+    "cta": {
+      "title": "La tua prossima casa inizia con uno",
+      "title_accent": "swipe",
+      "subtitle": "Creare il profilo richiede 2 minuti. Trovare il coinquilino giusto può cambiarti l'anno.",
+      "button": "Crea il mio profilo gratis"
+    },
+    "footer_disclaimer": "BuscoRoomie mette in contatto persone che cercano casa o un coinquilino. Non siamo un'agenzia immobiliare: non gestiamo affitti, non prendiamo commissioni e non interveniamo nei contratti. I nostri abbonamenti danno solo vantaggi dentro l'app."
   }
 }
