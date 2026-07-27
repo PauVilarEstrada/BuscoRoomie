@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import Logo from "../components/ui/Logo";
 import Button from "../components/ui/Button";
-import AdPlaceholder from "../components/ui/AdPlaceholder";
+import AdSlot from "../components/ui/AdSlot";
 import LanguageSelect from "../components/ui/LanguageSelect";
 import Modalidades from "../components/landing/Modalidades";
 import SupportChat from "../components/support/SupportChat";
@@ -172,10 +172,10 @@ export default function Landing() {
 
       {/* Anuncios laterales (solo pantallas muy anchas) */}
       <div className="fixed top-28 left-4 hidden 2xl:block">
-        <AdPlaceholder className="h-[600px] w-40" />
+        <AdSlot slot="sidebar" format="vertical" className="h-[600px] w-40" />
       </div>
       <div className="fixed top-28 right-4 hidden 2xl:block">
-        <AdPlaceholder className="h-[600px] w-40" />
+        <AdSlot slot="sidebar" format="vertical" className="h-[600px] w-40" />
       </div>
 
       {/* Header */}
@@ -627,7 +627,7 @@ export default function Landing() {
           </motion.div>
         </section>
 
-        <AdPlaceholder className="mb-14 h-24 w-full" />
+        <AdSlot slot="banner" format="horizontal" className="mb-14 h-24 w-full" />
       </main>
 
       {/* Footer */}

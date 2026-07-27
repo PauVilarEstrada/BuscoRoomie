@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Flame, LayoutGrid, MapPin, MessageCircle, UserRound, Sun, Moon, ShieldCheck, Heart } from "lucide-react";
 import Logo from "../ui/Logo";
 import NotificationBell from "../notifications/NotificationBell";
-import AdPlaceholder from "../ui/AdPlaceholder";
+import AdSlot from "../ui/AdSlot";
 import SupportChat from "../support/SupportChat";
 import { useThemeStore } from "../../stores/themeStore";
 import { touchActive } from "../../lib/presence";
@@ -163,7 +163,7 @@ export default function AppLayout() {
           </main>
           <aside className="hidden w-44 shrink-0 pt-4 pr-4 xl:block">
             <div className="sticky top-16 flex flex-col gap-4">
-              <AdPlaceholder className="h-[600px] w-full" />
+              <AdSlot slot="sidebar" format="vertical" className="h-[600px] w-full" />
             </div>
           </aside>
         </div>

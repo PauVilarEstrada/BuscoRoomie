@@ -20,7 +20,10 @@ self.addEventListener("activate", (e) => {
 
 self.addEventListener("fetch", (e) => {
   const url = new URL(e.request.url);
-  if (e.request.method !== "GET" || url.hostname.endsWith("supabase.co")) return;
+  // Solo gestionamos GET del propio dominio. Nunca tocamos peticiones
+  // externas (AdSense, Supabase, mapas): cachearlas rompe los anuncios,
+  // incumple sus políticas y devuelve index.html donde no toca.
+  if (e.request.method !== "GET" || url.origin !== self.location.origin) return;
   e.respondWith(
     fetch(e.request)
       .then((res) => {

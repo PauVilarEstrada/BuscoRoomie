@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { AnimatePresence, motion } from "framer-motion";
 import { Cookie } from "lucide-react";
 import Button from "../ui/Button";
+import { notifyConsentChange } from "../../lib/ads";
 
 export type Consent = "all" | "essential";
 
@@ -18,8 +19,9 @@ export default function CookieBanner() {
   function choose(consent: Consent) {
     localStorage.setItem("br-consent", consent);
     setVisible(false);
-    // Cuando actives AdSense: carga el script solo si consent === "all",
-    // o solicita anuncios no personalizados si es "essential".
+    // Avisa a los AdSlot montados: "all" → anuncios personalizados,
+    // "essential" → anuncios NO personalizados (npa=1). Ver src/lib/ads.ts
+    notifyConsentChange();
   }
 
   return (

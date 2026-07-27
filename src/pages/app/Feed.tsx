@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { Heart, MessageCircle, LayoutGrid, SlidersHorizontal, Bookmark, BellRing } from "lucide-react";
 import ProfileCard from "../../components/match/ProfileCard";
 import ListingCard from "../../components/match/ListingCard";
-import AdPlaceholder from "../../components/ui/AdPlaceholder";
+import AdSlot from "../../components/ui/AdSlot";
 import Button from "../../components/ui/Button";
 import { fetchCandidates, swipe, SwipeLimitError } from "../../services/matchService";
 import type { ScoredCandidate } from "../../services/matchService";
@@ -273,7 +273,9 @@ export default function Feed() {
       ) : (
         visible.map((c, i) => (
           <Fragment key={c.profile.id}>
-            {usage?.ads && i > 0 && i % AD_EVERY === 0 && <AdPlaceholder className="h-24 w-full" />}
+            {usage?.ads && i > 0 && i % AD_EVERY === 0 && (
+              <AdSlot slot="feed" format="horizontal" className="h-24 w-full" />
+            )}
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
