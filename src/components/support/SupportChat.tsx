@@ -25,9 +25,23 @@ interface Msg {
 
 let seq = 0;
 
-export default function SupportChat() {
+/** Evento global para abrir la ayuda desde cualquier botón (p. ej. la cabecera móvil). */
+export const OPEN_SUPPORT_EVENT = "cv:open-support";
+export const openSupport = () => window.dispatchEvent(new Event(OPEN_SUPPORT_EVENT));
+
+/**
+ * Chat de ayuda. `fab="desktop"` oculta el botón flotante en móvil, donde
+ * se abre desde la cabecera para no tapar contenido ni botones.
+ */
+export default function SupportChat({ fab = "always" }: { fab?: "always" | "desktop" }) {
   const { t, i18n } = useTranslation();
   const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    const onOpen = () => setOpen(true);
+    window.addEventListener(OPEN_SUPPORT_EVENT, onOpen);
+    return () => window.removeEventListener(OPEN_SUPPORT_EVENT, onOpen);
+  }, []);
   const [entries, setEntries] = useState<QaEntry[]>([]);
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [input, setInput] = useState("");
@@ -131,7 +145,7 @@ export default function SupportChat() {
         transition={{ delay: 0.6, type: "spring", stiffness: 260, damping: 20 }}
         onClick={() => { setOpen((o) => !o); void trackEvent("support_open", ""); }}
         aria-label={t("support.open")}
-        className="pb-safe fixed right-4 bottom-20 z-40 grid h-14 w-14 place-items-center rounded-full bg-brand-500 text-white shadow-xl shadow-brand-500/30 transition-transform hover:scale-105 active:scale-95 md:bottom-6"
+        className={`pb-safe fixed right-4 bottom-20 z-40 ${fab === "desktop" ? "hidden md:grid" : "grid"} h-14 w-14 place-items-center rounded-full bg-brand-500 text-white shadow-xl shadow-brand-500/30 transition-transform hover:scale-105 active:scale-95 md:bottom-6`}
       >
         <AnimatePresence mode="wait" initial={false}>
           <motion.span
@@ -156,7 +170,7 @@ export default function SupportChat() {
             transition={{ type: "spring", stiffness: 300, damping: 26 }}
             role="dialog"
             aria-label={t("support.title")}
-            className="fixed inset-x-3 bottom-36 z-40 flex max-h-[70dvh] flex-col overflow-hidden rounded-3xl border border-line bg-white shadow-2xl sm:inset-x-auto sm:right-4 sm:w-[380px] md:bottom-24"
+            className="fixed inset-x-3 bottom-24 z-40 flex max-h-[75dvh] flex-col overflow-hidden rounded-3xl border border-line bg-surface shadow-2xl sm:inset-x-auto sm:right-4 sm:w-[380px] md:bottom-24"
           >
             {/* Cabecera */}
             <div className="flex items-center gap-3 bg-gradient-to-r from-brand-500 to-brand-600 px-4 py-3 text-white">

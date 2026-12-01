@@ -32,8 +32,8 @@ const isTab = (s: string | null): s is Tab => TABS.some((x) => x.id === s);
 
 function Shortcut({ to, icon: Icon, label, desc }: { to: string; icon: LucideIcon; label: string; desc?: string }) {
   return (
-    <Link to={to} className="card flex items-center gap-3 p-4 transition hover:border-brand-300">
-      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-500/10 dark:text-brand-300"><Icon size={20} /></span>
+    <Link to={to} className="flex items-center gap-3 px-4 py-3 transition hover:bg-surface-2">
+      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-500/10 dark:text-brand-300"><Icon size={18} /></span>
       <span className="min-w-0 flex-1">
         <span className="block text-sm font-semibold">{label}</span>
         {desc && <span className="block truncate text-xs text-muted">{desc}</span>}
@@ -64,7 +64,7 @@ export default function Settings() {
 
   return (
     <div className="flex flex-col gap-4">
-      <h1 className="text-2xl font-bold">{t("settings.title")}</h1>
+      <h1 className="text-2xl font-bold">Tu perfil</h1>
 
       <nav className="-mx-1 flex gap-1 overflow-x-auto px-1 pb-1" aria-label="Secciones de ajustes">
         {TABS.map(({ id, label, icon: Icon }) => (
@@ -89,7 +89,7 @@ export default function Settings() {
 
       {tab === "actividad" && (
         <>
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="card divide-y divide-line overflow-hidden p-0">
             {provider && <Shortcut to="/app/stats" icon={BarChart3} label={t("settings.stats")} desc="Visitas, likes y verificación del piso" />}
             <Shortcut to="/app/applications" icon={FileText} label={t("settings.applications")} desc={provider ? "Solicitudes recibidas" : "Tus solicitudes enviadas"} />
             <Shortcut to="/app/visits" icon={CalendarDays} label="Mis visitas" desc="Calendario con recordatorios" />
@@ -120,7 +120,7 @@ export default function Settings() {
         <>
           <IdVerifyCard />
           <SecuritySettings />
-          {profile?.is_admin && <Shortcut to="/admin" icon={ShieldCheck} label={t("settings.admin_panel")} desc={t("settings.admin_desc")} />}
+          {profile?.is_admin && <div className="card overflow-hidden p-0"><Shortcut to="/admin" icon={ShieldCheck} label={t("settings.admin_panel")} desc={t("settings.admin_desc")} /></div>}
           <AccountActions />
         </>
       )}

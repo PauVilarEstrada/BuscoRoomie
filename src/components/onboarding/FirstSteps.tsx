@@ -11,6 +11,7 @@ const DISMISS_KEY = "cv-first-steps-dismissed";
 const MIN_BIO = 30;
 const MIN_FLAT_PHOTOS = 3;
 const PERCENT = 100;
+const VISIBLE_PENDING = 2;
 
 interface Step {
   id: string;
@@ -28,6 +29,7 @@ export default function FirstSteps() {
   const user = useAuthStore((s) => s.user);
   const { installed } = useInstallState();
   const [hasChat, setHasChat] = useState<boolean | null>(null);
+  const [expanded, setExpanded] = useState(false);
   const [dismissed, setDismissed] = useState(() => {
     try {
       return localStorage.getItem(DISMISS_KEY) === "1";
@@ -63,6 +65,8 @@ export default function FirstSteps() {
   }, [profile, user, hasChat, installed]);
 
   const done = steps.filter((s) => s.done).length;
+  // Compacto por defecto: solo los siguientes pasos pendientes.
+  const shown = expanded ? steps : steps.filter((s) => !s.done).slice(0, VISIBLE_PENDING);
   if (dismissed || !profile || steps.length === 0 || done === steps.length || hasChat === null) return null;
 
   const dismiss = () => {
@@ -87,7 +91,7 @@ export default function FirstSteps() {
         <button onClick={dismiss} aria-label="Ocultar" className="grid h-8 w-8 place-items-center rounded-full text-subtle hover:bg-surface-2"><X size={16} /></button>
       </div>
       <ul className="mt-3 grid gap-1 sm:grid-cols-2">
-        {steps.map((s) => (
+        {shown.map((s) => (
           <li key={s.id}>
             <Link to={s.to} className={`flex items-center gap-2 rounded-xl px-2 py-1.5 text-sm transition hover:bg-surface-2 ${s.done ? "text-subtle line-through" : ""}`}>
               {s.done ? <CheckCircle2 size={17} className="shrink-0 text-emerald-500" /> : <Circle size={17} className="shrink-0 text-subtle" />}
@@ -97,6 +101,9 @@ export default function FirstSteps() {
           </li>
         ))}
       </ul>
+      <button onClick={() => setExpanded((v) => !v)} className="mt-1 px-2 text-xs font-semibold text-brand-600 dark:text-brand-300">
+        {expanded ? "Ver menos" : `Ver todos los pasos (${steps.length})`}
+      </button>
     </section>
   );
 }

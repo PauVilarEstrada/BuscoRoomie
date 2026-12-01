@@ -2,12 +2,12 @@ import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation, useNavigate, useOutlet } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { AnimatePresence, motion } from "framer-motion";
-import { Flame, Heart, LayoutGrid, MapPin, MessageCircle, Moon, ShieldCheck, Sun, UserRound } from "lucide-react";
+import { Flame, Heart, LayoutGrid, LifeBuoy, MapPin, MessageCircle, Moon, ShieldCheck, Sun, UserRound } from "lucide-react";
 import Logo from "../ui/Logo";
 import Avatar from "../ui/Avatar";
 import NotificationBell from "../notifications/NotificationBell";
 import AdSlot from "../ui/AdSlot";
-import SupportChat from "../support/SupportChat";
+import SupportChat, { openSupport } from "../support/SupportChat";
 import IncomingCall from "../chat/IncomingCall";
 import { useThemeStore } from "../../stores/themeStore";
 import { touchActive } from "../../lib/presence";
@@ -104,7 +104,7 @@ export default function AppLayout() {
 
   return (
     <div className="flex min-h-dvh bg-canvas">
-      {!inConversation && <SupportChat />}
+      {!inConversation && <SupportChat fab="desktop" />}
       <IncomingCall />
 
       {/* Barra lateral — tablet y escritorio */}
@@ -158,6 +158,9 @@ export default function AppLayout() {
                 <NavLink to="/app/favorites" aria-label="Favoritos" className={({ isActive }) => `grid h-10 w-10 place-items-center rounded-full transition hover:bg-surface-2 ${isActive ? "text-accent-500" : "text-muted"}`}>
                   <Heart size={20} />
                 </NavLink>
+                <button onClick={openSupport} aria-label="Ayuda" className="grid h-10 w-10 place-items-center rounded-full text-muted transition hover:bg-surface-2">
+                  <LifeBuoy size={20} />
+                </button>
                 <NotificationBell />
               </div>
             </div>

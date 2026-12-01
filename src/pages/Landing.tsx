@@ -167,7 +167,7 @@ export default function Landing() {
   return (
     <div className="min-h-dvh overflow-x-hidden">
       {/* Chatbot de soporte */}
-      <SupportChat />
+      <SupportChat fab="desktop" />
 
       {/* Anuncios laterales (solo pantallas muy anchas) */}
       <div className="fixed top-28 left-4 hidden 2xl:block">
@@ -191,11 +191,11 @@ export default function Landing() {
           <div className="flex items-center gap-2">
             <LanguageSelect compact />
             <button onClick={toggleTheme} aria-label={t("home.theme_toggle")}
-              className="grid h-9 w-9 place-items-center rounded-full text-muted hover:bg-zinc-100 dark:hover:bg-zinc-800">
+              className="grid h-9 w-9 place-items-center rounded-full text-muted hover:bg-surface-2">
               {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
             </button>
-            <ButtonLink to="/auth/login" variant="ghost" className="hidden sm:block whitespace-nowrap">{t("landing.cta_login")}</ButtonLink>
-            <ButtonLink to="/auth/register" className="whitespace-nowrap">{t("landing.cta_register")}</ButtonLink>
+            <ButtonLink to="/auth/login" variant="ghost" className="whitespace-nowrap max-sm:hidden">{t("landing.cta_login")}</ButtonLink>
+            <ButtonLink to="/auth/register" className="whitespace-nowrap max-sm:hidden">{t("landing.cta_register")}</ButtonLink>
           </div>
         </div>
       </header>
