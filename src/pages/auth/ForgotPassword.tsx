@@ -1,69 +1,72 @@
 import { useState, type FormEvent } from "react";
-import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { ArrowLeft, MailCheck } from "lucide-react";
-import Logo from "../../components/ui/Logo";
+import { Link } from "react-router";
+import { MailCheck } from "lucide-react";
+import AuthShell, { FormError } from "../../components/auth/AuthShell";
 import Button from "../../components/ui/Button";
-import { supabase, isSupabaseConfigured } from "../../lib/supabase";
+import { Field, TextInput } from "../../components/ui/forms";
+import { api, ApiError } from "../../lib/api";
+import { proofOfWork } from "../../lib/pow";
 
 export default function ForgotPassword() {
   const { t } = useTranslation();
   const [email, setEmail] = useState("");
-  const [sent, setSent] = useState(false);
-  const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [sent, setSent] = useState<{ mailEnabled: boolean } | null>(null);
 
-  async function submit(e: FormEvent) {
+  async function onSubmit(e: FormEvent) {
     e.preventDefault();
     setError(null);
-    if (!isSupabaseConfigured) { setError(t("auth.err_not_configured")); return; }
     setLoading(true);
-    const { error } = await supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: `${window.location.origin}/auth/reset`,
-    });
-    setLoading(false);
-    if (error) setError(error.message);
-    else setSent(true);
+    try {
+      const pow = await proofOfWork();
+      setSent(await api.post<{ mailEnabled: boolean }>("/auth/forgot", { email, pow }));
+    } catch (err) {
+      setError(err instanceof ApiError ? err.message : t("common.error", "Algo ha fallado. Inténtalo de nuevo."));
+    } finally {
+      setLoading(false);
+    }
   }
 
-  const inputClass =
-    "w-full rounded-xl border border-zinc-300 bg-white px-4 py-2.5 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 dark:border-zinc-700 dark:bg-zinc-900";
+  const back = (
+    <Link to="/auth/login" className="font-semibold text-brand-600 hover:underline dark:text-brand-300">
+      {t("auth.back_to_login", "Volver a iniciar sesión")}
+    </Link>
+  );
+
+  if (sent) {
+    return (
+      <AuthShell title={t("auth.check_email_title", "Revisa tu correo")} footer={back}>
+        <div className="card flex gap-4 p-5">
+          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-500/10 dark:text-brand-300">
+            <MailCheck size={22} />
+          </span>
+          <p className="text-sm text-muted">
+            {sent.mailEnabled
+              ? t("auth.check_email_body", "Si hay una cuenta con ese email, te hemos enviado un enlace para crear una contraseña nueva. Caduca en 30 minutos.")
+              : t("auth.no_mail_body", "El envío de correos aún no está activo. Escribe a soporte desde el chat de ayuda y te enviaremos un enlace seguro para recuperar tu cuenta.")}
+          </p>
+        </div>
+      </AuthShell>
+    );
+  }
 
   return (
-    <div className="flex min-h-dvh flex-col items-center justify-center px-4">
-      <div className="w-full max-w-sm">
-        <div className="mb-8 flex justify-center"><Logo /></div>
-        {sent ? (
-          <div className="text-center">
-            <MailCheck size={40} className="mx-auto text-brand-500" />
-            <h1 className="mt-3 text-2xl font-bold">{t("auth.check_email_title")}</h1>
-            <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">
-              {t("auth.check_email_body", { email })}
-            </p>
-            <Link to="/auth/login" className="mt-6 inline-block text-sm font-semibold text-brand-500 hover:underline">
-              {t("auth.back_to_login")}
-            </Link>
-          </div>
-        ) : (
-          <>
-            <h1 className="mb-2 text-center text-2xl font-bold">{t("auth.forgot_title")}</h1>
-            <p className="mb-6 text-center text-sm text-zinc-500 dark:text-zinc-400">
-              {t("auth.forgot_subtitle")}
-            </p>
-            <form onSubmit={submit} className="flex flex-col gap-3">
-              <input type="email" required placeholder={t("auth.email")} value={email}
-                onChange={(e) => setEmail(e.target.value)} className={inputClass} />
-              {error && <p className="text-sm text-red-500">{error}</p>}
-              <Button type="submit" disabled={loading} className="w-full">
-                {loading ? t("auth.sending") : t("auth.send_link")}
-              </Button>
-            </form>
-            <Link to="/auth/login" className="mt-6 inline-flex items-center gap-1.5 text-sm text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100">
-              <ArrowLeft size={16} /> {t("common.back")}
-            </Link>
-          </>
-        )}
-      </div>
-    </div>
+    <AuthShell
+      title={t("auth.forgot_title", "Recupera tu cuenta")}
+      subtitle={t("auth.forgot_subtitle", "Te enviaremos un enlace para crear una contraseña nueva.")}
+      footer={back}
+    >
+      <form onSubmit={onSubmit} className="space-y-4">
+        <Field label={t("auth.email", "Email")}>
+          <TextInput type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" required autoFocus />
+        </Field>
+        <FormError message={error} />
+        <Button type="submit" size="lg" className="w-full" loading={loading}>
+          {t("auth.send_link", "Enviar enlace")}
+        </Button>
+      </form>
+    </AuthShell>
   );
 }

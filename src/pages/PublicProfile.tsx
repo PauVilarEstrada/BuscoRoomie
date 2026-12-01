@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
-import { useParams, Link } from "react-router-dom";
+import { useParams, Link } from "react-router";
 import { MapPin, BadgeCheck } from "lucide-react";
 import Logo from "../components/ui/Logo";
-import Button from "../components/ui/Button";
+import Button, { ButtonLink } from "../components/ui/Button";
 import Stars from "../components/ui/Stars";
 import { getPublicProfile, getReviews, submitReview, canReview, type PublicProfile, type Review } from "../services/reviewService";
 import { photoUrl } from "../services/profileService";
@@ -13,7 +13,7 @@ import { inputClass } from "../components/ui/forms";
 
 export default function PublicProfilePage() {
   const { id } = useParams<{ id: string }>();
-  const { session } = useAuthStore();
+  const session = useAuthStore((s) => s.user);
   const [p, setP] = useState<PublicProfile | null>(null);
   const [reviews, setReviews] = useState<Review[]>([]);
   const [loading, setLoading] = useState(true);
@@ -44,7 +44,7 @@ export default function PublicProfilePage() {
   if (!p) return (
     <div className="grid min-h-dvh place-items-center px-4 text-center">
       <div><h1 className="text-2xl font-bold">Perfil no disponible</h1>
-      <Link to="/" className="mt-4 inline-block text-brand-500 hover:underline">Ir a BuscoRoomie</Link></div>
+      <Link to="/" className="mt-4 inline-block text-brand-500 hover:underline">Ir a Convivo</Link></div>
     </div>
   );
 
@@ -54,13 +54,11 @@ export default function PublicProfilePage() {
     <div className="mx-auto min-h-dvh max-w-lg px-4 py-6">
       <div className="mb-6 flex items-center justify-between">
         <Logo />
-        <Link to={session ? "/app" : "/auth/register"}>
-          <Button variant="secondary">{session ? "Abrir app" : "Únete gratis"}</Button>
-        </Link>
+        <ButtonLink to={session ? "/app" : "/auth/register"} variant="secondary">{session ? "Abrir app" : "Únete gratis"}</ButtonLink>
       </div>
 
-      <div className="overflow-hidden rounded-3xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900">
-        <div className="relative h-64 bg-zinc-200 dark:bg-zinc-800">
+      <div className="overflow-hidden rounded-3xl border border-line bg-white">
+        <div className="relative h-64 bg-line">
           {photos[0]
             ? <img src={photoUrl(photos[0].storage_path)} alt={p.name} className="h-full w-full object-cover" />
             : <div className="grid h-full place-items-center text-5xl">🏠</div>}
@@ -73,51 +71,51 @@ export default function PublicProfilePage() {
           </div>
         </div>
         <div className="flex flex-col gap-2 p-4">
-          <span className="inline-flex items-center gap-1 text-sm text-zinc-500 dark:text-zinc-400"><MapPin size={14} /> {p.location}</span>
+          <span className="inline-flex items-center gap-1 text-sm text-muted"><MapPin size={14} /> {p.location}</span>
           {p.rating_count > 0 && (
             <span className="inline-flex items-center gap-2 text-sm"><Stars value={p.rating_avg} /> {p.rating_avg.toFixed(1)} · {p.rating_count} reseña{p.rating_count !== 1 ? "s" : ""}</span>
           )}
-          {p.bio && <p className="text-sm text-zinc-600 dark:text-zinc-400">{p.bio}</p>}
+          {p.bio && <p className="text-sm text-muted">{p.bio}</p>}
         </div>
       </div>
 
       {/* Reseñas */}
       <h2 className="mt-8 mb-3 text-lg font-bold">Reseñas</h2>
       {session && !allowed && (
-        <p className="rounded-xl bg-zinc-50 p-4 text-sm text-zinc-500 dark:bg-zinc-800/50 dark:text-zinc-400">
-          Solo puedes reseñar a alguien con quien hayas hecho match o hablado por el chat.
+        <p className="rounded-xl bg-surface-2 p-4 text-sm text-muted">
+          Las reseñas de Convivo son verificadas: podrás dejar una cuando hayáis conversado de verdad (al menos 3 mensajes cada uno y un día desde el match).
         </p>
       )}
       {session && allowed ? (
         sent ? (
           <p className="rounded-xl bg-emerald-50 p-4 text-sm text-emerald-600 dark:bg-emerald-500/10">¡Gracias por tu reseña!</p>
         ) : (
-          <div className="rounded-2xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
-            <p className="mb-2 text-sm font-medium">Deja tu reseña</p>
+          <div className="rounded-2xl border border-line bg-white p-4">
+            <p className="mb-2 text-sm font-medium">Deja tu reseña verificada</p>
             <Stars value={rating} size={24} onChange={setRating} />
             <textarea rows={2} maxLength={150} value={comment} onChange={(e) => setComment(e.target.value)}
               placeholder="Cuenta cómo fue convivir (máx. 150 caracteres)" className={`${inputClass} mt-3`} />
             <div className="mt-1 flex items-center justify-between">
-              <span className="text-xs text-zinc-400">{comment.length}/150</span>
+              <span className="text-xs text-subtle">{comment.length}/150</span>
               <Button onClick={send}>Publicar</Button>
             </div>
           </div>
         )
       ) : !session ? (
-        <p className="text-sm text-zinc-500 dark:text-zinc-400">
+        <p className="text-sm text-muted">
           <Link to="/auth/login" className="font-semibold text-brand-500 hover:underline">Inicia sesión</Link> para dejar una reseña.
         </p>
       ) : null}
 
       <div className="mt-4 flex flex-col gap-3">
-        {reviews.length === 0 && <p className="text-sm text-zinc-400">Todavía no hay reseñas.</p>}
+        {reviews.length === 0 && <p className="text-sm text-subtle">Todavía no hay reseñas.</p>}
         {reviews.map((r) => (
-          <div key={r.id} className="rounded-2xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
+          <div key={r.id} className="rounded-2xl border border-line bg-white p-4">
             <div className="flex items-center justify-between">
               <span className="font-semibold">{r.reviewer_name}</span>
               <Stars value={r.rating} size={13} />
             </div>
-            {r.comment && <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">{r.comment}</p>}
+            {r.comment && <p className="mt-1 text-sm text-muted">{r.comment}</p>}
           </div>
         ))}
       </div>

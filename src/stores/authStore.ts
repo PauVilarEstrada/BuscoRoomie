@@ -1,36 +1,77 @@
 import { create } from "zustand";
-import type { Session, User } from "@supabase/supabase-js";
-import { supabase, isSupabaseConfigured } from "../lib/supabase";
+import { api, onUnauthenticated, setPhotosBase } from "../lib/api";
+import { startRealtime, stopRealtime } from "../lib/realtime";
+
+export interface AuthUser {
+  id: string;
+  email: string;
+  emailConfirmed: boolean;
+  mfaEnabled: boolean;
+  mustChangePassword: boolean;
+  signalKey: string;
+  isAdmin: boolean;
+  mfaSetupRequired: boolean;
+}
 
 interface AuthState {
-  user: User | null;
-  session: Session | null;
+  user: AuthUser | null;
   loading: boolean;
-  /** Suscribe a los cambios de sesión de Supabase. Llamar una vez al arrancar. */
-  init: () => void;
+  mailEnabled: boolean;
+  /** Carga la sesión actual (una vez al arrancar; idempotente). */
+  init: () => Promise<void>;
+  /** Vuelve a leer la sesión (tras login, cambio de contraseña…). */
+  refresh: () => Promise<AuthUser | null>;
   signOut: () => Promise<void>;
 }
 
-export const useAuthStore = create<AuthState>((set) => ({
+let initialized: Promise<void> | null = null;
+
+export const useAuthStore = create<AuthState>((set, get) => ({
   user: null,
-  session: null,
   loading: true,
+  mailEnabled: false,
 
   init: () => {
-    if (!isSupabaseConfigured) {
-      set({ loading: false });
-      return;
-    }
-    supabase.auth.getSession().then(({ data }) => {
-      set({ session: data.session, user: data.session?.user ?? null, loading: false });
-    });
-    supabase.auth.onAuthStateChange((_event, session) => {
-      set({ session, user: session?.user ?? null, loading: false });
-    });
+    initialized ??= (async () => {
+      onUnauthenticated(() => {
+        if (get().user) {
+          stopRealtime();
+          set({ user: null });
+        }
+      });
+      const cfg = await api.get<{ photosBase: string }>("/config").catch(() => null);
+      if (cfg) setPhotosBase(cfg.photosBase);
+      await get().refresh();
+    })();
+    return initialized;
+  },
+
+  refresh: async () => {
+    const res = await api.get<{ user: AuthUser | null; mailEnabled: boolean }>("/auth/me").catch(() => null);
+    const user = res?.user ?? null;
+    set({ user, loading: false, mailEnabled: res?.mailEnabled ?? false });
+    if (user && !user.mustChangePassword && !user.mfaSetupRequired) void startRealtime(user.signalKey);
+    return user;
   },
 
   signOut: async () => {
-    await supabase.auth.signOut();
-    set({ user: null, session: null });
+    await api.post("/auth/logout").catch(() => undefined);
+    stopRealtime();
+    set({ user: null });
   },
 }));
+
+/** Siguiente pantalla obligatoria antes de usar la app, si la hay. */
+export function pendingAuthStep(user: AuthUser | null): string | null {
+  if (!user) return null;
+  if (user.mustChangePassword) return "/auth/change-password";
+  if (user.mfaSetupRequired) return "/auth/setup-mfa";
+  return null;
+}
+
+/** Id del usuario con sesión (para servicios). Lanza si no hay sesión. */
+export function currentUserId(): string {
+  const id = useAuthStore.getState().user?.id;
+  if (!id) throw new Error("No hay sesión");
+  return id;
+}

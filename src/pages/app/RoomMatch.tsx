@@ -1,10 +1,14 @@
 import { useEffect, useState, useCallback, useRef } from "react";
 import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router-dom";
+
+import { useNavigate } from "react-router";
 import { motion, useMotionValue, useTransform, AnimatePresence, animate } from "framer-motion";
 import { X, Heart, Flame, RotateCcw, Star, Plane, Zap, Info } from "lucide-react";
 import ProfileCard from "../../components/match/ProfileCard";
-import Button from "../../components/ui/Button";
+import FirstSteps from "../../components/onboarding/FirstSteps";
+import ReportModal from "../../components/match/ReportModal";
+import ShareToChat from "../../components/chat/ShareToChat";
+import Button, { ButtonLink } from "../../components/ui/Button";
 import Modal from "../../components/ui/Modal";
 import AdSwipeCard, { randomAd, type Ad } from "../../components/match/AdSwipeCard";
 import {
@@ -18,7 +22,8 @@ import {
 } from "../../services/extrasService";
 import { useProfileStore } from "../../stores/profileStore";
 import { avatarUrl } from "../../lib/avatar";
-import PremiumModal from "../../components/premium/PremiumModal";
+import { METROS } from "../../lib/cities";
+import DailyLimitModal from "../../components/ui/DailyLimitModal";
 import { CardSkeleton } from "../../components/ui/Skeleton";
 import type { Match, Profile, Usage } from "../../types/db";
 
@@ -30,7 +35,7 @@ type Decision = "like" | "nope" | "superlike";
 
 /* ---------- Tarjeta swipeable con física estilo Tinder ---------- */
 function SwipeCard({
-  profile, me, active, index, programmatic, onDecide, onInfo,
+  profile, me, active, index, programmatic, onDecide, onInfo, onReport, onShare,
 }: {
   profile: Profile;
   me: Profile | null;
@@ -39,6 +44,8 @@ function SwipeCard({
   programmatic: Decision | null; // dispara salida animada desde los botones
   onDecide: (d: Decision) => void;
   onInfo: () => void;
+  onReport: () => void;
+  onShare: () => void;
 }) {
   const { t } = useTranslation();
   const x = useMotionValue(0);
@@ -90,7 +97,7 @@ function SwipeCard({
       transition={{ type: "spring", damping: 26, stiffness: 260 }}
     >
       <div className="relative h-full">
-        <ProfileCard profile={profile} me={me} />
+        <ProfileCard profile={profile} me={me} onReport={active ? onReport : undefined} onShare={active ? onShare : undefined} />
         {active && (
           <>
             <motion.span style={{ opacity: likeOpacity }}
@@ -107,7 +114,7 @@ function SwipeCard({
             </motion.span>
             {/* Botón de detalle estilo Badi */}
             <button onClick={(e) => { e.stopPropagation(); onInfo(); }} aria-label={t("rm.view_full")}
-              className="absolute right-4 bottom-4 z-20 grid h-10 w-10 place-items-center rounded-full bg-white/90 text-brand-500 shadow-lg backdrop-blur dark:bg-zinc-900/90">
+              className="absolute right-4 bottom-4 z-20 grid h-10 w-10 place-items-center rounded-full bg-white/90 text-brand-500 shadow-lg backdrop-blur">
               <Info size={20} />
             </button>
           </>
@@ -147,7 +154,7 @@ function MatchAvatar({ url, name, from }: { url: string | null; name: string; fr
       initial={{ x: from === "left" ? -80 : 80, opacity: 0, rotate: from === "left" ? -10 : 10 }}
       animate={{ x: 0, opacity: 1, rotate: 0 }}
       transition={{ type: "spring", damping: 14, stiffness: 180, delay: 0.1 }}
-      className="h-20 w-20 overflow-hidden rounded-full border-4 border-white shadow-lg dark:border-zinc-800"
+      className="h-20 w-20 overflow-hidden rounded-full border-4 border-white shadow-lg"
     >
       {url ? (
         <img src={url} alt={name} className="h-full w-full object-cover" />
@@ -174,6 +181,8 @@ export default function RoomMatch() {
   const [usage, setUsage] = useState<Usage | null>(null);
   const [superNotice, setSuperNotice] = useState(false);
   const [showPremium, setShowPremium] = useState(false);
+  const [reportTarget, setReportTarget] = useState<string | null>(null);
+  const [shareTarget, setShareTarget] = useState<Profile | null>(null);
   const [programmatic, setProgrammatic] = useState<Decision | null>(null);
   const [passport, setPassport] = useState<PassportState | null>(null);
   const [passportOpen, setPassportOpen] = useState(false);
@@ -194,7 +203,7 @@ export default function RoomMatch() {
     void getBoostState().then(setBoost);
   }, [profile]);
 
-  const CITIES = ["Madrid", "Barcelona", "Valencia", "Sevilla", "Bilbao", "Málaga", "Granada", "Pamplona", "Zaragoza"];
+  const CITIES = METROS.map((m) => m.name);
 
   async function activatePassport(city: string) {
     const ok = await usePassport(city);
@@ -302,12 +311,13 @@ export default function RoomMatch() {
 
   return (
     <div className="flex flex-col items-center">
+      <div className="w-full max-w-md"><FirstSteps /></div>
       {/* Barra superior: likes, passport y boost */}
       <div className="mb-3 flex flex-wrap items-center justify-center gap-2">
         {usage && (
           <button onClick={() => setShowPremium(true)}
             className={`rounded-full px-3 py-1 text-xs font-bold transition ${
-              likesLeft <= 3 ? "bg-red-50 text-red-500 dark:bg-red-500/10" : "bg-zinc-100 text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400"
+              likesLeft <= 3 ? "bg-red-50 text-red-500 dark:bg-red-500/10" : "bg-surface-2 text-muted"
             }`}>
             🔥 {t("rm.likes_today", { n: likesLeft })}{usage.plan === "free" ? ` · ${t("rm.upgrade_plan")}` : ""}
           </button>
@@ -319,7 +329,7 @@ export default function RoomMatch() {
           </button>
         ) : (
           <button onClick={() => setPassportOpen(true)}
-            className="inline-flex items-center gap-1 rounded-full bg-zinc-100 px-3 py-1 text-xs font-bold text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400">
+            className="inline-flex items-center gap-1 rounded-full bg-surface-2 px-3 py-1 text-xs font-bold text-muted">
             <Plane size={12} /> {t("match.passport")}{passport ? ` (${passport.left})` : ""}
           </button>
         )}
@@ -330,7 +340,7 @@ export default function RoomMatch() {
             <button onClick={doBoost} disabled={Boolean(boost?.used_today && !active)}
               className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-bold transition ${
                 active ? "bg-amber-100 text-amber-600 dark:bg-amber-500/10 dark:text-amber-400"
-                  : "bg-zinc-100 text-zinc-500 disabled:opacity-50 dark:bg-zinc-800 dark:text-zinc-400"
+                  : "bg-surface-2 text-muted disabled:opacity-50"
               }`}>
               <Zap size={12} /> {label}
             </button>
@@ -348,12 +358,16 @@ export default function RoomMatch() {
               </span>
               <div>
                 <h2 className="text-lg font-bold">{t("match.no_more")}</h2>
-                <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
+                <p className="mt-1 text-sm text-muted">
                   {t("match.no_more_hint")}
                 </p>
               </div>
+              <div className="flex flex-wrap justify-center gap-2">
+                <ButtonLink to="/app/feed" size="sm">Ver todos en Explorar</ButtonLink>
+                <ButtonLink to="/app/settings/preferences" size="sm" variant="outline">Ampliar zonas o presupuesto</ButtonLink>
+              </div>
               {history.length > 0 && (
-                <Button variant="secondary" onClick={rewind}>
+                <Button variant="ghost" size="sm" onClick={rewind}>
                   <RotateCcw size={16} /> {t("rm.undo_last")}
                 </Button>
               )}
@@ -371,6 +385,8 @@ export default function RoomMatch() {
                 programmatic={c.profile.id === deck[0]?.profile.id ? programmatic : null}
                 onDecide={decide}
                 onInfo={() => setDetail(c.profile)}
+                onReport={() => setReportTarget(c.profile.id)}
+                onShare={() => setShareTarget(c.profile)}
               />
             );
           })}
@@ -392,7 +408,7 @@ export default function RoomMatch() {
             className={`relative grid h-12 w-12 place-items-center rounded-full border-2 transition hover:scale-110 ${
               superLeft > 0
                 ? "border-sky-400 text-sky-500 hover:bg-sky-50 dark:hover:bg-sky-500/10"
-                : "border-zinc-300 text-zinc-300 dark:border-zinc-700 dark:text-zinc-600"
+                : "border-line text-zinc-300 dark:text-zinc-600"
             }`}>
             <Star size={20} fill="currentColor" />
             {superLeft > 0 && (
@@ -410,7 +426,7 @@ export default function RoomMatch() {
 
       {/* Pista de atajos (solo desktop) */}
       {deck.length > 0 && (
-        <p className="mt-3 hidden text-center text-xs text-zinc-400 md:block">
+        <p className="mt-3 hidden text-center text-xs text-subtle md:block">
           {t("rm.shortcuts")}
         </p>
       )}
@@ -423,7 +439,9 @@ export default function RoomMatch() {
         />
       )}
 
-      <PremiumModal open={showPremium} onClose={() => setShowPremium(false)}
+      <ReportModal targetId={reportTarget} onClose={() => setReportTarget(null)} />
+      <ShareToChat profileId={shareTarget?.id ?? null} profileName={shareTarget?.name} onClose={() => setShareTarget(null)} />
+      <DailyLimitModal open={showPremium} onClose={() => setShowPremium(false)}
         reason={likesLeft === 0 ? "limit" : undefined} />
 
       {/* Aviso: Super Like agotado */}
@@ -436,7 +454,7 @@ export default function RoomMatch() {
             <Star size={28} fill="currentColor" />
           </motion.span>
           <h2 className="text-xl font-extrabold">{t("rm.super_used_title")}</h2>
-          <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">
+          <p className="mt-2 text-sm text-muted">
             {t("rm.super_used_body")}
           </p>
           <Button className="mt-5 w-full" onClick={() => setSuperNotice(false)}>{t("rm.understood")}</Button>
@@ -448,7 +466,7 @@ export default function RoomMatch() {
         {detail && (
           <div className="-m-6 max-h-[80vh] overflow-y-auto">
             <ProfileCard profile={detail} me={profile} expandable />
-            <div className="sticky bottom-0 flex gap-3 border-t border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
+            <div className="sticky bottom-0 flex gap-3 border-t border-line bg-white p-4">
               <Button variant="secondary" className="flex-1" onClick={() => { setDetail(null); decide("nope"); }}>
                 <X size={16} /> {t("rm.pass")}
               </Button>
@@ -465,7 +483,7 @@ export default function RoomMatch() {
         <div className="text-center">
           <span className="mx-auto mb-3 grid h-14 w-14 place-items-center rounded-2xl bg-sky-100 text-sky-500 dark:bg-sky-500/10"><Plane size={26} /></span>
           <h2 className="text-xl font-extrabold">{t("match.passport")}</h2>
-          <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
+          <p className="mt-1 text-sm text-muted">
             {t("rm.passport_desc")} {t("rm.passport_left", { count: passport?.left ?? 0 })}
             {passport && !passport.paying && ` ${t("rm.passport_free")}`}
           </p>
@@ -474,7 +492,7 @@ export default function RoomMatch() {
           <div className="mt-4 flex flex-wrap justify-center gap-2">
             {CITIES.map((c) => (
               <button key={c} onClick={() => activatePassport(c)}
-                className="rounded-full border border-zinc-300 px-3 py-1.5 text-sm font-medium hover:border-sky-400 hover:text-sky-500 dark:border-zinc-700">
+                className="rounded-full border border-line px-3 py-1.5 text-sm font-medium hover:border-sky-400 hover:text-sky-500">
                 {c}
               </button>
             ))}
@@ -513,7 +531,7 @@ export default function RoomMatch() {
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.35 }}
-            className="mt-4 text-sm text-zinc-500 dark:text-zinc-400"
+            className="mt-4 text-sm text-muted"
           >
             {t("rm.match_body", { name: matched?.other.name })}
           </motion.p>

@@ -49,18 +49,18 @@ export default function RoomsManager() {
     await updateRoom(id, patch).catch(() => {});
   }
 
-  if (loading) return <div className="h-16 animate-pulse rounded-xl bg-zinc-100 dark:bg-zinc-800" />;
+  if (loading) return <div className="h-16 animate-pulse rounded-xl bg-surface-2" />;
 
   return (
     <div className="space-y-3">
-      <p className="text-sm text-zinc-500 dark:text-zinc-400">
+      <p className="text-sm text-muted">
         Si tu piso tiene <strong>varias habitaciones</strong>, añádelas aquí con su precio y estado.
         Cuando alquiles una, márcala como alquilada: el anuncio sigue publicado mientras quede
         alguna libre.
       </p>
 
       {rooms.map((r) => (
-        <div key={r.id} className="rounded-2xl border border-zinc-200 p-3 dark:border-zinc-800">
+        <div key={r.id} className="rounded-2xl border border-line p-3">
           <div className="flex items-center gap-2">
             <TextInput
               defaultValue={r.name}
@@ -73,7 +73,7 @@ export default function RoomsManager() {
                 type="number" defaultValue={String(r.price)} min={1}
                 onBlur={(e) => saveField(r.id, { price: Number(e.target.value) || r.price })}
               />
-              <span className="text-sm text-zinc-400">€</span>
+              <span className="text-sm text-subtle">€</span>
             </div>
           </div>
           <TextInput
@@ -88,13 +88,13 @@ export default function RoomsManager() {
               className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold ${
                 r.status === "disponible"
                   ? "bg-emerald-100 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400"
-                  : "bg-zinc-200 text-zinc-500 dark:bg-zinc-700 dark:text-zinc-300"
+                  : "bg-zinc-200 text-muted dark:bg-zinc-700 dark:text-zinc-300"
               }`}
             >
               {r.status === "disponible" ? <><DoorOpen size={13} /> Disponible</> : <><CircleCheck size={13} /> Alquilada</>}
             </button>
             <button onClick={() => remove(r.id)} aria-label="Borrar habitación"
-              className="grid h-8 w-8 place-items-center rounded-full text-zinc-400 hover:bg-red-50 hover:text-red-500 dark:hover:bg-red-500/10">
+              className="grid h-8 w-8 place-items-center rounded-full text-subtle hover:bg-red-50 hover:text-red-500 dark:hover:bg-red-500/10">
               <Trash2 size={15} />
             </button>
           </div>
@@ -102,7 +102,7 @@ export default function RoomsManager() {
       ))}
 
       {/* Añadir habitación */}
-      <div className="rounded-2xl border border-dashed border-zinc-300 p-3 dark:border-zinc-700">
+      <div className="rounded-2xl border border-dashed border-line p-3">
         <div className="flex items-center gap-2">
           <TextInput value={nueva.name} onChange={(e) => setNueva({ ...nueva, name: e.target.value })}
             placeholder="Nombre de la habitación" className="flex-1" />

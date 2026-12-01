@@ -12,7 +12,7 @@ export default function PresenceDot({ lastActiveAt, showLabel = false }: {
   return (
     <span className="inline-flex items-center gap-1.5">
       <span className={`inline-block h-2.5 w-2.5 rounded-full ${color} ${p === "now" ? "animate-pulse" : ""}`} />
-      {showLabel && label && <span className="text-xs text-zinc-400">{label}</span>}
+      {showLabel && label && <span className="text-xs text-subtle">{label}</span>}
     </span>
   );
 }

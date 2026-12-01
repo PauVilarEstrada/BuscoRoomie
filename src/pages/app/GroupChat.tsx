@@ -1,33 +1,40 @@
-import { useEffect, useRef, useState } from "react";
-import { useParams, Link } from "react-router-dom";
-import { ArrowLeft, Send, ImagePlus, UserPlus, Users, Copy, Check, LogOut, Pencil, UserMinus, ScrollText, PartyPopper } from "lucide-react";
-import Modal from "../../components/ui/Modal";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useNavigate, useOutletContext, useParams } from "react-router";
+import { ArrowLeft, Check, Copy, LogOut, Pencil, PartyPopper, ScrollText, UserMinus, UserPlus, Users, X } from "lucide-react";
+import Composer, { type ComposerContext } from "../../components/chat/Composer";
+import MessageBubble, { type BubbleMessage } from "../../components/chat/MessageBubble";
+import Avatar from "../../components/ui/Avatar";
 import Button from "../../components/ui/Button";
-import { inputClass, TextInput } from "../../components/ui/forms";
+import Modal from "../../components/ui/Modal";
+import { inputClass, TextInput, Toggle } from "../../components/ui/forms";
+import { dayLabel, isSameDay } from "../../lib/time";
 import {
-  getGroupInfo, getGroupMembers, getGroupMessages, sendGroupMessage, sendGroupImage, subscribeToGroup,
-  createInviteLink, leaveGroup, renameGroup, removeMember, markGroupRead, updateGroupMeta, setGroupLooking, groupImageUrl,
-  type GroupMember, type GroupMessage,
+  createInviteLink, deleteGroupMessage, getGroupInfo, getGroupMembers, getGroupMessages, leaveGroup, markGroupRead,
+  removeMember, renameGroup, sendGroupImage, sendGroupMessage, setGroupLooking, subscribeToGroup, toggleGroupReaction,
+  updateGroupMeta, type GroupMember, type GroupMessage,
 } from "../../services/groupService";
-import { Toggle } from "../../components/ui/forms";
-import { avatarUrl } from "../../lib/avatar";
-import { closeChannel } from "../../lib/realtime";
 import { useProfileStore } from "../../stores/profileStore";
-import { useNavigate } from "react-router-dom";
+
+const COPIED_MS = 1500;
+const PREVIEW_CHARS = 80;
+const DATETIME_LOCAL_LENGTH = 16; // "YYYY-MM-DDTHH:mm"
 
 export default function GroupChat() {
-  const { groupId } = useParams<{ groupId: string }>();
+  const { groupId = "" } = useParams<{ groupId: string }>();
   const navigate = useNavigate();
+  const outlet = useOutletContext<{ refreshInbox?: () => void } | undefined>();
   const me = useProfileStore((s) => s.profile);
+  const myId = me?.id ?? "";
   const [members, setMembers] = useState<GroupMember[]>([]);
   const [messages, setMessages] = useState<GroupMessage[]>([]);
   const [name, setName] = useState("Grupo");
   const [ownerId, setOwnerId] = useState<string | null>(null);
-  const [draft, setDraft] = useState("");
+  const [context, setContext] = useState<ComposerContext | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [lightbox, setLightbox] = useState<string | null>(null);
   const [inviteOpen, setInviteOpen] = useState(false);
   const [inviteUrl, setInviteUrl] = useState("");
   const [copied, setCopied] = useState(false);
-  const [sendingImg, setSendingImg] = useState(false);
   const [renaming, setRenaming] = useState(false);
   const [newName, setNewName] = useState("");
   const [metaOpen, setMetaOpen] = useState(false);
@@ -37,192 +44,212 @@ export default function GroupChat() {
   const [looking, setLooking] = useState(true);
   const [zone, setZone] = useState("");
   const [budget, setBudget] = useState<number | "">("");
-  const bottomRef = useRef<HTMLDivElement>(null);
-  const imgRef = useRef<HTMLInputElement>(null);
+  const scroller = useRef<HTMLDivElement>(null);
 
-  const isOwner = !!me && me.id === ownerId;
+  const isOwner = Boolean(me) && myId === ownerId;
+
+  const refresh = useCallback(async () => {
+    const page = await getGroupMessages(groupId).catch(() => null);
+    if (page) setMessages(page.messages);
+    void markGroupRead(groupId);
+  }, [groupId]);
 
   useEffect(() => {
-    if (!groupId) return;
-    getGroupInfo(groupId).then((g) => {
+    void (async () => {
+      const [g, ms] = await Promise.all([getGroupInfo(groupId), getGroupMembers(groupId)]);
       if (g) {
         setName(g.name); setOwnerId(g.owner_id); setNewName(g.name);
         setRules(g.house_rules ?? ""); setHwNote(g.housewarming_note ?? "");
-        setHwAt(g.housewarming_at ? g.housewarming_at.slice(0, 16) : "");
+        setHwAt(g.housewarming_at ? g.housewarming_at.slice(0, DATETIME_LOCAL_LENGTH) : "");
         setLooking(g.looking ?? true); setZone(g.zone ?? ""); setBudget(g.budget_pp ?? "");
       }
-    });
-    getGroupMembers(groupId).then(setMembers);
-    getGroupMessages(groupId).then(setMessages);
-    void markGroupRead(groupId);
-    const ch = subscribeToGroup(groupId, (m) => {
-      setMessages((prev) => (prev.some((x) => x.id === m.id) ? prev : [...prev, m]));
-      void markGroupRead(groupId);
-    });
-    return () => closeChannel(ch);
-  }, [groupId]);
+      setMembers(ms);
+      await refresh();
+      outlet?.refreshInbox?.();
+    })();
+  }, [groupId]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => subscribeToGroup(groupId, () => void refresh()), [groupId, refresh]);
+
+  useLayoutEffect(() => {
+    if (scroller.current) scroller.current.scrollTop = scroller.current.scrollHeight;
+  }, [messages]);
+
+  const nameOf = useCallback((id: string) => (id === myId ? "Tú" : members.find((m) => m.id === id)?.name ?? "Alguien"), [members, myId]);
+
+  async function send(text: string) {
+    setBusy(true);
+    try {
+      await sendGroupMessage(groupId, text, context?.kind === "reply" ? context.id : null);
+      setContext(null);
+      await refresh();
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function sendImg(file: File) {
+    setBusy(true);
+    try {
+      await sendGroupImage(groupId, file);
+      await refresh();
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  const react = useCallback(async (m: BubbleMessage, emoji: string) => {
+    await toggleGroupReaction(m.id, emoji);
+    await refresh();
+  }, [refresh]);
+
+  const remove = useCallback(async (m: BubbleMessage) => {
+    if (!window.confirm("¿Eliminar este mensaje para todos?")) return;
+    await deleteGroupMessage(m.id);
+    await refresh();
+  }, [refresh]);
 
   async function doRename() {
-    if (!groupId || !newName.trim()) return;
-    await renameGroup(groupId, newName.trim()).catch(() => {});
+    if (!newName.trim()) return;
+    await renameGroup(groupId, newName.trim());
     setName(newName.trim());
     setRenaming(false);
   }
 
   async function expel(userId: string) {
-    if (!groupId) return;
-    await removeMember(groupId, userId).catch(() => {});
+    await removeMember(groupId, userId);
     setMembers((ms) => ms.filter((m) => m.id !== userId));
   }
 
   async function saveMeta() {
-    if (!groupId) return;
-    await updateGroupMeta(groupId, rules, hwAt ? new Date(hwAt).toISOString() : null, hwNote).catch(() => {});
-    await setGroupLooking(groupId, looking, zone, budget === "" ? null : budget).catch(() => {});
+    await updateGroupMeta(groupId, rules, hwAt ? new Date(hwAt).toISOString() : null, hwNote);
+    await setGroupLooking(groupId, looking, zone, budget === "" ? null : budget);
     setMetaOpen(false);
-  }
-
-  useEffect(() => { bottomRef.current?.scrollIntoView({ behavior: "smooth" }); }, [messages]);
-
-  const nameOf = (id: string) => members.find((m) => m.id === id)?.name ?? "Alguien";
-
-  async function send() {
-    const content = draft.trim();
-    if (!content || !groupId || !me) return;
-    setDraft("");
-    try { await sendGroupMessage(groupId, me.id, content); }
-    catch { setDraft(content); }
-  }
-
-  async function sendImg(file?: File) {
-    if (!file || !groupId || !me) return;
-    setSendingImg(true);
-    try { await sendGroupImage(groupId, me.id, file); } finally { setSendingImg(false); }
   }
 
   async function openInvite() {
     setInviteOpen(true);
-    if (!inviteUrl && groupId) {
-      try { setInviteUrl(await createInviteLink(groupId)); } catch { /* */ }
-    }
+    if (!inviteUrl) setInviteUrl(await createInviteLink(groupId));
   }
 
   async function copy() {
-    await navigator.clipboard.writeText(inviteUrl).catch(() => {});
+    await navigator.clipboard.writeText(inviteUrl);
     setCopied(true);
-    setTimeout(() => setCopied(false), 1500);
+    window.setTimeout(() => setCopied(false), COPIED_MS);
   }
 
   async function exit() {
-    if (!groupId) return;
+    if (!window.confirm("¿Salir del grupo?")) return;
     await leaveGroup(groupId);
+    outlet?.refreshInbox?.();
     navigate("/app/messages");
   }
 
   return (
-    <div className="flex h-[calc(100dvh-160px)] flex-col md:h-[calc(100dvh-64px)]">
-      {/* Cabecera */}
-      <div className="flex items-center gap-3 border-b border-zinc-200 pb-3 dark:border-zinc-800">
-        <Link to="/app/messages" className="text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100">
+    <div className="relative flex h-full min-h-0 flex-1 flex-col">
+      <header className="z-10 flex items-center gap-3 border-b border-line bg-surface/90 px-2 py-2 backdrop-blur-xl sm:px-4">
+        <button onClick={() => navigate("/app/messages")} aria-label="Volver" className="grid h-10 w-10 place-items-center rounded-full text-muted hover:bg-surface-2 md:hidden">
           <ArrowLeft size={20} />
-        </Link>
-        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-brand-50 text-brand-500 dark:bg-brand-500/10">
-          <Users size={18} />
-        </span>
+        </button>
+        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-gradient-to-br from-brand-500 to-brand-700 text-white"><Users size={20} /></span>
         <button onClick={() => isOwner && setRenaming(true)} className="min-w-0 flex-1 text-left">
-          <p className="flex items-center gap-1.5 truncate font-semibold">
-            {name} {isOwner && <Pencil size={13} className="text-zinc-400" />}
-          </p>
-          <p className="truncate text-xs text-zinc-400">
-            {members.map((m) => m.name).join(", ") || `${members.length} miembros`}
-          </p>
+          <span className="flex items-center gap-1.5 truncate font-semibold">{name} {isOwner && <Pencil size={13} className="text-subtle" />}</span>
+          <span className="block truncate text-xs text-muted">{members.map((m) => m.name).join(", ") || "Cargando miembros…"}</span>
         </button>
-        <button onClick={() => setMetaOpen(true)} aria-label="Reglas y housewarming"
-          className="grid h-9 w-9 place-items-center rounded-full text-zinc-500 transition hover:bg-zinc-100 dark:hover:bg-zinc-800">
-          <ScrollText size={18} />
-        </button>
-        <button onClick={openInvite} aria-label="Invitar"
-          className="grid h-9 w-9 place-items-center rounded-full text-brand-500 transition hover:bg-brand-50 dark:hover:bg-brand-500/10">
-          <UserPlus size={19} />
-        </button>
-        <button onClick={exit} aria-label="Salir del grupo"
-          className="grid h-9 w-9 place-items-center rounded-full text-zinc-400 transition hover:bg-red-50 hover:text-red-500 dark:hover:bg-red-500/10">
-          <LogOut size={18} />
-        </button>
-      </div>
+        <button onClick={() => setMetaOpen(true)} aria-label="Reglas y housewarming" title="Reglas de la casa" className="grid h-10 w-10 place-items-center rounded-full text-muted hover:bg-surface-2 hover:text-fg"><ScrollText size={19} /></button>
+        <button onClick={() => void openInvite()} aria-label="Invitar" title="Invitar" className="grid h-10 w-10 place-items-center rounded-full text-muted hover:bg-surface-2 hover:text-fg"><UserPlus size={19} /></button>
+        <button onClick={() => void exit()} aria-label="Salir del grupo" title="Salir del grupo" className="grid h-10 w-10 place-items-center rounded-full text-muted hover:bg-surface-2 hover:text-red-600"><LogOut size={19} /></button>
+      </header>
 
-      {/* Mensajes */}
-      <div className="flex-1 space-y-2 overflow-y-auto py-4">
-        {messages.map((m) => {
-          const mine = m.sender_id === me?.id;
+      <div ref={scroller} className="flex-1 overflow-y-auto px-3 py-4 sm:px-6" role="log" aria-live="polite">
+        {messages.length === 0 && (
+          <div className="mx-auto mt-10 max-w-xs text-center text-sm text-muted">
+            <PartyPopper className="mx-auto mb-3 text-brand-500" />
+            Aquí empieza el grupo. Presentaos y acordad zona y presupuesto.
+          </div>
+        )}
+        {messages.map((m, i) => {
+          const prev = messages[i - 1];
+          const next = messages[i + 1];
+          const newDay = !prev || !isSameDay(prev.created_at, m.created_at);
+          const first = newDay || prev?.sender_id !== m.sender_id;
+          const last = !next || next.sender_id !== m.sender_id;
           return (
-            <div key={m.id} className={`flex ${mine ? "justify-end" : "justify-start"}`}>
-              <div className={`max-w-[75%] overflow-hidden rounded-2xl text-sm ${m.image_path ? "p-1" : "px-4 py-2"} ${
-                mine ? "rounded-br-md bg-brand-500 text-white" : "rounded-bl-md bg-zinc-100 dark:bg-zinc-800"
-              }`}>
-                {!mine && <span className="mb-0.5 block px-1 text-[11px] font-bold text-brand-500">{nameOf(m.sender_id)}</span>}
-                {m.image_path && (
-                  <a href={groupImageUrl(m.image_path)} target="_blank" rel="noreferrer">
-                    <img src={groupImageUrl(m.image_path)} alt="" className="max-h-64 rounded-xl object-cover" />
-                  </a>
-                )}
-                {m.content && <span className={m.image_path ? "block px-3 py-1" : ""}>{m.content}</span>}
-                <span className={`block text-right text-[10px] ${m.image_path ? "px-2 pb-1" : "mt-0.5"} ${mine ? "text-white/70" : "text-zinc-400"}`}>
-                  {new Date(m.created_at).toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" })}
-                </span>
+            <div key={m.id}>
+              {newDay && (
+                <div className="my-3 flex justify-center">
+                  <span className="rounded-full border border-line bg-surface px-3 py-1 text-xs font-medium capitalize text-muted">{dayLabel(m.created_at)}</span>
+                </div>
+              )}
+              <div className={`flex items-end gap-2 ${m.sender_id === myId ? "justify-end" : ""}`}>
+                {m.sender_id !== myId && (last
+                  ? <Avatar name={nameOf(m.sender_id)} photos={members.find((x) => x.id === m.sender_id)?.photos} size="sm" className="mb-2" />
+                  : <span className="w-9 shrink-0" />)}
+                <div className="min-w-0 flex-1">
+                  <MessageBubble
+                    m={m}
+                    mine={m.sender_id === myId}
+                    myId={myId}
+                    first={first}
+                    last={last}
+                    senderName={nameOf(m.sender_id)}
+                    replyName={nameOf}
+                    onReply={(x) => setContext({ kind: "reply", id: x.id, label: `Respondiendo a ${nameOf(x.sender_id)}`, preview: x.content.slice(0, PREVIEW_CHARS) || "📷 Foto" })}
+                    onReact={(x, e) => void react(x, e)}
+                    onDelete={(x) => void remove(x)}
+                    onOpenImage={setLightbox}
+                    onJumpTo={(id) => document.getElementById(`msg-${id}`)?.scrollIntoView({ behavior: "smooth", block: "center" })}
+                  />
+                </div>
               </div>
             </div>
           );
         })}
-        <div ref={bottomRef} />
       </div>
 
-      {/* Input */}
-      <div className="flex gap-2 border-t border-zinc-200 pt-3 dark:border-zinc-800">
-        <button onClick={() => imgRef.current?.click()} disabled={sendingImg} aria-label="Enviar imagen"
-          className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-zinc-200 text-zinc-500 transition hover:text-brand-500 disabled:opacity-50 dark:border-zinc-700">
-          {sendingImg ? <span className="h-4 w-4 animate-spin rounded-full border-2 border-brand-500 border-t-transparent" /> : <ImagePlus size={18} />}
-        </button>
-        <input ref={imgRef} type="file" accept="image/*" hidden
-          onChange={(e) => { void sendImg(e.target.files?.[0]); e.target.value = ""; }} />
-        <input value={draft} onChange={(e) => setDraft(e.target.value)}
-          onKeyDown={(e) => e.key === "Enter" && send()} placeholder="Mensaje al grupo…" className={inputClass} />
-        <button onClick={send} disabled={!draft.trim()} aria-label="Enviar"
-          className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-brand-500 text-white transition hover:bg-brand-600 disabled:opacity-50">
-          <Send size={18} />
-        </button>
-      </div>
+      <Composer
+        onSend={(text) => void send(text)}
+        onImage={(f) => void sendImg(f)}
+        context={context}
+        onCancelContext={() => setContext(null)}
+        disabled={busy}
+        placeholder="Mensaje al grupo"
+      />
+
+      {lightbox && (
+        <div className="fixed inset-0 z-50 grid place-items-center bg-black/90 p-4" onClick={() => setLightbox(null)} role="dialog" aria-label="Imagen">
+          <button className="absolute right-4 top-4 grid h-10 w-10 place-items-center rounded-full bg-white/10 text-white" aria-label="Cerrar"><X size={20} /></button>
+          <img src={lightbox} alt="" className="max-h-full max-w-full rounded-lg object-contain" />
+        </div>
+      )}
 
       {/* Modal de invitación */}
       <Modal open={inviteOpen} onClose={() => setInviteOpen(false)}>
         <h2 className="text-lg font-bold">Invitar al grupo</h2>
-        <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">
+        <p className="mt-2 text-sm text-muted">
           Comparte este enlace. Quien lo abra podrá unirse al grupo (caduca en 7 días).
         </p>
         <div className="mt-4 flex gap-2">
           <input readOnly value={inviteUrl || "Generando…"} className={inputClass} onFocus={(e) => e.target.select()} />
-          <button onClick={copy} disabled={!inviteUrl} aria-label="Copiar"
+          <button onClick={() => void copy()} disabled={!inviteUrl} aria-label="Copiar"
             className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-brand-500 text-white transition hover:bg-brand-600 disabled:opacity-50">
             {copied ? <Check size={18} /> : <Copy size={18} />}
           </button>
         </div>
         {/* Miembros actuales */}
         <div className="mt-5">
-          <p className="mb-2 text-xs font-bold uppercase tracking-wider text-zinc-400">
+          <p className="mb-2 text-xs font-bold uppercase tracking-wider text-subtle">
             {members.length} miembro{members.length !== 1 ? "s" : ""}
           </p>
           <div className="flex flex-wrap gap-2">
             {members.map((m) => {
-              const url = avatarUrl(m.photos);
               return (
-                <span key={m.id} className="inline-flex items-center gap-1.5 rounded-full bg-zinc-100 py-1 pr-2 pl-1 text-sm dark:bg-zinc-800">
-                  {url
-                    ? <img src={url} alt="" className="h-6 w-6 rounded-full object-cover" />
-                    : <span className="grid h-6 w-6 place-items-center rounded-full bg-brand-100 text-xs font-bold text-brand-600">{m.name[0]}</span>}
+                <span key={m.id} className="inline-flex items-center gap-1.5 rounded-full bg-surface-2 py-1 pl-1 pr-2 text-sm">
+                  <Avatar name={m.name} photos={m.photos} size="sm" />
                   {m.name}
                   {isOwner && m.id !== me?.id && (
-                    <button onClick={() => expel(m.id)} aria-label={`Expulsar a ${m.name}`}
-                      className="ml-0.5 text-zinc-400 hover:text-red-500"><UserMinus size={14} /></button>
+                    <button onClick={() => void expel(m.id)} aria-label={`Expulsar a ${m.name}`}
+                      className="ml-0.5 text-subtle hover:text-red-500"><UserMinus size={14} /></button>
                   )}
                 </span>
               );
@@ -235,7 +262,7 @@ export default function GroupChat() {
       {/* Modal reglas de la casa + housewarming */}
       <Modal open={metaOpen} onClose={() => setMetaOpen(false)}>
         {isOwner && (
-          <div className="mb-4 rounded-xl border border-zinc-200 p-3 dark:border-zinc-700">
+          <div className="mb-4 rounded-xl border border-line p-3">
             <Toggle label="Grupo abierto (aparece en 'Grupos abiertos')" checked={looking} onChange={setLooking} />
             {looking && (
               <div className="mt-2 grid grid-cols-2 gap-2">
@@ -251,7 +278,7 @@ export default function GroupChat() {
             placeholder="Ej. limpieza por turnos, invitados avisando, silencio a partir de las 23h…"
             className={`${inputClass} mt-3`} />
         ) : (
-          <p className="mt-3 whitespace-pre-wrap text-sm text-zinc-600 dark:text-zinc-400">{rules || "El grupo aún no ha definido las reglas."}</p>
+          <p className="mt-3 whitespace-pre-wrap text-sm text-muted">{rules || "El grupo aún no ha definido las reglas."}</p>
         )}
 
         <h2 className="mt-5 flex items-center gap-2 text-lg font-bold"><PartyPopper size={18} /> Housewarming</h2>
@@ -261,7 +288,7 @@ export default function GroupChat() {
             <TextInput value={hwNote} onChange={(e) => setHwNote(e.target.value)} placeholder="Nota (ej. ¡fiesta de bienvenida en el piso!)" />
           </div>
         ) : (
-          <p className="mt-3 text-sm text-zinc-600 dark:text-zinc-400">
+          <p className="mt-3 text-sm text-muted">
             {hwAt ? <>📅 {new Date(hwAt).toLocaleString("es-ES")}{hwNote ? ` · ${hwNote}` : ""}</> : "Sin evento programado."}
           </p>
         )}
@@ -269,7 +296,7 @@ export default function GroupChat() {
         {isOwner ? (
           <div className="mt-5 flex gap-3">
             <Button variant="secondary" className="flex-1" onClick={() => setMetaOpen(false)}>Cerrar</Button>
-            <Button className="flex-1" onClick={saveMeta}>Guardar</Button>
+            <Button className="flex-1" onClick={() => void saveMeta()}>Guardar</Button>
           </div>
         ) : (
           <Button className="mt-5 w-full" onClick={() => setMetaOpen(false)}>Cerrar</Button>
@@ -282,7 +309,7 @@ export default function GroupChat() {
         <TextInput className="mt-4" value={newName} onChange={(e) => setNewName(e.target.value)} />
         <div className="mt-5 flex gap-3">
           <Button variant="secondary" className="flex-1" onClick={() => setRenaming(false)}>Cancelar</Button>
-          <Button className="flex-1" onClick={doRename}>Guardar</Button>
+          <Button className="flex-1" onClick={() => void doRename()}>Guardar</Button>
         </div>
       </Modal>
     </div>

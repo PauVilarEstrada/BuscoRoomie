@@ -1,35 +1,62 @@
-import { supabase } from "../lib/supabase";
+import { rpc, rpcSafe } from "../lib/api";
+import type { MiniProfile } from "./chatService";
 
-// ---------- Referidos ----------
+// ---------------- Invitaciones (referidos) ----------------
 export async function getReferralCode(): Promise<string> {
-  const { data } = await supabase.rpc("my_referral_code");
-  return (data as string) ?? "";
+  return rpc<string>("my_referral_code");
 }
 
 export async function applyReferral(code: string) {
-  await supabase.rpc("apply_referral", { p_code: code });
+  await rpcSafe("apply_referral", { p_code: code });
 }
 
-// ---------- Modo pareja ----------
-export interface Partner { couple_id: string; partner_id: string; partner_name: string }
-
-export async function getPartner(): Promise<Partner | null> {
-  const { data } = await supabase.rpc("my_partner");
-  return (data as Partner) ?? null;
+export interface BoostState {
+  active_until: string | null;
+  used_today: boolean;
+  bonus_boosts: number;
+  referrals: number;
 }
 
-export async function createCoupleInvite(): Promise<string> {
-  const { data, error } = await supabase.rpc("create_couple_invite");
-  if (error) throw error;
-  return `${window.location.origin}/pair/${data as string}`;
+export async function getBoostState(): Promise<BoostState | null> {
+  return rpc<BoostState>("get_boost_state").catch(() => null);
 }
 
-export async function acceptCouple(token: string): Promise<string> {
-  const { data, error } = await supabase.rpc("accept_couple", { p_token: token });
-  if (error) throw error;
-  return data as string;
+// ---------------- Buscar en pareja o con amigos ----------------
+export type SquadKind = "couple" | "friends";
+
+export interface MySquad {
+  id: string;
+  kind: SquadKind;
+  owner_id: string;
+  capacity: number;
+  members: MiniProfile[];
 }
 
-export async function breakCouple() {
-  await supabase.rpc("break_couple");
+export async function getMySquad(): Promise<MySquad | null> {
+  return rpc<MySquad | null>("my_squad").catch(() => null);
+}
+
+/** Crea (si hace falta) el grupo y devuelve el enlace de invitación para compartir. */
+export async function createSquadInvite(kind: SquadKind): Promise<string> {
+  const token = await rpc<string>("create_squad_invite", { p_kind: kind });
+  return `${window.location.origin}/pair/${token}`;
+}
+
+export interface SquadInviteInfo {
+  kind: SquadKind;
+  from: MiniProfile;
+  members: number;
+  capacity: number;
+}
+
+export async function getSquadInvite(token: string): Promise<SquadInviteInfo | null> {
+  return rpc<SquadInviteInfo | null>("squad_invite_info", { p_token: token }).catch(() => null);
+}
+
+export async function acceptSquad(token: string): Promise<string> {
+  return rpc<string>("accept_squad", { p_token: token });
+}
+
+export async function leaveSquad() {
+  await rpc("leave_squad");
 }

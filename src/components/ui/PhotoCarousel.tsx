@@ -10,7 +10,7 @@ export default function PhotoCarousel({ urls, alt }: { urls: string[]; alt: stri
   const [dir, setDir] = useState(1);
 
   if (urls.length === 0) {
-    return <div className="grid h-full w-full place-items-center bg-zinc-200 text-5xl dark:bg-zinc-800">🏠</div>;
+    return <div className="grid h-full w-full place-items-center bg-zinc-200 text-5xl">🏠</div>;
   }
 
   const go = (d: number) => {
@@ -19,7 +19,7 @@ export default function PhotoCarousel({ urls, alt }: { urls: string[]; alt: stri
   };
 
   return (
-    <div className="relative h-full w-full overflow-hidden bg-zinc-200 dark:bg-zinc-800">
+    <div className="relative h-full w-full overflow-hidden bg-line">
       <AnimatePresence initial={false} mode="popLayout">
         <motion.img
           key={idx}

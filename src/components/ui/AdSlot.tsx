@@ -65,14 +65,15 @@ export default function AdSlot({ slot = "banner", format = "auto", className = "
 
   const placeholder = (
     <div
-      className={`flex items-center justify-center rounded-xl border border-dashed border-zinc-300 bg-zinc-100/50 text-xs uppercase tracking-widest text-zinc-400 dark:border-zinc-700 dark:bg-zinc-900/50 dark:text-zinc-600 ${className}`}
+      className={`flex items-center justify-center rounded-xl border border-dashed border-line bg-surface-2/50 text-xs uppercase tracking-widest text-subtle/50 dark:text-zinc-600 ${className}`}
       aria-label={t("common.ad")}
     >
       {t("common.ad")}
     </div>
   );
 
-  if (!AD_CLIENT || !slotId) return placeholder;
+  // Sin AdSense configurado no se pinta nada (ni huecos vacíos).
+  if (!AD_CLIENT || !slotId) return null;
 
   return (
     <div className={`relative overflow-hidden ${className}`} aria-label={t("common.ad")}>

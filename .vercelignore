@@ -1,0 +1,6 @@
+native/
+e2e/
+tests/
+docs/
+playwright-report/
+test-results/

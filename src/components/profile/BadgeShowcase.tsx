@@ -9,9 +9,9 @@ export default function BadgeShowcase({ profile }: { profile: Profile | null }) 
   const catalog = badgeCatalog();
 
   return (
-    <section className="rounded-2xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
-      <h2 className="mb-1 text-sm font-semibold text-zinc-500 dark:text-zinc-400">Mis insignias</h2>
-      <p className="mb-3 text-xs text-zinc-400">
+    <section className="rounded-2xl border border-line bg-white p-5">
+      <h2 className="mb-1 text-sm font-semibold text-muted">Mis insignias</h2>
+      <p className="mb-3 text-xs text-subtle">
         {earned.length} de {catalog.length} conseguidas. Aparecen en tu perfil para el resto de usuarios.
       </p>
 
@@ -30,11 +30,11 @@ export default function BadgeShowcase({ profile }: { profile: Profile | null }) 
       {/* Por conseguir */}
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
         {catalog.filter((c) => !earnedIds.has(c.id)).map((c) => (
-          <div key={c.id} className="flex items-start gap-2 rounded-xl bg-zinc-50 p-3 opacity-70 dark:bg-zinc-800/50">
+          <div key={c.id} className="flex items-start gap-2 rounded-xl bg-surface-2 p-3 opacity-70">
             <span className="text-lg grayscale">{c.emoji}</span>
             <div>
               <p className="text-xs font-semibold">{c.label}</p>
-              <p className="text-[11px] text-zinc-500 dark:text-zinc-400">{c.how}</p>
+              <p className="text-[11px] text-muted">{c.how}</p>
             </div>
           </div>
         ))}

@@ -19,7 +19,7 @@ export default function Stars({ value, size = 16, onChange }: {
         >
           <Star
             size={size}
-            className={n <= Math.round(value) ? "text-amber-400" : "text-zinc-300 dark:text-zinc-600"}
+            className={n <= Math.round(value) ? "text-amber-400" : "text-subtle"}
             fill={n <= Math.round(value) ? "currentColor" : "none"}
           />
         </button>

@@ -1,439 +1,530 @@
-import { useEffect, useRef, useState } from "react";
-import { useNavigate, useParams, Link } from "react-router-dom";
-import { useTranslation } from "react-i18next";
-import { AnimatePresence } from "framer-motion";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { Link, useNavigate, useOutletContext, useParams, useSearchParams } from "react-router";
+import { ApiError } from "../../lib/api";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowDown, ArrowLeft, CalendarCheck, CalendarDays, CalendarPlus, Flag, FileSignature, MoreVertical, ShieldBan, UserRound, Video, X } from "lucide-react";
+import VideoCall from "../../components/chat/VideoCall";
+import ReportModal from "../../components/match/ReportModal";
+import Composer, { type ComposerContext } from "../../components/chat/Composer";
 import ImageEditor from "../../components/chat/ImageEditor";
-import { ArrowLeft, Send, ShieldBan, ImagePlus, Check, CheckCheck, CalendarPlus, Languages, Mic, Trash2 } from "lucide-react";
-import VoicePlayer from "../../components/chat/VoicePlayer";
-import Button from "../../components/ui/Button";
+import MessageBubble, { type BubbleMessage } from "../../components/chat/MessageBubble";
+import Avatar from "../../components/ui/Avatar";
+import Button, { ButtonLink } from "../../components/ui/Button";
 import Modal from "../../components/ui/Modal";
-import { Select, TextInput, inputClass } from "../../components/ui/forms";
-import { proposeVisit, translateText } from "../../services/visitService";
-import {
-  getConversation, getMessages, sendMessage, sendImageMessage, messageImageUrl,
-  sendAudioMessage, messageAudioUrl,
-  subscribeToMessages, subscribeTyping, blockUser, markConversationRead,
-} from "../../services/chatService";
-import { avatarUrl } from "../../lib/avatar";
-import PresenceDot from "../../components/ui/PresenceDot";
-import { useProfileStore } from "../../stores/profileStore";
+import { Field, Select, TextInput, inputClass } from "../../components/ui/forms";
 import { BLOCK_REASON_KEYS, blockReasonLabel } from "../../lib/labels";
-import { LANGUAGES } from "../../lib/i18n";
-import { closeChannel } from "../../lib/realtime";
-import type { Message, BlockReason, Photo } from "../../types/db";
+import { presenceLabel, presenceOf } from "../../lib/presence";
+import { dayLabel, isSameDay } from "../../lib/time";
+import {
+  blockUser, deleteMessage, editMessage, getConversation, getMessages, markConversationRead, sendAudioMessage,
+  sendImageMessage, sendMessage, subscribeToConversation, subscribeTyping, toggleReaction,
+  type ChatMessage, type ConversationDetail,
+} from "../../services/chatService";
+import { getVisits, proposeVisit, respondVisit, type Visit } from "../../services/visitService";
+import { useProfileStore } from "../../stores/profileStore";
+import type { BlockReason } from "../../types/db";
 
-interface Other { id: string; name: string; photos?: Photo[]; last_active_at?: string | null }
+const TYPING_VISIBLE_MS = 3500;
+const LOAD_OLDER_THRESHOLD_PX = 120;
+const NEAR_BOTTOM_PX = 160;
+const HIGHLIGHT_MS = 1400;
+const PREVIEW_CHARS = 80;
+const JUMP_BUTTON_FACTOR = 2;
+const TYPING_DOTS = Array.from({ length: 3 }, (_, i) => i); // eslint-disable-line ts-patterns/no-magic-numbers -- tres puntos de "escribiendo"
+const TYPING_DOT_DELAY_S = 0.15;
+const TYPING_ENTER_Y = 6;
+
+let tempSeq = 0;
+const tempId = () => `tmp-${Date.now()}-${(tempSeq += 1)}`;
+
+/** Mezcla la página más reciente con lo ya cargado (mensajes antiguos y envíos pendientes). */
+function mergeLatest(current: ChatMessage[], latest: ChatMessage[]): ChatMessage[] {
+  const oldest = latest[0]?.created_at;
+  const older = oldest ? current.filter((m) => !m.status && m.created_at < oldest && !latest.some((l) => l.id === m.id)) : [];
+  const pending = current.filter((m) => m.status);
+  return [...older, ...latest, ...pending];
+}
 
 export default function Chat() {
-  const { matchId } = useParams<{ matchId: string }>();
+  const { matchId = "" } = useParams<{ matchId: string }>();
   const navigate = useNavigate();
-  const { t, i18n } = useTranslation();
+  const outlet = useOutletContext<{ refreshInbox?: () => void } | undefined>();
   const profile = useProfileStore((s) => s.profile);
+  const myId = profile?.id ?? "";
 
-  const [other, setOther] = useState<Other | null>(null);
-  const [messages, setMessages] = useState<Message[]>([]);
-  const [draft, setDraft] = useState("");
+  const [conv, setConv] = useState<ConversationDetail | null>(null);
+  const [notFound, setNotFound] = useState(false);
+  const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const [hasMore, setHasMore] = useState(false);
+  const [loadingOlder, setLoadingOlder] = useState(false);
+  const [context, setContext] = useState<ComposerContext | null>(null);
+  const [typing, setTyping] = useState(false);
+  const [notice, setNotice] = useState<string | null>(null);
+  const [lightbox, setLightbox] = useState<string | null>(null);
+  const [imageFile, setImageFile] = useState<File | null>(null);
+  const [caption, setCaption] = useState("");
+  const [menuOpen, setMenuOpen] = useState(false);
   const [blockOpen, setBlockOpen] = useState(false);
   const [blockReason, setBlockReason] = useState<BlockReason>("spam");
   const [blockDetails, setBlockDetails] = useState("");
-  const [blocking, setBlocking] = useState(false);
-  const [sendingImg, setSendingImg] = useState(false);
-  const [otherTyping, setOtherTyping] = useState(false);
   const [visitOpen, setVisitOpen] = useState(false);
   const [visitWhen, setVisitWhen] = useState("");
   const [visitNote, setVisitNote] = useState("");
-  const [translations, setTranslations] = useState<Record<string, string>>({});
-  const [translating, setTranslating] = useState<Set<string>>(new Set());
-  const bottomRef = useRef<HTMLDivElement>(null);
-  const imgInputRef = useRef<HTMLInputElement>(null);
-  const typingRef = useRef<(() => void) | null>(null);
-  const typingTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [visits, setVisits] = useState<Visit[]>([]);
+  const [busy, setBusy] = useState(false);
+  const [params, setParams] = useSearchParams();
+  const [callRole, setCallRole] = useState<"caller" | "callee" | null>(params.get("call") === "answer" ? "callee" : null);
+  const [reportOpen, setReportOpen] = useState(false);
 
-  // Cargar conversación + suscripción realtime
+  // Al llegar desde "Contestar", se limpia el parámetro para no reabrir la llamada al recargar.
   useEffect(() => {
-    if (!matchId || !profile) return;
-    getConversation(matchId, profile.id).then((c) => setOther(c?.other ?? null));
-    getMessages(matchId).then(setMessages);
-    void markConversationRead(matchId); // quita el badge de no leídos
-    const channel = subscribeToMessages(
-      matchId,
-      (m) => {
-        setMessages((prev) => (prev.some((x) => x.id === m.id) ? prev : [...prev, m]));
-        if (m.sender_id !== profile.id) { setOtherTyping(false); void markConversationRead(matchId); }
-      },
-      (m) => {
-        // Doble check: el otro ha leído nuestros mensajes
-        setMessages((prev) => prev.map((x) => (x.id === m.id ? { ...x, read: m.read } : x)));
+    if (params.get("call")) setParams({}, { replace: true });
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  const [showJump, setShowJump] = useState(false);
+
+  const scroller = useRef<HTMLDivElement>(null);
+  const stickToBottom = useRef(true);
+  const restoreFrom = useRef<number | null>(null);
+  const typingTimer = useRef<number | null>(null);
+  const typingChannel = useRef<{ sendTyping: () => void; leave: () => void } | null>(null);
+
+  const refresh = useCallback(async () => {
+    const page = await getMessages(matchId).catch(() => null);
+    if (!page) return;
+    setMessages((cur) => mergeLatest(cur, page.messages));
+    void markConversationRead(matchId);
+  }, [matchId]);
+
+  // Carga inicial
+  useEffect(() => {
+    setMessages([]);
+    setConv(null);
+    setNotFound(false);
+    setContext(null);
+    stickToBottom.current = true;
+    void (async () => {
+      const [c, page, v] = await Promise.all([getConversation(matchId), getMessages(matchId).catch(() => null), getVisits(matchId).catch(() => [])]);
+      if (!c || !page) {
+        setNotFound(true);
+        return;
       }
-    );
-    const { channel: typingCh, sendTyping } = subscribeTyping(matchId, profile.id, () => {
-      setOtherTyping(true);
-      if (typingTimer.current) clearTimeout(typingTimer.current);
-      typingTimer.current = setTimeout(() => setOtherTyping(false), 3000);
-    });
-    typingRef.current = sendTyping;
-    return () => { closeChannel(channel); closeChannel(typingCh); };
-  }, [matchId, profile]);
+      setConv(c);
+      setMessages(page.messages);
+      setHasMore(page.hasMore);
+      setVisits(v);
+      await markConversationRead(matchId);
+      outlet?.refreshInbox?.();
+    })();
+  }, [matchId]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // Tiempo real: mensajes nuevos, ediciones, reacciones y lecturas
+  useEffect(() => subscribeToConversation(matchId, () => void refresh()), [matchId, refresh]);
+
+  // "Escribiendo…"
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages]);
+    if (!conv?.signal_key || !myId) return;
+    const ch = subscribeTyping(conv.signal_key, myId, () => {
+      setTyping(true);
+      if (typingTimer.current) window.clearTimeout(typingTimer.current);
+      typingTimer.current = window.setTimeout(() => setTyping(false), TYPING_VISIBLE_MS);
+    });
+    typingChannel.current = ch;
+    return () => ch.leave();
+  }, [conv?.signal_key, myId]);
 
-  async function send() {
-    const content = draft.trim();
-    if (!content || !matchId || !profile) return;
-    setDraft("");
-    try {
-      await sendMessage(matchId, profile.id, content);
-    } catch {
-      setDraft(content); // p. ej. bloqueado por RLS
+  // Scroll: abajo al llegar mensajes (si ya estabas abajo) y mantener posición al cargar antiguos
+  useLayoutEffect(() => {
+    const el = scroller.current;
+    if (!el) return;
+    if (restoreFrom.current !== null) {
+      el.scrollTop = el.scrollHeight - restoreFrom.current;
+      restoreFrom.current = null;
+      return;
     }
-  }
+    if (stickToBottom.current) el.scrollTop = el.scrollHeight;
+  }, [messages, typing]);
 
-  // Cola de imágenes a editar antes de enviar (se procesan de una en una)
-  const [editQueue, setEditQueue] = useState<File[]>([]);
-  const [editIndex, setEditIndex] = useState(0);
-  const [editCaption, setEditCaption] = useState("");
-
-  function pickImages(files: FileList | null) {
-    const list = files ? Array.from(files).filter((f) => f.type.startsWith("image/")) : [];
-    if (!list.length) return;
-    setEditQueue(list);
-    setEditIndex(0);
-    setEditCaption("");
-  }
-
-  async function sendEdited(edited: File, caption: string) {
-    if (!matchId || !profile) return;
-    setSendingImg(true);
+  const loadOlder = useCallback(async () => {
+    const first = messages.find((m) => !m.status);
+    if (!hasMore || loadingOlder || !first) return;
+    setLoadingOlder(true);
     try {
-      await sendImageMessage(matchId, profile.id, edited, caption);
-    } catch { /* bloqueado o error */ } finally {
-      setSendingImg(false);
+      const page = await getMessages(matchId, first.created_at);
+      restoreFrom.current = (scroller.current?.scrollHeight ?? 0) - (scroller.current?.scrollTop ?? 0);
+      setMessages((cur) => [...page.messages, ...cur]);
+      setHasMore(page.hasMore);
+    } finally {
+      setLoadingOlder(false);
     }
-    // Siguiente imagen de la cola, o cerrar
-    if (editIndex + 1 < editQueue.length) { setEditIndex((i) => i + 1); setEditCaption(""); }
-    else { setEditQueue([]); setEditIndex(0); setEditCaption(""); }
-  }
+  }, [hasMore, loadingOlder, matchId, messages]);
 
-  function cancelEdit() { setEditQueue([]); setEditIndex(0); setEditCaption(""); }
+  const onScroll = () => {
+    const el = scroller.current;
+    if (!el) return;
+    const fromBottom = el.scrollHeight - el.scrollTop - el.clientHeight;
+    stickToBottom.current = fromBottom < NEAR_BOTTOM_PX;
+    setShowJump(fromBottom > NEAR_BOTTOM_PX * JUMP_BUTTON_FACTOR);
+    if (el.scrollTop < LOAD_OLDER_THRESHOLD_PX) void loadOlder();
+  };
 
-  // ---------- Notas de voz ----------
-  const [recording, setRecording] = useState(false);
-  const [recSecs, setRecSecs] = useState(0);
-  const recorderRef = useRef<MediaRecorder | null>(null);
-  const chunksRef = useRef<Blob[]>([]);
-  const recTimerRef = useRef<number | null>(null);
-  const cancelledRef = useRef(false);
+  const scrollToBottom = () => {
+    stickToBottom.current = true;
+    scroller.current?.scrollTo({ top: scroller.current.scrollHeight, behavior: "smooth" });
+  };
 
-  async function startRecording() {
-    if (recording) return;
+  // ---------- Envío ----------
+  const sendText = useCallback(async (text: string, replyTo: string | null, retryId?: string) => {
+    if (context?.kind === "edit") {
+      const id = context.id;
+      setContext(null);
+      setMessages((cur) => cur.map((m) => (m.id === id ? { ...m, content: text, edited_at: new Date().toISOString() } : m)));
+      try {
+        await editMessage(id, text);
+      } catch {
+        await refresh();
+      }
+      return;
+    }
+    const id = retryId ?? tempId();
+    const reply = replyTo ? messages.find((m) => m.id === replyTo) : null;
+    const optimistic: ChatMessage = {
+      id, sender_id: myId, created_at: new Date().toISOString(), content: text, reactions: [], status: "sending",
+      reply_to: replyTo, reply: reply ? { id: reply.id, sender_id: reply.sender_id, content: reply.content, has_image: Boolean(reply.image_url) } : null,
+    };
+    stickToBottom.current = true;
+    setContext(null);
+    setMessages((cur) => (retryId ? cur.map((m) => (m.id === retryId ? optimistic : m)) : [...cur, optimistic]));
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      const mime = MediaRecorder.isTypeSupported("audio/webm") ? "audio/webm"
-        : MediaRecorder.isTypeSupported("audio/mp4") ? "audio/mp4" : "";
-      const rec = new MediaRecorder(stream, mime ? { mimeType: mime } : undefined);
-      chunksRef.current = [];
-      cancelledRef.current = false;
-      rec.ondataavailable = (e) => { if (e.data.size) chunksRef.current.push(e.data); };
-      rec.onstop = () => {
-        stream.getTracks().forEach((t) => t.stop());
-        if (recTimerRef.current) { clearInterval(recTimerRef.current); recTimerRef.current = null; }
-        const secs = recSecs;
-        setRecording(false);
-        setRecSecs(0);
-        if (cancelledRef.current || chunksRef.current.length === 0) return;
-        const blob = new Blob(chunksRef.current, { type: mime || "audio/webm" });
-        void sendVoice(blob, secs);
-      };
-      recorderRef.current = rec;
-      rec.start();
-      setRecording(true);
-      setRecSecs(0);
-      recTimerRef.current = window.setInterval(() => setRecSecs((s) => {
-        if (s >= 120) { stopRecording(); return s; } // tope 2 min
-        return s + 1;
-      }), 1000);
-    } catch {
-      alert(t("ch.mic_error"));
+      const saved = await sendMessage(matchId, text, replyTo);
+      setMessages((cur) => cur.map((m) => (m.id === id ? { ...saved, reply: optimistic.reply } : m)));
+      outlet?.refreshInbox?.();
+      setNotice(null);
+    } catch (err) {
+      setMessages((cur) => cur.map((m) => (m.id === id ? { ...m, status: "failed" } : m)));
+      if (err instanceof ApiError && (err.code === "verify_email_to_continue" || err.code === "rate_limited")) setNotice(err.message);
     }
-  }
+  }, [context, matchId, messages, myId, outlet, refresh]);
 
-  function stopRecording() {
-    cancelledRef.current = false;
-    recorderRef.current?.stop();
-  }
-  function cancelRecording() {
-    cancelledRef.current = true;
-    recorderRef.current?.stop();
+  async function sendImage(file: File, text: string) {
+    setImageFile(null);
+    setCaption("");
+    setBusy(true);
+    try {
+      const saved = await sendImageMessage(matchId, file, text, context?.kind === "reply" ? context.id : null);
+      setContext(null);
+      stickToBottom.current = true;
+      setMessages((cur) => [...cur, saved]);
+    } finally {
+      setBusy(false);
+    }
   }
 
   async function sendVoice(blob: Blob, secs: number) {
-    if (!matchId || !profile) return;
-    setSendingImg(true);
-    try { await sendAudioMessage(matchId, profile.id, blob, Math.max(1, secs)); }
-    catch { /* bloqueado o error */ } finally { setSendingImg(false); }
-  }
-
-  async function scheduleVisit() {
-    if (!matchId || !visitWhen) return;
-    await proposeVisit(matchId, visitWhen, visitNote).catch(() => {});
-    setVisitOpen(false);
-    setVisitNote("");
-    await sendMessage(matchId, profile!.id, `📅 ${t("ch.visit_msg", { date: new Date(visitWhen).toLocaleString(i18n.language) })}${visitNote ? ` — ${visitNote}` : ""}`).catch(() => {});
-  }
-
-  // Idioma al que traducir: el del usuario por defecto, o el que elija (guardado)
-  const [transLang, setTransLang] = useState<string>(
-    () => localStorage.getItem("br-translate-lang") || (i18n.language || "es").split("-")[0]
-  );
-  const [langMenuFor, setLangMenuFor] = useState<string | null>(null);
-
-  async function translate(m: Message, lang?: string) {
-    const to = lang ?? transLang;
-    if (translations[m.id] && !lang) { setTranslations((t) => { const n = { ...t }; delete n[m.id]; return n; }); return; }
-    if (lang) { setTransLang(lang); localStorage.setItem("br-translate-lang", lang); setLangMenuFor(null); }
-    setTranslating((s) => new Set(s).add(m.id));
-    const res = await translateText(m.content, to);
-    setTranslating((s) => { const n = new Set(s); n.delete(m.id); return n; });
-    setTranslations((prev) => ({ ...prev, [m.id]: res ?? t("ch.translate_error") }));
-  }
-
-  const icebreakers = other
-    ? [t("ch.ice_1", { name: other.name }), t("ch.ice_2"), t("ch.ice_3")]
-    : [];
-
-  async function confirmBlock() {
-    if (!profile || !other) return;
-    setBlocking(true);
+    setBusy(true);
     try {
-      await blockUser(profile.id, other.id, blockReason, blockDetails);
-      navigate("/app/messages");
+      const saved = await sendAudioMessage(matchId, blob, secs);
+      stickToBottom.current = true;
+      setMessages((cur) => [...cur, saved]);
     } finally {
-      setBlocking(false);
+      setBusy(false);
     }
   }
 
-  const avatar = other ? avatarUrl(other.photos) : null;
+  const react = useCallback((m: BubbleMessage, emoji: string) => {
+    setMessages((cur) => cur.map((x) => {
+      if (x.id !== m.id) return x;
+      const has = x.reactions.some((r) => r.emoji === emoji && r.user_id === myId);
+      return { ...x, reactions: has ? x.reactions.filter((r) => !(r.emoji === emoji && r.user_id === myId)) : [...x.reactions, { emoji, user_id: myId }] };
+    }));
+    void (async () => {
+      try {
+        await toggleReaction(m.id, emoji);
+      } catch {
+        await refresh();
+      }
+    })();
+  }, [myId, refresh]);
+
+  const otherName = conv?.other.name ?? "";
+  const nameOf = useCallback((id: string) => (id === myId ? "Tú" : otherName), [myId, otherName]);
+
+  const reply = useCallback((m: BubbleMessage) => {
+    setContext({ kind: "reply", id: m.id, label: `Respondiendo a ${nameOf(m.sender_id)}`, preview: m.content.slice(0, PREVIEW_CHARS) || "📷 Foto" });
+  }, [nameOf]);
+
+  const edit = useCallback((m: BubbleMessage) => {
+    setContext({ kind: "edit", id: m.id, label: "Editando mensaje", preview: m.content.slice(0, PREVIEW_CHARS) });
+  }, []);
+
+  const remove = useCallback((m: BubbleMessage) => {
+    if (!window.confirm("¿Eliminar este mensaje para todos?")) return;
+    setMessages((cur) => cur.map((x) => (x.id === m.id ? { ...x, deleted_at: new Date().toISOString(), content: "" } : x)));
+    void (async () => {
+      try {
+        await deleteMessage(m.id);
+      } catch {
+        await refresh();
+      }
+    })();
+  }, [refresh]);
+
+  const retry = useCallback((m: BubbleMessage) => void sendText(m.content, null, m.id), [sendText]);
+
+  const jumpTo = useCallback((id: string) => {
+    const el = document.getElementById(`msg-${id}`);
+    if (!el) return;
+    el.scrollIntoView({ behavior: "smooth", block: "center" });
+    el.classList.add("animate-pulse");
+    window.setTimeout(() => el.classList.remove("animate-pulse"), HIGHLIGHT_MS);
+  }, []);
+
+  async function confirmBlock() {
+    if (!conv) return;
+    setBusy(true);
+    try {
+      await blockUser(conv.other.id, blockReason, blockDetails);
+      setBlockOpen(false);
+      outlet?.refreshInbox?.();
+      navigate("/app/messages", { replace: true });
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function scheduleVisit() {
+    if (!visitWhen) return;
+    setBusy(true);
+    try {
+      await proposeVisit(matchId, visitWhen, visitNote);
+      setVisitOpen(false);
+      setVisitWhen("");
+      setVisitNote("");
+      setVisits(await getVisits(matchId));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function answerVisit(v: Visit, status: "accepted" | "declined") {
+    await respondVisit(v.id, status);
+    setVisits(await getVisits(matchId));
+  }
+
+  const pendingVisit = useMemo(() => visits.find((v) => v.status !== "declined" && new Date(v.scheduled_at) > new Date()), [visits]);
+
+  if (notFound) {
+    return (
+      <div className="m-auto p-8 text-center">
+        <p className="font-semibold">No hemos encontrado esta conversación</p>
+        <ButtonLink to="/app/messages" variant="secondary" className="mt-4">Volver a mensajes</ButtonLink>
+      </div>
+    );
+  }
+
+  const presence = conv ? presenceLabel(presenceOf(conv.other.last_active_at)) : null;
 
   return (
-    <div className="flex h-[calc(100dvh-160px)] flex-col md:h-[calc(100dvh-64px)]">
+    <div className="relative flex h-full min-h-0 flex-1 flex-col">
       {/* Cabecera */}
-      <div className="flex items-center gap-3 border-b border-zinc-200 pb-3 dark:border-zinc-800">
-        <Link to="/app/messages" className="text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100">
+      <header className="z-10 flex items-center gap-3 border-b border-line bg-surface/90 px-2 py-2 backdrop-blur-xl sm:px-4">
+        <button onClick={() => navigate("/app/messages")} aria-label="Volver" className="grid h-10 w-10 place-items-center rounded-full text-muted hover:bg-surface-2 md:hidden">
           <ArrowLeft size={20} />
-        </Link>
-        {avatar ? (
-          <img src={avatar} alt="" className="h-9 w-9 rounded-full object-cover" />
+        </button>
+        {conv ? (
+          <Link to={`/u/${conv.other.id}`} className="flex min-w-0 flex-1 items-center gap-3">
+            <Avatar name={conv.other.name} photos={conv.other.photos} lastActiveAt={conv.other.last_active_at} />
+            <span className="min-w-0">
+              <span className="block truncate font-semibold leading-tight">{conv.other.name}</span>
+              <span className="block truncate text-xs text-muted">
+                {typing ? <span className="font-medium text-brand-600 dark:text-brand-300">escribiendo…</span> : presence ?? (conv.source === "swipe" ? "Match de RoomMatch" : "Chat directo")}
+              </span>
+            </span>
+          </Link>
         ) : (
-          <span className="grid h-9 w-9 place-items-center rounded-full bg-brand-50 font-bold text-brand-500 dark:bg-brand-500/10">
-            {other?.name?.[0] ?? "?"}
-          </span>
+          <span className="flex flex-1 animate-pulse items-center gap-3"><span className="h-11 w-11 rounded-full bg-surface-2" /><span className="h-3 w-32 rounded bg-surface-2" /></span>
         )}
-        <div className="flex-1">
-          <span className="font-semibold">{other?.name ?? "…"}</span>
-          <div><PresenceDot lastActiveAt={other?.last_active_at} showLabel /></div>
+        <button onClick={() => setCallRole("caller")} disabled={!conv} aria-label="Videollamada" title="Videollamada (visita virtual)" className="grid h-10 w-10 place-items-center rounded-full text-muted hover:bg-surface-2 hover:text-fg">
+          <Video size={20} />
+        </button>
+        <button onClick={() => setVisitOpen(true)} aria-label="Proponer visita" title="Proponer visita" className="grid h-10 w-10 place-items-center rounded-full text-muted hover:bg-surface-2 hover:text-fg">
+          <CalendarPlus size={20} />
+        </button>
+        <div className="relative">
+          <button onClick={() => setMenuOpen((v) => !v)} aria-label="Más opciones" aria-expanded={menuOpen} className="grid h-10 w-10 place-items-center rounded-full text-muted hover:bg-surface-2 hover:text-fg">
+            <MoreVertical size={20} />
+          </button>
+          {menuOpen && (
+            <>
+              <div className="fixed inset-0 z-20" onClick={() => setMenuOpen(false)} />
+              <div className="absolute right-0 top-full z-30 mt-1 w-56 overflow-hidden rounded-2xl border border-line bg-surface py-1 shadow-[var(--shadow-pop)]">
+                {conv && (
+                  <Link to={`/u/${conv.other.id}`} className="flex items-center gap-3 px-4 py-2.5 text-sm hover:bg-surface-2"><UserRound size={16} /> Ver perfil</Link>
+                )}
+                <Link to="/app/visits" className="flex items-center gap-3 px-4 py-2.5 text-sm hover:bg-surface-2"><CalendarDays size={16} /> Mis visitas</Link>
+                <Link to={`/app/contract?match=${matchId}`} className="flex items-center gap-3 px-4 py-2.5 text-sm hover:bg-surface-2"><FileSignature size={16} /> Contrato y entrada</Link>
+                {conv && (
+                  <button onClick={() => { setMenuOpen(false); setReportOpen(true); }} className="flex w-full items-center gap-3 px-4 py-2.5 text-sm hover:bg-surface-2">
+                    <Flag size={16} /> Denunciar
+                  </button>
+                )}
+                <button onClick={() => { setMenuOpen(false); setBlockOpen(true); }} className="flex w-full items-center gap-3 px-4 py-2.5 text-sm text-red-600 hover:bg-surface-2">
+                  <ShieldBan size={16} /> Bloquear y denunciar
+                </button>
+              </div>
+            </>
+          )}
         </div>
-        <button onClick={() => setVisitOpen(true)} aria-label={t("chat.propose_visit")}
-          className="grid h-9 w-9 place-items-center rounded-full text-zinc-400 transition hover:bg-brand-50 hover:text-brand-500 dark:hover:bg-brand-500/10">
-          <CalendarPlus size={19} />
-        </button>
-        <button onClick={() => setBlockOpen(true)} aria-label={t("chat.block")}
-          className="grid h-9 w-9 place-items-center rounded-full text-zinc-400 transition hover:bg-red-50 hover:text-red-500 dark:hover:bg-red-500/10">
-          <ShieldBan size={19} />
-        </button>
-      </div>
+      </header>
+
+      {pendingVisit && (
+        <div className="flex items-center gap-3 border-b border-line bg-brand-50 px-4 py-2.5 text-sm dark:bg-brand-500/10">
+          <CalendarCheck size={18} className="shrink-0 text-brand-600" />
+          <span className="flex-1">
+            Visita {pendingVisit.status === "accepted" ? "confirmada" : "propuesta"} el{" "}
+            <b>{new Date(pendingVisit.scheduled_at).toLocaleString(undefined, { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</b>
+          </span>
+          {pendingVisit.status === "pending" && pendingVisit.proposer_id !== myId && (
+            <span className="flex gap-1.5">
+              <Button size="sm" onClick={() => void answerVisit(pendingVisit, "accepted")}>Aceptar</Button>
+              <Button size="sm" variant="ghost" onClick={() => void answerVisit(pendingVisit, "declined")}>Rechazar</Button>
+            </span>
+          )}
+        </div>
+      )}
 
       {/* Mensajes */}
-      <div className="flex-1 space-y-2 overflow-y-auto py-4">
-        {messages.length === 0 && (
-          <div className="flex flex-col items-center gap-2 py-8 text-center">
-            <p className="text-sm text-zinc-400">{t("chat.icebreaker")}</p>
-            <div className="flex flex-wrap justify-center gap-2">
-              {icebreakers.map((ib) => (
-                <button key={ib} onClick={() => setDraft(ib)}
-                  className="rounded-full border border-zinc-200 px-3 py-1.5 text-xs font-medium text-zinc-600 hover:border-brand-400 hover:text-brand-500 dark:border-zinc-700 dark:text-zinc-400">
-                  {ib}
-                </button>
-              ))}
-            </div>
+      <div ref={scroller} onScroll={onScroll} className="flex-1 overflow-y-auto px-3 py-4 sm:px-6" role="log" aria-live="polite" aria-label="Mensajes">
+        {loadingOlder && <p className="py-2 text-center text-xs text-subtle">Cargando mensajes anteriores…</p>}
+        {!hasMore && conv && (
+          <div className="mx-auto mb-6 mt-2 max-w-xs text-center">
+            <Avatar name={conv.other.name} photos={conv.other.photos} size="xl" className="mx-auto" />
+            <p className="mt-3 font-semibold">{conv.other.name}</p>
+            <p className="mt-1 text-xs text-muted">
+              {conv.source === "swipe" ? "Os habéis dado like mutuamente." : "Conversación iniciada desde Explorar."} Sé amable y no compartas datos bancarios.
+            </p>
           </div>
         )}
-        {messages.map((m) => {
-          const mine = m.sender_id === profile?.id;
+        {messages.map((m, i) => {
+          const prev = messages[i - 1];
+          const next = messages[i + 1];
+          const newDay = !prev || !isSameDay(prev.created_at, m.created_at);
+          const first = newDay || prev?.sender_id !== m.sender_id;
+          const last = !next || next.sender_id !== m.sender_id || !isSameDay(next.created_at, m.created_at);
           return (
-            <div key={m.id} className={`flex ${mine ? "justify-end" : "justify-start"}`}>
-              <div className={`max-w-[75%] overflow-hidden rounded-2xl text-sm ${
-                m.image_path ? "p-1" : m.audio_path ? "px-3 py-1" : "px-4 py-2"
-              } ${
-                mine
-                  ? "rounded-br-md bg-brand-500 text-white"
-                  : "rounded-bl-md bg-zinc-100 dark:bg-zinc-800"
-              }`}>
-                {m.image_path && (
-                  <a href={messageImageUrl(m.image_path)} target="_blank" rel="noreferrer">
-                    <img src={messageImageUrl(m.image_path)} alt="" className="max-h-64 rounded-xl object-cover" />
-                  </a>
-                )}
-                {m.audio_path && (
-                  <VoicePlayer url={messageAudioUrl(m.audio_path)} secs={m.audio_secs} mine={mine} />
-                )}
-                {m.content && <span className={m.image_path ? "block px-3 py-1" : ""}>{m.content}</span>}
-                {translations[m.id] && (
-                  <span className={`mt-1 block border-t pt-1 text-xs italic ${mine ? "border-white/20 text-white/80" : "border-zinc-200 text-zinc-500 dark:border-zinc-700"}`}>
-                    {translations[m.id]}
-                  </span>
-                )}
-                <span className={`flex items-center justify-end gap-1 text-[10px] ${m.image_path ? "px-2 pb-1" : "mt-0.5"} ${mine ? "text-white/70" : "text-zinc-400"}`}>
-                  {!mine && m.content && (
-                    <span className="relative mr-auto inline-flex items-center gap-0.5">
-                      <button onClick={() => translate(m)} disabled={translating.has(m.id)} className="inline-flex items-center gap-0.5 hover:text-brand-500 disabled:opacity-60" aria-label={t("chat.translate")}>
-                        <Languages size={12} /> {translating.has(m.id) ? t("ch.translating") : translations[m.id] ? t("chat.original") : t("chat.translate")}
-                      </button>
-                      {/* Elegir otro idioma */}
-                      <button onClick={() => setLangMenuFor(langMenuFor === m.id ? null : m.id)} className="rounded px-0.5 text-sm hover:text-brand-500" aria-label={t("ch.change_lang")}>
-                        {LANGUAGES.find((l) => l.code === transLang)?.flag ?? "🌐"} ▾
-                      </button>
-                      {langMenuFor === m.id && (
-                        <>
-                          {/* Fondo para cerrar al tocar fuera */}
-                          <div className="fixed inset-0 z-40" onClick={() => setLangMenuFor(null)} />
-                          <div className="absolute bottom-6 left-0 z-50 w-56 overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-2xl dark:border-zinc-700 dark:bg-zinc-800">
-                            <p className="border-b border-zinc-100 px-3 py-2 text-xs font-bold text-zinc-500 dark:border-zinc-700 dark:text-zinc-400">{t("ch.translate_to")}</p>
-                            <div className="max-h-72 overflow-y-auto p-1">
-                              {LANGUAGES.map((l) => (
-                                <button key={l.code} onClick={() => translate(m, l.code)}
-                                  className={`flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-sm hover:bg-zinc-100 dark:hover:bg-zinc-700 ${transLang === l.code ? "font-bold text-brand-500" : "text-zinc-700 dark:text-zinc-200"}`}>
-                                  <span className="text-base">{l.flag}</span> {l.name}
-                                  {transLang === l.code && <Check size={14} className="ml-auto" />}
-                                </button>
-                              ))}
-                            </div>
-                          </div>
-                        </>
-                      )}
-                    </span>
-                  )}
-                  {new Date(m.created_at).toLocaleTimeString(i18n.language, { hour: "2-digit", minute: "2-digit" })}
-                  {mine && (m.read ? <CheckCheck size={13} className="text-sky-200" /> : <Check size={13} />)}
-                </span>
-              </div>
+            <div key={m.id}>
+              {newDay && (
+                <div className="sticky top-0 z-[1] my-3 flex justify-center">
+                  <span className="rounded-full border border-line bg-surface/90 px-3 py-1 text-xs font-medium capitalize text-muted backdrop-blur">{dayLabel(m.created_at)}</span>
+                </div>
+              )}
+              <MessageBubble
+                m={m}
+                mine={m.sender_id === myId}
+                myId={myId}
+                first={first}
+                last={last}
+                replyName={nameOf}
+                onReply={reply}
+                onReact={react}
+                onEdit={edit}
+                onDelete={remove}
+                onRetry={retry}
+                onOpenImage={setLightbox}
+                onJumpTo={jumpTo}
+              />
             </div>
           );
         })}
-        {otherTyping && (
-          <div className="flex justify-start">
-            <div className="flex items-center gap-1 rounded-2xl rounded-bl-md bg-zinc-100 px-4 py-3 dark:bg-zinc-800">
-              <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-zinc-400 [animation-delay:-0.3s]" />
-              <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-zinc-400 [animation-delay:-0.15s]" />
-              <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-zinc-400" />
-            </div>
-          </div>
-        )}
-        <div ref={bottomRef} />
+        <AnimatePresence>
+          {typing && (
+            <motion.div initial={{ opacity: 0, y: TYPING_ENTER_Y }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="flex">
+              <span className="flex gap-1 rounded-2xl rounded-bl-md border border-line bg-surface px-4 py-3">
+                {TYPING_DOTS.map((d) => <span key={d} className="h-2 w-2 animate-bounce rounded-full bg-subtle" style={{ animationDelay: `${d * TYPING_DOT_DELAY_S}s` }} />)}
+              </span>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
 
-      {/* Input */}
-      <div className="flex gap-2 border-t border-zinc-200 pt-3 dark:border-zinc-800">
-        {recording ? (
-          /* Modo grabación: cancelar · tiempo · enviar */
-          <div className="flex flex-1 items-center gap-3 rounded-xl border border-red-300 bg-red-50 px-4 dark:border-red-500/40 dark:bg-red-500/10">
-            <button onClick={cancelRecording} aria-label={t("common.cancel")} className="text-red-500 hover:text-red-600">
-              <Trash2 size={18} />
-            </button>
-            <span className="flex items-center gap-2 text-sm font-semibold text-red-500">
-              <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-red-500" />
-              {Math.floor(recSecs / 60)}:{(recSecs % 60).toString().padStart(2, "0")}
-            </span>
-            <span className="flex-1" />
-            <button onClick={stopRecording} aria-label={t("ch.send_voice")}
-              className="grid h-9 w-9 place-items-center rounded-full bg-brand-500 text-white hover:bg-brand-600">
-              <Send size={16} />
-            </button>
-          </div>
-        ) : (
-          <>
-            <button onClick={() => imgInputRef.current?.click()} aria-label={t("ch.send_image")} disabled={sendingImg}
-              className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-zinc-200 text-zinc-500 transition hover:text-brand-500 disabled:opacity-50 dark:border-zinc-700">
-              {sendingImg ? <span className="h-4 w-4 animate-spin rounded-full border-2 border-brand-500 border-t-transparent" /> : <ImagePlus size={18} />}
-            </button>
-            <input ref={imgInputRef} type="file" accept="image/*" multiple hidden
-              onChange={(e) => { pickImages(e.target.files); e.target.value = ""; }} />
-            <input
-              value={draft}
-              onChange={(e) => { setDraft(e.target.value); typingRef.current?.(); }}
-              onKeyDown={(e) => e.key === "Enter" && send()}
-              placeholder={t("chat.placeholder")}
-              className={inputClass}
-            />
-            {draft.trim() ? (
-              <button onClick={send} aria-label={t("common.send")}
-                className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-brand-500 text-white transition hover:bg-brand-600">
-                <Send size={18} />
-              </button>
-            ) : (
-              <button onClick={startRecording} aria-label={t("ch.record_voice")} disabled={sendingImg}
-                className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-brand-500 text-white transition hover:bg-brand-600 disabled:opacity-50">
-                <Mic size={18} />
-              </button>
-            )}
-          </>
-        )}
-      </div>
+      {showJump && (
+        <button onClick={scrollToBottom} aria-label="Ir al último mensaje" className="absolute bottom-24 right-5 grid h-11 w-11 place-items-center rounded-full border border-line bg-surface shadow-[var(--shadow-pop)]">
+          <ArrowDown size={18} />
+        </button>
+      )}
 
-      {/* Editor de imagen antes de enviar (recorte, pincel, mensaje) */}
+      {notice && (
+        <div role="alert" className="flex items-center gap-2 border-t border-amber-200 bg-amber-50 px-4 py-2 text-sm text-amber-900 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200">
+          <span className="flex-1">{notice}</span>
+          <Link to="/app/settings?tab=cuenta" className="font-semibold underline">Confirmar email</Link>
+          <button onClick={() => setNotice(null)} aria-label="Cerrar aviso" className="px-1">×</button>
+        </div>
+      )}
+      <Composer
+        quickReplies
+        onSend={(text) => void sendText(text, context?.kind === "reply" ? context.id : null)}
+        onImage={(f) => setImageFile(f)}
+        onVoice={(b, s) => void sendVoice(b, s)}
+        onTyping={() => typingChannel.current?.sendTyping()}
+        context={context}
+        onCancelContext={() => setContext(null)}
+        initialText={context?.kind === "edit" ? messages.find((m) => m.id === context.id)?.content ?? "" : ""}
+        disabled={busy || !conv}
+      />
+
+      {/* Editor de imagen antes de enviar */}
       <AnimatePresence>
-        {editQueue.length > 0 && (
+        {imageFile && (
           <ImageEditor
-            file={editQueue[editIndex]}
-            index={editIndex + 1}
-            total={editQueue.length}
-            caption={editCaption}
-            setCaption={setEditCaption}
-            onSend={sendEdited}
-            onCancel={cancelEdit}
-            sendLabel={editIndex + 1 < editQueue.length ? t("ch.next") : t("common.send")}
+            file={imageFile}
+            index={1}
+            total={1}
+            caption={caption}
+            setCaption={setCaption}
+            sendLabel="Enviar"
+            onCancel={() => setImageFile(null)}
+            onSend={(edited, text) => void sendImage(edited, text)}
           />
         )}
       </AnimatePresence>
 
-      {/* Modal proponer visita */}
-      <Modal open={visitOpen} onClose={() => setVisitOpen(false)}>
-        <h2 className="flex items-center gap-2 text-lg font-bold"><CalendarPlus size={18} /> {t("chat.propose_visit")}</h2>
-        <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">{t("ch.visit_desc")}</p>
-        <div className="mt-4 flex flex-col gap-3">
-          <TextInput type="datetime-local" value={visitWhen} onChange={(e) => setVisitWhen(e.target.value)} />
-          <TextInput value={visitNote} onChange={(e) => setVisitNote(e.target.value)} placeholder={t("ch.visit_note_ph")} />
+      {callRole && conv && (
+        <VideoCall matchId={matchId} signalKey={conv.signal_key} myId={myId} other={conv.other} role={callRole} onClose={() => setCallRole(null)} />
+      )}
+
+      <ReportModal targetId={reportOpen ? conv?.other.id ?? null : null} onClose={() => setReportOpen(false)} />
+
+      {/* Visor de imagen */}
+      {lightbox && (
+        <div className="fixed inset-0 z-50 grid place-items-center bg-black/90 p-4" onClick={() => setLightbox(null)} role="dialog" aria-label="Imagen">
+          <button className="absolute right-4 top-4 grid h-10 w-10 place-items-center rounded-full bg-white/10 text-white" aria-label="Cerrar"><X size={20} /></button>
+          <img src={lightbox} alt="" className="max-h-full max-w-full rounded-lg object-contain" />
         </div>
-        <div className="mt-5 flex gap-3">
-          <Button variant="secondary" className="flex-1" onClick={() => setVisitOpen(false)}>{t("common.cancel")}</Button>
-          <Button className="flex-1" disabled={!visitWhen} onClick={scheduleVisit}>{t("ch.propose")}</Button>
+      )}
+
+      <Modal open={visitOpen} onClose={() => setVisitOpen(false)} title="Proponer una visita">
+        <div className="space-y-4">
+          <Field label="Fecha y hora">
+            <input type="datetime-local" value={visitWhen} onChange={(e) => setVisitWhen(e.target.value)} className={inputClass} />
+          </Field>
+          <Field label="Nota (opcional)">
+            <TextInput value={visitNote} onChange={(e) => setVisitNote(e.target.value)} placeholder="Ej. Llámame al llegar al portal" maxLength={200} />
+          </Field>
+          <Button className="w-full" onClick={() => void scheduleVisit()} loading={busy} disabled={!visitWhen}>Enviar propuesta</Button>
         </div>
       </Modal>
 
-      {/* Modal de bloqueo (con motivo obligatorio) */}
-      <Modal open={blockOpen} onClose={() => setBlockOpen(false)}>
-        <h2 className="text-lg font-bold">{t("ch.block_title", { name: other?.name })}</h2>
-        <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">
-          {t("ch.block_body")}
-        </p>
-        <div className="mt-4 flex flex-col gap-3">
-          <Select value={blockReason} onChange={(e) => setBlockReason(e.target.value as BlockReason)}>
-            {BLOCK_REASON_KEYS.map((v) => <option key={v} value={v}>{blockReasonLabel(v)}</option>)}
-          </Select>
-          <textarea
-            rows={3}
-            value={blockDetails}
-            onChange={(e) => setBlockDetails(e.target.value)}
-            placeholder={t("ch.block_details_ph")}
-            className={inputClass}
-          />
-        </div>
-        <div className="mt-5 flex gap-3">
-          <Button variant="secondary" className="flex-1" onClick={() => setBlockOpen(false)}>{t("common.cancel")}</Button>
-          <Button className="flex-1 !bg-red-500 hover:!bg-red-600" disabled={blocking} onClick={confirmBlock}>
-            {blocking ? t("ch.blocking") : t("ch.block_btn")}
-          </Button>
+      <Modal open={blockOpen} onClose={() => setBlockOpen(false)} title={`Bloquear a ${otherName}`}>
+        <p className="mb-4 text-sm text-muted">Dejaréis de veros en toda la app y no podrá escribirte. El motivo nos ayuda a moderar.</p>
+        <div className="space-y-4">
+          <Field label="Motivo">
+            <Select value={blockReason} onChange={(e) => setBlockReason(e.target.value as BlockReason)}>
+              {BLOCK_REASON_KEYS.map((v) => <option key={v} value={v}>{blockReasonLabel(v)}</option>)}
+            </Select>
+          </Field>
+          <Field label="Detalles (opcional)">
+            <textarea value={blockDetails} onChange={(e) => setBlockDetails(e.target.value)} rows={3} maxLength={1000} className={`${inputClass} h-auto py-2.5`} />
+          </Field>
+          <Button variant="danger" className="w-full" onClick={() => void confirmBlock()} loading={busy}>Bloquear</Button>
         </div>
       </Modal>
     </div>

@@ -1,6 +1,6 @@
 {
   "app": {
-    "name": "BuscoRoomie"
+    "name": "Convivo"
   },
   "lang": {
     "label": "Langue"
@@ -99,7 +99,7 @@
     "delete_account": "Supprimer mon compte",
     "my_badges": "Mes badges",
     "share_profile": "Partager mon profil",
-    "premium": "BuscoRoomie Premium",
+    "premium": "Convivo Premium",
     "stats": "Statistiques",
     "applications": "Candidatures",
     "calculator": "Calculateur de dépenses",
@@ -147,7 +147,7 @@
     "premium_desc": "Plus de likes, plus de chats, sans pub",
     "manage_plan": "Gère ton plan",
     "my_likes": "Mes likes",
-    "share_native_title": "Mon profil BuscoRoomie",
+    "share_native_title": "Mon profil Convivo",
     "link_copied": "Lien copié ✓",
     "share_desc": "Envoie ton lien public à qui tu veux.",
     "notif_on": "Activées : on te prévient des likes, matches et messages",
@@ -195,7 +195,7 @@
   },
   "cookies": {
     "title": "🍪 Un instant : cookies",
-    "text": "Nous utilisons des cookies essentiels au fonctionnement de l'app et, avec ton accord, des cookies publicitaires pour garder BuscoRoomie gratuit. Nous ne vendons jamais tes données.",
+    "text": "Nous utilisons des cookies essentiels au fonctionnement de l'app et, avec ton accord, des cookies publicitaires pour garder Convivo gratuit. Nous ne vendons jamais tes données.",
     "more": "En savoir plus",
     "essential": "Essentiels uniquement",
     "accept_all": "Tout accepter"
@@ -212,10 +212,10 @@
     "title": "Aide",
     "subtitle": "Assistant automatique",
     "open": "Besoin d'aide ?",
-    "placeholder": "Posez-moi une question sur BuscoRoomie…",
+    "placeholder": "Posez-moi une question sur Convivo…",
     "send": "Envoyer",
-    "greeting": "Bonjour ! Je suis l'assistant de BuscoRoomie. Je peux vous aider sur les forfaits, les modes, votre profil, la sécurité ou la confidentialité. Que voulez-vous savoir ?",
-    "fallback": "Désolé, je n'ai pas cette information. Je ne peux répondre qu'aux questions sur le fonctionnement de BuscoRoomie. Pour tout le reste, écrivez à searchroomie@gmail.com — du lundi au dimanche, 24 h/24, et l'équipe vous recontactera.",
+    "greeting": "Bonjour ! Je suis l'assistant de Convivo. Je peux vous aider sur les forfaits, les modes, votre profil, la sécurité ou la confidentialité. Que voulez-vous savoir ?",
+    "fallback": "Désolé, je n'ai pas cette information. Je ne peux répondre qu'aux questions sur le fonctionnement de Convivo. Pour tout le reste, écrivez à searchroomie@gmail.com — du lundi au dimanche, 24 h/24, et l'équipe vous recontactera.",
     "related": "Vous pouvez aussi demander :",
     "email_cta": "Écrire à l'équipe",
     "clear": "Nouvelle conversation",
@@ -312,7 +312,7 @@
       ]
     },
     "features": {
-      "heading": "Tout ce que fait BuscoRoomie",
+      "heading": "Tout ce que fait Convivo",
       "subtitle": "L'essentiel est gratuit pour toujours. Voici, point par point, ce que tu trouves à l'intérieur.",
       "groups": [
         {
@@ -547,7 +547,7 @@
     "free": {
       "title": "Pourquoi c'est gratuit ?",
       "p1": "Parce que chercher un logement coûte déjà assez cher. Avec l'offre gratuite tu peux créer ton profil, publier ta chambre, chercher sur la carte, matcher et discuter. <strong>Sans commission et sans carte.</strong>",
-      "p2": "On se finance avec de la <strong>publicité discrète</strong> et des <strong>abonnements optionnels</strong> dès 2,99 €/mois pour qui veut plus de likes, plus de chats et naviguer sans pub. On ne fait que mettre les gens en relation : pas de logements, pas de gestion de location, aucun frais dessus.",
+      "p2": "Nous vivons d’une <strong>publicité discrète</strong>. Nous mettons simplement les gens en relation : nous n’avons pas de logements, ne gérons pas de locations et ne facturons rien.",
       "chip1": "Match illimité",
       "chip2": "Chat sans restrictions",
       "chip3": "Carte complète",
@@ -573,16 +573,12 @@
           "a": "Tu peux le bloquer depuis le chat en nous indiquant le motif. Ces signalements alimentent notre modération : les profils aux signalements accumulés sont exclus de la plateforme."
         },
         {
-          "q": "Dois-je payer une caution ou quoi que ce soit à BuscoRoomie ?",
+          "q": "Dois-je payer une caution ou quoi que ce soit à Convivo ?",
           "a": "Jamais. Nous ne faisons pas partie de la location et ne touchons pas d'argent. Si on te demande un paiement d'avance au nom de l'app, c'est une arnaque : bloque et signale."
         },
         {
           "q": "Ça marche partout en Espagne ?",
           "a": "Oui, dans n'importe quelle ville. La carte et les zones couvrent tout le territoire ; plus il y a de monde dans ta ville, meilleurs sont les matchs."
-        },
-        {
-          "q": "Quelle différence entre les offres payantes ?",
-          "a": "Plus (2,99 €/mois) donne 20 likes, 10 chats et 3 Super Likes par jour, sans pub. Pro (4,99 €/mois) monte à 50 likes, 20 chats et 6 Super Likes, avec priorité maximale. Les deux incluent voir qui t'a liké, Boost quotidien, Passport mensuel et badge. Payer à l'année fait économiser. Annulable quand tu veux."
         },
         {
           "q": "Dois-je me vérifier pour l'utiliser ?",
@@ -591,10 +587,6 @@
         {
           "q": "Puis-je l'utiliser si je ne parle pas espagnol ?",
           "a": "Oui. L'app est complète en anglais, espagnol, français, allemand, arabe, catalan, basque, galicien, chinois mandarin et italien. Tu peux aussi traduire les messages du chat d'un toucher."
-        },
-        {
-          "q": "Utilisez-vous l'intelligence artificielle ?",
-          "a": "Oui, à deux endroits précis. L'assistant de profil (inclus dans Plus et Pro) transforme quatre idées en vrac en une bio, note ton profil et donne des conseils. Et l'assistant d'aide, gratuit pour tous, répond à tes questions sur l'app à l'instant dans ta langue. Tes données ne servent à entraîner aucun modèle et on ne publie jamais rien sur ton profil sans que tu l'enregistres."
         },
         {
           "q": "Comment vous contacter ?",
@@ -619,7 +611,7 @@
       "subtitle": "Créer ton profil prend 2 minutes. Trouver le bon colocataire peut changer ton année.",
       "button": "Créer mon profil gratuit"
     },
-    "footer_disclaimer": "BuscoRoomie met en relation des personnes qui cherchent un logement ou un colocataire. Nous ne sommes pas une agence immobilière : nous ne gérons pas de locations, ne prenons pas de commissions et n'intervenons pas dans les contrats. Nos abonnements ne donnent que des avantages dans l'app."
+    "footer_disclaimer": "Convivo met en relation des personnes qui cherchent un logement ou un colocataire. Nous ne sommes pas une agence immobilière : nous ne gérons pas de locations, ne prenons pas de commissions et n'intervenons pas dans les contrats. Nos abonnements ne donnent que des avantages dans l'app."
   },
   "enums": {
     "gender": {
@@ -889,7 +881,7 @@
   },
   "report": {
     "title": "Signaler le profil",
-    "subtitle": "Dis-nous ce qui se passe. Ces informations nous aident à garder BuscoRoomie sûr.",
+    "subtitle": "Dis-nous ce qui se passe. Ces informations nous aident à garder Convivo sûr.",
     "thanks": "Merci de nous avoir prévenus",
     "thanks_body": "Notre équipe l'examinera. Les profils avec plusieurs signalements sont supprimés.",
     "details_ph": "Détails (facultatif)",
@@ -961,7 +953,7 @@
     "visit_note_ph": "Note (ex. à la porte de l'immeuble)",
     "propose": "Proposer",
     "block_title": "Bloquer {{name}}",
-    "block_body": "Vous ne pourrez plus vous écrire et cesserez d'apparaître l'un à l'autre. Dis-nous pourquoi : ces informations nous aident à détecter et retirer les utilisateurs qui enfreignent les règles et à améliorer la sécurité de BuscoRoomie.",
+    "block_body": "Vous ne pourrez plus vous écrire et cesserez d'apparaître l'un à l'autre. Dis-nous pourquoi : ces informations nous aident à détecter et retirer les utilisateurs qui enfreignent les règles et à améliorer la sécurité de Convivo.",
     "block_details_ph": "Explique brièvement ce qui s'est passé (facultatif mais très utile)",
     "blocking": "Blocage…",
     "block_btn": "Bloquer"

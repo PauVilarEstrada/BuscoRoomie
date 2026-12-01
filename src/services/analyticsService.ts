@@ -1,44 +1,30 @@
-import { supabase } from "../lib/supabase";
+import { api } from "../lib/api";
 
 /**
  * Analítica propia (sin terceros): registra conexiones para el mapa del panel
- * y eventos/clicks para las métricas de uso.
+ * y eventos de uso para las métricas.
  */
+const LOGIN_FLAG = "cv-login-logged";
 
 /** Registra una conexión (una vez por sesión de navegador). */
-export async function recordLogin() {
-  if (sessionStorage.getItem("br-login-logged")) return;
-  sessionStorage.setItem("br-login-logged", "1");
-  const { data: auth } = await supabase.auth.getUser();
-  if (!auth.user) return;
+export async function recordLogin(city?: string | null) {
+  if (sessionStorage.getItem(LOGIN_FLAG)) return;
+  sessionStorage.setItem(LOGIN_FLAG, "1");
+  const send = (extra: { lat?: number; lng?: number } = {}) => void api.post("/events/login", { city: city ?? null, ...extra }).catch(() => undefined);
 
-  // Ciudad declarada del perfil como referencia; coordenadas si el usuario
-  // ya concedió permiso de ubicación (nunca la pedimos solo para esto).
-  const { data: prof } = await supabase.from("profiles").select("location").eq("id", auth.user.id).maybeSingle();
-  const base = { user_id: auth.user.id, city: (prof as { location?: string } | null)?.location ?? null, country: "ES" };
-
-  const insert = (extra: Record<string, unknown> = {}) =>
-    supabase.from("login_events").insert({ ...base, ...extra });
-
-  if (navigator.permissions?.query) {
-    try {
-      const p = await navigator.permissions.query({ name: "geolocation" as PermissionName });
-      if (p.state === "granted") {
-        navigator.geolocation.getCurrentPosition(
-          (pos) => void insert({ lat: pos.coords.latitude, lng: pos.coords.longitude }),
-          () => void insert()
-        );
-        return;
-      }
-    } catch { /* sin permisos API */ }
+  // Coordenadas solo si el usuario ya concedió el permiso (nunca lo pedimos para esto).
+  const state = await navigator.permissions?.query({ name: "geolocation" as PermissionName }).catch(() => null);
+  if (state?.state !== "granted") {
+    send();
+    return;
   }
-  void insert();
+  navigator.geolocation.getCurrentPosition(
+    (pos) => send({ lat: pos.coords.latitude, lng: pos.coords.longitude }),
+    () => send(),
+  );
 }
 
-/** Registra un evento/click de la app (para las métricas del panel). */
+/** Registra un evento de uso (para las métricas del panel). */
 export function trackEvent(type: string, target?: string) {
-  void supabase.auth.getUser().then(({ data }) => {
-    if (!data.user) return;
-    void supabase.from("app_events").insert({ user_id: data.user.id, type, target: target ?? null });
-  });
+  void api.post("/events", { type, target: target ?? null }).catch(() => undefined);
 }

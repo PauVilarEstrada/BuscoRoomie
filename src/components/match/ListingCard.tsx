@@ -1,8 +1,11 @@
+import WhyMatch from "./WhyMatch";
+import CommuteInfo from "./CommuteInfo";
 import { useState, useEffect, type ReactNode } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   MapPin, Maximize2, Users, Building2, Compass, Zap, BedDouble, Bath, ChevronDown, Check,
-  Calendar, Flag,
+  Calendar, Flag, Share2,
+  AlertTriangle,
 } from "lucide-react";
 import type { Profile } from "../../types/db";
 import { one } from "../../types/db";
@@ -14,7 +17,7 @@ import PhotoCarousel from "../ui/PhotoCarousel";
 import Stars from "../ui/Stars";
 import ProfileBadges from "./ProfileBadges";
 import AvailabilityCalendar from "./AvailabilityCalendar";
-import { getZoneAvgPrice } from "../../services/extrasService";
+import { getZonePrice, isPriceAnomalous } from "../../services/listingService";
 import { listRooms } from "../../services/roomsService";
 import type { Room } from "../../types/db";
 
@@ -23,15 +26,17 @@ import type { Room } from "../../types/db";
  * cabecera de precio, specs clave en rejilla, servicios, y detalle expandible.
  * Se usa en el Feed para perfiles que ofrecen habitación.
  */
-export default function ListingCard({ profile, me, footer, onReport, extraAction }: {
+export default function ListingCard({ profile, me, footer, onReport, onShare, extraAction }: {
   profile: Profile;
   me?: Profile | null;
   footer?: ReactNode;
   onReport?: () => void;
   extraAction?: { label: string; onClick: () => void };
+  onShare?: () => void;
 }) {
   const [open, setOpen] = useState(false);
   const [zoneAvg, setZoneAvg] = useState<number | null>(null);
+  const [suspicious, setSuspicious] = useState(false);
   const [rooms, setRooms] = useState<Room[]>([]);
   const p = one(profile.provider_profiles);
   const compat = me ? compatibility(me, profile) : null;
@@ -40,7 +45,14 @@ export default function ListingCard({ profile, me, footer, onReport, extraAction
     void import("../../services/extrasService").then((m) => m.registerView(profile.id));
     void import("../../services/visitorsService").then((m) => m.recordProfileView(profile.id));
   }, [profile.id]);
-  useEffect(() => { if (p?.flat_location) getZoneAvgPrice(p.flat_location).then(setZoneAvg); }, [p?.flat_location]);
+  useEffect(() => {
+    if (!p?.flat_location) return;
+    void (async () => {
+      const z = await getZonePrice(p.flat_location);
+      setZoneAvg(z?.avg_price ?? null);
+      setSuspicious(isPriceAnomalous(p.price, z));
+    })();
+  }, [p?.flat_location, p?.price]);
   useEffect(() => { listRooms(profile.id).then(setRooms).catch(() => {}); }, [profile.id]);
 
   if (!p) return null;
@@ -67,21 +79,29 @@ export default function ListingCard({ profile, me, footer, onReport, extraAction
   ] as [string, boolean][]).filter(([, v]) => v).map(([l]) => l);
 
   return (
-    <div className="overflow-hidden rounded-3xl border border-zinc-200 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+    <div className="overflow-hidden rounded-3xl border border-line bg-white shadow-sm">
       {/* Galería */}
       <div className="relative h-56 sm:h-64">
         <PhotoCarousel urls={gallery} alt={profile.name} />
         {compat && (
-          <div className="absolute top-3 right-3 z-10 grid place-items-center rounded-full bg-white/90 p-1 shadow dark:bg-zinc-900/90">
+          <div className="absolute top-3 right-3 z-10 grid place-items-center rounded-full bg-white/90 p-1 shadow">
             <CompatRing percent={compat.percent} size={46} />
           </div>
         )}
-        {onReport && (
-          <button onClick={onReport} aria-label="Reportar"
-            className="absolute top-3 left-3 z-10 grid h-8 w-8 place-items-center rounded-full bg-black/35 text-white/90 backdrop-blur hover:bg-red-500">
-            <Flag size={14} />
-          </button>
-        )}
+        <div className="absolute left-3 top-3 z-10 flex gap-1.5">
+          {onReport && (
+            <button onClick={onReport} aria-label="Denunciar" title="Denunciar"
+              className="grid h-8 w-8 place-items-center rounded-full bg-black/35 text-white/90 backdrop-blur hover:bg-red-500">
+              <Flag size={14} />
+            </button>
+          )}
+          {onShare && (
+            <button onClick={onShare} aria-label="Compartir en un chat" title="Compartir en un chat"
+              className="grid h-8 w-8 place-items-center rounded-full bg-black/35 text-white/90 backdrop-blur hover:bg-brand-600">
+              <Share2 size={14} />
+            </button>
+          )}
+        </div>
       </div>
 
       <div className="p-4">
@@ -96,19 +116,25 @@ export default function ListingCard({ profile, me, footer, onReport, extraAction
                 </span>
               )}
             </p>
-            <p className="text-xs text-zinc-400">
+            <p className="text-xs text-subtle">
               {p.bills_included ? "Gastos incluidos" : "Gastos aparte"}
               {p.community_fees ? ` · comunidad ${p.community_fees} €` : ""}
               {!p.bills_included && p.community_fees ? ` · total ~${monthly} €` : ""}
             </p>
-            {zoneAvg && (
-              <p className={`text-xs font-medium ${p.price < zoneAvg ? "text-emerald-500" : p.price > zoneAvg * 1.15 ? "text-red-500" : "text-zinc-400"}`}>
+            {suspicious && (
+              <p role="note" className="mt-1 flex items-start gap-1.5 rounded-lg bg-amber-50 px-2 py-1.5 text-xs font-medium text-amber-900 dark:bg-amber-500/10 dark:text-amber-200">
+                <AlertTriangle size={14} className="mt-px shrink-0" />
+                Precio muy por debajo de la zona. Visita el piso antes de pagar nada y no envíes dinero por adelantado.
+              </p>
+            )}
+            {zoneAvg && !suspicious && (
+              <p className={`text-xs font-medium ${p.price < zoneAvg ? "text-emerald-500" : p.price > zoneAvg * 1.15 ? "text-red-500" : "text-subtle"}`}>
                 {p.price < zoneAvg ? "💚 Por debajo de" : p.price > zoneAvg * 1.15 ? "Por encima de" : "En línea con"} la media de la zona ({zoneAvg} €)
               </p>
             )}
           </div>
           {p.deposit_months > 0 && (
-            <span className="rounded-lg bg-zinc-100 px-2 py-1 text-[11px] font-semibold text-zinc-500 dark:bg-zinc-800">
+            <span className="rounded-lg bg-surface-2 px-2 py-1 text-[11px] font-semibold text-muted">
               Fianza {p.deposit_months} {p.deposit_months === 1 ? "mes" : "meses"}
             </span>
           )}
@@ -116,7 +142,7 @@ export default function ListingCard({ profile, me, footer, onReport, extraAction
 
         {/* Nombre + ubicación + rating */}
         <div className="mt-2 flex items-center gap-2">
-          <span className="inline-flex items-center gap-1 text-sm text-zinc-600 dark:text-zinc-400">
+          <span className="inline-flex items-center gap-1 text-sm text-muted">
             <MapPin size={14} /> {p.flat_location}
           </span>
           <ProfileBadges profile={profile} />
@@ -126,7 +152,7 @@ export default function ListingCard({ profile, me, footer, onReport, extraAction
         {/* Specs clave en rejilla */}
         <div className="mt-3 flex flex-wrap gap-2">
           {specs.map((s) => (
-            <span key={s.label} className="inline-flex items-center gap-1.5 rounded-lg bg-zinc-50 px-2.5 py-1.5 text-xs font-medium dark:bg-zinc-800/60">
+            <span key={s.label} className="inline-flex items-center gap-1.5 rounded-lg bg-surface-2 px-2.5 py-1.5 text-xs font-medium">
               <s.icon size={13} className="text-brand-500" /> {s.label}
             </span>
           ))}
@@ -135,15 +161,15 @@ export default function ListingCard({ profile, me, footer, onReport, extraAction
         {(p.lgbt_friendly || p.has_couple || p.short_term || p.home_language) && (
           <div className="mt-2 flex flex-wrap gap-1.5">
             {p.lgbt_friendly && <span className="rounded-full bg-fuchsia-50 px-2.5 py-1 text-[11px] font-medium text-fuchsia-600 dark:bg-fuchsia-500/10 dark:text-fuchsia-400">🏳️‍🌈 LGTBI-friendly</span>}
-            {p.has_couple && <span className="rounded-full bg-zinc-100 px-2.5 py-1 text-[11px] font-medium dark:bg-zinc-800">👫 Ya vive una pareja</span>}
-            {p.short_term && <span className="rounded-full bg-zinc-100 px-2.5 py-1 text-[11px] font-medium dark:bg-zinc-800">📅 Temporada</span>}
-            {p.home_language && <span className="rounded-full bg-zinc-100 px-2.5 py-1 text-[11px] font-medium dark:bg-zinc-800">🗣️ {p.home_language}</span>}
+            {p.has_couple && <span className="rounded-full bg-surface-2 px-2.5 py-1 text-[11px] font-medium">👫 Ya vive una pareja</span>}
+            {p.short_term && <span className="rounded-full bg-surface-2 px-2.5 py-1 text-[11px] font-medium">📅 Temporada</span>}
+            {p.home_language && <span className="rounded-full bg-surface-2 px-2.5 py-1 text-[11px] font-medium">🗣️ {p.home_language}</span>}
           </div>
         )}
 
         {/* Disponibilidad */}
         {p.available_from && (
-          <p className="mt-2 inline-flex items-center gap-1 text-xs text-zinc-500 dark:text-zinc-400">
+          <p className="mt-2 inline-flex items-center gap-1 text-xs text-muted">
             <Calendar size={12} /> Disponible desde {new Date(p.available_from).toLocaleDateString("es-ES")}
           </p>
         )}
@@ -151,20 +177,20 @@ export default function ListingCard({ profile, me, footer, onReport, extraAction
         {/* Habitaciones del piso (si hay más de una) */}
         {rooms.length > 0 && (
           <div className="mt-3 space-y-1.5">
-            <p className="text-[11px] font-semibold text-zinc-400">Habitaciones</p>
+            <p className="text-[11px] font-semibold text-subtle">Habitaciones</p>
             {rooms.map((r) => (
               <div key={r.id} className={`flex items-center justify-between rounded-xl border px-3 py-2 text-sm ${
                 r.status === "alquilada"
-                  ? "border-zinc-200 bg-zinc-50 opacity-60 dark:border-zinc-800 dark:bg-zinc-800/40"
-                  : "border-zinc-200 dark:border-zinc-800"}`}>
+                  ? "border-line bg-surface-2 opacity-60/40"
+                  : "border-line"}`}>
                 <span className="min-w-0">
                   <span className="font-semibold">{r.name}</span>
-                  {r.description && <span className="ml-1 text-xs text-zinc-400">· {r.description}</span>}
+                  {r.description && <span className="ml-1 text-xs text-subtle">· {r.description}</span>}
                 </span>
                 <span className="flex shrink-0 items-center gap-2">
                   <span className="font-bold text-brand-500">{r.price} €</span>
                   {r.status === "alquilada" ? (
-                    <span className="rounded-full bg-zinc-200 px-2 py-0.5 text-[10px] font-bold text-zinc-500 dark:bg-zinc-700 dark:text-zinc-300">Alquilada</span>
+                    <span className="rounded-full bg-zinc-200 px-2 py-0.5 text-[10px] font-bold text-muted dark:bg-zinc-700 dark:text-zinc-300">Alquilada</span>
                   ) : (
                     <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400">Disponible</span>
                   )}
@@ -175,7 +201,10 @@ export default function ListingCard({ profile, me, footer, onReport, extraAction
         )}
 
         {/* Bio */}
-        {p.flat_bio && <p className={`mt-2 text-sm text-zinc-600 dark:text-zinc-400 ${open ? "" : "line-clamp-2"}`}>{p.flat_bio}</p>}
+        {p.flat_bio && <p className={`mt-2 text-sm text-muted ${open ? "" : "line-clamp-2"}`}>{p.flat_bio}</p>}
+
+        <CommuteInfo me={me} lat={p.lat} lng={p.lng} />
+        {me && compat && <div className="mt-3"><WhyMatch me={me} profile={profile} /></div>}
 
         {/* Ver más: servicios, vídeo, disponibilidad */}
         <button onClick={() => setOpen((v) => !v)} className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-brand-500">
@@ -194,15 +223,6 @@ export default function ListingCard({ profile, me, footer, onReport, extraAction
                   ))}
                 </div>
               )}
-              {compat && compat.highlights.length > 0 && (
-                <div className="mt-3 flex flex-wrap gap-1.5">
-                  {compat.highlights.slice(0, 4).map((h) => (
-                    <span key={h.key} className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-medium text-emerald-600 dark:bg-emerald-500/10 dark:text-emerald-400">
-                      <Check size={11} /> {h.label}
-                    </span>
-                  ))}
-                </div>
-              )}
               {p.video_url && embedUrl(p.video_url) && (
                 <div className="mt-3 overflow-hidden rounded-xl">
                   <iframe src={embedUrl(p.video_url)!} title="Tour" allowFullScreen className="aspect-video w-full" loading="lazy" />
@@ -210,7 +230,7 @@ export default function ListingCard({ profile, me, footer, onReport, extraAction
               )}
               {((p.unavailable && p.unavailable.length > 0) || p.available_from) && (
                 <div className="mt-3">
-                  <p className="mb-1 text-[11px] font-semibold text-zinc-400">Disponibilidad</p>
+                  <p className="mb-1 text-[11px] font-semibold text-subtle">Disponibilidad</p>
                   <AvailabilityCalendar availableFrom={p.available_from} unavailable={p.unavailable ?? []} />
                 </div>
               )}

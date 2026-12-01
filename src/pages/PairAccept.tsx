@@ -1,54 +1,71 @@
-import { useState } from "react";
-import { useParams, useNavigate, Link } from "react-router-dom";
-import { Heart } from "lucide-react";
-import Logo from "../components/ui/Logo";
+import { useEffect, useState } from "react";
+import { Link, useNavigate, useParams } from "react-router";
+import { Heart, Users } from "lucide-react";
+import AuthShell, { FormError } from "../components/auth/AuthShell";
+import Avatar from "../components/ui/Avatar";
 import Button from "../components/ui/Button";
-import { acceptCouple } from "../services/socialService";
+import { ApiError } from "../lib/api";
+import { acceptSquad, getSquadInvite, type SquadInviteInfo } from "../services/socialService";
 import { useAuthStore } from "../stores/authStore";
-import { isSupabaseConfigured } from "../lib/supabase";
 
-/** Enlace de emparejamiento (modo pareja): /pair/:token */
+/** Enlace de invitación para buscar piso en pareja o con amigos: /pair/:token */
 export default function PairAccept() {
-  const { token } = useParams<{ token: string }>();
+  const { token = "" } = useParams<{ token: string }>();
   const navigate = useNavigate();
-  const { session } = useAuthStore();
+  const { user, init } = useAuthStore();
+  const [info, setInfo] = useState<SquadInviteInfo | null | undefined>(undefined);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  useEffect(() => {
+    void init();
+    void (async () => setInfo(await getSquadInvite(token)))();
+  }, [init, token]);
+
   async function accept() {
-    if (!token) return;
-    if (isSupabaseConfigured && !session) {
+    if (!user) {
       sessionStorage.setItem("br-pair-token", token);
       navigate("/auth/register");
       return;
     }
-    setBusy(true); setError(null);
+    setBusy(true);
     try {
-      await acceptCouple(token);
-      navigate("/app/settings");
-    } catch (e) {
-      setError(e instanceof Error ? e.message : "No se pudo emparejar");
-    } finally { setBusy(false); }
+      await acceptSquad(token);
+      navigate("/app/settings?tab=actividad");
+    } catch (err) {
+      setError(err instanceof ApiError ? err.message : "No se pudo aceptar la invitación.");
+    } finally {
+      setBusy(false);
+    }
   }
 
+  if (info === undefined) return <AuthShell title="Cargando invitación…"><div className="card h-24 animate-pulse" /></AuthShell>;
+  if (!info) {
+    return (
+      <AuthShell title="Invitación no válida" footer={<Link to="/" className="font-semibold text-brand-600">Ir a Convivo</Link>}>
+        <p className="text-sm text-muted">El enlace ha caducado o el grupo ya está completo. Pide uno nuevo a quien te invitó.</p>
+      </AuthShell>
+    );
+  }
+
+  const couple = info.kind === "couple";
   return (
-    <div className="flex min-h-dvh flex-col items-center justify-center px-4 text-center">
-      <div className="w-full max-w-sm">
-        <div className="mb-8 flex justify-center"><Logo /></div>
-        <span className="mx-auto mb-4 grid h-16 w-16 place-items-center rounded-2xl bg-brand-50 text-brand-500 dark:bg-brand-500/10">
-          <Heart size={30} fill="currentColor" />
-        </span>
-        <h1 className="text-2xl font-bold">Modo pareja</h1>
-        <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">
-          Alguien quiere buscar piso <strong>contigo</strong>. Al aceptar, apareceréis juntos en
-          RoomMatch y podréis crear anuncios y ver los chats en común. Cada uno mantiene su perfil.
-        </p>
-        {error && <p className="mt-3 text-sm text-red-500">{error}</p>}
-        <Button className="mt-6 w-full" disabled={busy} onClick={accept}>
-          {busy ? "Emparejando…" : session ? "Aceptar y emparejarnos" : "Crear cuenta y aceptar"}
-        </Button>
-        <Link to="/" className="mt-4 inline-block text-sm text-zinc-400 hover:underline">Ahora no</Link>
+    <AuthShell
+      title={couple ? "Buscar piso en pareja" : "Buscar piso con amigos"}
+      subtitle={`${info.from.name} te invita a buscar juntos en Convivo.`}
+    >
+      <div className="card flex items-center gap-4 p-5">
+        <Avatar name={info.from.name} photos={info.from.photos} size="lg" />
+        <div className="text-sm">
+          <p className="flex items-center gap-1.5 font-semibold">{couple ? <Heart size={16} className="text-accent-500" /> : <Users size={16} className="text-brand-600" />} {info.from.name}</p>
+          <p className="text-muted">{info.members} de {info.capacity} personas en el grupo</p>
+        </div>
       </div>
-    </div>
+      <p className="mt-4 text-sm text-muted">Apareceréis juntos en las tarjetas y los anunciantes sabrán cuántas habitaciones necesitáis.</p>
+      <FormError message={error} />
+      <Button size="lg" className="mt-6 w-full" onClick={() => void accept()} loading={busy}>
+        {user ? "Aceptar invitación" : "Crear cuenta y aceptar"}
+      </Button>
+    </AuthShell>
   );
 }

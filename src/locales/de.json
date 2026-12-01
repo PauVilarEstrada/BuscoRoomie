@@ -1,6 +1,6 @@
 {
   "app": {
-    "name": "BuscoRoomie"
+    "name": "Convivo"
   },
   "lang": {
     "label": "Sprache"
@@ -99,7 +99,7 @@
     "delete_account": "Mein Konto löschen",
     "my_badges": "Meine Abzeichen",
     "share_profile": "Mein Profil teilen",
-    "premium": "BuscoRoomie Premium",
+    "premium": "Convivo Premium",
     "stats": "Statistiken",
     "applications": "Bewerbungen",
     "calculator": "Kostenrechner",
@@ -147,7 +147,7 @@
     "premium_desc": "Mehr Likes, mehr Chats, keine Werbung",
     "manage_plan": "Plan verwalten",
     "my_likes": "Meine Likes",
-    "share_native_title": "Mein BuscoRoomie-Profil",
+    "share_native_title": "Mein Convivo-Profil",
     "link_copied": "Link kopiert ✓",
     "share_desc": "Sende deinen öffentlichen Link an wen du willst.",
     "notif_on": "An: Wir benachrichtigen dich über Likes, Matches und Nachrichten",
@@ -195,7 +195,7 @@
   },
   "cookies": {
     "title": "🍪 Kurz: Cookies",
-    "text": "Wir nutzen notwendige Cookies für die App und – mit deiner Zustimmung – Werbe-Cookies, damit BuscoRoomie kostenlos bleibt. Wir verkaufen deine Daten nie.",
+    "text": "Wir nutzen notwendige Cookies für die App und – mit deiner Zustimmung – Werbe-Cookies, damit Convivo kostenlos bleibt. Wir verkaufen deine Daten nie.",
     "more": "Mehr erfahren",
     "essential": "Nur notwendige",
     "accept_all": "Alle akzeptieren"
@@ -212,10 +212,10 @@
     "title": "Hilfe",
     "subtitle": "Automatischer Assistent",
     "open": "Brauchst du Hilfe?",
-    "placeholder": "Frag mich alles über BuscoRoomie…",
+    "placeholder": "Frag mich alles über Convivo…",
     "send": "Senden",
-    "greeting": "Hallo! Ich bin der BuscoRoomie-Assistent. Ich helfe bei Tarifen, Modi, deinem Profil, Sicherheit oder Datenschutz. Was möchtest du wissen?",
-    "fallback": "Tut mir leid, diese Information habe ich nicht. Ich kann nur Fragen zur Funktionsweise von BuscoRoomie beantworten. Für alles andere schreib an searchroomie@gmail.com — Montag bis Sonntag, rund um die Uhr, das Team meldet sich bei dir.",
+    "greeting": "Hallo! Ich bin der Convivo-Assistent. Ich helfe bei Tarifen, Modi, deinem Profil, Sicherheit oder Datenschutz. Was möchtest du wissen?",
+    "fallback": "Tut mir leid, diese Information habe ich nicht. Ich kann nur Fragen zur Funktionsweise von Convivo beantworten. Für alles andere schreib an searchroomie@gmail.com — Montag bis Sonntag, rund um die Uhr, das Team meldet sich bei dir.",
     "related": "Du kannst mich auch fragen:",
     "email_cta": "Team anschreiben",
     "clear": "Neue Unterhaltung",
@@ -312,7 +312,7 @@
       ]
     },
     "features": {
-      "heading": "Alles, was BuscoRoomie kann",
+      "heading": "Alles, was Convivo kann",
       "subtitle": "Das Wesentliche ist für immer kostenlos. Das findest du drin, Punkt für Punkt.",
       "groups": [
         {
@@ -547,7 +547,7 @@
     "free": {
       "title": "Warum ist es kostenlos?",
       "p1": "Weil Wohnungssuche schon teuer genug ist. Mit dem Gratis-Tarif kannst du dein Profil erstellen, dein Zimmer inserieren, auf der Karte suchen, matchen und chatten. <strong>Ohne Provision und ohne Karte.</strong>",
-      "p2": "Wir finanzieren uns mit <strong>dezenter Werbung</strong> und <strong>optionalen Abos</strong> ab 2,99 €/Monat für alle, die mehr Likes, mehr Chats und werbefreies Surfen wollen. Wir bringen nur Menschen zusammen: keine Wohnungen, keine Mietverwaltung, keine Gebühren dafür.",
+      "p2": "Wir finanzieren uns durch <strong>dezente Werbung</strong>. Wir bringen nur Menschen zusammen: Wir besitzen keine Wohnungen, verwalten keine Vermietungen und verlangen dafür nichts.",
       "chip1": "Unbegrenztes Matchen",
       "chip2": "Chat ohne Einschränkungen",
       "chip3": "Vollständige Karte",
@@ -573,16 +573,12 @@
           "a": "Du kannst ihn im Chat blockieren und uns den Grund nennen. Diese Meldungen speisen unsere Moderation: Profile mit angehäuften Meldungen werden von der Plattform entfernt."
         },
         {
-          "q": "Muss ich BuscoRoomie eine Kaution oder etwas zahlen?",
+          "q": "Muss ich Convivo eine Kaution oder etwas zahlen?",
           "a": "Niemals. Wir sind nicht Teil der Miete und fassen kein Geld an. Verlangt jemand im Namen der App eine Vorauszahlung, ist es Betrug: blockieren und melden."
         },
         {
           "q": "Funktioniert es in ganz Spanien?",
           "a": "Ja, in jeder Stadt. Karte und Gebiete decken das ganze Land ab; je mehr Leute in deiner Stadt, desto bessere Matches."
-        },
-        {
-          "q": "Was unterscheidet die Bezahltarife?",
-          "a": "Plus (2,99 €/Monat) gibt 20 Likes, 10 Chats und 3 Super Likes pro Tag, werbefrei. Pro (4,99 €/Monat) steigt auf 50 Likes, 20 Chats und 6 Super Likes, mit höchster Priorität. Beide enthalten sehen, wer dich geliket hat, täglichen Boost, monatliches Passport und Abzeichen. Jährlich zahlen spart. Jederzeit kündbar."
         },
         {
           "q": "Muss ich mich verifizieren?",
@@ -591,10 +587,6 @@
         {
           "q": "Kann ich es nutzen, wenn ich kein Spanisch spreche?",
           "a": "Ja. Die App ist komplett auf Englisch, Spanisch, Französisch, Deutsch, Arabisch, Katalanisch, Baskisch, Galicisch, Mandarin und Italienisch. Du kannst Chat-Nachrichten auch mit einem Tipp übersetzen."
-        },
-        {
-          "q": "Nutzt ihr künstliche Intelligenz?",
-          "a": "Ja, an zwei konkreten Stellen. Der Profil-Assistent (in Plus und Pro enthalten) macht aus vier losen Ideen eine Bio, bewertet dein Profil und gibt Verbesserungstipps. Und der Hilfe-Assistent, gratis für alle, beantwortet deine Fragen zur App sofort in deiner Sprache. Deine Daten trainieren kein Modell und wir veröffentlichen nie etwas im Profil, ohne dass du es speicherst."
         },
         {
           "q": "Wie kontaktiere ich euch?",
@@ -619,7 +611,7 @@
       "subtitle": "Dein Profil zu erstellen dauert 2 Minuten. Den richtigen Mitbewohner zu finden kann dein Jahr verändern.",
       "button": "Mein kostenloses Profil erstellen"
     },
-    "footer_disclaimer": "BuscoRoomie bringt Menschen zusammen, die eine Wohnung oder einen Mitbewohner suchen. Wir sind keine Immobilienagentur: Wir verwalten keine Mieten, erheben keine Provisionen und greifen nicht in Verträge ein. Unsere Abos geben nur Vorteile innerhalb der App."
+    "footer_disclaimer": "Convivo bringt Menschen zusammen, die eine Wohnung oder einen Mitbewohner suchen. Wir sind keine Immobilienagentur: Wir verwalten keine Mieten, erheben keine Provisionen und greifen nicht in Verträge ein. Unsere Abos geben nur Vorteile innerhalb der App."
   },
   "enums": {
     "gender": {
@@ -889,7 +881,7 @@
   },
   "report": {
     "title": "Profil melden",
-    "subtitle": "Sag uns, was los ist. Diese Angaben helfen uns, BuscoRoomie sicher zu halten.",
+    "subtitle": "Sag uns, was los ist. Diese Angaben helfen uns, Convivo sicher zu halten.",
     "thanks": "Danke für den Hinweis",
     "thanks_body": "Unser Team prüft es. Profile mit mehreren Meldungen werden entfernt.",
     "details_ph": "Details (optional)",
@@ -961,7 +953,7 @@
     "visit_note_ph": "Notiz (z. B. am Hauseingang)",
     "propose": "Vorschlagen",
     "block_title": "{{name}} blockieren",
-    "block_body": "Ihr könnt einander nicht mehr schreiben und werdet euch nicht mehr angezeigt. Sag uns den Grund: Diese Angaben helfen uns, Regelverstöße zu erkennen und Nutzer zu entfernen und die Sicherheit von BuscoRoomie zu verbessern.",
+    "block_body": "Ihr könnt einander nicht mehr schreiben und werdet euch nicht mehr angezeigt. Sag uns den Grund: Diese Angaben helfen uns, Regelverstöße zu erkennen und Nutzer zu entfernen und die Sicherheit von Convivo zu verbessern.",
     "block_details_ph": "Erkläre kurz, was passiert ist (optional, aber sehr hilfreich)",
     "blocking": "Wird blockiert…",
     "block_btn": "Blockieren"

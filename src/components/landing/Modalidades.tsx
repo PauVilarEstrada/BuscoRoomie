@@ -1,10 +1,10 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+
 import { AnimatePresence, motion } from "framer-motion";
 import {
   Search, DoorOpen, Users, Check, ArrowRight, type LucideIcon,
 } from "lucide-react";
-import Button from "../ui/Button";
+import { ButtonLink } from "../ui/Button";
 
 interface Modalidad {
   id: string;
@@ -96,7 +96,7 @@ export default function Modalidades() {
             className={`relative flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition ${
               i === active
                 ? "text-white"
-                : "text-zinc-500 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-zinc-800"
+                : "text-muted hover:bg-zinc-100 dark:hover:bg-zinc-800"
             }`}
           >
             {i === active && (
@@ -120,7 +120,7 @@ export default function Modalidades() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -16 }}
           transition={{ duration: 0.3 }}
-          className="grid items-center gap-8 rounded-3xl border border-zinc-200 bg-white p-6 sm:p-8 md:grid-cols-2 dark:border-zinc-800 dark:bg-zinc-900"
+          className="grid items-center gap-8 rounded-3xl border border-line bg-white p-6 sm:p-8 md:grid-cols-2"
         >
           {/* Texto */}
           <div>
@@ -129,18 +129,18 @@ export default function Modalidades() {
             </span>
             <h3 className="mt-3 text-2xl font-bold">{m.tagline}</h3>
 
-            <p className="mt-5 text-xs font-bold uppercase tracking-wider text-zinc-400">Qué rellenas</p>
+            <p className="mt-5 text-xs font-bold uppercase tracking-wider text-subtle">Qué rellenas</p>
             <ul className="mt-2 flex flex-col gap-1.5">
               {m.fill.map((f) => (
-                <li key={f} className="flex items-start gap-2 text-sm text-zinc-600 dark:text-zinc-300">
+                <li key={f} className="flex items-start gap-2 text-sm text-muted">
                   <Check size={15} className="mt-0.5 shrink-0 text-brand-500" /> {f}
                 </li>
               ))}
             </ul>
 
-            <div className="mt-5 rounded-xl bg-zinc-50 p-3 text-sm dark:bg-zinc-800/60">
+            <div className="mt-5 rounded-xl bg-surface-2 p-3 text-sm">
               <span className="font-semibold">Haces match: </span>
-              <span className="text-zinc-600 dark:text-zinc-400">{m.match}</span>
+              <span className="text-muted">{m.match}</span>
             </div>
 
             <div className="mt-5 flex flex-wrap gap-2">
@@ -151,11 +151,9 @@ export default function Modalidades() {
               ))}
             </div>
 
-            <Link to="/auth/register" className="mt-6 inline-block">
-              <Button className="gap-2">
+            <ButtonLink to="/auth/register" className="mt-6 gap-2">
                 Empezar con esta modalidad <ArrowRight size={16} />
-              </Button>
-            </Link>
+              </ButtonLink>
           </div>
 
           {/* Tarjeta de ejemplo */}
@@ -164,7 +162,7 @@ export default function Modalidades() {
               initial={{ scale: 0.9, rotate: -3 }}
               animate={{ scale: 1, rotate: 0 }}
               transition={{ type: "spring", damping: 16 }}
-              className="w-60 overflow-hidden rounded-3xl border border-zinc-200 bg-white shadow-xl dark:border-zinc-700 dark:bg-zinc-800"
+              className="w-60 overflow-hidden rounded-3xl border border-line bg-white shadow-xl"
             >
               <div className={`flex h-40 items-end bg-gradient-to-br ${m.color} p-4`}>
                 <div>
@@ -176,7 +174,7 @@ export default function Modalidades() {
               </div>
               <div className="p-4">
                 <p className="text-sm font-medium">{m.example.line1}</p>
-                <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">{m.example.line2}</p>
+                <p className="mt-0.5 text-xs text-muted">{m.example.line2}</p>
                 <div className="mt-3 flex gap-2">
                   <span className="grid h-9 flex-1 place-items-center rounded-lg border-2 border-red-300 text-red-400">✕</span>
                   <span className={`grid h-9 flex-1 place-items-center rounded-lg bg-gradient-to-r ${m.color} text-white`}>♥</span>

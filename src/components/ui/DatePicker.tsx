@@ -157,13 +157,13 @@ export default function DatePicker({
         aria-haspopup="dialog"
         aria-expanded={open}
         className={`${inputClass} flex items-center justify-between gap-2 text-left ${
-          selected ? "" : "text-zinc-400"
+          selected ? "" : "text-subtle"
         }`}
       >
         <span className="truncate">
           {selected ? fmtLong.format(selected) : placeholder ?? t("date.placeholder", "Selecciona una fecha")}
         </span>
-        <Calendar size={18} className="shrink-0 text-zinc-400" />
+        <Calendar size={18} className="shrink-0 text-subtle" />
       </button>
 
       {/* Campo oculto para conservar la validación nativa de formularios. */}
@@ -186,7 +186,7 @@ export default function DatePicker({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -6, scale: 0.98 }}
             transition={{ duration: 0.14 }}
-            className="absolute z-50 mt-2 w-[19rem] max-w-[calc(100vw-2rem)] rounded-2xl border border-zinc-200 bg-white p-3 shadow-xl dark:border-zinc-700 dark:bg-zinc-900"
+            className="absolute z-50 mt-2 w-[19rem] max-w-[calc(100vw-2rem)] rounded-2xl border border-line bg-white p-3 shadow-xl"
           >
             {/* Cabecera: mes + año como desplegables, con flechas de navegación. */}
             <div className="mb-2 flex items-center gap-1.5">
@@ -194,7 +194,7 @@ export default function DatePicker({
                 type="button"
                 onClick={() => shiftMonth(-1)}
                 aria-label={t("date.prevMonth", "Mes anterior")}
-                className="rounded-lg p-1.5 text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800"
+                className="rounded-lg p-1.5 text-muted hover:bg-surface-2"
               >
                 <ChevronLeft size={18} className="rtl:rotate-180" />
               </button>
@@ -204,7 +204,7 @@ export default function DatePicker({
                   value={view.getMonth()}
                   onChange={(e) => setView(new Date(view.getFullYear(), Number(e.target.value), 1))}
                   aria-label={t("date.month", "Mes")}
-                  className="min-w-0 flex-1 rounded-lg bg-transparent px-1.5 py-1 text-sm font-semibold capitalize outline-none hover:bg-zinc-100 dark:hover:bg-zinc-800"
+                  className="min-w-0 flex-1 rounded-lg bg-transparent px-1.5 py-1 text-sm font-semibold capitalize outline-none hover:bg-surface-2"
                 >
                   {monthNames.map((name, m) => (
                     <option key={m} value={m} className="capitalize">
@@ -216,7 +216,7 @@ export default function DatePicker({
                   value={view.getFullYear()}
                   onChange={(e) => setView(new Date(Number(e.target.value), view.getMonth(), 1))}
                   aria-label={t("date.year", "Año")}
-                  className="rounded-lg bg-transparent px-1.5 py-1 text-sm font-semibold outline-none hover:bg-zinc-100 dark:hover:bg-zinc-800"
+                  className="rounded-lg bg-transparent px-1.5 py-1 text-sm font-semibold outline-none hover:bg-surface-2"
                 >
                   {years.map((y) => (
                     <option key={y} value={y}>
@@ -230,14 +230,14 @@ export default function DatePicker({
                 type="button"
                 onClick={() => shiftMonth(1)}
                 aria-label={t("date.nextMonth", "Mes siguiente")}
-                className="rounded-lg p-1.5 text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800"
+                className="rounded-lg p-1.5 text-muted hover:bg-surface-2"
               >
                 <ChevronRight size={18} className="rtl:rotate-180" />
               </button>
             </div>
 
             {/* Días de la semana. */}
-            <div className="mb-1 grid grid-cols-7 text-center text-[0.7rem] font-medium uppercase text-zinc-400">
+            <div className="mb-1 grid grid-cols-7 text-center text-[0.7rem] font-medium uppercase text-subtle">
               {weekdays.map((w, i) => (
                 <span key={i} className="py-1">
                   {w}
@@ -263,7 +263,7 @@ export default function DatePicker({
                       isSelected
                         ? "bg-brand-500 font-semibold text-white"
                         : off
-                          ? "cursor-not-allowed text-zinc-300 dark:text-zinc-700"
+                          ? "cursor-not-allowed text-subtle"
                           : `hover:bg-brand-50 dark:hover:bg-brand-500/10 ${
                               isToday ? "font-semibold text-brand-600 dark:text-brand-400" : ""
                             }`
@@ -276,7 +276,7 @@ export default function DatePicker({
             </div>
 
             {/* Accesos rápidos. */}
-            <div className="mt-2 flex items-center justify-between border-t border-zinc-100 pt-2 dark:border-zinc-800">
+            <div className="mt-2 flex items-center justify-between border-t border-line pt-2">
               <button
                 type="button"
                 onClick={() => {
@@ -295,7 +295,7 @@ export default function DatePicker({
                     onChange("");
                     setOpen(false);
                   }}
-                  className="rounded-lg px-2 py-1 text-xs font-medium text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800"
+                  className="rounded-lg px-2 py-1 text-xs font-medium text-muted hover:bg-surface-2"
                 >
                   {t("date.clear", "Borrar")}
                 </button>

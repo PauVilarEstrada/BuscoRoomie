@@ -1,6 +1,8 @@
 import { useTranslation } from "react-i18next";
 import type { StayLength, GenderPref, GroupStatus, Occupation } from "../../types/db";
 import { Field, TextInput, Select, Toggle, Slider, ChipsInput } from "../../components/ui/forms";
+import AreaInput from "../../components/ui/AreaInput";
+import { areaSuggestions } from "../../lib/cities";
 import DatePicker from "../../components/ui/DatePicker";
 import {
   STAY_LENGTH_KEYS, GENDER_PREF_KEYS, GROUP_STATUS_KEYS, BED_TYPES, OCCUPATION_KEYS,
@@ -33,6 +35,8 @@ export interface SeekerData {
   lgbt_pref: boolean;
   is_erasmus: boolean;
   short_term: boolean;
+  semester_from?: string | null;
+  semester_to?: string | null;
 }
 
 export const defaultSeeker: SeekerData = {
@@ -64,7 +68,7 @@ export function SeekerForm({ data, onChange }: { data: SeekerData; onChange: (d:
         <TextInput type="number" min={50} required value={data.budget_max}
           onChange={(e) => set("budget_max", Number(e.target.value))} />
       </Field>
-      <ChipsInput label={t("rf.zones_seek")} values={data.zones}
+      <ChipsInput suggest={areaSuggestions} label={t("rf.zones_seek")} values={data.zones}
         onChange={(v) => set("zones", v)} placeholder={t("rf.zones_ph_seek")} />
       <Field label={t("rf.move_in")}>
         <DatePicker required value={data.move_in_date}
@@ -88,12 +92,22 @@ export function SeekerForm({ data, onChange }: { data: SeekerData; onChange: (d:
       <Slider label={t("rf.social")} value={data.social_life} onChange={(v) => set("social_life", v)} minLabel={t("rf.social_min")} maxLabel={t("rf.social_max")} />
       <Slider label={t("rf.schedule")} value={data.schedule} onChange={(v) => set("schedule", v)} minLabel={t("rf.sched_min")} maxLabel={t("rf.sched_max")} />
 
-      <p className="mt-2 text-sm font-semibold text-zinc-500">{t("rf.dealbreakers")}</p>
+      <p className="mt-2 text-sm font-semibold text-muted">{t("rf.dealbreakers")}</p>
       <Toggle label={t("rf.db_no_smokers")} checked={data.db_no_smokers} onChange={(v) => set("db_no_smokers", v)} />
       <Toggle label={t("rf.db_pet_friendly")} checked={data.db_pet_friendly} onChange={(v) => set("db_pet_friendly", v)} />
       <Toggle label={t("rf.lgbt_pref")} checked={data.lgbt_pref} onChange={(v) => set("lgbt_pref", v)} />
       <Toggle label={t("rf.erasmus")} checked={data.is_erasmus} onChange={(v) => set("is_erasmus", v)} />
       <Toggle label={t("rf.short_term_seek")} checked={data.short_term} onChange={(v) => set("short_term", v)} />
+      {(data.is_erasmus || data.short_term) && (
+        <div className="grid grid-cols-2 gap-3">
+          <Field label={t("rf.semester_from", "Desde")}>
+            <DatePicker value={data.semester_from ?? ""} onChange={(v) => set("semester_from", v || null)} />
+          </Field>
+          <Field label={t("rf.semester_to", "Hasta")}>
+            <DatePicker value={data.semester_to ?? ""} onChange={(v) => set("semester_to", v || null)} />
+          </Field>
+        </div>
+      )}
     </div>
   );
 }
@@ -198,8 +212,7 @@ export function ProviderForm({ data, onChange }: { data: ProviderData; onChange:
   return (
     <div className="flex flex-col gap-4">
       <Field label={t("rf.flat_location")} hint={t("rf.flat_location_hint")}>
-        <TextInput required placeholder={t("rf.flat_location_ph")} value={data.flat_location}
-          onChange={(e) => set("flat_location", e.target.value)} />
+        <AreaInput required placeholder={t("rf.flat_location_ph")} value={data.flat_location} onChange={(v) => set("flat_location", v)} />
       </Field>
       <div className="grid grid-cols-2 gap-3">
         <Field label={t("rf.price")}>
@@ -242,25 +255,25 @@ export function ProviderForm({ data, onChange }: { data: ProviderData; onChange:
         <TextInput placeholder="https://..." value={data.video_url} onChange={(e) => set("video_url", e.target.value)} />
       </Field>
       <div>
-        <span className="mb-1.5 block text-sm font-medium">{t("rf.unavailable")} <span className="text-zinc-400">{t("rf.unavailable_opt")}</span></span>
+        <span className="mb-1.5 block text-sm font-medium">{t("rf.unavailable")} <span className="text-subtle">{t("rf.unavailable_opt")}</span></span>
         <div className="flex flex-col gap-2">
           {data.unavailable.map((r, i) => (
             <div key={i} className="flex items-center gap-2">
               <DatePicker className="flex-1" value={r.from} onChange={(v) => set("unavailable", data.unavailable.map((x, j) => j === i ? { ...x, from: v } : x))} />
-              <span className="text-zinc-400">–</span>
+              <span className="text-subtle">–</span>
               <DatePicker className="flex-1" value={r.to} onChange={(v) => set("unavailable", data.unavailable.map((x, j) => j === i ? { ...x, to: v } : x))} />
               <button type="button" onClick={() => set("unavailable", data.unavailable.filter((_, j) => j !== i))}
-                className="shrink-0 text-zinc-400 hover:text-red-500">✕</button>
+                className="shrink-0 text-subtle hover:text-red-500">✕</button>
             </div>
           ))}
         </div>
         <button type="button" onClick={() => set("unavailable", [...data.unavailable, { from: "", to: "" }])}
-          className="mt-2 rounded-full border border-zinc-300 px-3 py-1.5 text-xs font-medium text-zinc-500 dark:border-zinc-700">
+          className="mt-2 rounded-full border border-line px-3 py-1.5 text-xs font-medium text-muted">
           {t("rf.add_period")}
         </button>
       </div>
 
-      <p className="mt-2 text-sm font-semibold text-zinc-500">{t("rf.flat_section")}</p>
+      <p className="mt-2 text-sm font-semibold text-muted">{t("rf.flat_section")}</p>
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
         <Toggle label={t("rf.elevator")} checked={data.has_elevator} onChange={(v) => set("has_elevator", v)} />
         <Toggle label={t("rf.terrace")} checked={data.has_terrace} onChange={(v) => set("has_terrace", v)} />
@@ -272,7 +285,7 @@ export function ProviderForm({ data, onChange }: { data: ProviderData; onChange:
         <TextInput type="number" min={1} max={12} value={data.total_people} onChange={(e) => set("total_people", Number(e.target.value))} />
       </Field>
 
-      <p className="mt-2 text-sm font-semibold text-zinc-500">{t("rf.room_section")}</p>
+      <p className="mt-2 text-sm font-semibold text-muted">{t("rf.room_section")}</p>
       <Toggle label={t("rf.furnished")} checked={data.room_furnished} onChange={(v) => set("room_furnished", v)} />
       <Field label={t("rf.bed_type")}>
         <Select value={data.bed_type} onChange={(e) => set("bed_type", e.target.value)}>
@@ -285,7 +298,7 @@ export function ProviderForm({ data, onChange }: { data: ProviderData; onChange:
         <Toggle label={t("rf.desk")} checked={data.room_has_desk} onChange={(v) => set("room_has_desk", v)} />
       </div>
 
-      <p className="mt-2 text-sm font-semibold text-zinc-500">{t("rf.who_section")}</p>
+      <p className="mt-2 text-sm font-semibold text-muted">{t("rf.who_section")}</p>
       <div className="grid grid-cols-2 gap-3">
         <Field label={t("rf.age_min")}>
           <TextInput type="number" min={16} max={99} value={data.age_min} onChange={(e) => set("age_min", Number(e.target.value))} />
@@ -302,7 +315,7 @@ export function ProviderForm({ data, onChange }: { data: ProviderData; onChange:
               className={`rounded-full border px-3 py-1.5 text-xs font-medium transition ${
                 data.occupation_pref.includes(v)
                   ? "border-brand-500 bg-brand-50 text-brand-600 dark:bg-brand-500/10 dark:text-brand-400"
-                  : "border-zinc-300 text-zinc-500 dark:border-zinc-700"
+                  : "border-line text-muted"
               }`}>
               {occupationLabel(v)}
             </button>
@@ -319,7 +332,7 @@ export function ProviderForm({ data, onChange }: { data: ProviderData; onChange:
           {GENDER_PREF_KEYS.map((v) => <option key={v} value={v}>{genderPrefLabel(v)}</option>)}
         </Select>
       </Field>
-      <p className="mt-2 text-sm font-semibold text-zinc-500">{t("rf.env_section")}</p>
+      <p className="mt-2 text-sm font-semibold text-muted">{t("rf.env_section")}</p>
       <div className="grid grid-cols-2 gap-3">
         <Field label={t("rf.home_language")}><TextInput placeholder={t("rf.home_language_ph")} value={data.home_language} onChange={(e) => set("home_language", e.target.value)} /></Field>
         <Field label={t("rf.housemates_age")}>
@@ -337,7 +350,7 @@ export function ProviderForm({ data, onChange }: { data: ProviderData; onChange:
       <Slider label={t("rf.schedule_flat")} value={data.schedule} onChange={(v) => set("schedule", v)} minLabel={t("rf.sched_min")} maxLabel={t("rf.sched_max")} />
       <Field label={t("rf.describe_flat")}>
         <textarea rows={3} required value={data.flat_bio} onChange={(e) => set("flat_bio", e.target.value)}
-          className="w-full rounded-xl border border-zinc-300 bg-white px-4 py-2.5 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 dark:border-zinc-700 dark:bg-zinc-900" />
+          className="w-full rounded-xl border border-line bg-white px-4 py-2.5 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20" />
       </Field>
     </div>
   );
@@ -388,7 +401,7 @@ export function GroupForm({ data, onChange }: { data: GroupData; onChange: (d: G
         <TextInput type="number" min={50} required value={data.budget_per_person}
           onChange={(e) => set("budget_per_person", Number(e.target.value))} />
       </Field>
-      <ChipsInput label={t("rf.zones_group")} values={data.zones} onChange={(v) => set("zones", v)} placeholder={t("rf.zones_ph_group")} />
+      <ChipsInput suggest={areaSuggestions} label={t("rf.zones_group")} values={data.zones} onChange={(v) => set("zones", v)} placeholder={t("rf.zones_ph_group")} />
       <Field label={t("rf.move_date")}>
         <DatePicker required value={data.move_date} onChange={(v) => set("move_date", v)} />
       </Field>

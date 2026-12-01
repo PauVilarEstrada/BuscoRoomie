@@ -1,4 +1,4 @@
-import { Navigate, useParams, Link } from "react-router-dom";
+import { Navigate, useParams, Link } from "react-router";
 import { useTranslation } from "react-i18next";
 import { ArrowLeft } from "lucide-react";
 import Logo from "../../components/ui/Logo";
@@ -26,23 +26,23 @@ export default function LegalPage() {
         <LanguageSelect compact />
       </div>
 
-      <Link to="/" className="mb-6 inline-flex items-center gap-1.5 text-sm text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100">
+      <Link to="/" className="mb-6 inline-flex items-center gap-1.5 text-sm text-muted hover:text-fg">
         <ArrowLeft size={16} />
         {t("legal.back")}
       </Link>
 
       <h1 className="text-3xl font-extrabold tracking-tight">{content.title}</h1>
-      <p className="mt-1 text-sm text-zinc-400">
+      <p className="mt-1 text-sm text-subtle">
         {t("legal.updated")}: {content.updated}
       </p>
-      <p className="mt-4 text-zinc-600 dark:text-zinc-400">{content.intro}</p>
+      <p className="mt-4 text-muted">{content.intro}</p>
 
       <div className="mt-8 flex flex-col gap-6">
         {content.sections.map((s) => (
           <section key={s.h}>
             <h2 className="mb-2 font-bold">{s.h}</h2>
             {s.p.map((para, i) => (
-              <p key={i} className="mb-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+              <p key={i} className="mb-2 text-sm leading-relaxed text-muted">
                 {para}
               </p>
             ))}
@@ -56,7 +56,7 @@ export default function LegalPage() {
         </Button>
       )}
 
-      <div className="mt-10 flex gap-4 border-t border-zinc-200 pt-6 text-sm dark:border-zinc-800">
+      <div className="mt-10 flex gap-4 border-t border-line pt-6 text-sm">
         <Link to="/legal/privacy" className="text-brand-500 hover:underline">{t("legal.privacy")}</Link>
         <Link to="/legal/cookies" className="text-brand-500 hover:underline">{t("legal.cookies")}</Link>
         <Link to="/legal/terms" className="text-brand-500 hover:underline">{t("legal.terms")}</Link>

@@ -1,4 +1,4 @@
-# BuscoRoomie — Support chatbot knowledge base (English)
+# Convivo — Support chatbot knowledge base (English)
 #
 # FORMAT (do not change it, the chatbot parses this file):
 #   [id]           unique entry id
@@ -11,16 +11,16 @@
 # To add another language: copy this file as qa.<code>.txt and translate it.
 
 # =====================================================================
-# 1. WHAT BUSCOROOMIE IS
+# 1. WHAT CONVIVO IS
 # =====================================================================
 
 [que-es]
-P: What is BuscoRoomie?
+P: What is Convivo?
 P: What is this website about?
 P: What is this app for?
 P: What exactly do you do?
 K: what is, app, website, purpose
-R: BuscoRoomie is a Spanish app for finding a room, a flatmate, or people to rent a whole flat with. It works with a matching system similar to dating apps: we show you profiles that are compatible with you, you swipe, and when there is interest on both sides the chat opens. Unlike a classic property portal, we don't just show you rooms, we introduce you to people you would actually get along with.
+R: Convivo is a Spanish app for finding a room, a flatmate, or people to rent a whole flat with. It works with a matching system similar to dating apps: we show you profiles that are compatible with you, you swipe, and when there is interest on both sides the chat opens. Unlike a classic property portal, we don't just show you rooms, we introduce you to people you would actually get along with.
 
 [como-empiezo]
 P: How do I get started?
@@ -32,7 +32,7 @@ R: Four steps, about two minutes: 1) Sign up with your email. 2) Choose your mod
 P: Are you a real estate agency?
 P: Do you rent out flats yourselves?
 K: agency, estate agent, landlord
-R: No. BuscoRoomie only puts people in touch. We don't own flats, we don't manage rentals, we are not part of any contract and we never charge commission on a deal. Whatever you agree with the other person is entirely between you.
+R: No. Convivo only puts people in touch. We don't own flats, we don't manage rentals, we are not part of any contract and we never charge commission on a deal. Whatever you agree with the other person is entirely between you.
 
 [que-diferencia]
 P: How are you different from Idealista or Badi?
@@ -435,10 +435,10 @@ K: scam, fraud, money upfront
 R: Golden rule: never pay anything upfront to someone you haven't met in person and without seeing the flat. Be suspicious of people in a hurry, of anyone "abroad who'll courier you the keys", of anyone rushing you off the app, and of prices that are too good. We will never ask you for money for a room. If it happens, report it and write to us.
 
 [pedis-dinero]
-P: Does BuscoRoomie ask for money for a room?
+P: Does Convivo ask for money for a room?
 P: Do I have to pay you a deposit?
 K: deposit, pay for room, booking
-R: Never. We don't manage rentals and we never handle anyone's rent money. The only thing we charge for is the optional subscriptions, always from inside the app. If someone asks you for a payment on behalf of BuscoRoomie, it's a scam: report it.
+R: Never. We don't manage rentals and we never handle anyone's rent money. The only thing we charge for is the optional subscriptions, always from inside the app. If someone asks you for a payment on behalf of Convivo, it's a scam: report it.
 
 [moderacion-fotos]
 P: Do you check the photos?
@@ -631,7 +631,7 @@ R: You get a generous number of generations per day, more than enough to get you
 P: Who am I talking to?
 P: Are you a human or a bot?
 K: bot, robot, human, person
-R: I'm BuscoRoomie's automated assistant. I look your question up in our FAQ knowledge base and give you the closest matching answer. I'm not a person, so if your case is unusual or I can't find anything, the best move is to email searchroomie@gmail.com and the team will reply.
+R: I'm Convivo's automated assistant. I look your question up in our FAQ knowledge base and give you the closest matching answer. I'm not a person, so if your case is unusual or I can't find anything, the best move is to email searchroomie@gmail.com and the team will reply.
 
 # =====================================================================
 # 10. PERSONAL DATA AND PRIVACY
@@ -713,7 +713,7 @@ P: Is there an Android app?
 P: Is there an iPhone app?
 P: How do I install the app?
 K: app, mobile, download, play store
-R: BuscoRoomie runs in the browser and can be installed on your phone like an app: open the site on your phone and choose "add to home screen". It takes up very little space, works just like an app and supports notifications.
+R: Convivo runs in the browser and can be installed on your phone like an app: open the site on your phone and choose "add to home screen". It takes up very little space, works just like an app and supports notifications.
 
 [notificaciones]
 P: How do I turn on notifications?
@@ -872,7 +872,7 @@ P: Hello
 P: Hi
 P: Good morning
 K: hi, hello, hey, greetings
-R: Hi, I'm the BuscoRoomie assistant. I can help with questions about plans, modes, your profile, safety, privacy or how the app works. What would you like to know?
+R: Hi, I'm the Convivo assistant. I can help with questions about plans, modes, your profile, safety, privacy or how the app works. What would you like to know?
 
 # =====================================================================
 # 12. NEW FEATURES AND ACCOUNT

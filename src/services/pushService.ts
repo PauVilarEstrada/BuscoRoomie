@@ -1,11 +1,13 @@
-import { supabase } from "../lib/supabase";
+import { api } from "../lib/api";
 
 /**
- * Suscripción a notificaciones push (Web Push).
- * Requiere una clave pública VAPID en VITE_VAPID_PUBLIC_KEY y desplegar la
- * Edge Function `send-push` que envía las notificaciones desde el servidor.
+ * Suscripción a notificaciones push (Web Push estándar). La clave pública VAPID
+ * la publica nuestra API en /api/config; el envío lo hace nuestro servidor.
  */
-const VAPID_PUBLIC_KEY = import.meta.env.VITE_VAPID_PUBLIC_KEY as string | undefined;
+async function vapidKey(): Promise<string | null> {
+  const cfg = await api.get<{ vapidPublicKey: string | null }>("/config").catch(() => null);
+  return cfg?.vapidPublicKey ?? null;
+}
 
 export function pushSupported(): boolean {
   return "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
@@ -20,6 +22,7 @@ function urlBase64ToUint8Array(base64: string): Uint8Array {
 
 /** Pide permiso, se suscribe y guarda la suscripción en la BD. */
 export async function subscribeToPush(): Promise<boolean> {
+  const VAPID_PUBLIC_KEY = await vapidKey();
   if (!pushSupported() || !VAPID_PUBLIC_KEY) return false;
   const perm = await Notification.requestPermission();
   if (perm !== "granted") return false;
@@ -32,17 +35,7 @@ export async function subscribeToPush(): Promise<boolean> {
   });
 
   const json = sub.toJSON();
-  const { data: auth } = await supabase.auth.getUser();
-  if (!auth.user || !json.keys) return false;
-
-  await supabase.from("push_subscriptions").upsert(
-    {
-      user_id: auth.user.id,
-      endpoint: sub.endpoint,
-      p256dh: json.keys.p256dh,
-      auth: json.keys.auth,
-    },
-    { onConflict: "endpoint" }
-  );
+  if (!json.keys?.p256dh || !json.keys.auth) return false;
+  await api.put("/push-subscription", { endpoint: sub.endpoint, p256dh: json.keys.p256dh, auth: json.keys.auth });
   return true;
 }

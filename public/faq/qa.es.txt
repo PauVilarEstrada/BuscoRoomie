@@ -1,4 +1,4 @@
-# BuscoRoomie — Base de conocimiento del chatbot de soporte (castellano)
+# Convivo — Base de conocimiento del chatbot de soporte (castellano)
 #
 # FORMATO (no lo cambies, el chatbot lo parsea):
 #   [id]           identificador único de la entrada
@@ -11,16 +11,16 @@
 # Para añadir otro idioma: copia este archivo como qa.<código>.txt y traduce.
 
 # =====================================================================
-# 1. QUÉ ES BUSCOROOMIE
+# 1. QUÉ ES CONVIVO
 # =====================================================================
 
 [que-es]
-P: ¿Qué es BuscoRoomie?
+P: ¿Qué es Convivo?
 P: ¿De qué va esta web?
 P: ¿Para qué sirve esta aplicación?
 P: ¿Qué hacéis exactamente?
 K: que es, sirve, aplicacion, web, app
-R: BuscoRoomie es una aplicación española para encontrar habitación, compañero de piso o gente con quien alquilar un piso entero. Funciona con un sistema de "match" parecido al de las apps de citas: te enseñamos perfiles compatibles contigo, deslizas, y cuando hay interés por las dos partes se abre el chat. La diferencia con un portal inmobiliario normal es que no te enseñamos solo habitaciones, te presentamos personas con las que encajas para convivir.
+R: Convivo es una aplicación española para encontrar habitación, compañero de piso o gente con quien alquilar un piso entero. Funciona con un sistema de "match" parecido al de las apps de citas: te enseñamos perfiles compatibles contigo, deslizas, y cuando hay interés por las dos partes se abre el chat. La diferencia con un portal inmobiliario normal es que no te enseñamos solo habitaciones, te presentamos personas con las que encajas para convivir.
 
 [como-empiezo]
 P: ¿Cómo empiezo a usarla?
@@ -34,7 +34,7 @@ P: ¿Sois una inmobiliaria?
 P: ¿Sois una agencia?
 P: ¿Vosotros alquiláis pisos?
 K: inmobiliaria, agencia, alquilais
-R: No. BuscoRoomie solo pone en contacto a personas. No tenemos pisos, no gestionamos alquileres, no intervenimos en los contratos y no cobramos comisiones por ninguna operación. Todo lo que pactes con la otra persona es cosa vuestra, nosotros solo os presentamos.
+R: No. Convivo solo pone en contacto a personas. No tenemos pisos, no gestionamos alquileres, no intervenimos en los contratos y no cobramos comisiones por ninguna operación. Todo lo que pactes con la otra persona es cosa vuestra, nosotros solo os presentamos.
 
 [que-diferencia]
 P: ¿En qué os diferenciáis de Idealista o Badi?
@@ -463,10 +463,10 @@ K: estafa, timo, dinero por adelantado, fraude
 R: Regla de oro: nunca pagues nada por adelantado a alguien que no has conocido en persona y sin haber visto el piso. Desconfía de quien tenga prisa, de quien esté "en el extranjero y te envíe las llaves", de quien te saque enseguida de la app y de precios demasiado buenos. Nosotros nunca te pediremos dinero por una habitación. Si te pasa, denúncialo y escríbenos.
 
 [pedis-dinero]
-P: ¿BuscoRoomie pide dinero por una habitación?
+P: ¿Convivo pide dinero por una habitación?
 P: ¿Tengo que pagaros fianza?
 K: fianza, pagar habitacion, reserva
-R: Nunca. No gestionamos alquileres ni tocamos el dinero de nadie. Lo único que cobramos son las suscripciones opcionales, y siempre desde dentro de la app. Si alguien te pide un pago en nombre de BuscoRoomie, es una estafa: denúncialo.
+R: Nunca. No gestionamos alquileres ni tocamos el dinero de nadie. Lo único que cobramos son las suscripciones opcionales, y siempre desde dentro de la app. Si alguien te pide un pago en nombre de Convivo, es una estafa: denúncialo.
 
 [moderacion-fotos]
 P: ¿Revisáis las fotos?
@@ -673,7 +673,7 @@ R: Tienes un número generoso de generaciones al día, más que suficiente para 
 P: ¿Con quién estoy hablando?
 P: ¿Eres una persona o un robot?
 K: robot, bot, persona, humano
-R: Soy el asistente automático de BuscoRoomie. Busco tu pregunta en nuestra base de preguntas frecuentes y te doy la respuesta que mejor encaja. No soy una persona, así que si tu caso es particular o no encuentro nada, lo mejor es escribir a searchroomie@gmail.com y te contesta el equipo.
+R: Soy el asistente automático de Convivo. Busco tu pregunta en nuestra base de preguntas frecuentes y te doy la respuesta que mejor encaja. No soy una persona, así que si tu caso es particular o no encuentro nada, lo mejor es escribir a searchroomie@gmail.com y te contesta el equipo.
 
 # =====================================================================
 # 10. DATOS PERSONALES Y PRIVACIDAD
@@ -756,7 +756,7 @@ P: ¿Hay app para Android?
 P: ¿Hay app para iPhone?
 P: ¿Cómo instalo la app?
 K: app, movil, descargar, play store
-R: BuscoRoomie funciona desde el navegador y se puede instalar en el móvil como una aplicación: abre la web en el móvil y elige "añadir a la pantalla de inicio". Ocupa muy poco, funciona igual que una app y admite notificaciones.
+R: Convivo funciona desde el navegador y se puede instalar en el móvil como una aplicación: abre la web en el móvil y elige "añadir a la pantalla de inicio". Ocupa muy poco, funciona igual que una app y admite notificaciones.
 
 [notificaciones]
 P: ¿Cómo activo las notificaciones?
@@ -920,7 +920,7 @@ P: Hola
 P: Buenas
 P: Buenos días
 K: hola, buenas, saludos, hey
-R: Hola, soy el asistente de BuscoRoomie. Puedo ayudarte con dudas sobre los planes, las modalidades, tu perfil, la seguridad, la privacidad o cómo funciona la app. ¿Qué necesitas saber?
+R: Hola, soy el asistente de Convivo. Puedo ayudarte con dudas sobre los planes, las modalidades, tu perfil, la seguridad, la privacidad o cómo funciona la app. ¿Qué necesitas saber?
 
 # =====================================================================
 # 12. FUNCIONES NUEVAS Y CUENTA

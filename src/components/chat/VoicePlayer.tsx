@@ -52,7 +52,7 @@ export default function VoicePlayer({ url, secs, mine }: { url: string; secs?: n
             style={{ height: `${6 + ((i * 7) % 16)}px` }} />
         ))}
       </div>
-      <span className={`shrink-0 text-[11px] tabular-nums ${mine ? "text-white/80" : "text-zinc-400"}`}>
+      <span className={`shrink-0 text-[11px] tabular-nums ${mine ? "text-white/80" : "text-subtle"}`}>
         {mm}:{ss}
       </span>
     </div>

@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import { motion } from "framer-motion";
 import { Heart, MessageCircle, LayoutGrid, SlidersHorizontal, Bookmark, BellRing } from "lucide-react";
 import ProfileCard from "../../components/match/ProfileCard";
@@ -16,11 +16,14 @@ import { saveSearch } from "../../services/savedSearchService";
 import { useProfileStore } from "../../stores/profileStore";
 import { one } from "../../types/db";
 import type { Profile, Role, Usage } from "../../types/db";
-import PremiumModal from "../../components/premium/PremiumModal";
+import DailyLimitModal from "../../components/ui/DailyLimitModal";
 import ReportModal from "../../components/match/ReportModal";
+import ShareToChat from "../../components/chat/ShareToChat";
 import ApplyModal from "../../components/match/ApplyModal";
 import { CardSkeleton } from "../../components/ui/Skeleton";
-import { isPaidUser } from "../../lib/badges";
+import { verificationLevel } from "../../lib/badges";
+
+const VERIFIED_LEVEL = 2;
 import { roleLabel } from "../../lib/labels";
 
 const AD_EVERY = 3;
@@ -69,7 +72,7 @@ function matchesFilters(p: Profile, f: Filters): boolean {
   }
   if (f.lgbt && !(provider?.lgbt_friendly || seeker?.lgbt_pref)) return false;
   if (f.shortTerm && !(provider?.short_term || seeker?.short_term || group?.short_term)) return false;
-  if (f.premiumOnly && !isPaidUser(p)) return false;
+  if (f.premiumOnly && !(provider?.verified_at || verificationLevel(p) >= VERIFIED_LEVEL)) return false;
   return true;
 }
 
@@ -87,6 +90,7 @@ export default function Feed() {
   const [usage, setUsage] = useState<Usage | null>(null);
   const [showPremium, setShowPremium] = useState(false);
   const [reportTarget, setReportTarget] = useState<string | null>(null);
+  const [shareTarget, setShareTarget] = useState<{ id: string; name: string } | null>(null);
   const [applyTarget, setApplyTarget] = useState<string | null>(null);
 
   useEffect(() => {
@@ -158,8 +162,8 @@ export default function Feed() {
   }
 
   const chipBase = "rounded-full border px-3 py-1.5 text-xs font-medium transition";
-  const chipOn = "border-brand-500 bg-brand-50 text-brand-600 dark:bg-brand-500/10 dark:text-brand-400";
-  const chipOff = "border-zinc-300 text-zinc-500 dark:border-zinc-700 dark:text-zinc-400";
+  const chipOn = "border-brand-500 bg-brand-50 text-brand-700 dark:bg-brand-500/15 dark:text-brand-200";
+  const chipOff = "border-line text-muted hover:text-fg";
 
   return (
     <div className="flex flex-col gap-4">
@@ -168,7 +172,7 @@ export default function Feed() {
         <div>
           <h1 className="text-2xl font-bold">{t("nav.feed")}</h1>
           {usage && (
-            <p className="text-xs text-zinc-400">
+            <p className="text-xs text-subtle">
               {t("feed.usage", { chats: usage.chats_left, likes: usage.likes_left })}
             </p>
           )}
@@ -178,7 +182,7 @@ export default function Feed() {
           className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-semibold transition ${
             showFilters || activeCount > 0
               ? "bg-brand-50 text-brand-600 dark:bg-brand-500/10 dark:text-brand-400"
-              : "text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800"
+              : "text-muted hover:bg-surface-2"
           }`}
         >
           <SlidersHorizontal size={16} />
@@ -190,19 +194,19 @@ export default function Feed() {
         <motion.div
           initial={{ opacity: 0, height: 0 }}
           animate={{ opacity: 1, height: "auto" }}
-          className="overflow-hidden rounded-2xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900"
+          className="overflow-hidden rounded-2xl border border-line bg-white p-4"
         >
           <div className="flex flex-col gap-3">
             <div className="grid grid-cols-2 gap-3">
               <input
                 type="number" placeholder={t("feed.max_price")} value={filters.maxPrice}
                 onChange={(e) => setF("maxPrice", e.target.value === "" ? "" : Number(e.target.value))}
-                className="rounded-xl border border-zinc-300 bg-white px-3 py-2 text-sm outline-none focus:border-brand-500 dark:border-zinc-700 dark:bg-zinc-900"
+                className="rounded-xl border border-line bg-white px-3 py-2 text-sm outline-none focus:border-brand-500"
               />
               <input
                 placeholder={t("feed.zone_ph")} value={filters.zone}
                 onChange={(e) => setF("zone", e.target.value)}
-                className="rounded-xl border border-zinc-300 bg-white px-3 py-2 text-sm outline-none focus:border-brand-500 dark:border-zinc-700 dark:bg-zinc-900"
+                className="rounded-xl border border-line bg-white px-3 py-2 text-sm outline-none focus:border-brand-500"
               />
             </div>
             {roleOptions.length > 1 && (
@@ -231,7 +235,7 @@ export default function Feed() {
                 📅 {t("feed.short_term")}
               </button>
               <button onClick={() => setF("premiumOnly", !filters.premiumOnly)} className={`${chipBase} ${filters.premiumOnly ? chipOn : chipOff}`}>
-                👑 {t("feed.premium_only")}
+                ✅ {t("feed.verified_only", "Verificados")}
               </button>
               {activeCount > 0 && (
                 <button onClick={() => setFilters(DEFAULT_FILTERS)} className={`${chipBase} ${chipOff}`}>
@@ -265,7 +269,7 @@ export default function Feed() {
           </span>
           <div>
             <h2 className="text-lg font-bold">{t("feed.empty_title")}</h2>
-            <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
+            <p className="mt-1 text-sm text-muted">
               {activeCount > 0 ? t("feed.empty_filters") : t("feed.empty_widen")}
             </p>
           </div>
@@ -295,7 +299,7 @@ export default function Feed() {
                     </Button>
                     <button onClick={() => toggleFav(c.profile.id)} aria-label={t("feed.save_fav")}
                       className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl border transition ${
-                        favs.has(c.profile.id) ? "border-brand-500 bg-brand-50 text-brand-500 dark:bg-brand-500/10" : "border-zinc-200 text-zinc-400 hover:text-brand-500 dark:border-zinc-700"
+                        favs.has(c.profile.id) ? "border-brand-500 bg-brand-50 text-brand-500 dark:bg-brand-500/10" : "border-line text-subtle hover:text-brand-500"
                       }`}>
                       <Bookmark size={18} fill={favs.has(c.profile.id) ? "currentColor" : "none"} />
                     </button>
@@ -304,9 +308,9 @@ export default function Feed() {
                 const applyAction = c.profile.role === "room_provider"
                   ? { label: t("feed.apply_room"), onClick: () => setApplyTarget(c.profile.id) } : undefined;
                 return c.profile.role === "room_provider" ? (
-                  <ListingCard profile={c.profile} me={profile} onReport={() => setReportTarget(c.profile.id)} extraAction={applyAction} footer={cardFooter} />
+                  <ListingCard profile={c.profile} me={profile} onReport={() => setReportTarget(c.profile.id)} onShare={() => setShareTarget(c.profile)} extraAction={applyAction} footer={cardFooter} />
                 ) : (
-                  <ProfileCard profile={c.profile} me={profile} expandable onReport={() => setReportTarget(c.profile.id)} footer={cardFooter} />
+                  <ProfileCard profile={c.profile} me={profile} expandable onReport={() => setReportTarget(c.profile.id)} onShare={() => setShareTarget(c.profile)} footer={cardFooter} />
                 );
               })()}
             </motion.div>
@@ -314,9 +318,10 @@ export default function Feed() {
         ))
       )}
 
-      <PremiumModal open={showPremium} onClose={() => setShowPremium(false)}
+      <DailyLimitModal open={showPremium} onClose={() => setShowPremium(false)}
         reason={usage?.likes_left === 0 || usage?.chats_left === 0 ? "limit" : undefined} />
       <ReportModal targetId={reportTarget} onClose={() => setReportTarget(null)} />
+      <ShareToChat profileId={shareTarget?.id ?? null} profileName={shareTarget?.name} onClose={() => setShareTarget(null)} />
       <ApplyModal providerId={applyTarget} onClose={() => setApplyTarget(null)} />
     </div>
   );

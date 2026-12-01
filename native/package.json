@@ -1,0 +1,23 @@
+{
+  "name": "convivo-native",
+  "private": true,
+  "description": "Empaquetado de Convivo para App Store, Google Play (Capacitor) y escritorio (Tauri). La app carga la web de producción; no duplica código.",
+  "type": "module",
+  "scripts": {
+    "cap:add:android": "cap add android",
+    "cap:add:ios": "cap add ios",
+    "cap:sync": "cap sync",
+    "cap:android": "cap open android",
+    "cap:ios": "cap open ios",
+    "icons": "tauri icon ../public/icons/icon-512.png",
+    "desktop:dev": "tauri dev",
+    "desktop:build": "tauri build"
+  },
+  "devDependencies": {
+    "@capacitor/android": "8.6.2",
+    "@capacitor/cli": "8.6.2",
+    "@capacitor/core": "8.6.2",
+    "@capacitor/ios": "8.6.2",
+    "@tauri-apps/cli": "2.12.4"
+  }
+}

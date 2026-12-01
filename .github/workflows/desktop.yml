@@ -1,0 +1,58 @@
+name: App de escritorio (Tauri)
+
+# Compila instaladores para Windows, macOS y Linux bajo demanda.
+# Usa la variable de repositorio APP_ORIGIN (p. ej. https://convivo.app).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: ubuntu-22.04
+          - platform: windows-latest
+          - platform: macos-latest
+            args: --target universal-apple-darwin
+    runs-on: ${{ matrix.platform }}
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: native
+    env:
+      APP_ORIGIN: ${{ vars.APP_ORIGIN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.platform == 'macos-latest' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
+      - name: Dependencias de sistema (Linux)
+        if: matrix.platform == 'ubuntu-22.04'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
+      - run: npm ci
+      - name: Compilar
+        shell: bash
+        run: |
+          test -n "$APP_ORIGIN" || { echo "::error::Define la variable de repositorio APP_ORIGIN"; exit 1; }
+          export TAURI_CONFIG="{\"build\":{\"frontendDist\":\"$APP_ORIGIN\"}}"
+          npx tauri build ${{ matrix.args }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: convivo-${{ matrix.platform }}
+          path: |
+            native/src-tauri/target/**/release/bundle/**/*.msi
+            native/src-tauri/target/**/release/bundle/**/*.exe
+            native/src-tauri/target/**/release/bundle/**/*.dmg
+            native/src-tauri/target/**/release/bundle/**/*.deb
+            native/src-tauri/target/**/release/bundle/**/*.AppImage
+            native/src-tauri/target/**/release/bundle/**/*.rpm
+          retention-days: 14

@@ -1,36 +1,59 @@
 {
-  "name": "buscoroomie",
+  "name": "convivo",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:api": "tsx watch --env-file=.env server/dev.ts",
     "build": "tsc -b && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "typecheck": "tsc -b",
+    "test": "vitest run",
+    "db:migrate": "tsx --env-file=.env scripts/migrate.ts",
+    "db:seed-admin": "tsx --env-file=.env scripts/seed-admin.ts",
+    "e2e": "playwright test"
   },
   "dependencies": {
-    "@supabase/supabase-js": "^2.45.0",
+    "@fontsource-variable/inter": "^5.3.0",
+    "@simplewebauthn/browser": "^13.3.0",
+    "@simplewebauthn/server": "^13.3.3",
     "framer-motion": "^11.3.0",
-    "i18next": "^23.12.2",
+    "hono": "^4.13.23",
+    "i18next": "^26.7.2",
     "i18next-browser-languagedetector": "^8.0.0",
     "leaflet": "^1.9.4",
     "leaflet.markercluster": "^1.5.3",
     "lucide-react": "^0.424.0",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
+    "postgres": "^3.4.10",
+    "qrcode-generator": "^1.5.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "react-i18next": "^15.0.0",
-    "react-router-dom": "^6.26.0",
+    "react-router": "^7.18.5",
+    "sharp": "^0.35.5",
+    "web-push": "^3.6.7",
+    "zod": "^4.6.7",
     "zustand": "^4.5.4"
   },
   "devDependencies": {
+    "@hono/node-server": "^1.19.19",
+    "@playwright/test": "^1.63.0",
     "@tailwindcss/vite": "^4.0.0",
     "@types/leaflet": "^1.9.12",
     "@types/leaflet.markercluster": "^1.5.4",
-    "@types/react": "^18.3.3",
-    "@types/react-dom": "^18.3.0",
+    "@types/node": "^22.20.7",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@types/web-push": "^3.6.4",
     "@vitejs/plugin-react": "^4.3.1",
     "tailwindcss": "^4.0.0",
+    "tsx": "^4.23.15",
     "typescript": "^5.5.4",
-    "vite": "^5.4.0"
+    "vite": "^5.4.0",
+    "vitest": "^2.1.9"
+  },
+  "engines": {
+    "node": ">=20"
   }
 }

@@ -1,4 +1,4 @@
-// Tipos de las tablas de Supabase (espejo de supabase/schema.sql + schema_v2.sql)
+// Tipos de las tablas de la base de datos (espejo de db/migrations)
 
 export type Role = "room_seeker" | "room_provider" | "group_seeker";
 
@@ -11,7 +11,9 @@ export type StayLength = "menos_3m" | "de_3_a_6m" | "de_6_a_12m" | "larga";
 export type GenderPref = "hombres" | "mujeres" | "indiferente";
 export type GroupStatus = "pisos_fichados" | "desde_cero";
 export type BlockReason = "spam" | "acoso" | "contenido_inapropiado" | "perfil_falso" | "estafa" | "otro";
-export type NotificationType = "like_received" | "new_match" | "new_message" | "direct_request" | "search_alert" | "review_received" | "application_update" | "plan_activated";
+export type NotificationType = "like_received" | "new_match" | "new_message" | "direct_request" | "search_alert" | "review_received" | "application_update" | "plan_activated"
+  | "visit_reminder" | "visit_update" | "listing_verified" | "squad_invite" | "weekly_summary"
+  | "listing_check" | "listing_expired" | "waitlist_open" | "ambassador_update";
 
 export interface Photo {
   id: string;
@@ -41,6 +43,7 @@ export interface SeekerProfile {
   lgbt_pref?: boolean;
   is_erasmus?: boolean;
   short_term?: boolean;
+  verified_at?: string | null;
   semester_from?: string | null;
   semester_to?: string | null;
 }
@@ -90,6 +93,7 @@ export interface ProviderProfile {
   housemates_age_max?: number | null;
   has_couple?: boolean;
   short_term?: boolean;
+  verified_at?: string | null;
   prev_price?: number | null;
   available?: boolean;
 }
@@ -123,6 +127,12 @@ export interface GroupProfile {
   db_pet_friendly?: boolean;
   is_erasmus?: boolean;
   short_term?: boolean;
+  verified_at?: string | null;
+}
+
+export interface Squad {
+  kind: "couple" | "friends";
+  members: { id: string; name: string }[] | null;
 }
 
 export interface Profile {
@@ -149,6 +159,11 @@ export interface Profile {
   phone_verified?: boolean;
   dnd?: boolean;
   dnd_until?: string | null;
+  paused_at?: string | null;
+  paused_until?: string | null;
+  commute_label?: string | null;
+  commute_lat?: number | null;
+  commute_lng?: number | null;
   rating_avg?: number;
   rating_count?: number;
   weekly_email?: boolean;
@@ -163,6 +178,7 @@ export interface Profile {
   passport_city?: string | null;
   partner_id?: string | null;
   partner_name?: string | null;
+  squad?: Squad | null;
   id_verified?: boolean;
   intro_video_url?: string | null;
   languages?: string[];
@@ -172,6 +188,7 @@ export interface Profile {
   spotify_artists?: string[];
   id_status?: "none" | "pending" | "verified" | "rejected";
   referrals_count?: number;
+  ambassador?: boolean;
   // Joins (PostgREST devuelve objeto en 1-a-1, array en 1-a-N)
   seeker_profiles?: SeekerProfile | SeekerProfile[] | null;
   provider_profiles?: ProviderProfile | ProviderProfile[] | null;

@@ -1,6 +1,6 @@
 {
   "app": {
-    "name": "BuscoRoomie"
+    "name": "Convivo"
   },
   "lang": {
     "label": "Idioma"
@@ -99,7 +99,7 @@
     "delete_account": "Elimina el meu compte",
     "my_badges": "Les meves insígnies",
     "share_profile": "Comparteix el meu perfil",
-    "premium": "BuscoRoomie Premium",
+    "premium": "Convivo Premium",
     "stats": "Estadístiques",
     "applications": "Sol·licituds",
     "calculator": "Calculadora de despeses",
@@ -147,7 +147,7 @@
     "premium_desc": "Més likes, més xats, sense anuncis",
     "manage_plan": "Gestiona el teu pla",
     "my_likes": "Els meus likes",
-    "share_native_title": "El meu perfil a BuscoRoomie",
+    "share_native_title": "El meu perfil a Convivo",
     "link_copied": "Enllaç copiat ✓",
     "share_desc": "Envia el teu enllaç públic a qui vulguis.",
     "notif_on": "Activades: t'avisem de likes, matches i missatges",
@@ -195,7 +195,7 @@
   },
   "cookies": {
     "title": "🍪 Un moment: galetes",
-    "text": "Fem servir galetes essencials perquè l'app funcioni i, si ens deixes, galetes publicitàries per mantenir BuscoRoomie gratuït. Mai venem les teves dades.",
+    "text": "Fem servir galetes essencials perquè l'app funcioni i, si ens deixes, galetes publicitàries per mantenir Convivo gratuït. Mai venem les teves dades.",
     "more": "Més informació",
     "essential": "Només essencials",
     "accept_all": "Accepta-les totes"
@@ -212,10 +212,10 @@
     "title": "Ajuda",
     "subtitle": "Assistent automàtic",
     "open": "Necessites ajuda?",
-    "placeholder": "Pregunta'm el que vulguis sobre BuscoRoomie…",
+    "placeholder": "Pregunta'm el que vulguis sobre Convivo…",
     "send": "Envia",
-    "greeting": "Hola! Sóc l'assistent de BuscoRoomie. Et puc ajudar amb els plans, les modalitats, el teu perfil, la seguretat o la privacitat. Què vols saber?",
-    "fallback": "Ho sento, no tinc aquesta informació. Només puc respondre sobre el funcionament de BuscoRoomie. Per a qualsevol altra cosa, escriu a searchroomie@gmail.com — de dilluns a diumenge, les 24 hores, i l'equip es posarà en contacte amb tu.",
+    "greeting": "Hola! Sóc l'assistent de Convivo. Et puc ajudar amb els plans, les modalitats, el teu perfil, la seguretat o la privacitat. Què vols saber?",
+    "fallback": "Ho sento, no tinc aquesta informació. Només puc respondre sobre el funcionament de Convivo. Per a qualsevol altra cosa, escriu a searchroomie@gmail.com — de dilluns a diumenge, les 24 hores, i l'equip es posarà en contacte amb tu.",
     "related": "També em pots preguntar:",
     "email_cta": "Escriure a l'equip",
     "clear": "Nova conversa",
@@ -312,7 +312,7 @@
       ]
     },
     "features": {
-      "heading": "Tot el que fa BuscoRoomie",
+      "heading": "Tot el que fa Convivo",
       "subtitle": "L'essencial és gratis per sempre. Això és, punt per punt, el que trobes a dins.",
       "groups": [
         {
@@ -547,7 +547,7 @@
     "free": {
       "title": "Per què és gratis?",
       "p1": "Perquè buscar pis ja és prou car. Amb el pla gratuït pots crear el perfil, publicar l'habitació, cercar al mapa, fer match i xatejar. <strong>Sense comissions i sense targeta.</strong>",
-      "p2": "Ens sostenim amb <strong>publicitat discreta</strong> i <strong>subscripcions opcionals</strong> des de 2,99 €/mes per a qui vulgui més likes, més xats i navegar sense anuncis. Nosaltres només posem en contacte les persones: no tenim pisos, no gestionem lloguers i no cobrem res per ells.",
+      "p2": "Ens mantenim amb <strong>publicitat discreta</strong>. Només posem en contacte les persones: no tenim pisos, no gestionem lloguers i no en cobrem res.",
       "chip1": "Match il·limitat",
       "chip2": "Xat sense restriccions",
       "chip3": "Mapa complet",
@@ -573,16 +573,12 @@
           "a": "El pots bloquejar des del xat indicant-nos el motiu. Aquestes denúncies alimenten la nostra moderació: els perfils amb denúncies acumulades són expulsats de la plataforma."
         },
         {
-          "q": "He de pagar fiança o alguna cosa a BuscoRoomie?",
+          "q": "He de pagar fiança o alguna cosa a Convivo?",
           "a": "Mai. No som part del lloguer ni toquem diners. Si algú et demana un pagament per avançat en nom de l'app, és una estafa: bloqueja'l i denuncia'l."
         },
         {
           "q": "Funciona a tota Espanya?",
           "a": "Sí, a qualsevol ciutat. El mapa i les zones cobreixen tot el territori; com més gent hi hagi a la teva ciutat, millors seran els matches."
-        },
-        {
-          "q": "Quina diferència hi ha entre els plans de pagament?",
-          "a": "Plus (2,99 €/mes) et dona 20 likes, 10 xats i 3 Super Likes al dia, sense anuncis. Pro (4,99 €/mes) puja a 50 likes, 20 xats i 6 Super Likes, amb màxima prioritat. Tots dos inclouen veure qui t'ha fet like, Boost diari, Passport mensual i insígnia. Pagant per any estalvies. Pots cancel·lar quan vulguis."
         },
         {
           "q": "M'he de verificar per fer-la servir?",
@@ -591,10 +587,6 @@
         {
           "q": "La puc fer servir si no parlo espanyol?",
           "a": "Sí. L'app està completa en anglès, castellà, francès, alemany, àrab, català, èuscar, gallec, xinès mandarí i italià. A més pots traduir els missatges del xat amb un toc."
-        },
-        {
-          "q": "Feu servir intel·ligència artificial?",
-          "a": "Sí, en dos llocs concrets. L'assistent de perfil (inclòs a Plus i Pro) converteix quatre idees soltes en una bio, puntua el perfil i et dona consells per millorar-lo. I l'assistent d'ajuda, gratis per a tothom, respon els teus dubtes sobre l'app a l'instant en el teu idioma. Les teves dades no entrenen cap model i mai no publiquem res al teu perfil sense que ho desis tu."
         },
         {
           "q": "Com us contacto?",
@@ -619,7 +611,7 @@
       "subtitle": "Crear el perfil dura 2 minuts. Trobar el company de pis adequat et pot canviar l'any.",
       "button": "Crear el meu perfil gratis"
     },
-    "footer_disclaimer": "BuscoRoomie posa en contacte persones que busquen pis o company de pis. No som una agència immobiliària: no gestionem lloguers, ni cobrem comissions, ni intervenim en els contractes. Les nostres subscripcions només donen avantatges dins de l'app."
+    "footer_disclaimer": "Convivo posa en contacte persones que busquen pis o company de pis. No som una agència immobiliària: no gestionem lloguers, ni cobrem comissions, ni intervenim en els contractes. Les nostres subscripcions només donen avantatges dins de l'app."
   },
   "enums": {
     "gender": {
@@ -889,7 +881,7 @@
   },
   "report": {
     "title": "Reportar perfil",
-    "subtitle": "Explica'ns què passa. Aquesta informació ens ajuda a mantenir BuscoRoomie segur.",
+    "subtitle": "Explica'ns què passa. Aquesta informació ens ajuda a mantenir Convivo segur.",
     "thanks": "Gràcies per avisar-nos",
     "thanks_body": "El nostre equip ho revisarà. Els perfils amb diverses denúncies s'expulsen.",
     "details_ph": "Detalls (opcional)",
@@ -961,7 +953,7 @@
     "visit_note_ph": "Nota (ex. a la porta del portal)",
     "propose": "Proposar",
     "block_title": "Bloquejar {{name}}",
-    "block_body": "No us podreu escriure i deixareu d'aparèixer l'un a l'altre. Explica'ns el motiu: aquesta informació ens ajuda a detectar i expulsar usuaris que incompleixen les normes i a millorar la seguretat de BuscoRoomie.",
+    "block_body": "No us podreu escriure i deixareu d'aparèixer l'un a l'altre. Explica'ns el motiu: aquesta informació ens ajuda a detectar i expulsar usuaris que incompleixen les normes i a millorar la seguretat de Convivo.",
     "block_details_ph": "Explica breument què ha passat (opcional però molt útil)",
     "blocking": "Bloquejant…",
     "block_btn": "Bloquejar"

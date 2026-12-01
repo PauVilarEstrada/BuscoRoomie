@@ -1,0 +1,60 @@
+name: DAST (HawkScan)
+
+# Escaneo dinámico de seguridad contra la app en marcha. Semanal y bajo demanda.
+# Solo se ejecuta si existe el secreto HAWK_API_KEY (cuenta gratuita de StackHawk).
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 4 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  hawkscan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: convivo
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      NODE_ENV: test
+      DATABASE_URL: postgres://postgres:postgres@localhost:5432/convivo
+      APP_SECRET: dast-secret-dast-secret-dast-secret-dast-0
+      LOCAL_STORAGE_DIR: .data/uploads
+      HAWK_API_KEY: ${{ secrets.HAWK_API_KEY }}
+      HAWK_APP_ID: ${{ secrets.HAWK_APP_ID }}
+    steps:
+      - name: Comprobar configuración
+        if: env.HAWK_API_KEY == ''
+        run: echo "::notice::Añade los secretos HAWK_API_KEY y HAWK_APP_ID para activar el escaneo DAST."
+      - uses: actions/checkout@v4
+        if: env.HAWK_API_KEY != ''
+      - uses: actions/setup-node@v4
+        if: env.HAWK_API_KEY != ''
+        with:
+          node-version: 22
+          cache: npm
+      - name: Levantar la app
+        if: env.HAWK_API_KEY != ''
+        run: |
+          npm ci
+          npx tsx scripts/migrate.ts
+          npx vite build
+          nohup npx tsx server/dev.ts > api.log 2>&1 &
+          nohup npx vite preview --port 5173 --strictPort > web.log 2>&1 &
+          npx wait-on -t 60000 http://localhost:8787/api/health http://localhost:5173
+      - name: HawkScan
+        if: env.HAWK_API_KEY != ''
+        uses: stackhawk/hawkscan-action@v2
+        with:
+          apiKey: ${{ secrets.HAWK_API_KEY }}
+        env:
+          BRANCH_NAME: ${{ github.ref_name }}

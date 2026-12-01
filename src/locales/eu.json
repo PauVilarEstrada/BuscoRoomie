@@ -1,6 +1,6 @@
 {
   "app": {
-    "name": "BuscoRoomie"
+    "name": "Convivo"
   },
   "lang": {
     "label": "Hizkuntza"
@@ -99,7 +99,7 @@
     "delete_account": "Ezabatu nire kontua",
     "my_badges": "Nire domina",
     "share_profile": "Partekatu nire profila",
-    "premium": "BuscoRoomie Premium",
+    "premium": "Convivo Premium",
     "stats": "Estatistikak",
     "applications": "Eskaerak",
     "calculator": "Gastuen kalkulagailua",
@@ -147,7 +147,7 @@
     "premium_desc": "Like gehiago, txat gehiago, iragarkirik gabe",
     "manage_plan": "Kudeatu zure plana",
     "my_likes": "Nire like-ak",
-    "share_native_title": "Nire profila BuscoRoomie-n",
+    "share_native_title": "Nire profila Convivo-n",
     "link_copied": "Esteka kopiatuta ✓",
     "share_desc": "Bidali zure esteka publikoa nahi duzunari.",
     "notif_on": "Aktibatuta: like, match eta mezuen berri ematen dizugu",
@@ -195,7 +195,7 @@
   },
   "cookies": {
     "title": "🍪 Une bat: cookieak",
-    "text": "Beharrezko cookieak erabiltzen ditugu aplikazioak funtziona dezan eta, uzten badiguzu, publizitate-cookieak BuscoRoomie doan mantentzeko. Ez ditugu inoiz zure datuak saltzen.",
+    "text": "Beharrezko cookieak erabiltzen ditugu aplikazioak funtziona dezan eta, uzten badiguzu, publizitate-cookieak Convivo doan mantentzeko. Ez ditugu inoiz zure datuak saltzen.",
     "more": "Informazio gehiago",
     "essential": "Beharrezkoak soilik",
     "accept_all": "Onartu guztiak"
@@ -212,10 +212,10 @@
     "title": "Laguntza",
     "subtitle": "Laguntzaile automatikoa",
     "open": "Laguntza behar duzu?",
-    "placeholder": "Galdetu BuscoRoomieri buruz nahi duzuna…",
+    "placeholder": "Galdetu Convivori buruz nahi duzuna…",
     "send": "Bidali",
-    "greeting": "Kaixo! BuscoRoomieren laguntzailea naiz. Planei, moduei, zure profilari, segurtasunari edo pribatutasunari buruz lagun diezazuket. Zer jakin nahi duzu?",
-    "fallback": "Sentitzen dut, ez daukat informazio hori. BuscoRoomieren funtzionamenduari buruz baino ezin dut erantzun. Beste edozertarako, idatzi searchroomie@gmail.com helbidera — astelehenetik igandera, 24 orduz, eta taldea zurekin harremanetan jarriko da.",
+    "greeting": "Kaixo! Convivoren laguntzailea naiz. Planei, moduei, zure profilari, segurtasunari edo pribatutasunari buruz lagun diezazuket. Zer jakin nahi duzu?",
+    "fallback": "Sentitzen dut, ez daukat informazio hori. Convivoren funtzionamenduari buruz baino ezin dut erantzun. Beste edozertarako, idatzi searchroomie@gmail.com helbidera — astelehenetik igandera, 24 orduz, eta taldea zurekin harremanetan jarriko da.",
     "related": "Hau ere galde diezadakezu:",
     "email_cta": "Idatzi taldeari",
     "clear": "Elkarrizketa berria",
@@ -312,7 +312,7 @@
       ]
     },
     "features": {
-      "heading": "BuscoRoomie-k egiten duen guztia",
+      "heading": "Convivo-k egiten duen guztia",
       "subtitle": "Funtsezkoa doan da betiko. Hau da, puntuz puntu, barruan aurkitzen duzuna.",
       "groups": [
         {
@@ -547,7 +547,7 @@
     "free": {
       "title": "Zergatik da doan?",
       "p1": "Etxebizitza bilatzea nahikoa garestia delako jada. Doako planarekin profila sortu, gela argitaratu, mapan bilatu, match egin eta txateatu dezakezu. <strong>Komisiorik gabe eta txartelik gabe.</strong>",
-      "p2": "<strong>Publizitate diskretuarekin</strong> eta <strong>hileko 2,99 €-tik hasitako harpidetza aukerakoekin</strong> eusten diogu geure buruari, like gehiago, txat gehiago eta iragarkirik gabe nabigatu nahi dutenentzat. Guk jendea harremanetan jartzen dugu soilik: ez dugu pisurik, ez dugu alokairurik kudeatzen eta ez dugu ezer kobratzen horiengatik.",
+      "p2": "<strong>Publizitate diskretuarekin</strong> mantentzen gara. Pertsonak harremanetan jartzen ditugu soilik: ez dugu etxebizitzarik, ez dugu alokairurik kudeatzen eta ez dugu ezer kobratzen.",
       "chip1": "Match mugagabea",
       "chip2": "Txata mugarik gabe",
       "chip3": "Mapa osoa",
@@ -573,16 +573,12 @@
           "a": "Txatetik blokea dezakezu arrazoia adieraziz. Salaketa horiek gure moderazioa elikatzen dute: salaketa metatuak dituzten profilak plataformatik kanporatzen dira."
         },
         {
-          "q": "Fidantzarik edo ezer ordaindu behar diot BuscoRoomie-ri?",
+          "q": "Fidantzarik edo ezer ordaindu behar diot Convivo-ri?",
           "a": "Inoiz ez. Ez gara alokairuaren parte eta ez dugu dirurik ukitzen. Norbaitek appen izenean aurrez ordaintzeko eskatzen badizu, iruzurra da: blokeatu eta salatu."
         },
         {
           "q": "Espainia osoan funtzionatzen du?",
           "a": "Bai, edozein hiritan. Mapak eta zonek lurralde osoa hartzen dute; zure hirian jende gehiago egon, orduan eta match hobeak."
-        },
-        {
-          "q": "Zer alde dago ordainpeko planen artean?",
-          "a": "Plus-ek (2,99 €/hil) 20 like, 10 txat eta 3 Super Like ematen ditu egunean, iragarkirik gabe. Pro-k (4,99 €/hil) 50 like, 20 txat eta 6 Super Likera igotzen da, lehentasun handienarekin. Biek nork eman dizun like ikustea, eguneko Boost, hileko Passport eta bereizgarria dituzte. Urteko ordainduz aurrezten duzu. Nahi duzunean utz dezakezu."
         },
         {
           "q": "Egiaztatu behar dut erabiltzeko?",
@@ -591,10 +587,6 @@
         {
           "q": "Erabil dezaket gaztelaniaz hitz egiten ez badut?",
           "a": "Bai. Appa osorik dago ingelesez, gaztelaniaz, frantsesez, alemanez, arabieraz, katalanez, euskaraz, galizieraz, txinera mandarinez eta italieraz. Gainera txateko mezuak ukitu batez itzul ditzakezu."
-        },
-        {
-          "q": "Adimen artifiziala erabiltzen duzue?",
-          "a": "Bai, bi toki zehatzetan. Profil laguntzaileak (Plus eta Pro-n barne) lau ideia solte bio bihurtzen ditu, profilari nota jartzen dio eta hobetzeko aholkuak ematen ditu. Eta laguntza laguntzaileak, guztientzat doan, appari buruzko zure zalantzak berehala erantzuten ditu zure hizkuntzan. Zure datuak ez dira eredurik entrenatzeko erabiltzen eta ez dugu inoiz ezer argitaratzen zure profilean zuk gorde gabe."
         },
         {
           "q": "Nola jar naiteke zuekin harremanetan?",
@@ -619,7 +611,7 @@
       "subtitle": "Profila sortzeak 2 minutu behar ditu. Pisukide egokia aurkitzeak urtea alda diezazuke.",
       "button": "Sortu nire profila doan"
     },
-    "footer_disclaimer": "BuscoRoomie-k pisua edo pisukidea bilatzen duten pertsonak jartzen ditu harremanetan. Ez gara higiezinen agentzia: ez dugu alokairurik kudeatzen, ez dugu komisiorik kobratzen, ez dugu kontratuetan parte hartzen. Gure harpidetzek appeko abantailak soilik ematen dituzte."
+    "footer_disclaimer": "Convivo-k pisua edo pisukidea bilatzen duten pertsonak jartzen ditu harremanetan. Ez gara higiezinen agentzia: ez dugu alokairurik kudeatzen, ez dugu komisiorik kobratzen, ez dugu kontratuetan parte hartzen. Gure harpidetzek appeko abantailak soilik ematen dituzte."
   },
   "enums": {
     "gender": {
@@ -889,7 +881,7 @@
   },
   "report": {
     "title": "Salatu profila",
-    "subtitle": "Esan zer gertatzen den. Informazio honek BuscoRoomie seguru mantentzen laguntzen digu.",
+    "subtitle": "Esan zer gertatzen den. Informazio honek Convivo seguru mantentzen laguntzen digu.",
     "thanks": "Eskerrik asko jakinarazteagatik",
     "thanks_body": "Gure taldeak berrikusiko du. Salaketa askoko profilak kanporatu egiten dira.",
     "details_ph": "Xehetasunak (aukerakoa)",
@@ -961,7 +953,7 @@
     "visit_note_ph": "Oharra (adib. atarian)",
     "propose": "Proposatu",
     "block_title": "Blokeatu {{name}}",
-    "block_body": "Ezin izango diozue elkarri idatzi eta ez zarete elkarri agertuko. Esan zergatik: informazio honek arauak hausten dituzten erabiltzaileak antzematen eta kanporatzen eta BuscoRoomie-ren segurtasuna hobetzen laguntzen digu.",
+    "block_body": "Ezin izango diozue elkarri idatzi eta ez zarete elkarri agertuko. Esan zergatik: informazio honek arauak hausten dituzten erabiltzaileak antzematen eta kanporatzen eta Convivo-ren segurtasuna hobetzen laguntzen digu.",
     "block_details_ph": "Azaldu labur zer gertatu den (aukerakoa baina oso lagungarria)",
     "blocking": "Blokeatzen…",
     "block_btn": "Blokeatu"

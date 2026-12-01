@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import { motion } from "framer-motion";
 import { Heart, Star, Lock, Crown } from "lucide-react";
 import Button from "../../components/ui/Button";
@@ -33,7 +33,7 @@ export default function WhoLikedYou() {
         <h1 className="flex items-center gap-2 text-2xl font-bold">
           <Heart size={22} className="text-brand-500" fill="currentColor" /> Te han dado like
         </h1>
-        <p className="text-sm text-zinc-500 dark:text-zinc-400">
+        <p className="text-sm text-muted">
           {count === 0 ? "Todavía nadie, ¡sigue swipeando!" : `${count} persona${count !== 1 ? "s" : ""} quiere${count === 1 ? "" : "n"} conocerte`}
         </p>
       </div>
@@ -67,7 +67,7 @@ export default function WhoLikedYou() {
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: i * 0.03 }}
                 onClick={() => navigate("/app/match")}
-                className="relative aspect-[3/4] overflow-hidden rounded-2xl bg-zinc-200 text-left dark:bg-zinc-800"
+                className="relative aspect-[3/4] overflow-hidden rounded-2xl bg-zinc-200 text-left"
               >
                 {url ? (
                   <img src={url} alt={p.name} className="h-full w-full object-cover" />

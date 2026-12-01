@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { ArrowLeft } from "lucide-react";
 import Button from "../../components/ui/Button";
 import { useProfileStore } from "../../stores/profileStore";
@@ -100,12 +100,12 @@ export default function EditPreferences() {
 
   return (
     <div className="flex flex-col gap-4">
-      <Link to="/app/settings" className="inline-flex items-center gap-1.5 text-sm text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100">
+      <Link to="/app/settings" className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-fg">
         <ArrowLeft size={16} /> Configuración
       </Link>
       <div>
         <h1 className="text-2xl font-bold">Mis preferencias</h1>
-        <p className="text-sm text-zinc-500 dark:text-zinc-400">{roleLabel(profile.role)}</p>
+        <p className="text-sm text-muted">{roleLabel(profile.role)}</p>
       </div>
 
       {msg && (
@@ -114,7 +114,7 @@ export default function EditPreferences() {
         </p>
       )}
 
-      <div className="rounded-2xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
+      <div className="rounded-2xl border border-line bg-white p-5">
         {profile.role === "room_seeker" && <SeekerForm data={seeker} onChange={setSeeker} />}
         {profile.role === "room_provider" && <ProviderForm data={provider} onChange={setProvider} />}
         {profile.role === "group_seeker" && <GroupForm data={group} onChange={setGroup} />}

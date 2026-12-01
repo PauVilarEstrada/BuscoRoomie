@@ -1,0 +1,5 @@
+node_modules/
+android/app/build/
+ios/App/Pods/
+src-tauri/target/
+src-tauri/gen/
