@@ -13,7 +13,7 @@ import {
 import Logo from "../components/ui/Logo";
 import { METROS } from "../lib/cities";
 import InstallApp from "../components/pwa/InstallApp";
-import Button from "../components/ui/Button";
+import { ButtonLink } from "../components/ui/Button";
 import AdSlot from "../components/ui/AdSlot";
 import LanguageSelect from "../components/ui/LanguageSelect";
 import Modalidades from "../components/landing/Modalidades";
@@ -53,7 +53,7 @@ function PhoneMockup() {
       <motion.div
         animate={{ y: [0, -8, 0] }}
         transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-        className="rounded-[2.6rem] border-[10px] border-zinc-900 bg-surface shadow-[0_40px_80px_-30px_rgb(33_28_72/0.45)] dark:border-zinc-700"
+        className="rounded-[2.6rem] border-[10px] border-zinc-900 bg-surface shadow-[0_40px_80px_-30px_rgb(33_28_72/0.45)]"
       >
         <div className="rounded-[1.6rem] p-3">
           {/* Tarjeta que hace swipe en bucle */}
@@ -119,7 +119,7 @@ function Faq() {
   const faqs = t("home.faq.items", { returnObjects: true }) as { q: string; a: string }[];
   const [open, setOpen] = useState<number | null>(0);
   return (
-    <div className="mx-auto max-w-2xl divide-y divide-zinc-200 rounded-2xl border border-zinc-200 bg-white dark:divide-zinc-800 dark:border-zinc-800 dark:bg-zinc-900">
+    <div className="mx-auto max-w-2xl divide-y divide-zinc-200 rounded-2xl border border-line bg-white dark:divide-zinc-800">
       {faqs.map((f, i) => (
         <div key={f.q}>
           <button
@@ -127,7 +127,7 @@ function Faq() {
             className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-semibold"
           >
             {f.q}
-            <motion.span animate={{ rotate: open === i ? 180 : 0 }} className="shrink-0 text-zinc-400">
+            <motion.span animate={{ rotate: open === i ? 180 : 0 }} className="shrink-0 text-subtle">
               <ChevronDown size={18} />
             </motion.span>
           </button>
@@ -191,15 +191,11 @@ export default function Landing() {
           <div className="flex items-center gap-2">
             <LanguageSelect compact />
             <button onClick={toggleTheme} aria-label={t("home.theme_toggle")}
-              className="grid h-9 w-9 place-items-center rounded-full text-zinc-500 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-zinc-800">
+              className="grid h-9 w-9 place-items-center rounded-full text-muted hover:bg-zinc-100 dark:hover:bg-zinc-800">
               {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
             </button>
-            <Link to="/auth/login" className="hidden sm:block">
-              <Button variant="ghost" className="whitespace-nowrap">{t("landing.cta_login")}</Button>
-            </Link>
-            <Link to="/auth/register">
-              <Button className="whitespace-nowrap">{t("landing.cta_register")}</Button>
-            </Link>
+            <ButtonLink to="/auth/login" variant="ghost" className="hidden sm:block whitespace-nowrap">{t("landing.cta_login")}</ButtonLink>
+            <ButtonLink to="/auth/register" className="whitespace-nowrap">{t("landing.cta_register")}</ButtonLink>
           </div>
         </div>
       </header>
@@ -233,15 +229,11 @@ export default function Landing() {
               initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}
               className="mt-8 flex flex-col gap-3 sm:flex-row"
             >
-              <Link to="/auth/register">
-                <Button size="lg" className="w-full px-8 sm:w-auto">{t("home.hero.cta_register")}</Button>
-              </Link>
+              <ButtonLink to="/auth/register" size="lg" className="w-full px-8 sm:w-auto">{t("home.hero.cta_register")}</ButtonLink>
               <span className="hidden sm:block"><InstallApp variant="button" /></span>
-              <Link to="/auth/login" className="sm:hidden">
-                <Button variant="outline" size="lg" className="w-full px-8 sm:w-auto">
+              <ButtonLink to="/auth/login" variant="outline" size="lg" className="sm:hidden w-full px-8 sm:w-auto">
                   {t("home.hero.cta_login")}
-                </Button>
-              </Link>
+                </ButtonLink>
             </motion.div>
             <motion.div
               initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4 }}
@@ -271,7 +263,7 @@ export default function Landing() {
         {/* ===== BANDA DE MÉTRICAS ===== */}
         <section className="py-6">
           <motion.div {...fadeUp}
-            className="grid grid-cols-2 gap-4 rounded-3xl border border-zinc-200 bg-white p-6 text-center sm:grid-cols-4 dark:border-zinc-800 dark:bg-zinc-900">
+            className="grid grid-cols-2 gap-4 rounded-3xl border border-line bg-white p-6 text-center sm:grid-cols-4">
             {[
               { to: 3, suffix: "", label: metricLabels.modalidades },
               { to: 15, suffix: "+", label: metricLabels.criteria },
@@ -297,7 +289,7 @@ export default function Landing() {
             {steps.map((step, i) => {
               const Icon = STEP_ICONS[i] ?? Flame;
               return (
-                <motion.div key={step.title} {...fadeUp} transition={{ duration: 0.5, delay: i * 0.1 }} className="relative rounded-3xl border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900">
+                <motion.div key={step.title} {...fadeUp} transition={{ duration: 0.5, delay: i * 0.1 }} className="relative rounded-3xl border border-line bg-white p-6">
                   <span className="absolute top-4 right-5 text-4xl font-extrabold text-zinc-100 dark:text-zinc-800">
                     {i + 1}
                   </span>
@@ -335,7 +327,7 @@ export default function Landing() {
                     const Icon = FEATURE_ICONS[gi]?.[i] ?? Sparkles;
                     return (
                       <motion.div key={item.title} {...fadeUp} transition={{ duration: 0.45, delay: (i % 3) * 0.06 }}
-                        className="rounded-3xl border border-zinc-200 bg-white p-6 transition-shadow hover:shadow-lg dark:border-zinc-800 dark:bg-zinc-900">
+                        className="rounded-3xl border border-line bg-white p-6 transition-shadow hover:shadow-lg">
                         <span className="mb-4 grid h-11 w-11 place-items-center rounded-xl bg-brand-50 text-brand-500 dark:bg-brand-500/10 dark:text-brand-400">
                           <Icon size={22} />
                         </span>
@@ -368,7 +360,7 @@ export default function Landing() {
               const Icon = TRUST_ICONS[i] ?? ShieldCheck;
               return (
                 <motion.div key={item.title} {...fadeUp} transition={{ duration: 0.45, delay: (i % 3) * 0.06 }}
-                  className="rounded-3xl border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900">
+                  className="rounded-3xl border border-line bg-white p-6">
                   <span className="mb-4 grid h-11 w-11 place-items-center rounded-xl bg-emerald-50 text-emerald-600 dark:bg-emerald-500/10 dark:text-emerald-400">
                     <Icon size={22} />
                   </span>
@@ -456,7 +448,7 @@ export default function Landing() {
             </motion.a>
 
             <motion.div {...fadeUp} transition={{ duration: 0.5, delay: 0.08 }} className="flex flex-col gap-4">
-              <div className="flex-1 rounded-3xl border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900">
+              <div className="flex-1 rounded-3xl border border-line bg-white p-6">
                 <span className="mb-4 grid h-11 w-11 place-items-center rounded-xl bg-brand-50 text-brand-500 dark:bg-brand-500/10 dark:text-brand-400">
                   <Clock size={22} />
                 </span>
@@ -465,7 +457,7 @@ export default function Landing() {
                   {t("home.contact.hours_desc")}
                 </p>
               </div>
-              <div className="flex-1 rounded-3xl border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900">
+              <div className="flex-1 rounded-3xl border border-line bg-white p-6">
                 <span className="mb-4 grid h-11 w-11 place-items-center rounded-xl bg-emerald-50 text-emerald-600 dark:bg-emerald-500/10 dark:text-emerald-400">
                   <ShieldCheck size={22} />
                 </span>
@@ -488,9 +480,7 @@ export default function Landing() {
             <p className="mx-auto mt-3 max-w-md text-muted">
               {t("home.cta.subtitle")}
             </p>
-            <Link to="/auth/register" className="mt-8 inline-block">
-              <Button className="px-10 py-3.5 text-base">{t("home.cta.button")}</Button>
-            </Link>
+            <ButtonLink to="/auth/register" className="mt-8 px-10 py-3.5 text-base">{t("home.cta.button")}</ButtonLink>
           </motion.div>
         </section>
 
@@ -498,7 +488,7 @@ export default function Landing() {
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-zinc-200 py-8 text-center text-sm text-zinc-500 dark:border-zinc-800 dark:text-zinc-400">
+      <footer className="border-t border-line py-8 text-center text-sm text-muted">
         <p>{t("landing.footer")}</p>
         <div className="mt-3 flex flex-wrap justify-center gap-4">
           <a href="/legal/privacidad.html" className="hover:text-fg hover:underline">{t("legal.privacy")}</a>
@@ -506,7 +496,7 @@ export default function Landing() {
           <Link to="/legal/terms" className="hover:text-fg hover:underline">{t("legal.terms")}</Link>
           <a href="mailto:searchroomie@gmail.com" className="hover:text-fg hover:underline">searchroomie@gmail.com</a>
         </div>
-        <p className="mx-auto mt-4 max-w-2xl px-4 text-xs text-zinc-400">
+        <p className="mx-auto mt-4 max-w-2xl px-4 text-xs text-subtle">
           {t("home.footer_disclaimer")}
         </p>
       </footer>

@@ -1,7 +1,7 @@
-import { Link } from "react-router-dom";
+
 import { Home } from "lucide-react";
 import Logo from "../components/ui/Logo";
-import Button from "../components/ui/Button";
+import { ButtonLink } from "../components/ui/Button";
 
 export default function NotFound() {
   return (
@@ -12,9 +12,7 @@ export default function NotFound() {
       <p className="mt-2 max-w-sm text-sm text-muted">
         No encontramos lo que buscas. Quizá el enlace es antiguo o el piso ya está alquilado.
       </p>
-      <Link to="/" className="mt-6">
-        <Button><Home size={16} /> Volver al inicio</Button>
-      </Link>
+      <ButtonLink to="/" className="mt-6"><Home size={16} /> Volver al inicio</ButtonLink>
     </div>
   );
 }

@@ -1,4 +1,5 @@
 import { forwardRef, type ButtonHTMLAttributes } from "react";
+import { Link, type LinkProps } from "react-router-dom";
 import { Loader2 } from "lucide-react";
 
 type Variant = "primary" | "secondary" | "ghost" | "outline" | "danger" | "accent";
@@ -25,6 +26,16 @@ interface Props extends ButtonHTMLAttributes<HTMLButtonElement> {
   loading?: boolean;
 }
 
+const BASE = "inline-flex select-none items-center justify-center gap-2 font-semibold transition-[background-color,box-shadow,transform] active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50";
+
+/** Clases de botón para usarlas en otros elementos (p. ej. enlaces). */
+export const buttonClass = (variant: Variant = "primary", size: Size = "md", extra = "") => `${BASE} ${SIZES[size]} ${VARIANTS[variant]} ${extra}`;
+
+/** Enlace con aspecto de botón (evita anidar <button> dentro de <a>). */
+export function ButtonLink({ variant, size, className = "", ...rest }: LinkProps & { variant?: Variant; size?: Size }) {
+  return <Link className={buttonClass(variant, size, className)} {...rest} />;
+}
+
 const Button = forwardRef<HTMLButtonElement, Props>(function Button(
   { variant = "primary", size = "md", loading = false, className = "", children, disabled, type = "button", ...rest },
   ref,
@@ -35,7 +46,7 @@ const Button = forwardRef<HTMLButtonElement, Props>(function Button(
       type={type}
       disabled={disabled || loading}
       aria-busy={loading || undefined}
-      className={`inline-flex select-none items-center justify-center gap-2 font-semibold transition-[background-color,box-shadow,transform] active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 ${SIZES[size]} ${VARIANTS[variant]} ${className}`}
+      className={buttonClass(variant, size, className)}
       {...rest}
     >
       {loading && <Loader2 size={16} className="animate-spin" aria-hidden />}

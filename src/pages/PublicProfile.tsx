@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { MapPin, BadgeCheck } from "lucide-react";
 import Logo from "../components/ui/Logo";
-import Button from "../components/ui/Button";
+import Button, { ButtonLink } from "../components/ui/Button";
 import Stars from "../components/ui/Stars";
 import { getPublicProfile, getReviews, submitReview, canReview, type PublicProfile, type Review } from "../services/reviewService";
 import { photoUrl } from "../services/profileService";
@@ -54,13 +54,11 @@ export default function PublicProfilePage() {
     <div className="mx-auto min-h-dvh max-w-lg px-4 py-6">
       <div className="mb-6 flex items-center justify-between">
         <Logo />
-        <Link to={session ? "/app" : "/auth/register"}>
-          <Button variant="secondary">{session ? "Abrir app" : "Únete gratis"}</Button>
-        </Link>
+        <ButtonLink to={session ? "/app" : "/auth/register"} variant="secondary">{session ? "Abrir app" : "Únete gratis"}</ButtonLink>
       </div>
 
-      <div className="overflow-hidden rounded-3xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900">
-        <div className="relative h-64 bg-zinc-200 dark:bg-zinc-800">
+      <div className="overflow-hidden rounded-3xl border border-line bg-white">
+        <div className="relative h-64 bg-line">
           {photos[0]
             ? <img src={photoUrl(photos[0].storage_path)} alt={p.name} className="h-full w-full object-cover" />
             : <div className="grid h-full place-items-center text-5xl">🏠</div>}
@@ -92,13 +90,13 @@ export default function PublicProfilePage() {
         sent ? (
           <p className="rounded-xl bg-emerald-50 p-4 text-sm text-emerald-600 dark:bg-emerald-500/10">¡Gracias por tu reseña!</p>
         ) : (
-          <div className="rounded-2xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
+          <div className="rounded-2xl border border-line bg-white p-4">
             <p className="mb-2 text-sm font-medium">Deja tu reseña verificada</p>
             <Stars value={rating} size={24} onChange={setRating} />
             <textarea rows={2} maxLength={150} value={comment} onChange={(e) => setComment(e.target.value)}
               placeholder="Cuenta cómo fue convivir (máx. 150 caracteres)" className={`${inputClass} mt-3`} />
             <div className="mt-1 flex items-center justify-between">
-              <span className="text-xs text-zinc-400">{comment.length}/150</span>
+              <span className="text-xs text-subtle">{comment.length}/150</span>
               <Button onClick={send}>Publicar</Button>
             </div>
           </div>
@@ -110,9 +108,9 @@ export default function PublicProfilePage() {
       ) : null}
 
       <div className="mt-4 flex flex-col gap-3">
-        {reviews.length === 0 && <p className="text-sm text-zinc-400">Todavía no hay reseñas.</p>}
+        {reviews.length === 0 && <p className="text-sm text-subtle">Todavía no hay reseñas.</p>}
         {reviews.map((r) => (
-          <div key={r.id} className="rounded-2xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
+          <div key={r.id} className="rounded-2xl border border-line bg-white p-4">
             <div className="flex items-center justify-between">
               <span className="font-semibold">{r.reviewer_name}</span>
               <Stars value={r.rating} size={13} />

@@ -7,7 +7,7 @@ import { isValidFormat } from "../../lib/verificationCode";
 import { useProfileStore } from "../../stores/profileStore";
 
 const cardClass =
-  "rounded-2xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900";
+  "rounded-2xl border border-line bg-white p-5";
 
 /** Tarjeta de verificación de teléfono por SMS (código 5 números + 1 letra, 15 min). */
 export default function PhoneVerifyCard() {

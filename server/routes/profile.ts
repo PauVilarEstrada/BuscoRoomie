@@ -221,6 +221,48 @@ export const profileRoutes = new Hono<AppEnv>()
   })
 
   // ---------------- Cuenta (RGPD) ----------------
+  /** Portabilidad (art. 20 RGPD): todos los datos propios en JSON. Sin hashes, claves ni datos de terceros. */
+  .get("/account/export", async (c) => {
+    const user = requireUser(c);
+    await enforce(`export:${user.id}`, LIMITS.passwordReset);
+    const own = (table: string, column: string) =>
+      sql()`select coalesce(jsonb_agg(to_jsonb(t) order by t.created_at), '[]'::jsonb) as rows
+              from ${sql()(`public.${table}`)} t where ${sql()(column)} = ${user.id}`;
+    const ownNoDate = (table: string, column: string) =>
+      sql()`select coalesce(jsonb_agg(to_jsonb(t)), '[]'::jsonb) as rows from ${sql()(`public.${table}`)} t where ${sql()(column)} = ${user.id}`;
+    const [[account], [profile]] = await Promise.all([
+      sql()`select email::text, created_at, email_confirmed_at, mfa_enabled_at from app.users where id = ${user.id}`,
+      sql()`select to_jsonb(p) - 'id_doc_path' as row from public.profiles p where p.id = ${user.id}`,
+    ]);
+    const sections: Record<string, [string, string, boolean]> = {
+      seeker_profile: ["seeker_profiles", "profile_id", false],
+      provider_profile: ["provider_profiles", "profile_id", false],
+      group_profile: ["group_profiles", "profile_id", false],
+      rooms: ["rooms", "provider_id", true],
+      photos: ["photos", "profile_id", true],
+      messages_sent: ["messages", "sender_id", true],
+      group_messages_sent: ["group_messages", "sender_id", true],
+      swipes: ["swipes", "swiper_id", true],
+      favorites: ["favorites", "user_id", true],
+      reviews_written: ["reviews", "reviewer_id", true],
+      applications: ["applications", "applicant_id", true],
+      saved_searches: ["saved_searches", "user_id", true],
+      reports_sent: ["reports", "reporter_id", true],
+      blocks: ["blocks", "blocker_id", true],
+      notifications: ["notifications", "user_id", true],
+      support_tickets: ["support_tickets", "user_id", true],
+    };
+    const entries = await Promise.all(
+      Object.entries(sections).map(async ([key, [table, column, dated]]) => {
+        const [r] = await (dated ? own(table, column) : ownNoDate(table, column)).catch(() => ownNoDate(table, column));
+        return [key, r?.rows ?? []] as const;
+      }),
+    );
+    c.header("Content-Disposition", `attachment; filename="convivo-mis-datos-${new Date().toISOString().slice(0, 10)}.json"`);
+    c.header("Cache-Control", "no-store");
+    return c.json({ exported_at: new Date().toISOString(), account, profile: profile?.row ?? null, ...Object.fromEntries(entries) });
+  })
+
   .delete("/account", async (c) => {
     const user = requireUser(c);
     const input = await body(c, z.object({ password: z.string().min(1).max(MAX_SHORT) }));

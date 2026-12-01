@@ -1,12 +1,12 @@
 /** Bloque de carga (shimmer). */
 export function Skeleton({ className = "" }: { className?: string }) {
-  return <div className={`animate-pulse rounded-xl bg-zinc-200 dark:bg-zinc-800 ${className}`} />;
+  return <div className={`animate-pulse rounded-xl bg-line ${className}`} />;
 }
 
 /** Skeleton de una tarjeta de perfil (RoomMatch / Feed). */
 export function CardSkeleton() {
   return (
-    <div className="overflow-hidden rounded-3xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900">
+    <div className="overflow-hidden rounded-3xl border border-line bg-white">
       <Skeleton className="h-72 rounded-none sm:h-80" />
       <div className="flex flex-col gap-3 p-4">
         <Skeleton className="h-4 w-1/2" />

@@ -1,7 +1,7 @@
 import { useEffect } from "react";
-import { Link, isRouteErrorResponse, useRouteError } from "react-router-dom";
+import { isRouteErrorResponse, useRouteError } from "react-router-dom";
 import { RotateCw } from "lucide-react";
-import Button from "../ui/Button";
+import Button, { ButtonLink } from "../ui/Button";
 import { LogoMark } from "../ui/Logo";
 import { reportError } from "../../lib/errorReporter";
 
@@ -34,7 +34,7 @@ export default function ErrorPage() {
         <p className="mt-2 text-sm text-muted">{COPY[kind].body}</p>
         <div className="mt-6 flex justify-center gap-3">
           {!notFound && <Button onClick={() => location.reload()}><RotateCw size={16} /> Recargar</Button>}
-          <Link to="/app"><Button variant="outline">Ir al inicio</Button></Link>
+          <ButtonLink to="/app" variant="outline">Ir al inicio</ButtonLink>
         </div>
       </div>
     </div>

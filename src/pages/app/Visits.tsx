@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+
 import { CalendarDays, CalendarPlus, Check, MapPin, MessageCircle, X } from "lucide-react";
 import Avatar from "../../components/ui/Avatar";
-import Button from "../../components/ui/Button";
+import Button, { ButtonLink } from "../../components/ui/Button";
 import PageHeader, { EmptyState } from "../../components/ui/PageHeader";
 import { api } from "../../lib/api";
 import { respondVisit } from "../../services/visitService";
@@ -108,7 +108,7 @@ export default function Visits() {
               </>
             )}
             {v.status === "accepted" && <Button size="sm" variant="outline" onClick={() => downloadIcs(v)}><CalendarPlus size={15} /> Añadir al calendario</Button>}
-            <Link to={`/app/messages/${v.match_id}`}><Button size="sm" variant="ghost"><MessageCircle size={15} /> Chat</Button></Link>
+            <ButtonLink to={`/app/messages/${v.match_id}`} size="sm" variant="ghost"><MessageCircle size={15} /> Chat</ButtonLink>
           </div>
         </div>
       </li>
@@ -120,7 +120,7 @@ export default function Visits() {
       <PageHeader title="Visitas" subtitle="Te avisamos el día antes de cada visita confirmada." back="/app/messages" backLabel="Mensajes" />
       {visits === null && <div className="card h-40 animate-pulse" />}
       {visits?.length === 0 && (
-        <EmptyState icon={<CalendarDays size={26} />} title="Aún no tienes visitas" body="Propón una visita desde cualquier chat con el botón del calendario." action={<Link to="/app/messages"><Button>Ir a mensajes</Button></Link>} />
+        <EmptyState icon={<CalendarDays size={26} />} title="Aún no tienes visitas" body="Propón una visita desde cualquier chat con el botón del calendario." action={<ButtonLink to="/app/messages">Ir a mensajes</ButtonLink>} />
       )}
       {upcoming.length > 0 && (
         <>

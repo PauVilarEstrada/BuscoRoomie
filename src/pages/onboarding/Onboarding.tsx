@@ -188,13 +188,13 @@ export default function Onboarding() {
     <div className="mx-auto min-h-dvh max-w-lg px-4 py-6">
       <div className="mb-6 flex items-center justify-between">
         <Logo />
-        <span className="text-sm text-zinc-400">{step + 1}/4</span>
+        <span className="text-sm text-subtle">{step + 1}/4</span>
       </div>
 
       {/* Progreso */}
       <div className="mb-8 flex gap-1.5">
         {steps.map((_, i) => (
-          <div key={i} className={`h-1.5 flex-1 rounded-full transition-colors ${i <= step ? "bg-brand-500" : "bg-zinc-200 dark:bg-zinc-800"}`} />
+          <div key={i} className={`h-1.5 flex-1 rounded-full transition-colors ${i <= step ? "bg-brand-500" : "bg-line"}`} />
         ))}
       </div>
 
@@ -258,7 +258,7 @@ export default function Onboarding() {
                   className={`flex items-start gap-4 rounded-2xl border-2 p-4 text-left transition ${
                     role === r
                       ? "border-brand-500 bg-brand-50 dark:bg-brand-500/10"
-                      : "border-zinc-200 hover:border-zinc-300 dark:border-zinc-800 dark:hover:border-zinc-700"
+                      : "border-line hover:border-zinc-300 dark:hover:border-zinc-700"
                   }`}>
                   <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-500 dark:bg-brand-500/10 dark:text-brand-400">
                     <Icon size={22} />

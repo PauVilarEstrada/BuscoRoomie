@@ -6,7 +6,7 @@ import Button from "../ui/Button";
  * Aviso de límite diario. Convivo es gratis: los límites existen solo como
  * protección anti-spam y se reinician cada día a las 11:00.
  */
-export default function PremiumModal({ open, onClose }: {
+export default function DailyLimitModal({ open, onClose }: {
   open: boolean;
   onClose: () => void;
   reason?: "limit";

@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Link, useSearchParams } from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
 import { CheckCircle2, XCircle } from "lucide-react";
 import AuthShell from "../../components/auth/AuthShell";
-import Button from "../../components/ui/Button";
+import { ButtonLink } from "../../components/ui/Button";
 import { api } from "../../lib/api";
 import { useAuthStore } from "../../stores/authStore";
 
@@ -49,7 +49,7 @@ export default function VerifyEmail() {
                 : t("auth.verify_failed_body", "El enlace ha caducado o ya se usó. Puedes pedir otro desde Ajustes.")}
             </p>
           </div>
-          <Link to="/app"><Button size="lg" className="w-full">{t("auth.continue", "Continuar")}</Button></Link>
+          <ButtonLink to="/app" size="lg" className="w-full">{t("auth.continue", "Continuar")}</ButtonLink>
         </div>
       )}
     </AuthShell>

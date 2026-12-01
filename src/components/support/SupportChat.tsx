@@ -156,7 +156,7 @@ export default function SupportChat() {
             transition={{ type: "spring", stiffness: 300, damping: 26 }}
             role="dialog"
             aria-label={t("support.title")}
-            className="fixed inset-x-3 bottom-36 z-40 flex max-h-[70dvh] flex-col overflow-hidden rounded-3xl border border-zinc-200 bg-white shadow-2xl sm:inset-x-auto sm:right-4 sm:w-[380px] md:bottom-24 dark:border-zinc-800 dark:bg-zinc-900"
+            className="fixed inset-x-3 bottom-36 z-40 flex max-h-[70dvh] flex-col overflow-hidden rounded-3xl border border-line bg-white shadow-2xl sm:inset-x-auto sm:right-4 sm:w-[380px] md:bottom-24"
           >
             {/* Cabecera */}
             <div className="flex items-center gap-3 bg-gradient-to-r from-brand-500 to-brand-600 px-4 py-3 text-white">
@@ -190,7 +190,7 @@ export default function SupportChat() {
                       "max-w-[85%] rounded-2xl px-3.5 py-2.5 text-sm whitespace-pre-wrap",
                       m.from === "user"
                         ? "rounded-br-md bg-brand-500 text-white"
-                        : "rounded-bl-md bg-zinc-100 text-zinc-800 dark:bg-zinc-800 dark:text-zinc-100",
+                        : "rounded-bl-md bg-surface-2 text-zinc-800 dark:text-zinc-100",
                     ].join(" ")}>
                       {m.text}
                     </p>
@@ -210,13 +210,13 @@ export default function SupportChat() {
                   {/* Preguntas relacionadas */}
                   {m.suggestions && m.suggestions.length > 0 && (
                     <div className="mt-2">
-                      <p className="mb-1.5 text-[11px] font-semibold text-zinc-400">{t("support.related")}</p>
+                      <p className="mb-1.5 text-[11px] font-semibold text-subtle">{t("support.related")}</p>
                       <div className="flex flex-wrap gap-1.5">
                         {m.suggestions.map((s) => (
                           <button
                             key={s.id}
                             onClick={() => askById(s.id, s.question)}
-                            className="rounded-full border border-zinc-200 px-3 py-1.5 text-left text-xs text-zinc-600 transition-colors hover:border-brand-400 hover:text-brand-600 dark:border-zinc-700 dark:text-zinc-300 dark:hover:border-brand-500 dark:hover:text-brand-400"
+                            className="rounded-full border border-line px-3 py-1.5 text-left text-xs text-zinc-600 transition-colors hover:border-brand-400 hover:text-brand-600 dark:text-zinc-300 dark:hover:border-brand-500 dark:hover:text-brand-400"
                           >
                             {s.question}
                           </button>
@@ -229,7 +229,7 @@ export default function SupportChat() {
 
               {thinking && (
                 <div className="flex justify-start">
-                  <span className="flex gap-1 rounded-2xl rounded-bl-md bg-zinc-100 px-3.5 py-3 dark:bg-zinc-800">
+                  <span className="flex gap-1 rounded-2xl rounded-bl-md bg-surface-2 px-3.5 py-3">
                     {[0, 1, 2].map((i) => (
                       <motion.span
                         key={i}
@@ -246,7 +246,7 @@ export default function SupportChat() {
             {/* Entrada */}
             <form
               onSubmit={(e) => { e.preventDefault(); ask(input); }}
-              className="border-t border-zinc-200 p-3 dark:border-zinc-800"
+              className="border-t border-line p-3"
             >
               <div className="flex items-center gap-2">
                 <input
@@ -254,7 +254,7 @@ export default function SupportChat() {
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   placeholder={t("support.placeholder")}
-                  className="min-w-0 flex-1 rounded-full border border-zinc-200 bg-zinc-50 px-4 py-2.5 text-sm outline-none focus:border-brand-400 dark:border-zinc-700 dark:bg-zinc-800"
+                  className="min-w-0 flex-1 rounded-full border border-line bg-surface-2 px-4 py-2.5 text-sm outline-none focus:border-brand-400"
                 />
                 <button
                   type="submit"
@@ -265,7 +265,7 @@ export default function SupportChat() {
                   <Send size={16} />
                 </button>
               </div>
-              <p className="mt-2 text-center text-[10px] text-zinc-400">{t("support.bot_note")}</p>
+              <p className="mt-2 text-center text-[10px] text-subtle">{t("support.bot_note")}</p>
             </form>
           </motion.div>
         )}

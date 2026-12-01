@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link, NavLink, Outlet, useMatch, useNavigate } from "react-router-dom";
 import { Image as ImageIcon, MessageCircle, Mic, Plus, Search, Users } from "lucide-react";
 import Avatar from "../../components/ui/Avatar";
-import Button from "../../components/ui/Button";
+import Button, { ButtonLink } from "../../components/ui/Button";
 import Modal from "../../components/ui/Modal";
 import { TextInput } from "../../components/ui/forms";
 import { onSignal } from "../../lib/realtime";
@@ -148,7 +148,7 @@ export default function Messages() {
               </span>
               <p className="font-semibold">{query ? "Sin resultados" : "Aún no tienes conversaciones"}</p>
               <p className="mt-1 text-sm text-muted">{query ? "Prueba con otro nombre." : "Haz match en RoomMatch o escribe desde Explorar."}</p>
-              {!query && <Link to="/app/match" className="mt-5 inline-block"><Button size="sm">Ir a RoomMatch</Button></Link>}
+              {!query && <ButtonLink to="/app/match" size="sm" className="mt-5">Ir a RoomMatch</ButtonLink>}
             </div>
           )}
 

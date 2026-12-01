@@ -8,3 +8,7 @@ dist
 # local patch artifacts
 *.patch
 .data
+
+# Playwright
+playwright-report/
+test-results/

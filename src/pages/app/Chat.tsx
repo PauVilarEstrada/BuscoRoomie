@@ -8,7 +8,7 @@ import Composer, { type ComposerContext } from "../../components/chat/Composer";
 import ImageEditor from "../../components/chat/ImageEditor";
 import MessageBubble, { type BubbleMessage } from "../../components/chat/MessageBubble";
 import Avatar from "../../components/ui/Avatar";
-import Button from "../../components/ui/Button";
+import Button, { ButtonLink } from "../../components/ui/Button";
 import Modal from "../../components/ui/Modal";
 import { Field, Select, TextInput, inputClass } from "../../components/ui/forms";
 import { BLOCK_REASON_KEYS, blockReasonLabel } from "../../lib/labels";
@@ -312,7 +312,7 @@ export default function Chat() {
     return (
       <div className="m-auto p-8 text-center">
         <p className="font-semibold">No hemos encontrado esta conversación</p>
-        <Link to="/app/messages" className="mt-4 inline-block"><Button variant="secondary">Volver a mensajes</Button></Link>
+        <ButtonLink to="/app/messages" variant="secondary" className="mt-4">Volver a mensajes</ButtonLink>
       </div>
     );
   }

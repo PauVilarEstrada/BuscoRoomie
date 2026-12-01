@@ -46,7 +46,7 @@ export default function ApplyModal({ providerId, onClose }: { providerId: string
               <div className="mt-1"><DatePicker value={moveIn} onChange={(v) => setMoveIn(v)} /></div>
             </label>
             <button onClick={() => fileRef.current?.click()}
-              className="inline-flex items-center gap-2 self-start rounded-xl border border-zinc-200 px-3 py-2 text-sm font-medium text-zinc-600 dark:border-zinc-700 dark:text-zinc-400">
+              className="inline-flex items-center gap-2 self-start rounded-xl border border-line px-3 py-2 text-sm font-medium text-zinc-600">
               <Paperclip size={16} /> {doc ? doc.name : "Adjuntar documentación (opcional)"}
             </button>
             <input ref={fileRef} type="file" accept="image/*,application/pdf" hidden onChange={(e) => setDoc(e.target.files?.[0] ?? null)} />

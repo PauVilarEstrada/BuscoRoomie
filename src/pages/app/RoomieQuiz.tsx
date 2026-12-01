@@ -45,7 +45,7 @@ export default function RoomieQuiz() {
 
   return (
     <div className="flex flex-col gap-4">
-      <Link to="/app/settings" className="inline-flex items-center gap-1.5 text-sm text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100">
+      <Link to="/app/settings?tab=actividad" className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-fg">
         <ArrowLeft size={16} /> Configuración
       </Link>
       <h1 className="flex items-center gap-2 text-2xl font-bold"><Sparkles size={22} className="text-brand-500" /> ¿Qué tipo de roomie eres?</h1>
@@ -65,7 +65,7 @@ export default function RoomieQuiz() {
       ) : (
         <>
           {QUESTIONS.map((qq, i) => (
-            <div key={i} className="rounded-2xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
+            <div key={i} className="rounded-2xl border border-line bg-white p-4">
               <p className="mb-3 font-semibold">{i + 1}. {qq.q}</p>
               <div className="flex flex-col gap-2">
                 {qq.a.map(([key, label]) => (

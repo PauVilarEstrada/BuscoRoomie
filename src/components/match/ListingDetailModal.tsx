@@ -123,7 +123,7 @@ export default function ListingDetailModal({
                 onReport={isSelf ? undefined : () => setReporting(true)}
                 footer={
                   isSelf ? (
-                    <p className="text-center text-sm text-zinc-400">Este es tu anuncio</p>
+                    <p className="text-center text-sm text-subtle">Este es tu anuncio</p>
                   ) : (
                     <div>
                       <Button className="w-full" disabled={sending} onClick={message}>
@@ -139,7 +139,7 @@ export default function ListingDetailModal({
             )}
 
             {!loading && !profile && (
-              <div className="grid h-48 place-items-center rounded-3xl bg-white p-6 text-center text-sm text-zinc-400 dark:bg-zinc-900">
+              <div className="grid h-48 place-items-center rounded-3xl bg-white p-6 text-center text-sm text-subtle">
                 No se pudo cargar el anuncio.
               </div>
             )}

@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+
 import { Calendar, Check, FileText, Inbox, Send, X } from "lucide-react";
 import Avatar from "../../components/ui/Avatar";
-import Button from "../../components/ui/Button";
+import Button, { ButtonLink } from "../../components/ui/Button";
 import Modal from "../../components/ui/Modal";
 import PageHeader, { EmptyState } from "../../components/ui/PageHeader";
 import { inputClass } from "../../components/ui/forms";
@@ -65,7 +65,7 @@ export default function Applications() {
 
   return (
     <div>
-      <PageHeader title="Solicitudes" subtitle="Peticiones formales para reservar una habitación." back="/app/settings" backLabel="Perfil" />
+      <PageHeader title="Solicitudes" subtitle="Peticiones formales para reservar una habitación." back="/app/settings?tab=actividad" backLabel="Perfil" />
 
       <div className="mb-4 inline-flex rounded-full bg-surface-2 p-1" role="tablist">
         {([["received", "Recibidas", Inbox], ["sent", "Enviadas", Send]] as const).map(([id, label, Icon]) => (
@@ -92,7 +92,7 @@ export default function Applications() {
             icon={<Send size={26} />}
             title="No has enviado solicitudes"
             body="Desde un anuncio en Explorar puedes pedir la habitación formalmente con tu fecha de entrada."
-            action={<Link to="/app/feed"><Button>Ir a Explorar</Button></Link>}
+            action={<ButtonLink to="/app/feed">Ir a Explorar</ButtonLink>}
           />
         )
       )}

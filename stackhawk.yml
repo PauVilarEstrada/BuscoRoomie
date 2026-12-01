@@ -1,0 +1,25 @@
+# Configuración de HawkScan (DAST). Se ejecuta en .github/workflows/dast.yml
+# contra la app levantada en CI. Requiere los secretos HAWK_API_KEY y HAWK_APP_ID.
+app:
+  applicationId: ${HAWK_APP_ID}
+  env: ${HAWK_ENV:CI}
+  host: ${APP_HOST:http://localhost:5173}
+  excludePaths:
+    - "/api/auth/logout"
+    - "/api/account"            # no borrar la cuenta de prueba durante el escaneo
+    - "/assets/.*"
+  autoPolicy: true
+  autoInputVectors: true
+
+hawk:
+  spider:
+    base: true
+    ajax: false
+    maxDurationMinutes: 5
+  scan:
+    maxDurationMinutes: 20
+  failureThreshold: high
+
+tags:
+  - name: _STACKHAWK_GIT_BRANCH
+    value: ${BRANCH_NAME:unknown}

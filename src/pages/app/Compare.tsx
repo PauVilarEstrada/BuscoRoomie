@@ -34,7 +34,7 @@ export default function Compare() {
 
   return (
     <div className="flex flex-col gap-4">
-      <Link to="/app/favorites" className="inline-flex items-center gap-1.5 text-sm text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100">
+      <Link to="/app/favorites" className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-fg">
         <ArrowLeft size={16} /> Favoritos
       </Link>
       <h1 className="flex items-center gap-2 text-2xl font-bold"><GitCompare size={22} className="text-brand-500" /> Comparar habitaciones</h1>
@@ -55,7 +55,7 @@ export default function Compare() {
                   const ph = avatarPhoto(p.photos) ?? p.photos?.find((x) => x.kind === "flat");
                   return (
                     <th key={p.id} className="p-2 text-center">
-                      <div className="mx-auto mb-1 h-16 w-16 overflow-hidden rounded-xl bg-zinc-200 dark:bg-zinc-800">
+                      <div className="mx-auto mb-1 h-16 w-16 overflow-hidden rounded-xl bg-line">
                         {ph ? <img src={photoUrl(ph.storage_path)} alt="" className="h-full w-full object-cover" /> : <div className="grid h-full place-items-center">🏠</div>}
                       </div>
                       <span className="text-xs font-semibold">{p.name}</span>
@@ -67,7 +67,7 @@ export default function Compare() {
             <tbody>
               {rowsDef.map((r) => (
                 <tr key={r.label} className="border-t border-line">
-                  <td className="py-2 pr-2 text-xs font-medium text-zinc-500">{r.label}</td>
+                  <td className="py-2 pr-2 text-xs font-medium text-muted">{r.label}</td>
                   {rooms.map((p) => <td key={p.id} className="p-2 text-center">{r.get(p)}</td>)}
                 </tr>
               ))}

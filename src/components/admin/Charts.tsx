@@ -9,7 +9,7 @@ export interface Point { day: string; [k: string]: string | number }
 const COLORS = ["#ec4899", "#6366f1", "#10b981", "#f59e0b", "#06b6d4", "#f43f5e"];
 
 export function LineChart({ data, keys, height = 160 }: { data: Point[]; keys: string[]; height?: number }) {
-  if (data.length === 0) return <p className="py-8 text-center text-sm text-zinc-400">Sin datos todavía</p>;
+  if (data.length === 0) return <p className="py-8 text-center text-sm text-subtle">Sin datos todavía</p>;
   const w = 600;
   const pad = 8;
   const max = Math.max(1, ...data.flatMap((d) => keys.map((k) => Number(d[k]) || 0)));
@@ -35,7 +35,7 @@ export function LineChart({ data, keys, height = 160 }: { data: Point[]; keys: s
             <span className="h-2 w-2 rounded-full" style={{ background: COLORS[ki % COLORS.length] }} /> {k}
           </span>
         ))}
-        <span className="ml-auto text-zinc-400">máx. {max}</span>
+        <span className="ml-auto text-subtle">máx. {max}</span>
       </div>
     </div>
   );
@@ -66,7 +66,7 @@ export function Donut({ data, size = 130 }: { data: { key: string; value: number
           <span key={d.key} className="inline-flex items-center gap-1.5">
             <span className="h-2 w-2 rounded-full" style={{ background: COLORS[i % COLORS.length] }} />
             <span className="font-medium">{d.key}</span>
-            <span className="text-zinc-400">{d.value} ({Math.round((d.value / total) * 100)}%)</span>
+            <span className="text-subtle">{d.value} ({Math.round((d.value / total) * 100)}%)</span>
           </span>
         ))}
       </div>
@@ -80,10 +80,10 @@ export function BarChart({ data, height = 140 }: { data: { key: string; value: n
     <div className="flex items-end gap-2" style={{ height }}>
       {data.map((d, i) => (
         <div key={d.key} className="flex flex-1 flex-col items-center gap-1">
-          <span className="text-[10px] font-bold text-zinc-500">{d.value}</span>
+          <span className="text-[10px] font-bold text-muted">{d.value}</span>
           <div className="w-full rounded-t-md transition-all"
             style={{ height: `${(d.value / max) * (height - 30)}px`, background: COLORS[i % COLORS.length] }} />
-          <span className="truncate text-[10px] text-zinc-400">{d.key}</span>
+          <span className="truncate text-[10px] text-subtle">{d.key}</span>
         </div>
       ))}
     </div>

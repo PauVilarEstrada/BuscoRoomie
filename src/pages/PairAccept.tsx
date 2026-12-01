@@ -31,7 +31,7 @@ export default function PairAccept() {
     setBusy(true);
     try {
       await acceptSquad(token);
-      navigate("/app/settings");
+      navigate("/app/settings?tab=actividad");
     } catch (err) {
       setError(err instanceof ApiError ? err.message : "No se pudo aceptar la invitación.");
     } finally {

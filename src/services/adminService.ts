@@ -218,3 +218,39 @@ export async function getUserStats(userId: string): Promise<AdminUserStats | nul
   const { data } = await rpcSafe("admin_user_stats", { p_user: userId });
   return (data as AdminUserStats) ?? null;
 }
+
+// ---------- Errores de la app (monitorización propia) ----------
+export interface ErrorEvent {
+  id: number; source: "client" | "server"; message: string; stack: string | null; url: string | null;
+  user_agent: string | null; occurrences: number; first_seen: string; last_seen: string; resolved_at: string | null;
+}
+export async function getErrors(status: "open" | "resolved" | "all" = "open"): Promise<ErrorEvent[]> {
+  const { errors } = await api.get<{ errors: ErrorEvent[] }>(`/admin/errors?status=${status}`);
+  return errors;
+}
+export async function resolveError(id: number) {
+  await api.post(`/admin/errors/${id}/resolve`);
+}
+
+// ---------- Cuentas que comparten dispositivo ----------
+export interface DuplicateDevice {
+  label: string | null;
+  accounts: { id: string; email: string; name: string | null; banned: boolean; last_seen: string }[];
+}
+export async function getDuplicates(): Promise<DuplicateDevice[]> {
+  const { devices } = await api.get<{ devices: DuplicateDevice[] }>("/admin/duplicates");
+  return devices;
+}
+
+// ---------- Verificación de pisos ----------
+export interface ListingVerificationRequest {
+  id: string; provider_id: string; method: "photos" | "video"; status: string; distance_m: number | null;
+  note: string | null; created_at: string; name: string; flat_location: string | null; email: string | null; photo_url: string | null;
+}
+export async function getListingVerifications(): Promise<ListingVerificationRequest[]> {
+  const { requests } = await api.get<{ requests: ListingVerificationRequest[] }>("/admin/verifications");
+  return requests;
+}
+export async function reviewListingVerification(id: string, approve: boolean, note = "") {
+  await api.post(`/admin/verifications/${id}`, { approve, note });
+}

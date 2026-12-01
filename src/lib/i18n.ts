@@ -47,7 +47,8 @@ export const LANGUAGES = [
 export const RTL_LANGS = ["ar"];
 
 /** Aplica dirección del texto (RTL para árabe) y el atributo lang del <html>. */
-export function applyDirection(lng: string) {
+export function applyDirection(lng: string | undefined) {
+  if (!lng) return;
   const rtl = RTL_LANGS.includes(lng.split("-")[0]);
   document.documentElement.dir = rtl ? "rtl" : "ltr";
   document.documentElement.lang = lng;
@@ -71,7 +72,11 @@ export const i18nReady = i18n
     },
   });
 
-applyDirection(i18n.language);
+// Con el backend perezoso el idioma no se conoce hasta que termina init().
 i18n.on("languageChanged", applyDirection);
+void (async () => {
+  await i18nReady;
+  applyDirection(i18n.resolvedLanguage ?? i18n.language);
+})();
 
 export default i18n;

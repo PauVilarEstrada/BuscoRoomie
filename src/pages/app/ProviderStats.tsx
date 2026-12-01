@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+
 import { BadgeCheck, Eye, FileText, Flame, Heart, MessageCircle, Star, TrendingUp, Trophy } from "lucide-react";
-import Button from "../../components/ui/Button";
+import { ButtonLink } from "../../components/ui/Button";
 import PageHeader, { EmptyState } from "../../components/ui/PageHeader";
 import ListingVerification from "../../components/provider/ListingVerification";
 import { rpc } from "../../lib/api";
@@ -58,7 +58,7 @@ export default function ProviderStatsPage() {
   if (data === null) {
     return (
       <>
-        <PageHeader title="Estadísticas" back="/app/settings" backLabel="Perfil" />
+        <PageHeader title="Estadísticas" back="/app/settings?tab=actividad" backLabel="Perfil" />
         <EmptyState icon={<TrendingUp size={26} />} title="Solo para anuncios" body="Publica una habitación para ver cuántas personas la visitan y cómo se posiciona." />
       </>
     );
@@ -69,7 +69,7 @@ export default function ProviderStatsPage() {
 
   return (
     <div>
-      <PageHeader title="Estadísticas de tu anuncio" subtitle={`Cómo está funcionando tu habitación en ${data.city || "tu ciudad"}.`} back="/app/settings" backLabel="Perfil" />
+      <PageHeader title="Estadísticas de tu anuncio" subtitle={`Cómo está funcionando tu habitación en ${data.city || "tu ciudad"}.`} back="/app/settings?tab=actividad" backLabel="Perfil" />
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         <Kpi icon={<Eye size={18} />} label="Visitas (30 días)" value={data.views_30d} hint={data.views_7d ? `+${data.views_7d} esta semana` : undefined} />
@@ -118,7 +118,7 @@ export default function ProviderStatsPage() {
           <p className="font-semibold">Solicitudes</p>
           <p className="text-muted">{data.applications.pending} pendientes · {data.applications.accepted} aceptadas · {data.applications.rejected} rechazadas</p>
         </div>
-        <Link to="/app/applications"><Button size="sm" variant="outline">Ver</Button></Link>
+        <ButtonLink to="/app/applications" size="sm" variant="outline">Ver</ButtonLink>
       </section>
 
       <div className="mt-4">

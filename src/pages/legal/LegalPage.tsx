@@ -26,13 +26,13 @@ export default function LegalPage() {
         <LanguageSelect compact />
       </div>
 
-      <Link to="/" className="mb-6 inline-flex items-center gap-1.5 text-sm text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100">
+      <Link to="/" className="mb-6 inline-flex items-center gap-1.5 text-sm text-muted hover:text-fg">
         <ArrowLeft size={16} />
         {t("legal.back")}
       </Link>
 
       <h1 className="text-3xl font-extrabold tracking-tight">{content.title}</h1>
-      <p className="mt-1 text-sm text-zinc-400">
+      <p className="mt-1 text-sm text-subtle">
         {t("legal.updated")}: {content.updated}
       </p>
       <p className="mt-4 text-muted">{content.intro}</p>
@@ -56,7 +56,7 @@ export default function LegalPage() {
         </Button>
       )}
 
-      <div className="mt-10 flex gap-4 border-t border-zinc-200 pt-6 text-sm dark:border-zinc-800">
+      <div className="mt-10 flex gap-4 border-t border-line pt-6 text-sm">
         <Link to="/legal/privacy" className="text-brand-500 hover:underline">{t("legal.privacy")}</Link>
         <Link to="/legal/cookies" className="text-brand-500 hover:underline">{t("legal.cookies")}</Link>
         <Link to="/legal/terms" className="text-brand-500 hover:underline">{t("legal.terms")}</Link>

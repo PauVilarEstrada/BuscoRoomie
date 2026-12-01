@@ -12,7 +12,7 @@ export default function LanguageSelect({ compact = false }: { compact?: boolean 
         aria-label="Language"
         value={current.code}
         onChange={(e) => i18n.changeLanguage(e.target.value)}
-        className="rounded-full bg-transparent px-2 py-1.5 text-sm font-medium text-zinc-500 outline-none hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-zinc-800"
+        className="rounded-full bg-transparent px-2 py-1.5 text-sm font-medium text-muted outline-none hover:bg-zinc-100 dark:hover:bg-zinc-800"
       >
         {LANGUAGES.map((l) => (
           <option key={l.code} value={l.code}>{l.name}</option>
@@ -30,7 +30,7 @@ export default function LanguageSelect({ compact = false }: { compact?: boolean 
           className={`flex items-center gap-2 rounded-xl border px-3 py-2.5 text-sm font-medium transition ${
             current.code === l.code
               ? "border-brand-500 bg-brand-50 text-brand-600 dark:bg-brand-500/10 dark:text-brand-400"
-              : "border-zinc-200 text-zinc-600 hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-400 dark:hover:bg-zinc-800/60"
+              : "border-line text-zinc-600 hover:bg-zinc-50 dark:hover:bg-zinc-800/60"
           }`}
         >
           {l.name}

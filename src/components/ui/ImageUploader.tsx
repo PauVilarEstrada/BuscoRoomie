@@ -22,7 +22,7 @@ export default function ImageUploader({ label, min, max, files, onChange }: Prop
     <div>
       <div className="mb-1.5 flex items-baseline justify-between">
         <span className="text-sm font-medium">{label}</span>
-        <span className={`text-xs ${files.length < min ? "text-brand-500" : "text-zinc-400"}`}>
+        <span className={`text-xs ${files.length < min ? "text-brand-500" : "text-subtle"}`}>
           {files.length}/{max} (mín. {min})
         </span>
       </div>
@@ -44,7 +44,7 @@ export default function ImageUploader({ label, min, max, files, onChange }: Prop
           <button
             type="button"
             onClick={() => inputRef.current?.click()}
-            className="grid aspect-square place-items-center rounded-xl border-2 border-dashed border-zinc-300 text-zinc-400 transition hover:border-brand-400 hover:text-brand-500 dark:border-zinc-700"
+            className="grid aspect-square place-items-center rounded-xl border-2 border-dashed border-line text-subtle transition hover:border-brand-400 hover:text-brand-500"
           >
             <ImagePlus size={24} />
           </button>

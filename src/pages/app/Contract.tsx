@@ -110,7 +110,7 @@ export default function Contract() {
         <PageHeader
           title="Contrato y entrada al piso"
           subtitle="Modelo orientativo de contrato de habitación y lista de comprobación para el día de la entrada."
-          back={matchId ? `/app/messages/${matchId}` : "/app/settings"}
+          back={matchId ? `/app/messages/${matchId}` : "/app/settings?tab=actividad"}
           backLabel={matchId ? "Volver al chat" : "Perfil"}
           actions={<Button onClick={() => window.print()}><Printer size={16} /> Imprimir o PDF</Button>}
         />

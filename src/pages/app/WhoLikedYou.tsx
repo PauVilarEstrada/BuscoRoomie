@@ -67,7 +67,7 @@ export default function WhoLikedYou() {
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: i * 0.03 }}
                 onClick={() => navigate("/app/match")}
-                className="relative aspect-[3/4] overflow-hidden rounded-2xl bg-zinc-200 text-left dark:bg-zinc-800"
+                className="relative aspect-[3/4] overflow-hidden rounded-2xl bg-zinc-200 text-left"
               >
                 {url ? (
                   <img src={url} alt={p.name} className="h-full w-full object-cover" />

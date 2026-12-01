@@ -23,7 +23,7 @@ export default function DiscoverGroups() {
 
   return (
     <div className="flex flex-col gap-4">
-      <Link to="/app/messages" className="inline-flex items-center gap-1.5 text-sm text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100">
+      <Link to="/app/messages" className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-fg">
         <ArrowLeft size={16} /> Mensajes
       </Link>
       <div>
@@ -37,7 +37,7 @@ export default function DiscoverGroups() {
         <p className="py-16 text-center text-sm text-muted">No hay grupos abiertos ahora mismo. ¡Crea el tuyo!</p>
       ) : (
         groups.map((g) => (
-          <div key={g.id} className="rounded-2xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
+          <div key={g.id} className="rounded-2xl border border-line bg-white p-4">
             <div className="flex items-center justify-between">
               <div>
                 <p className="font-bold">{g.name}</p>
@@ -54,8 +54,8 @@ export default function DiscoverGroups() {
                 {g.member_previews.slice(0, 5).map((m, i) => {
                   const url = avatarUrl(m.photos);
                   return url
-                    ? <img key={i} src={url} alt="" className="h-8 w-8 rounded-full border-2 border-white object-cover dark:border-zinc-900" />
-                    : <span key={i} className="grid h-8 w-8 place-items-center rounded-full border-2 border-white bg-brand-100 text-xs font-bold text-brand-600 dark:border-zinc-900">{m.name[0]}</span>;
+                    ? <img key={i} src={url} alt="" className="h-8 w-8 rounded-full border-2 border-white object-cover" />
+                    : <span key={i} className="grid h-8 w-8 place-items-center rounded-full border-2 border-white bg-brand-100 text-xs font-bold text-brand-600">{m.name[0]}</span>;
                 })}
               </div>
             )}

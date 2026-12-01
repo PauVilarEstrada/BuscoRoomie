@@ -36,7 +36,7 @@ export default function CookieBanner() {
           transition={{ type: "spring", damping: 24, stiffness: 260 }}
           className="fixed inset-x-0 bottom-0 z-[60] p-3 sm:p-4"
         >
-          <div className="mx-auto flex max-w-2xl flex-col gap-3 rounded-2xl border border-zinc-200 bg-white p-5 shadow-2xl dark:border-zinc-700 dark:bg-zinc-900">
+          <div className="mx-auto flex max-w-2xl flex-col gap-3 rounded-2xl border border-line bg-white p-5 shadow-2xl">
             <div className="flex items-start gap-3">
               <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-500 dark:bg-brand-500/10 dark:text-brand-400">
                 <Cookie size={20} />

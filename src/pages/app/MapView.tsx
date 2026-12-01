@@ -323,7 +323,7 @@ export default function MapView() {
   const chip = (on: boolean) =>
     `rounded-full border px-3 py-1.5 text-xs font-medium transition ${
       on ? "border-brand-500 bg-brand-50 text-brand-600 dark:bg-brand-500/10 dark:text-brand-400"
-         : "border-zinc-300 text-zinc-500 dark:border-zinc-700 dark:text-zinc-400"
+         : "border-line text-muted"
     }`;
 
   return (
@@ -331,13 +331,13 @@ export default function MapView() {
       {/* Buscador + botón filtros */}
       <div className="flex items-center gap-2">
         <div className="relative flex-1">
-          <Search size={16} className="absolute top-1/2 left-3 -translate-y-1/2 text-zinc-400" />
+          <Search size={16} className="absolute top-1/2 left-3 -translate-y-1/2 text-subtle" />
           <input
             value={filters.q}
             onChange={(e) => setF("q", e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && search()}
             placeholder="Buscar ciudad o barrio (ej. Malasaña, Madrid)"
-            className="w-full rounded-xl border border-zinc-300 bg-white py-2.5 pr-3 pl-9 text-sm outline-none focus:border-brand-500 dark:border-zinc-700 dark:bg-zinc-900"
+            className="w-full rounded-xl border border-line bg-white py-2.5 pr-3 pl-9 text-sm outline-none focus:border-brand-500"
           />
         </div>
         <button onClick={search} disabled={searching}
@@ -345,12 +345,12 @@ export default function MapView() {
           {searching ? <span className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" /> : <Search size={18} />}
         </button>
         <button onClick={useMyLocation} aria-label="Mi ubicación"
-          className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-zinc-300 text-zinc-500 transition hover:bg-zinc-100 dark:border-zinc-700 dark:hover:bg-zinc-800">
+          className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-line text-muted transition hover:bg-zinc-100 dark:hover:bg-zinc-800">
           <Crosshair size={18} />
         </button>
         <button onClick={() => setShowFilters((v) => !v)}
           className={`relative grid h-10 w-10 shrink-0 place-items-center rounded-xl border transition ${
-            activeCount > 0 ? "border-brand-500 text-brand-500" : "border-zinc-300 text-zinc-500 dark:border-zinc-700"
+            activeCount > 0 ? "border-brand-500 text-brand-500" : "border-line text-muted"
           }`}>
           <SlidersHorizontal size={18} />
           {activeCount > 0 && (
@@ -365,14 +365,14 @@ export default function MapView() {
       <div className="flex items-center gap-2 overflow-x-auto pb-1">
         {CITIES.map((c) => (
           <button key={c.name} onClick={() => jumpTo(c.c)}
-            className="shrink-0 rounded-full border border-zinc-300 px-3 py-1.5 text-xs font-medium text-zinc-600 transition hover:border-brand-400 hover:text-brand-500 dark:border-zinc-700 dark:text-zinc-400">
+            className="shrink-0 rounded-full border border-line px-3 py-1.5 text-xs font-medium text-zinc-600 transition hover:border-brand-400 hover:text-brand-500">
             {c.name}
           </button>
         ))}
-        <span className="mx-1 h-4 w-px shrink-0 bg-zinc-200 dark:bg-zinc-700" />
+        <span className="mx-1 h-4 w-px shrink-0 bg-line" />
         <button onClick={() => setShowUnis((v) => !v)}
           className={`shrink-0 rounded-full border px-3 py-1.5 text-xs font-semibold transition ${
-            showUnis ? "border-indigo-400 bg-indigo-50 text-indigo-600 dark:bg-indigo-500/10 dark:text-indigo-400" : "border-zinc-300 text-zinc-500 dark:border-zinc-700"
+            showUnis ? "border-indigo-400 bg-indigo-50 text-indigo-600 dark:bg-indigo-500/10 dark:text-indigo-400" : "border-line text-muted"
           }`}>
           🎓 Universidades
         </button>
@@ -389,14 +389,14 @@ export default function MapView() {
               ✓ Listo ({zone.length} puntos)
             </button>
             <button onClick={() => setZone((z) => z.slice(0, -1))}
-              className="shrink-0 rounded-full border border-zinc-300 px-3 py-1.5 text-xs font-medium text-zinc-500 dark:border-zinc-700">
+              className="shrink-0 rounded-full border border-line px-3 py-1.5 text-xs font-medium text-muted">
               Deshacer punto
             </button>
           </>
         )}
         {!drawing && zone.length > 0 && (
           <button onClick={() => setZone([])}
-            className="shrink-0 rounded-full border border-zinc-300 px-3 py-1.5 text-xs font-medium text-zinc-500 dark:border-zinc-700">
+            className="shrink-0 rounded-full border border-line px-3 py-1.5 text-xs font-medium text-muted">
             Borrar zona
           </button>
         )}
@@ -407,11 +407,11 @@ export default function MapView() {
 
       {/* Panel de filtros avanzados */}
       {showFilters && (
-        <div className="max-h-[45vh] overflow-y-auto rounded-2xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
+        <div className="max-h-[45vh] overflow-y-auto rounded-2xl border border-line bg-white p-4">
           <div className="mb-3 flex items-center justify-between">
             <h2 className="text-sm font-bold">Filtros</h2>
             <button onClick={() => { setFilters(DEFAULTS); setCenter(null); setNearUni(""); setZone([]); }}
-              className="inline-flex items-center gap-1 text-xs text-zinc-400 hover:text-red-500">
+              className="inline-flex items-center gap-1 text-xs text-subtle hover:text-red-500">
               <X size={13} /> Limpiar todo
             </button>
           </div>
@@ -419,10 +419,10 @@ export default function MapView() {
           <div className="mb-3 grid grid-cols-2 gap-2">
             <input type="number" placeholder="Precio mín. €" value={filters.priceMin}
               onChange={(e) => setF("priceMin", e.target.value === "" ? "" : Number(e.target.value))}
-              className="rounded-xl border border-zinc-300 bg-white px-3 py-2 text-sm outline-none focus:border-brand-500 dark:border-zinc-700 dark:bg-zinc-900" />
+              className="rounded-xl border border-line bg-white px-3 py-2 text-sm outline-none focus:border-brand-500" />
             <input type="number" placeholder="Precio máx. €" value={filters.priceMax}
               onChange={(e) => setF("priceMax", e.target.value === "" ? "" : Number(e.target.value))}
-              className="rounded-xl border border-zinc-300 bg-white px-3 py-2 text-sm outline-none focus:border-brand-500 dark:border-zinc-700 dark:bg-zinc-900" />
+              className="rounded-xl border border-line bg-white px-3 py-2 text-sm outline-none focus:border-brand-500" />
           </div>
 
           {/* Radio de zona */}
@@ -445,7 +445,7 @@ export default function MapView() {
           <div className="mb-3">
             <span className="mb-1.5 block text-sm font-medium">🎓 Cerca de una universidad (3 km)</span>
             <select value={nearUni} onChange={(e) => { setNearUni(e.target.value); const u = UNIVERSITIES.find((x) => x.name === e.target.value); if (u) mapRef.current?.flyTo(u.c, 13, { duration: 0.8 }); }}
-              className="w-full rounded-xl border border-zinc-300 bg-white px-3 py-2 text-sm outline-none focus:border-brand-500 dark:border-zinc-700 dark:bg-zinc-900">
+              className="w-full rounded-xl border border-line bg-white px-3 py-2 text-sm outline-none focus:border-brand-500">
               <option value="">Cualquiera</option>
               {UNIVERSITIES.map((u) => <option key={u.name} value={u.name}>{u.name}</option>)}
             </select>
@@ -476,7 +476,7 @@ export default function MapView() {
         </div>
       )}
 
-      <span className="text-sm text-zinc-400">{results.length} habitaciones</span>
+      <span className="text-sm text-subtle">{results.length} habitaciones</span>
       <div ref={containerRef} className="z-0 flex-1 overflow-hidden rounded-2xl" />
 
       {/* Ficha completa del anuncio al pulsar un pin */}

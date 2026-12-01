@@ -55,9 +55,9 @@ export default function FirstSteps() {
             { id: "verify", label: "Verifica tu piso", done: Boolean(one(profile.provider_profiles)?.verified_at), to: "/app/stats" },
           ]
         : [{ id: "swipe", label: "Haz tu primer match en RoomMatch", done: Boolean(hasChat), to: "/app/match" }]),
-      { id: "email", label: "Confirma tu email", done: Boolean(user?.emailConfirmed), to: "/app/settings" },
+      { id: "email", label: "Confirma tu email", done: Boolean(user?.emailConfirmed), to: "/app/settings?tab=cuenta" },
       { id: "chat", label: "Envía tu primer mensaje", done: Boolean(hasChat), to: "/app/messages" },
-      { id: "install", label: "Instala la app en tu móvil", done: installed, to: "/app/settings" },
+      { id: "install", label: "Instala la app en tu móvil", done: installed, to: "/app/settings?tab=app" },
     ];
     return list;
   }, [profile, user, hasChat, installed]);

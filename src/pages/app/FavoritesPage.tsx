@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { Heart, MessageCircle, GitCompare } from "lucide-react";
-import Button from "../../components/ui/Button";
+import Button, { ButtonLink } from "../../components/ui/Button";
 import ProfileCard from "../../components/match/ProfileCard";
 import ListingCard from "../../components/match/ListingCard";
 import { listFavorites, removeFavorite } from "../../services/favoritesService";
@@ -48,7 +48,7 @@ export default function FavoritesPage() {
           <Heart size={22} className="text-brand-500" fill="currentColor" /> Mis likes
         </h1>
         {items.length >= 2 && (
-          <Link to="/app/compare"><Button variant="secondary"><GitCompare size={16} /> Comparar</Button></Link>
+          <ButtonLink to="/app/compare" variant="secondary"><GitCompare size={16} /> Comparar</ButtonLink>
         )}
       </div>
       {items.length > 0 && (
@@ -59,7 +59,7 @@ export default function FavoritesPage() {
 
       {items.length === 0 ? (
         <div className="flex min-h-[50vh] flex-col items-center justify-center gap-3 text-center">
-          <Heart size={40} className="text-zinc-300 dark:text-zinc-700" />
+          <Heart size={40} className="text-subtle" />
           <p className="text-sm text-muted">
             Da like con el corazón desde Explorar o el mapa y aquí tendrás todo lo que te gusta.
           </p>

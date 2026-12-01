@@ -66,7 +66,7 @@ export default function ProfileCard({
   }, [profile.id, provider]);
 
   return (
-    <div className="flex h-full flex-col overflow-hidden rounded-3xl border border-zinc-200 bg-white shadow-lg dark:border-zinc-800 dark:bg-zinc-900">
+    <div className="flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-white shadow-lg">
       {/* Galería */}
       <div className="relative h-72 shrink-0 sm:h-80">
         <PhotoCarousel urls={gallery} alt={profile.name} />
@@ -76,7 +76,7 @@ export default function ProfileCard({
             initial={{ scale: 0, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ delay: 0.15, type: "spring", damping: 12 }}
-            className="absolute top-3 right-3 z-10 grid place-items-center rounded-full bg-white/90 p-1 shadow-lg backdrop-blur dark:bg-zinc-900/90"
+            className="absolute top-3 right-3 z-10 grid place-items-center rounded-full bg-white/90 p-1 shadow-lg backdrop-blur"
           >
             <CompatRing percent={compat.percent} />
           </motion.div>
@@ -160,7 +160,7 @@ export default function ProfileCard({
                 className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 ${
                   h.strong
                     ? "bg-emerald-50 text-emerald-600 dark:bg-emerald-500/10 dark:text-emerald-400"
-                    : "bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300"
+                    : "bg-surface-2 text-zinc-600 dark:text-zinc-300"
                 }`}>
                 <Check size={11} /> {h.label}
               </span>
@@ -172,17 +172,17 @@ export default function ProfileCard({
         {!compat && (
           <div className="flex flex-wrap gap-1.5 text-[11px] font-medium">
             {tidiness != null && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-zinc-100 px-2.5 py-1 dark:bg-zinc-800">
+              <span className="inline-flex items-center gap-1 rounded-full bg-surface-2 px-2.5 py-1">
                 <Sparkles size={12} /> {t("pc.order", { n: tidiness })}
               </span>
             )}
             {social != null && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-zinc-100 px-2.5 py-1 dark:bg-zinc-800">
+              <span className="inline-flex items-center gap-1 rounded-full bg-surface-2 px-2.5 py-1">
                 <PartyPopper size={12} /> {t("pc.social", { n: social })}
               </span>
             )}
             {smoker != null && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-zinc-100 px-2.5 py-1 dark:bg-zinc-800">
+              <span className="inline-flex items-center gap-1 rounded-full bg-surface-2 px-2.5 py-1">
                 <Cigarette size={12} /> {smoker ? t("pc.smoker") : t("pc.non_smoker")}
               </span>
             )}
@@ -204,7 +204,7 @@ export default function ProfileCard({
               </span>
             )}
             {profile.languages?.map((l) => (
-              <span key={l} className="rounded-full bg-zinc-100 px-2.5 py-1 dark:bg-zinc-800">🗣️ {l}</span>
+              <span key={l} className="rounded-full bg-surface-2 px-2.5 py-1">🗣️ {l}</span>
             ))}
           </div>
         )}
@@ -220,8 +220,8 @@ export default function ProfileCard({
         {profile.prompts && Object.keys(profile.prompts).length > 0 && (
           <div className="flex flex-col gap-1.5">
             {PROMPT_KEYS.filter((key) => profile.prompts?.[key]?.trim()).slice(0, open ? 5 : 2).map((key) => (
-              <div key={key} className="rounded-xl bg-zinc-50 px-3 py-2 dark:bg-zinc-800/50">
-                <p className="text-[11px] font-semibold text-zinc-400">{promptLabel(key)}</p>
+              <div key={key} className="rounded-xl bg-surface-2 px-3 py-2">
+                <p className="text-[11px] font-semibold text-subtle">{promptLabel(key)}</p>
                 <p className="text-sm text-fg">{profile.prompts![key]}</p>
               </div>
             ))}
@@ -284,7 +284,7 @@ function Details({ profile }: { profile: Profile }) {
   );
 
   return (
-    <div className="mt-3 grid grid-cols-1 gap-2 rounded-xl bg-zinc-50 p-3 dark:bg-zinc-800/50 sm:grid-cols-2">
+    <div className="mt-3 grid grid-cols-1 gap-2 rounded-xl bg-surface-2 p-3 sm:grid-cols-2">
       <Row icon={Briefcase}>{occupationLabel(profile.occupation)}</Row>
 
       {seeker && (
@@ -321,7 +321,7 @@ function Details({ profile }: { profile: Profile }) {
           ))}
           {provider.unavailable && provider.unavailable.length > 0 && (
             <div className="col-span-full">
-              <p className="mb-1 text-[11px] font-semibold text-zinc-400">{t("pc.not_available")}</p>
+              <p className="mb-1 text-[11px] font-semibold text-subtle">{t("pc.not_available")}</p>
               <div className="flex flex-wrap gap-1.5">
                 {provider.unavailable.map((r, i) => (
                   <span key={i} className="rounded-full bg-red-50 px-2.5 py-1 text-[11px] font-medium text-red-500 dark:bg-red-500/10">
@@ -342,7 +342,7 @@ function Details({ profile }: { profile: Profile }) {
                 [t("pc.amn_ac"), provider.has_ac], [t("pc.amn_heating"), provider.has_heating],
                 [t("pc.amn_dishwasher"), provider.has_dishwasher], [t("pc.amn_private_bath"), provider.room_has_bathroom],
               ].filter(([, v]) => v).map(([label]) => (
-                <span key={label as string} className="rounded-full bg-white px-2.5 py-1 text-[11px] font-medium dark:bg-zinc-900">
+                <span key={label as string} className="rounded-full bg-white px-2.5 py-1 text-[11px] font-medium">
                   {label as string}
                 </span>
               ))}

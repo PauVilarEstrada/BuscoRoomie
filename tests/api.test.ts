@@ -348,6 +348,21 @@ describe("API Convivo", () => {
   });
 
   describe("cuenta", () => {
+    it("exporta los datos propios sin secretos (portabilidad RGPD)", async () => {
+      const c = new Client();
+      await registerUser(c, uniqueEmail("export"));
+      await onboard(c, seeker, "room_seeker", seekerRole);
+      const res = await c.get("/api/account/export");
+      expect(res.status).toBe(STATUS.ok);
+      const text = JSON.stringify(res.json);
+      expect(text).not.toContain("password_hash");
+      expect(text).not.toContain("id_doc_path");
+      const data = res.json as unknown as { account: { email: string }; profile: { name: string }; seeker_profile: unknown[] };
+      expect(data.profile.name).toBe(seeker.name);
+      expect(data.seeker_profile).toHaveLength(1);
+      expect((await new Client().get("/api/account/export")).status).toBe(STATUS.unauthorized);
+    });
+
     it("borra la cuenta y todos sus datos (RGPD)", async () => {
       const c = new Client();
       const email = uniqueEmail("delete");
