@@ -5,13 +5,12 @@ import Logo from "../components/ui/Logo";
 import Button from "../components/ui/Button";
 import { getInvite, joinGroup, type InviteInfo } from "../services/groupService";
 import { useAuthStore } from "../stores/authStore";
-import { isSupabaseConfigured } from "../lib/supabase";
 
 /** Pantalla a la que llega el enlace de invitación /join/:token */
 export default function JoinGroup() {
   const { token } = useParams<{ token: string }>();
   const navigate = useNavigate();
-  const { session } = useAuthStore();
+  const session = useAuthStore((s) => s.user);
   const [info, setInfo] = useState<InviteInfo | null>(null);
   const [loading, setLoading] = useState(true);
   const [joining, setJoining] = useState(false);
@@ -25,7 +24,7 @@ export default function JoinGroup() {
   async function join() {
     if (!token) return;
     // Si no hay sesión, guardamos el destino y mandamos a registro/login
-    if (isSupabaseConfigured && !session) {
+    if (!session) {
       sessionStorage.setItem("br-join-token", token);
       navigate("/auth/register");
       return;
@@ -51,13 +50,13 @@ export default function JoinGroup() {
         ) : !info ? (
           <>
             <h1 className="text-2xl font-bold">Invitación no válida</h1>
-            <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">Este enlace no existe.</p>
+            <p className="mt-2 text-sm text-muted">Este enlace no existe.</p>
             <Link to="/" className="mt-6 inline-block text-sm font-semibold text-brand-500 hover:underline">Ir al inicio</Link>
           </>
         ) : info.expired ? (
           <>
             <h1 className="text-2xl font-bold">Invitación caducada</h1>
-            <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">Pide a tus roomies un enlace nuevo.</p>
+            <p className="mt-2 text-sm text-muted">Pide a tus roomies un enlace nuevo.</p>
           </>
         ) : (
           <>
@@ -65,7 +64,7 @@ export default function JoinGroup() {
               <Users size={30} />
             </span>
             <h1 className="text-2xl font-bold">Te han invitado a un grupo</h1>
-            <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">
+            <p className="mt-2 text-sm text-muted">
               <strong>{info.name}</strong> · {info.members} miembro{info.members !== 1 ? "s" : ""}. Únete para buscar piso juntos.
             </p>
             {error && <p className="mt-3 text-sm text-red-500">{error}</p>}

@@ -10,7 +10,7 @@ export default function BadgeShowcase({ profile }: { profile: Profile | null }) 
 
   return (
     <section className="rounded-2xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
-      <h2 className="mb-1 text-sm font-semibold text-zinc-500 dark:text-zinc-400">Mis insignias</h2>
+      <h2 className="mb-1 text-sm font-semibold text-muted">Mis insignias</h2>
       <p className="mb-3 text-xs text-zinc-400">
         {earned.length} de {catalog.length} conseguidas. Aparecen en tu perfil para el resto de usuarios.
       </p>
@@ -34,7 +34,7 @@ export default function BadgeShowcase({ profile }: { profile: Profile | null }) 
             <span className="text-lg grayscale">{c.emoji}</span>
             <div>
               <p className="text-xs font-semibold">{c.label}</p>
-              <p className="text-[11px] text-zinc-500 dark:text-zinc-400">{c.how}</p>
+              <p className="text-[11px] text-muted">{c.how}</p>
             </div>
           </div>
         ))}

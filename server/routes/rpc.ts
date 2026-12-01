@@ -12,7 +12,7 @@ import { z } from "zod";
 import { asUser, sql, type Tx } from "../db.js";
 import { body, fail, HTTP, type AppEnv } from "../http.js";
 
-const USER_RPCS = [
+export const USER_RPCS = [
   "zone_avg_price", "who_liked_me", "verify_code", "use_passport", "touch_active",
   "start_direct_conversation", "set_room_status", "set_listing_available", "set_group_looking",
   "set_application_status", "response_time_hours", "respond_visit", "request_verification_code",
@@ -24,10 +24,10 @@ const USER_RPCS = [
   "get_passport", "get_boost_state", "found_roomie", "discover_groups", "create_group_invite",
   "create_group", "create_couple_invite", "clear_passport", "can_review", "break_couple",
   "apply_referral", "accept_couple", "activate_boost", "get_hidden_profile_ids", "update_group_meta",
-  "mark_found_roomie", "public_profile", "get_invite",
+  "public_profile", "get_invite",
 ] as const;
 
-const ADMIN_RPCS = [
+export const ADMIN_RPCS = [
   "admin_user_stats", "admin_unban_identity", "admin_timeseries", "admin_tickets", "admin_support_tickets",
   "admin_set_ticket", "admin_set_plan", "admin_set_ban", "admin_set_admin", "admin_search_users",
   "admin_review_id", "admin_revenue", "admin_pending_ids", "admin_overview", "admin_list_admins",
@@ -44,6 +44,8 @@ const NO_USER = "00000000-0000-0000-0000-000000000000";
 
 interface FnMeta {
   args: string[];
+  /** Argumentos sin valor por defecto (obligatorios). */
+  required: string[];
   returnsSet: boolean;
   composite: boolean;
   isVoid: boolean;
@@ -56,6 +58,7 @@ interface CatalogRow {
   proargnames: string[] | null;
   proargmodes: string[] | null;
   proretset: boolean;
+  pronargdefaults: number;
   typtype: string;
   typname: string;
 }
@@ -67,12 +70,13 @@ function toMeta(r: CatalogRow): [string, FnMeta] {
   const names = r.proargnames ?? [];
   const modes = r.proargmodes ?? names.map(() => "i");
   const args = names.filter((_, i) => INPUT_MODES.includes(modes[i] ?? "i"));
-  return [r.proname, { args, returnsSet: r.proretset, composite: r.typtype === "c" || r.typname === "record", isVoid: r.typname === "void" }];
+  const required = args.slice(0, Math.max(0, args.length - r.pronargdefaults));
+  return [r.proname, { args, required, returnsSet: r.proretset, composite: r.typtype === "c" || r.typname === "record", isVoid: r.typname === "void" }];
 }
 
 async function readCatalog(): Promise<Map<string, FnMeta>> {
   const rows = await sql()<CatalogRow[]>`
-    select p.proname, p.proargnames, p.proargmodes::text[] as proargmodes, p.proretset, t.typtype, t.typname
+    select p.proname, p.proargnames, p.proargmodes::text[] as proargmodes, p.proretset, p.pronargdefaults, t.typtype, t.typname
       from pg_proc p join pg_type t on t.oid = p.prorettype
      where p.pronamespace = 'public'::regnamespace and p.proname = any(${[...ALLOWED]})
   `;
@@ -89,6 +93,8 @@ const argValue = (v: unknown) => (v !== null && typeof v === "object" && !Array.
 async function call(tx: Tx, fn: string, meta: FnMeta, args: Record<string, unknown>) {
   const unknown = Object.keys(args).filter((k) => !meta.args.includes(k));
   if (unknown.length) fail(HTTP.badRequest, "bad_args", `Argumentos no válidos: ${unknown.join(", ")}`);
+  const missing = meta.required.filter((k) => !(k in args));
+  if (missing.length) fail(HTTP.badRequest, "missing_args", `Faltan argumentos: ${missing.join(", ")}`);
   const names = Object.keys(args);
   const placeholders = names.map((n, i) => `"${n}" => $${i + 1}`).join(", ");
   const rows = await tx.unsafe(`select * from public."${fn}"(${placeholders})`, names.map((n) => argValue(args[n])) as never[]);
@@ -107,7 +113,7 @@ export const rpcRoutes = new Hono<AppEnv>().post("/:fn", async (c) => {
     const [row] = await sql()<{ ok: boolean }[]>`select app.is_admin(${user?.id ?? NO_USER}) as ok`;
     if (!row?.ok) return fail(HTTP.forbidden, "forbidden", "Solo administradores.");
   }
-  const input = await body(c, z.object({ args: z.record(z.unknown()).default({}) }).default({}));
+  const input = await body(c, z.object({ args: z.record(z.string(), z.unknown()).default({}) }).default({ args: {} }));
   const meta = (await loadCatalog()).get(fn);
   if (!meta) return fail(HTTP.notFound, "unknown_rpc", "Operación no disponible.");
   const data = await asUser(user?.id ?? NO_USER, (tx) => call(tx, fn, meta, input.args));

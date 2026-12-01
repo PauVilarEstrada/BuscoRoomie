@@ -221,7 +221,7 @@ export default function Onboarding() {
                   </span>
                   <span>
                     <span className="block font-bold">{roleLabel(r)}</span>
-                    <span className="text-sm text-zinc-500 dark:text-zinc-400">{t(`onb.role_desc.${r}`)}</span>
+                    <span className="text-sm text-muted">{t(`onb.role_desc.${r}`)}</span>
                   </span>
                 </button>
               ))}
@@ -258,7 +258,7 @@ export default function Onboarding() {
       {/* Modal de confirmación de rol */}
       <Modal open={confirmOpen} onClose={() => setConfirmOpen(false)}>
         <h2 className="text-lg font-bold">{t("onb.confirm_title")}</h2>
-        <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">
+        <p className="mt-2 text-sm text-muted">
           {t("onb.confirm_chosen_pre")} <strong>{role ? roleLabel(role) : ""}</strong>. {t("onb.confirm_note")}
         </p>
         <div className="mt-5 flex gap-3">

@@ -35,14 +35,14 @@ export default function LegalPage() {
       <p className="mt-1 text-sm text-zinc-400">
         {t("legal.updated")}: {content.updated}
       </p>
-      <p className="mt-4 text-zinc-600 dark:text-zinc-400">{content.intro}</p>
+      <p className="mt-4 text-muted">{content.intro}</p>
 
       <div className="mt-8 flex flex-col gap-6">
         {content.sections.map((s) => (
           <section key={s.h}>
             <h2 className="mb-2 font-bold">{s.h}</h2>
             {s.p.map((para, i) => (
-              <p key={i} className="mb-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+              <p key={i} className="mb-2 text-sm leading-relaxed text-muted">
                 {para}
               </p>
             ))}

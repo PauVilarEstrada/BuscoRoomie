@@ -1,4 +1,4 @@
-import { supabase } from "../lib/supabase";
+import { api } from "../lib/api";
 
 export interface SavedSearch {
   id: string;
@@ -10,31 +10,18 @@ export interface SavedSearch {
 }
 
 export async function listSavedSearches(): Promise<SavedSearch[]> {
-  const { data } = await supabase
-    .from("saved_searches")
-    .select("*")
-    .order("created_at", { ascending: false });
-  return (data as SavedSearch[]) ?? [];
+  const { searches } = await api.get<{ searches: SavedSearch[] }>("/saved-searches");
+  return searches;
 }
 
-export async function saveSearch(
-  name: string,
-  mode: "feed" | "map",
-  filters: Record<string, unknown>,
-  alerts = true
-) {
-  const { data: auth } = await supabase.auth.getUser();
-  if (!auth.user) throw new Error("No hay sesión");
-  const { error } = await supabase
-    .from("saved_searches")
-    .insert({ user_id: auth.user.id, name, mode, filters, alerts });
-  if (error) throw error;
+export async function saveSearch(name: string, mode: "feed" | "map", filters: Record<string, unknown>, alerts = true) {
+  await api.post("/saved-searches", { name, mode, filters, alerts });
 }
 
 export async function toggleAlerts(id: string, alerts: boolean) {
-  await supabase.from("saved_searches").update({ alerts }).eq("id", id);
+  await api.patch(`/saved-searches/${id}`, { alerts });
 }
 
 export async function deleteSearch(id: string) {
-  await supabase.from("saved_searches").delete().eq("id", id);
+  await api.del(`/saved-searches/${id}`);
 }

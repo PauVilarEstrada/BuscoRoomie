@@ -105,7 +105,7 @@ export default function EditPreferences() {
       </Link>
       <div>
         <h1 className="text-2xl font-bold">Mis preferencias</h1>
-        <p className="text-sm text-zinc-500 dark:text-zinc-400">{roleLabel(profile.role)}</p>
+        <p className="text-sm text-muted">{roleLabel(profile.role)}</p>
       </div>
 
       {msg && (

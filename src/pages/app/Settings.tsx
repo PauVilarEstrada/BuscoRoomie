@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { Sun, Moon, RefreshCcw, LogOut, Star, Trash2, ImagePlus, AlertTriangle, Crown, Bell, ShieldCheck, SlidersHorizontal, ChevronRight, Heart, DoorOpen, CircleCheck } from "lucide-react";
+import { Sun, Moon, RefreshCcw, LogOut, Star, Trash2, ImagePlus, AlertTriangle, Bell, ShieldCheck, SlidersHorizontal, ChevronRight, Heart, DoorOpen, CircleCheck } from "lucide-react";
 import RoomsManager from "../../components/provider/RoomsManager";
 import ProfileVisitors from "../../components/premium/ProfileVisitors";
 import { foundRoomie, setListingAvailable } from "../../services/roomsService";
 import { one } from "../../types/db";
-import PhoneVerifyCard from "../../components/verify/PhoneVerifyCard";
+import SecuritySettings from "../../components/settings/SecuritySettings";
+import InstallApp from "../../components/pwa/InstallApp";
 import IdVerifyCard from "../../components/verify/IdVerifyCard";
 import SocialCards from "../../components/social/SocialCards";
 import CompletenessBar from "../../components/profile/CompletenessBar";
@@ -29,8 +30,7 @@ import {
 } from "../../services/profileService";
 import { roleLabel } from "../../lib/labels";
 
-const cardClass =
-  "rounded-2xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900";
+const cardClass = "card p-5";
 
 export default function Settings() {
   const { t } = useTranslation();
@@ -50,6 +50,8 @@ export default function Settings() {
   const [photoBusy, setPhotoBusy] = useState(false);
   const [deleteModal, setDeleteModal] = useState(false);
   const [deleting, setDeleting] = useState(false);
+  const [deletePassword, setDeletePassword] = useState("");
+  const [deleteError, setDeleteError] = useState<string | null>(null);
   const [notifPerm, setNotifPerm] = useState<NotificationPermission | "unsupported">(
     typeof Notification !== "undefined" ? Notification.permission : "unsupported"
   );
@@ -193,9 +195,12 @@ export default function Settings() {
   async function confirmDeleteAccount() {
     setDeleting(true);
     try {
-      await deleteAccount();
+      await deleteAccount(deletePassword);
       clear();
+      await useAuthStore.getState().refresh();
       navigate("/");
+    } catch (err) {
+      setDeleteError(err instanceof Error ? err.message : "No se pudo eliminar la cuenta.");
     } finally {
       setDeleting(false);
     }
@@ -237,13 +242,13 @@ export default function Settings() {
         <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-500 dark:bg-brand-500/10"><Calculator size={22} /></span>
         <div className="text-left">
           <h2 className="text-sm font-semibold">{t("settings.calculator")}</h2>
-          <p className="text-sm text-zinc-500 dark:text-zinc-400">{t("settings.calc_desc")}</p>
+          <p className="text-sm text-muted">{t("settings.calc_desc")}</p>
         </div>
       </Link>
 
       {/* Mis fotos */}
       <section className={cardClass}>
-        <h2 className="mb-1 text-sm font-semibold text-zinc-500 dark:text-zinc-400">{t("settings.my_photos")}</h2>
+        <h2 className="mb-1 text-sm font-semibold text-muted">{t("settings.my_photos")}</h2>
         <p className="mb-3 text-xs text-zinc-400">
           {t("settings.photos_hint")}
         </p>
@@ -285,7 +290,7 @@ export default function Settings() {
 
       {/* Perfil */}
       <section className={cardClass}>
-        <h2 className="mb-3 text-sm font-semibold text-zinc-500 dark:text-zinc-400">
+        <h2 className="mb-3 text-sm font-semibold text-muted">
           {t("settings.profile")}
         </h2>
         <div className="flex flex-col gap-3">
@@ -335,7 +340,7 @@ export default function Settings() {
         <div className="flex items-center justify-between gap-4">
           <div>
             <h2 className="text-sm font-semibold">{t("settings.situation")}</h2>
-            <p className="text-sm text-zinc-500 dark:text-zinc-400">
+            <p className="text-sm text-muted">
               {profile?.role ? roleLabel(profile.role) : "—"}
             </p>
           </div>
@@ -364,7 +369,7 @@ export default function Settings() {
 
           <div className="mt-4 border-t border-zinc-200 pt-4 dark:border-zinc-800">
             <p className="text-sm font-semibold">{t("settings.found_q")}</p>
-            <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
+            <p className="mt-1 text-sm text-muted">
               {t("settings.found_body")}
             </p>
             {foundMsg && <p className="mt-2 text-sm text-emerald-500">{foundMsg}</p>}
@@ -389,30 +394,6 @@ export default function Settings() {
       {/* Quién ha visitado tu perfil (ventaja Pro) */}
       <ProfileVisitors />
 
-      {/* Plan / Premium */}
-      {(() => {
-        const plan = profile?.plan ?? "free";
-        const planName = plan === "pro" ? "Pro" : plan === "plus" ? "Plus" : "Free";
-        return (
-          <Link to="/pricing"
-            className={`${cardClass} flex items-center justify-between gap-4 !border-amber-200 transition hover:!border-amber-300 dark:!border-amber-500/30`}>
-            <div className="flex items-center gap-3">
-              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-amber-300 to-amber-500 text-white">
-                <Crown size={22} />
-              </span>
-              <div>
-                <h2 className="text-sm font-semibold">
-                  {plan === "free" ? t("settings.premium") : t("settings.plan_name", { name: planName })}
-                </h2>
-                <p className="text-sm text-zinc-500 dark:text-zinc-400">
-                  {plan === "free" ? t("settings.premium_desc") : t("settings.manage_plan")}
-                </p>
-              </div>
-            </div>
-            <ChevronRight size={18} className="text-zinc-400" />
-          </Link>
-        );
-      })()}
 
       {/* Descubrimiento: quién te ha dado like + favoritos */}
       <div className="grid grid-cols-2 gap-3">
@@ -455,7 +436,7 @@ export default function Settings() {
           </span>
           <div className="text-left">
             <h2 className="text-sm font-semibold">{t("settings.share_profile")}</h2>
-            <p className="text-sm text-zinc-500 dark:text-zinc-400">{t("settings.share_desc")}</p>
+            <p className="text-sm text-muted">{t("settings.share_desc")}</p>
           </div>
         </button>
       )}
@@ -464,7 +445,6 @@ export default function Settings() {
       <SocialCards />
 
       {/* Verificación de teléfono e identidad */}
-      <PhoneVerifyCard />
       <IdVerifyCard />
 
       {/* Notificaciones del sistema */}
@@ -475,7 +455,7 @@ export default function Settings() {
           </span>
           <div>
             <h2 className="text-sm font-semibold">{t("settings.notifications")}</h2>
-            <p className="text-sm text-zinc-500 dark:text-zinc-400">
+            <p className="text-sm text-muted">
               {notifPerm === "granted"
                 ? t("settings.notif_on")
                 : notifPerm === "denied"
@@ -504,7 +484,7 @@ export default function Settings() {
           </span>
           <div className="flex-1">
             <h2 className="text-sm font-semibold">{t("settings.dnd")}</h2>
-            <p className="text-sm text-zinc-500 dark:text-zinc-400">
+            <p className="text-sm text-muted">
               {t("settings.dnd_desc")}
             </p>
           </div>
@@ -516,7 +496,7 @@ export default function Settings() {
 
       {/* Preferencias de notificaciones y email */}
       <section className={cardClass}>
-        <h2 className="mb-3 text-sm font-semibold text-zinc-500 dark:text-zinc-400">{t("settings.what_notify")}</h2>
+        <h2 className="mb-3 text-sm font-semibold text-muted">{t("settings.what_notify")}</h2>
         <div className="flex flex-col gap-2">
           <Toggle label={t("settings.notif_likes")} checked={profile?.notify_likes ?? true} onChange={(v) => togglePref("notify_likes", v)} />
           <Toggle label={t("settings.notif_msgs")} checked={profile?.notify_messages ?? true} onChange={(v) => togglePref("notify_messages", v)} />
@@ -537,14 +517,14 @@ export default function Settings() {
           </span>
           <div>
             <h2 className="text-sm font-semibold">{t("settings.admin_panel")}</h2>
-            <p className="text-sm text-zinc-500 dark:text-zinc-400">{t("settings.admin_desc")}</p>
+            <p className="text-sm text-muted">{t("settings.admin_desc")}</p>
           </div>
         </Link>
       )}
 
       {/* Apariencia */}
       <section className={cardClass}>
-        <h2 className="mb-3 text-sm font-semibold text-zinc-500 dark:text-zinc-400">
+        <h2 className="mb-3 text-sm font-semibold text-muted">
           {t("settings.appearance")}
         </h2>
         <div className="flex gap-2">
@@ -562,9 +542,15 @@ export default function Settings() {
         </div>
       </section>
 
+      {/* Instalar como app */}
+      <InstallApp />
+
+      {/* Seguridad de la cuenta */}
+      <SecuritySettings />
+
       {/* Idioma */}
       <section className={cardClass}>
-        <h2 className="mb-3 text-sm font-semibold text-zinc-500 dark:text-zinc-400">
+        <h2 className="mb-3 text-sm font-semibold text-muted">
           {t("settings.language")}
         </h2>
         <LanguageSelect />
@@ -585,7 +571,7 @@ export default function Settings() {
       {/* Modal cambio de situación */}
       <Modal open={roleModal} onClose={() => setRoleModal(false)}>
         <h2 className="text-lg font-bold">{t("settings.role_modal_title")}</h2>
-        <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">
+        <p className="mt-2 text-sm text-muted">
           {t("settings.role_modal_body", { role: profile?.role ? roleLabel(profile.role) : "" })}
         </p>
         <div className="mt-5 flex gap-3">
@@ -602,7 +588,7 @@ export default function Settings() {
           <AlertTriangle size={20} />
           <h2 className="text-lg font-bold">{t("settings.delete_listing")}</h2>
         </div>
-        <p className="text-sm text-zinc-500 dark:text-zinc-400">
+        <p className="text-sm text-muted">
           {t("settings.remove_listing_body")}
         </p>
         <div className="mt-5 flex gap-3">
@@ -619,12 +605,16 @@ export default function Settings() {
           <AlertTriangle size={20} />
           <h2 className="text-lg font-bold">{t("settings.delete_account_title")}</h2>
         </div>
-        <p className="text-sm text-zinc-500 dark:text-zinc-400">
+        <p className="text-sm text-muted">
           {t("settings.delete_account_body")}
         </p>
+        <Field label="Confirma con tu contraseña">
+          <TextInput type="password" value={deletePassword} onChange={(e) => setDeletePassword(e.target.value)} autoComplete="current-password" className="mt-1" />
+        </Field>
+        {deleteError && <p className="mt-2 text-sm text-red-600">{deleteError}</p>}
         <div className="mt-5 flex gap-3">
           <Button variant="secondary" className="flex-1" onClick={() => setDeleteModal(false)}>{t("common.cancel")}</Button>
-          <Button className="flex-1 !bg-red-500 hover:!bg-red-600" disabled={deleting} onClick={confirmDeleteAccount}>
+          <Button className="flex-1 !bg-red-500 hover:!bg-red-600" disabled={deleting || !deletePassword} onClick={confirmDeleteAccount}>
             {deleting ? t("settings.deleting") : t("settings.delete_forever")}
           </Button>
         </div>

@@ -17,7 +17,7 @@ export default function PhasePlaceholder({ icon: Icon, title, phase }: Props) {
       </span>
       <div>
         <h1 className="text-xl font-bold">{title}</h1>
-        <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
+        <p className="mt-1 text-sm text-muted">
           {t("common.phase_note", { phase })}
         </p>
       </div>

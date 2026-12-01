@@ -37,7 +37,7 @@ export default function ReportModal({ targetId, onClose }: {
         <div className="py-4 text-center">
           <div className="mb-2 text-4xl">✅</div>
           <p className="font-semibold">{t("report.thanks")}</p>
-          <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
+          <p className="mt-1 text-sm text-muted">
             {t("report.thanks_body")}
           </p>
         </div>
@@ -47,7 +47,7 @@ export default function ReportModal({ targetId, onClose }: {
             <Flag size={20} />
             <h2 className="text-lg font-bold">{t("report.title")}</h2>
           </div>
-          <p className="text-sm text-zinc-500 dark:text-zinc-400">
+          <p className="text-sm text-muted">
             {t("report.subtitle")}
           </p>
           <div className="mt-4 flex flex-col gap-3">

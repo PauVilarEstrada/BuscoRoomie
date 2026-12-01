@@ -1,4 +1,4 @@
-import { supabase } from "../lib/supabase";
+import { api, rpcSafe } from "../lib/api";
 
 /**
  * Registra una pregunta que el chatbot no supo responder.
@@ -7,15 +7,10 @@ import { supabase } from "../lib/supabase";
  * preguntas añadir a public/faq/qa.*.txt y que el bot mejore sin coste alguno.
  * Los fallos se ignoran en silencio: esto nunca debe molestar al usuario.
  */
+const MAX_QUESTION = 300;
+
 export async function logFaqMiss(question: string, lang: string): Promise<void> {
-  try {
-    await supabase.from("faq_misses").insert({
-      question: question.slice(0, 300),
-      lang: (lang || "es").split("-")[0],
-    });
-  } catch {
-    /* silencioso a propósito */
-  }
+  await api.post("/support/faq-miss", { question: question.slice(0, MAX_QUESTION), lang: (lang || "es").split("-")[0] }).catch(() => undefined);
 }
 
 /* ------------------------------------------------------------------ */
@@ -46,13 +41,13 @@ export interface FaqGap {
 }
 
 export async function listSupportTickets(status?: SupportStatus): Promise<SupportTicket[]> {
-  const { data, error } = await supabase.rpc("admin_support_tickets", { p_status: status ?? null });
+  const { data, error } = await rpcSafe("admin_support_tickets", { p_status: status ?? null });
   if (error) throw error;
   return (data ?? []) as SupportTicket[];
 }
 
 export async function setSupportTicket(id: string, status: SupportStatus, notes?: string): Promise<void> {
-  const { error } = await supabase.rpc("admin_set_support_ticket", {
+  const { error } = await rpcSafe("admin_set_support_ticket", {
     p_id: id, p_status: status, p_notes: notes ?? null,
   });
   if (error) throw error;
@@ -60,7 +55,7 @@ export async function setSupportTicket(id: string, status: SupportStatus, notes?
 
 /** Preguntas sin respuesta agrupadas por frecuencia. */
 export async function listFaqGaps(): Promise<FaqGap[]> {
-  const { data, error } = await supabase.rpc("admin_faq_gaps");
+  const { data, error } = await rpcSafe("admin_faq_gaps");
   if (error) throw error;
   return (data ?? []) as FaqGap[];
 }
@@ -69,14 +64,11 @@ export async function listFaqGaps(): Promise<FaqGap[]> {
 export async function createSupportTicket(input: {
   email: string; subject: string; message: string; lang: string; botContext?: string;
 }): Promise<void> {
-  const { data: session } = await supabase.auth.getSession();
-  const { error } = await supabase.from("support_tickets").insert({
-    user_id: session.session?.user.id ?? null,
+  await api.post("/support/tickets", {
     email: input.email,
-    subject: input.subject.slice(0, 200),
-    message: input.message.slice(0, 4000),
+    subject: input.subject,
+    message: input.message,
     lang: input.lang.split("-")[0],
-    bot_context: input.botContext?.slice(0, 2000) ?? null,
+    bot_context: input.botContext ?? null,
   });
-  if (error) throw error;
 }

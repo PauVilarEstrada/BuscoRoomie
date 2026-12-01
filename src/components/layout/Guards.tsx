@@ -1,35 +1,39 @@
 import { useEffect } from "react";
-import { Navigate, Outlet } from "react-router-dom";
+import { Navigate, Outlet, useLocation } from "react-router-dom";
+import { LogoMark } from "../ui/Logo";
 import { useAuthStore } from "../../stores/authStore";
 import { useProfileStore } from "../../stores/profileStore";
-import { isSupabaseConfigured } from "../../lib/supabase";
 
-function Spinner() {
+export function Splash() {
   return (
-    <div className="grid min-h-dvh place-items-center">
-      <div className="h-8 w-8 animate-spin rounded-full border-2 border-brand-500 border-t-transparent" />
+    <div className="grid min-h-dvh place-items-center bg-canvas">
+      <LogoMark className="h-12 w-12 animate-pulse" />
     </div>
   );
 }
 
-/** Exige sesión iniciada. */
+/** Exige sesión iniciada (y contraseña definitiva). */
 export function RequireAuth() {
-  const { session, loading, init } = useAuthStore();
-  useEffect(() => init(), [init]);
+  const { user, loading, init } = useAuthStore();
+  const location = useLocation();
+  useEffect(() => {
+    void init();
+  }, [init]);
 
-  if (!isSupabaseConfigured) return <Outlet />; // modo demo sin backend
-  if (loading) return <Spinner />;
-  if (!session) return <Navigate to="/auth/login" replace />;
+  if (loading) return <Splash />;
+  if (!user) return <Navigate to="/auth/login" replace state={{ from: location.pathname }} />;
+  if (user.mustChangePassword) return <Navigate to="/auth/change-password" replace />;
   return <Outlet />;
 }
 
-/** Solo administradores (profiles.is_admin). */
+/** Solo administradores. */
 export function RequireAdmin() {
   const { profile, loaded, load } = useProfileStore();
-  useEffect(() => { void load(); }, [load]);
+  useEffect(() => {
+    void load();
+  }, [load]);
 
-  if (!isSupabaseConfigured) return <Outlet />;
-  if (!loaded) return <Spinner />;
+  if (!loaded) return <Splash />;
   if (!profile?.is_admin) return <Navigate to="/app" replace />;
   return <Outlet />;
 }
@@ -37,13 +41,24 @@ export function RequireAdmin() {
 /** Exige perfil completo (con rol); si no, envía al onboarding. */
 export function RequireProfile() {
   const { profile, loaded, load } = useProfileStore();
-  useEffect(() => { void load(); }, [load]);
+  useEffect(() => {
+    void load();
+  }, [load]);
 
-  if (!isSupabaseConfigured) return <Outlet />;
-  if (!loaded) return <Spinner />;
-  // Los admins son solo admins: no tienen perfil de roomie, así que su sitio
-  // es el panel, no la app ni el onboarding.
+  if (!loaded) return <Splash />;
+  // Los admins no tienen perfil de roomie: su sitio es el panel.
   if (profile?.is_admin) return <Navigate to="/admin" replace />;
-  if (!profile || !profile.role) return <Navigate to="/onboarding" replace />;
+  if (!profile?.role) return <Navigate to="/onboarding" replace />;
+  return <Outlet />;
+}
+
+/** Pantallas de acceso: si ya hay sesión, a la app. */
+export function GuestOnly() {
+  const { user, loading, init } = useAuthStore();
+  useEffect(() => {
+    void init();
+  }, [init]);
+  if (loading) return <Splash />;
+  if (user) return <Navigate to={user.mustChangePassword ? "/auth/change-password" : "/app"} replace />;
   return <Outlet />;
 }

@@ -178,7 +178,7 @@ export default function Feed() {
           className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-semibold transition ${
             showFilters || activeCount > 0
               ? "bg-brand-50 text-brand-600 dark:bg-brand-500/10 dark:text-brand-400"
-              : "text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800"
+              : "text-zinc-500 hover:bg-surface-2"
           }`}
         >
           <SlidersHorizontal size={16} />
@@ -265,7 +265,7 @@ export default function Feed() {
           </span>
           <div>
             <h2 className="text-lg font-bold">{t("feed.empty_title")}</h2>
-            <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
+            <p className="mt-1 text-sm text-muted">
               {activeCount > 0 ? t("feed.empty_filters") : t("feed.empty_widen")}
             </p>
           </div>

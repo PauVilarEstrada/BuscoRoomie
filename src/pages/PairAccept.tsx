@@ -5,19 +5,18 @@ import Logo from "../components/ui/Logo";
 import Button from "../components/ui/Button";
 import { acceptCouple } from "../services/socialService";
 import { useAuthStore } from "../stores/authStore";
-import { isSupabaseConfigured } from "../lib/supabase";
 
 /** Enlace de emparejamiento (modo pareja): /pair/:token */
 export default function PairAccept() {
   const { token } = useParams<{ token: string }>();
   const navigate = useNavigate();
-  const { session } = useAuthStore();
+  const session = useAuthStore((s) => s.user);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   async function accept() {
     if (!token) return;
-    if (isSupabaseConfigured && !session) {
+    if (!session) {
       sessionStorage.setItem("br-pair-token", token);
       navigate("/auth/register");
       return;
@@ -39,7 +38,7 @@ export default function PairAccept() {
           <Heart size={30} fill="currentColor" />
         </span>
         <h1 className="text-2xl font-bold">Modo pareja</h1>
-        <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">
+        <p className="mt-2 text-sm text-muted">
           Alguien quiere buscar piso <strong>contigo</strong>. Al aceptar, apareceréis juntos en
           RoomMatch y podréis crear anuncios y ver los chats en común. Cada uno mantiene su perfil.
         </p>

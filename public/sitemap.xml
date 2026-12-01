@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://buscoroomie.com/</loc><priority>1.0</priority></url>
-  <url><loc>https://buscoroomie.com/pricing</loc><priority>0.8</priority></url>
-  <url><loc>https://buscoroomie.com/legal/privacy</loc><priority>0.3</priority></url>
-  <url><loc>https://buscoroomie.com/legal/cookies</loc><priority>0.3</priority></url>
-  <url><loc>https://buscoroomie.com/legal/terms</loc><priority>0.3</priority></url>
+  <url><loc>https://convivo.example/</loc><priority>1.0</priority></url>
+  <url><loc>https://convivo.example/legal/privacy</loc><priority>0.3</priority></url>
+  <url><loc>https://convivo.example/legal/cookies</loc><priority>0.3</priority></url>
+  <url><loc>https://convivo.example/legal/terms</loc><priority>0.3</priority></url>
 </urlset>

@@ -6,8 +6,8 @@ import CookieBanner from "./components/legal/CookieBanner";
 /**
  * Code-splitting: cada vista se carga en su propio chunk bajo demanda.
  * Solo la landing (y las librerías base) entran en el bundle inicial.
- * Todo lo que toca Supabase (auth, guards, app) se difiere hasta que se
- * navega, para que la portada cargue lo más ligera posible.
+ * Todo lo que necesita sesión (guards, app) se difiere hasta que se navega,
+ * para que la portada cargue lo más ligera posible.
  * `page` adapta un `export default`; `named` un export con nombre.
  */
 const page = (loader: () => Promise<{ default: ComponentType }>) => async () => {
@@ -30,12 +30,20 @@ export const router = createBrowserRouter([
     ),
     children: [
       { path: "/", element: <Landing /> },
-      { path: "/auth/login", lazy: page(() => import("./pages/auth/Login")) },
-      { path: "/auth/register", lazy: page(() => import("./pages/auth/Register")) },
-      { path: "/auth/forgot", lazy: page(() => import("./pages/auth/ForgotPassword")) },
+      {
+        lazy: named(guards, "GuestOnly"),
+        children: [
+          { path: "/auth/login", lazy: page(() => import("./pages/auth/Login")) },
+          { path: "/auth/register", lazy: page(() => import("./pages/auth/Register")) },
+          { path: "/auth/forgot", lazy: page(() => import("./pages/auth/ForgotPassword")) },
+        ],
+      },
       { path: "/auth/reset", lazy: page(() => import("./pages/auth/ResetPassword")) },
+      { path: "/auth/verify", lazy: page(() => import("./pages/auth/VerifyEmail")) },
+      { path: "/auth/change-password", lazy: page(() => import("./pages/auth/ChangePassword")) },
       { path: "/legal/:doc", lazy: page(() => import("./pages/legal/LegalPage")) },
-      { path: "/pricing", lazy: page(() => import("./pages/Pricing")) },
+      // Convivo es gratis: la antigua página de precios lleva a la portada.
+      { path: "/pricing", element: <Navigate to="/#gratis" replace /> },
       { path: "/join/:token", lazy: page(() => import("./pages/JoinGroup")) },
       { path: "/u/:id", lazy: page(() => import("./pages/PublicProfile")) },
       { path: "/pair/:token", lazy: page(() => import("./pages/PairAccept")) },
@@ -58,9 +66,16 @@ export const router = createBrowserRouter([
                   { path: "match", lazy: page(() => import("./pages/app/RoomMatch")) },
                   { path: "feed", lazy: page(() => import("./pages/app/Feed")) },
                   { path: "map", lazy: page(() => import("./pages/app/MapView")) },
-                  { path: "messages", lazy: page(() => import("./pages/app/Messages")) },
-                  { path: "messages/:matchId", lazy: page(() => import("./pages/app/Chat")) },
-                  { path: "groups/:groupId", lazy: page(() => import("./pages/app/GroupChat")) },
+                  {
+                    path: "messages",
+                    lazy: page(() => import("./pages/app/Messages")),
+                    children: [
+                      { path: ":matchId", lazy: page(() => import("./pages/app/Chat")) },
+                      { path: "g/:groupId", lazy: page(() => import("./pages/app/GroupChat")) },
+                    ],
+                  },
+                  // Enlaces antiguos a grupos
+                  { path: "groups/:groupId", lazy: page(() => import("./pages/app/GroupRedirect")) },
                   { path: "discover-groups", lazy: page(() => import("./pages/app/DiscoverGroups")) },
                   { path: "settings", lazy: page(() => import("./pages/app/Settings")) },
                   { path: "settings/preferences", lazy: page(() => import("./pages/app/EditPreferences")) },

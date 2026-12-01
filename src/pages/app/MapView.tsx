@@ -5,7 +5,7 @@ import "leaflet.markercluster/dist/MarkerCluster.css";
 import "leaflet.markercluster/dist/MarkerCluster.Default.css";
 import "leaflet.markercluster";
 import { Search, SlidersHorizontal, X, Crosshair } from "lucide-react";
-import { supabase } from "../../lib/supabase";
+import { api } from "../../lib/api";
 import { photoUrl } from "../../services/profileService";
 import { geocode } from "../../lib/geocode";
 import { useThemeStore } from "../../stores/themeStore";
@@ -145,13 +145,10 @@ export default function MapView() {
 
   // Cargar habitaciones con coordenadas
   useEffect(() => {
-    supabase
-      .from("provider_profiles")
-      .select("*, profiles(id, name, photos(*))")
-      .eq("available", true)
-      .not("lat", "is", null)
-      .not("lng", "is", null)
-      .then(({ data }) => setRooms((data as unknown as MapRoom[]) ?? []));
+    void (async () => {
+      const { listings } = await api.get<{ listings: MapRoom[] }>("/map/listings").catch(() => ({ listings: [] as MapRoom[] }));
+      setRooms(listings);
+    })();
   }, []);
 
   // Inicializar mapa (España)

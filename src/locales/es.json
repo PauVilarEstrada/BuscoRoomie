@@ -1,6 +1,6 @@
 {
   "app": {
-    "name": "BuscoRoomie"
+    "name": "Convivo"
   },
   "lang": {
     "label": "Idioma"
@@ -53,14 +53,58 @@
     "new_password": "Nueva contraseña",
     "repeat_password": "Repite la contraseña",
     "saving": "Guardando…",
-    "change_password": "Cambiar contraseña"
+    "change_password": "Cambiar contraseña",
+    "back": "Volver",
+    "change_subtitle": "Por seguridad, elige una contraseña propia antes de continuar.",
+    "change_title": "Cambia tu contraseña temporal",
+    "checking": "Comprobando que eres humano…",
+    "continue": "Continuar",
+    "create": "Crear cuenta",
+    "create_account": "Crea una gratis",
+    "current_password": "Contraseña actual",
+    "have_account": "¿Ya tienes cuenta?",
+    "invalid_link": "El enlace no es válido. Pide uno nuevo desde «¿Has olvidado tu contraseña?».",
+    "login": "Iniciar sesión",
+    "login_subtitle": "Inicia sesión para seguir buscando a tu roomie.",
+    "logout": "Cerrar sesión",
+    "mfa_code": "Código",
+    "mfa_subtitle": "Introduce el código de 6 dígitos de tu app de autenticación o uno de tus códigos de recuperación.",
+    "mfa_title": "Verificación en dos pasos",
+    "new_password_subtitle": "Por seguridad, cerraremos la sesión en el resto de dispositivos.",
+    "no_captcha": "Protección anti-bots sin captchas ni rastreadores.",
+    "no_mail_body": "El envío de correos aún no está activo. Escribe a soporte desde el chat de ayuda y te enviaremos un enlace seguro para recuperar tu cuenta.",
+    "register_subtitle": "Gratis. En dos minutos tendrás tu perfil listo.",
+    "save_password": "Guardar contraseña",
+    "shell": {
+      "privacy": "Tus datos se quedan en Convivo. Sin terceros ni publicidad personalizada.",
+      "title": "Encuentra con quién vivir, no solo dónde.",
+      "p1": "Compatibilidad real: hábitos, horarios y presupuesto.",
+      "p2": "Chat privado solo cuando los dos queréis hablar.",
+      "p3": "Perfiles verificados y moderación activa."
+    },
+    "verified": "¡Email confirmado!",
+    "verified_body": "Tu cuenta está verificada. Ya puedes seguir.",
+    "verify": "Verificar",
+    "verify_failed": "Enlace no válido",
+    "verify_failed_body": "El enlace ha caducado o ya se usó. Puedes pedir otro desde Ajustes.",
+    "verifying": "Verificando…",
+    "min_length": "Mínimo {{n}} caracteres",
+    "strength": {
+      "0": "Muy débil",
+      "1": "Débil",
+      "2": "Aceptable",
+      "3": "Buena",
+      "4": "Excelente"
+    },
+    "accept_terms": "Acepto las <0>condiciones de uso</0> y la <1>política de privacidad</1>, y confirmo que tengo 16 años o más."
   },
   "nav": {
     "match": "Match",
     "feed": "Explorar",
     "map": "Mapa",
     "messages": "Mensajes",
-    "settings": "Perfil"
+    "settings": "Perfil",
+    "admin": "Admin"
   },
   "common": {
     "save": "Guardar",
@@ -78,7 +122,8 @@
     "yes": "Sí",
     "no": "No",
     "coming_soon": "Próximamente",
-    "ad": "Publicidad"
+    "ad": "Publicidad",
+    "error": "Algo ha fallado. Inténtalo de nuevo."
   },
   "settings": {
     "title": "Configuración",
@@ -99,7 +144,7 @@
     "delete_account": "Eliminar mi cuenta",
     "my_badges": "Mis insignias",
     "share_profile": "Compartir mi perfil",
-    "premium": "BuscoRoomie Premium",
+    "premium": "Convivo Premium",
     "stats": "Estadísticas",
     "applications": "Solicitudes",
     "calculator": "Calculadora de gastos",
@@ -147,7 +192,7 @@
     "premium_desc": "Más likes, más chats, sin anuncios",
     "manage_plan": "Gestiona tu plan",
     "my_likes": "Mis likes",
-    "share_native_title": "Mi perfil en BuscoRoomie",
+    "share_native_title": "Mi perfil en Convivo",
     "link_copied": "Enlace copiado ✓",
     "share_desc": "Envía tu enlace público a quien quieras.",
     "notif_on": "Activadas: te avisamos de likes, matches y mensajes",
@@ -195,7 +240,7 @@
   },
   "cookies": {
     "title": "🍪 Un momento: cookies",
-    "text": "Usamos cookies esenciales para que la app funcione y, si nos dejas, cookies publicitarias para mantener BuscoRoomie gratis. Nada de vender tus datos.",
+    "text": "Usamos cookies esenciales para que la app funcione y, si nos dejas, cookies publicitarias para mantener Convivo gratis. Nada de vender tus datos.",
     "more": "Más info",
     "essential": "Solo esenciales",
     "accept_all": "Aceptar todas"
@@ -212,10 +257,10 @@
     "title": "Ayuda",
     "subtitle": "Asistente automático",
     "open": "¿Necesitas ayuda?",
-    "placeholder": "Pregúntame lo que quieras sobre BuscoRoomie…",
+    "placeholder": "Pregúntame lo que quieras sobre Convivo…",
     "send": "Enviar",
-    "greeting": "¡Hola! Soy el asistente de BuscoRoomie. Puedo ayudarte con los planes, las modalidades, tu perfil, la seguridad o la privacidad. ¿Qué necesitas saber?",
-    "fallback": "Lo siento, no tengo esa información. Solo puedo responder sobre el funcionamiento de BuscoRoomie. Para cualquier otra cosa, escribe a searchroomie@gmail.com — de lunes a domingo, las 24 horas, y el equipo se pondrá en contacto contigo.",
+    "greeting": "¡Hola! Soy el asistente de Convivo. Puedo ayudarte con los planes, las modalidades, tu perfil, la seguridad o la privacidad. ¿Qué necesitas saber?",
+    "fallback": "Lo siento, no tengo esa información. Solo puedo responder sobre el funcionamiento de Convivo. Para cualquier otra cosa, escribe a searchroomie@gmail.com — de lunes a domingo, las 24 horas, y el equipo se pondrá en contacto contigo.",
     "related": "También puedes preguntarme:",
     "email_cta": "Escribir al equipo",
     "clear": "Nueva conversación",
@@ -312,7 +357,7 @@
       ]
     },
     "features": {
-      "heading": "Todo lo que hace BuscoRoomie",
+      "heading": "Todo lo que hace Convivo",
       "subtitle": "Lo esencial es gratis para siempre. Esto es, punto por punto, lo que te encuentras dentro.",
       "groups": [
         {
@@ -547,7 +592,7 @@
     "free": {
       "title": "¿Por qué es gratis?",
       "p1": "Porque buscar casa ya es bastante caro. Con el plan gratuito puedes crear tu perfil, publicar tu habitación, buscar en el mapa, hacer match y chatear. <strong>Sin comisiones y sin tarjeta.</strong>",
-      "p2": "Nos sostenemos con <strong>publicidad discreta</strong> y con <strong>suscripciones opcionales</strong> desde 2,99 €/mes para quien quiera más likes, más chats y navegar sin anuncios. Nosotros solo ponemos en contacto a las personas: no tenemos pisos, no gestionamos alquileres y no cobramos nada por ellos.",
+      "p2": "Nos sostenemos con <strong>publicidad discreta</strong>. Nosotros solo ponemos en contacto a las personas: no tenemos pisos, no gestionamos alquileres y no cobramos nada por ellos.",
       "chip1": "Match ilimitado",
       "chip2": "Chat sin restricciones",
       "chip3": "Mapa completo",
@@ -558,7 +603,7 @@
       "items": [
         {
           "q": "¿De verdad es gratis?",
-          "a": "Sí. Crear tu perfil, publicar tu habitación, buscar en el mapa, hacer match y chatear son gratis, sin tarjeta. El plan gratuito tiene límites diarios (10 likes, 3 chats, 1 Super Like) y algún anuncio. Si quieres más, hay suscripciones opcionales desde 2,99 €/mes."
+          "a": "Sí, todo: crear tu perfil, publicar tu habitación, buscar en el mapa, hacer match y chatear. Sin tarjeta y sin planes de pago. Solo hay un máximo diario de likes y chats nuevos para frenar el spam, y se reinicia cada día a las 11:00."
         },
         {
           "q": "¿En qué se diferencia de un portal de pisos?",
@@ -573,7 +618,7 @@
           "a": "Puedes bloquearlo desde el chat contándonos el motivo. Esas denuncias alimentan nuestro sistema de moderación: los perfiles con denuncias acumuladas son expulsados de la plataforma."
         },
         {
-          "q": "¿Necesito pagar fianza o algo a BuscoRoomie?",
+          "q": "¿Necesito pagar fianza o algo a Convivo?",
           "a": "Jamás. No somos parte del alquiler ni tocamos dinero. Si alguien te pide un pago por adelantado en nombre de la app, es una estafa: bloquéalo y denúncialo."
         },
         {
@@ -581,20 +626,12 @@
           "a": "Sí, en cualquier ciudad. El mapa y las zonas cubren todo el territorio; cuanta más gente haya en tu ciudad, mejores serán los matches."
         },
         {
-          "q": "¿Qué diferencia hay entre los planes de pago?",
-          "a": "Lite (0,99 €/mes) es el más económico: 20 likes, 5 chats y 2 Super Likes al día, con anuncios. Plus (2,99 €/mes) te da 20 likes, 10 chats y 3 Super Likes al día, sin anuncios y con el asistente de perfil con IA. Pro (4,99 €/mes) sube a 50 likes, 20 chats y 6 Super Likes, con máxima prioridad. Plus y Pro incluyen ver quién te ha dado like, Boost diario, Passport mensual e insignia. Pagando por año ahorras. Puedes cancelar cuando quieras."
-        },
-        {
           "q": "¿Tengo que verificarme para usarla?",
           "a": "Solo el correo electrónico es obligatorio. El teléfono es opcional, y verificarlo también. Si además subes tu documento de identidad, consigues la insignia máxima de confianza. Solo se permite una cuenta por correo y por teléfono."
         },
         {
           "q": "¿Puedo usarla si no hablo español?",
-          "a": "Sí. La app está completa en inglés, castellano, francés, alemán, árabe, catalán, euskera, gallego, chino mandarín e italiano. Además puedes traducir los mensajes del chat con un toque."
-        },
-        {
-          "q": "¿Usáis inteligencia artificial?",
-          "a": "Sí, en dos sitios concretos. El asistente de perfil (incluido en Plus y Pro) convierte cuatro ideas sueltas en una biografía, puntúa tu perfil y te da consejos para mejorarlo. Y el asistente de ayuda, gratis para todos, responde tus dudas sobre la app al instante en tu idioma. Tus datos no se usan para entrenar ningún modelo y nunca publicamos nada en tu perfil sin que lo guardes tú."
+          "a": "Sí. La app está completa en inglés, castellano, francés, alemán, árabe, catalán, euskera, gallego, chino mandarín e italiano."
         },
         {
           "q": "¿Cómo os contacto?",
@@ -619,7 +656,7 @@
       "subtitle": "Crear tu perfil lleva 2 minutos. Encontrar al roomie adecuado puede cambiarte el año.",
       "button": "Crear mi perfil gratis"
     },
-    "footer_disclaimer": "BuscoRoomie pone en contacto a personas que buscan piso o compañero de piso. No somos una agencia inmobiliaria: no gestionamos alquileres, ni cobramos comisiones, ni intervenimos en los contratos. Nuestras suscripciones solo dan ventajas dentro de la app."
+    "footer_disclaimer": "Convivo pone en contacto a personas que buscan piso o compañero de piso. No somos una agencia inmobiliaria: no gestionamos alquileres, ni cobramos comisiones, ni intervenimos en los contratos. Nuestras suscripciones solo dan ventajas dentro de la app."
   },
   "enums": {
     "gender": {
@@ -889,7 +926,7 @@
   },
   "report": {
     "title": "Reportar perfil",
-    "subtitle": "Cuéntanos qué pasa. Esta información nos ayuda a mantener BuscoRoomie seguro.",
+    "subtitle": "Cuéntanos qué pasa. Esta información nos ayuda a mantener Convivo seguro.",
     "thanks": "Gracias por avisarnos",
     "thanks_body": "Nuestro equipo lo revisará. Los perfiles con varias denuncias se expulsan.",
     "details_ph": "Detalles (opcional)",
@@ -921,7 +958,7 @@
   "rm": {
     "view_full": "Ver perfil completo",
     "likes_today": "{{n}} likes hoy",
-    "upgrade_plan": "sube de plan",
+    "upgrade_plan": "se renuevan a las 11:00",
     "remove": "quitar",
     "boost_active": "Boost activo",
     "boost_used": "Boost usado hoy",
@@ -938,8 +975,8 @@
     "passport_desc": "Busca roomies en otra ciudad antes de mudarte.",
     "passport_left": "Te queda {{count}}.",
     "passport_left_plural": "Te quedan {{count}}.",
-    "passport_free": "(1 gratis; con Plus o Pro consigues 1 cada mes)",
-    "get_plus_pro": "Consíguelo con Plus o Pro",
+    "passport_free": "(se renueva cada mes)",
+    "get_plus_pro": "Vuelve a estar disponible el mes que viene",
     "you": "Tú",
     "match_body": "A {{name}} también le interesas. Ya podéis hablar."
   },
@@ -961,7 +998,7 @@
     "visit_note_ph": "Nota (ej. en la puerta del portal)",
     "propose": "Proponer",
     "block_title": "Bloquear a {{name}}",
-    "block_body": "No podréis escribiros y dejaréis de aparecer el uno al otro. Cuéntanos el motivo: esta información nos ayuda a detectar y expulsar a usuarios que incumplen las normas y a mejorar la seguridad de BuscoRoomie.",
+    "block_body": "No podréis escribiros y dejaréis de aparecer el uno al otro. Cuéntanos el motivo: esta información nos ayuda a detectar y expulsar a usuarios que incumplen las normas y a mejorar la seguridad de Convivo.",
     "block_details_ph": "Explica brevemente qué ha pasado (opcional pero muy útil)",
     "blocking": "Bloqueando…",
     "block_btn": "Bloquear"

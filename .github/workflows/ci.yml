@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: convivo
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      NODE_ENV: test
+      DATABASE_URL: postgres://postgres:postgres@localhost:5432/convivo
+      APP_SECRET: ci-secret-ci-secret-ci-secret-ci-secret-00
+      LOCAL_STORAGE_DIR: .data/uploads
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Tipos (frontend, servidor y configuración)
+        run: npm run typecheck
+      - name: Migraciones
+        run: npx tsx scripts/migrate.ts
+      - name: Tests (API contra Postgres real)
+        run: npx vitest run
+      - name: Build de producción
+        run: npx vite build
+      - name: Auditoría de dependencias (producción)
+        run: npm audit --omit=dev --audit-level=high

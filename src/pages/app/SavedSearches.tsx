@@ -33,7 +33,7 @@ export default function SavedSearches() {
       </Link>
       <div>
         <h1 className="text-2xl font-bold">Búsquedas guardadas</h1>
-        <p className="text-sm text-zinc-500 dark:text-zinc-400">
+        <p className="text-sm text-muted">
           Te avisamos con una notificación cuando se publica una habitación que encaja con tu búsqueda.
         </p>
       </div>
@@ -43,7 +43,7 @@ export default function SavedSearches() {
       ) : items.length === 0 ? (
         <div className="flex min-h-[40vh] flex-col items-center justify-center gap-3 text-center">
           <Search size={40} className="text-zinc-300 dark:text-zinc-700" />
-          <p className="max-w-xs text-sm text-zinc-500 dark:text-zinc-400">
+          <p className="max-w-xs text-sm text-muted">
             Guarda una búsqueda desde Explorar o el Mapa (botón "Guardar búsqueda") y recibe alertas de nuevos anuncios.
           </p>
         </div>
@@ -53,7 +53,7 @@ export default function SavedSearches() {
             <li key={s.id} className="flex items-center gap-3 rounded-2xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
               <div className="min-w-0 flex-1">
                 <p className="font-semibold">{s.name}</p>
-                <p className="truncate text-sm text-zinc-500 dark:text-zinc-400">{describe(s.filters)}</p>
+                <p className="truncate text-sm text-muted">{describe(s.filters)}</p>
               </div>
               <button onClick={() => flip(s)} aria-label="Alertas"
                 className={`grid h-9 w-9 place-items-center rounded-full ${s.alerts ? "text-brand-500" : "text-zinc-400"}`}>

@@ -28,7 +28,7 @@ export default function IdVerifyCard() {
       </span>
       <div className="flex-1">
         <h2 className="text-sm font-semibold">Verificación de identidad</h2>
-        <p className="text-sm text-zinc-500 dark:text-zinc-400">
+        <p className="text-sm text-muted">
           {status === "verified" ? "Identidad verificada ✓ — insignia máxima desbloqueada."
             : status === "pending" ? "En revisión. Te avisaremos cuando esté lista."
             : status === "rejected" ? "No se pudo verificar. Vuelve a subir un documento claro."

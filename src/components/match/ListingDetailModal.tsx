@@ -5,13 +5,12 @@ import { X, MessageCircle, Heart } from "lucide-react";
 import ListingCard from "./ListingCard";
 import ReportModal from "./ReportModal";
 import Button from "../ui/Button";
-import { supabase } from "../../lib/supabase";
+import { fetchProfile } from "../../services/profileService";
 import { startDirectConversation, ChatLimitError } from "../../services/chatService";
 import { getFavoriteIds, addFavorite, removeFavorite } from "../../services/favoritesService";
 import { useProfileStore } from "../../stores/profileStore";
 import type { Profile } from "../../types/db";
 
-const FULL_SELECT = "*, seeker_profiles(*), provider_profiles(*), group_profiles(*), photos(*)";
 
 /**
  * Ficha completa de un anuncio en una ventana modal. Carga el perfil entero
@@ -36,7 +35,7 @@ export default function ListingDetailModal({
     setLoading(true);
     setMsg(null);
     void (async () => {
-      const { data } = await supabase.from("profiles").select(FULL_SELECT).eq("id", profileId).maybeSingle();
+      const data = await fetchProfile(profileId).catch(() => null);
       setProfile((data as Profile) ?? null);
       setLoading(false);
     })();
@@ -112,7 +111,7 @@ export default function ListingDetailModal({
             </div>
 
             {loading && (
-              <div className="grid h-64 place-items-center rounded-3xl bg-white dark:bg-zinc-900">
+              <div className="grid h-64 place-items-center rounded-3xl bg-surface">
                 <span className="h-8 w-8 animate-spin rounded-full border-2 border-brand-500 border-t-transparent" />
               </div>
             )}

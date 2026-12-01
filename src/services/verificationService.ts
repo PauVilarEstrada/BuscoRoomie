@@ -1,4 +1,4 @@
-import { supabase } from "../lib/supabase";
+import { api, rpcSafe } from "../lib/api";
 
 /**
  * Verificación por SMS. El flujo real es:
@@ -10,18 +10,19 @@ import { supabase } from "../lib/supabase";
  */
 
 export async function requestPhoneCode(): Promise<void> {
-  const { error } = await supabase.rpc("request_verification_code", { p_purpose: "phone" });
+  const { error } = await rpcSafe("request_verification_code", { p_purpose: "phone" });
   if (error) throw error;
   // La Edge Function send-sms se encarga del envío real.
 }
 
 export async function verifyPhoneCode(code: string): Promise<boolean> {
-  const { data, error } = await supabase.rpc("verify_code", { p_purpose: "phone", p_code: code });
+  const { data, error } = await rpcSafe("verify_code", { p_purpose: "phone", p_code: code });
   if (error) throw error;
   return Boolean(data);
 }
 
-/** Reenvía el email de confirmación de cuenta. */
-export async function resendEmailVerification(email: string): Promise<void> {
-  await supabase.auth.resend({ type: "signup", email });
+/** Reenvía el email de confirmación de cuenta. Devuelve false si no hay servidor de correo. */
+export async function resendEmailVerification(): Promise<boolean> {
+  const { mailEnabled } = await api.post<{ mailEnabled: boolean }>("/auth/verify-email/resend");
+  return mailEnabled;
 }

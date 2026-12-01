@@ -1,4 +1,4 @@
-// Tipos de las tablas de Supabase (espejo de supabase/schema.sql + schema_v2.sql)
+// Tipos de las tablas de la base de datos (espejo de db/migrations)
 
 export type Role = "room_seeker" | "room_provider" | "group_seeker";
 

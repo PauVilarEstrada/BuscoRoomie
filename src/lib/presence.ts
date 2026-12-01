@@ -1,4 +1,4 @@
-import { supabase } from "./supabase";
+import { rpc } from "./api";
 
 export type Presence = "now" | "recent" | "today" | "offline";
 
@@ -27,5 +27,5 @@ export function touchActive() {
   const now = Date.now();
   if (now - lastPing < 60_000) return;
   lastPing = now;
-  void supabase.rpc("touch_active");
+  void rpc("touch_active").catch(() => undefined);
 }

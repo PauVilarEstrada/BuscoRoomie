@@ -90,7 +90,7 @@ export default function AiWelcome() {
             </span>
             <div className="min-w-0">
               <h3 className="font-bold">{title}</h3>
-              <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">{desc}</p>
+              <p className="mt-1 text-sm text-muted">{desc}</p>
             </div>
           </motion.div>
         ))}
@@ -116,7 +116,7 @@ export default function AiWelcome() {
       {/* Si aún no paga */}
       {!paid && (
         <div className="mt-4 rounded-2xl border border-zinc-200 bg-white p-5 text-center dark:border-zinc-800 dark:bg-zinc-900">
-          <p className="text-sm text-zinc-500 dark:text-zinc-400">
+          <p className="text-sm text-muted">
             El asistente está incluido en Plus (2,99 €/mes) y Pro (4,99 €/mes), junto con más
             likes, más chats y navegación sin anuncios.
           </p>
@@ -132,7 +132,7 @@ export default function AiWelcome() {
           <MessageCircleQuestion size={18} className="text-brand-500" />
           Y además, el asistente de ayuda
         </p>
-        <p className="mt-1.5 text-sm text-zinc-500 dark:text-zinc-400">
+        <p className="mt-1.5 text-sm text-muted">
           En la burbuja de abajo a la derecha tienes un asistente que responde al instante a
           cualquier duda sobre la app, en tu idioma y a cualquier hora. Ese lo tiene todo el
           mundo, gratis. Si no sabe algo, te pone en contacto con el equipo.

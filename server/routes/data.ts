@@ -4,7 +4,7 @@
  */
 import { Hono } from "hono";
 import { z } from "zod";
-import { asUser } from "../db.js";
+import { asUser, sql } from "../db.js";
 import { body, fail, HTTP, requireUser, uuid, type AppEnv } from "../http.js";
 import { enforce, LIMITS } from "../security/rateLimit.js";
 import { assertFile, putFile, randomPath, signedUrl } from "../storage.js";
@@ -30,6 +30,7 @@ const RATING_MIN = 1;
 const RATING_MAX = 5;
 const MAX_DOC_BYTES = 8_388_608; // 8 MiB
 const DOC_TTL_S = 600;
+const GEOCODE_AGENT = "Convivo/1.0 (geocodificacion del servidor)";
 
 const room = z.object({
   name: z.string().trim().min(1).max(MAX_NAME),
@@ -95,7 +96,7 @@ export const dataRoutes = new Hono<AppEnv>()
 
   .post("/saved-searches", async (c) => {
     const user = requireUser(c);
-    const input = await body(c, z.object({ name: z.string().trim().min(1).max(MAX_NAME), mode: z.string().max(MAX_NAME), filters: z.record(z.unknown()), alerts: z.boolean() }));
+    const input = await body(c, z.object({ name: z.string().trim().min(1).max(MAX_NAME), mode: z.string().max(MAX_NAME), filters: z.record(z.string(), z.unknown()), alerts: z.boolean() }));
     const [row] = await asUser(user.id, (tx) => tx`
       insert into public.saved_searches (user_id, name, mode, filters, alerts)
       values (${user.id}, ${input.name}, ${input.mode}, ${tx.json(input.filters as never)}, ${input.alerts}) returning *`);
@@ -242,16 +243,32 @@ export const dataRoutes = new Hono<AppEnv>()
   // ---------------- Mapa ----------------
   .get("/map/listings", async (c) => {
     const user = requireUser(c);
-    const rows = await asUser(user.id, (tx) => tx`
-      select v.profile_id, v.flat_location, v.lat, v.lng, v.price, v.bills_included, v.available_from,
-             public.profile_mini(v.profile_id) as profile,
-             (select jsonb_agg(jsonb_build_object('storage_path', ph.storage_path) order by ph.position)
-                from public.photos ph where ph.profile_id = v.profile_id and ph.kind = 'flat') as flat_photos
+    const rows = await asUser(user.id, (tx) => tx<{ listing: unknown }[]>`
+      select to_jsonb(v) || jsonb_build_object('profiles', jsonb_build_object(
+               'id', p.id, 'name', p.name,
+               'photos', coalesce((select jsonb_agg(to_jsonb(ph) - 'ahash' order by ph.kind, ph.position)
+                                     from public.photos ph where ph.profile_id = p.id), '[]'::jsonb))) as listing
         from public.provider_profiles v join public.profiles p on p.id = v.profile_id
        where v.available is not false and v.lat is not null and v.lng is not null and not p.is_banned
          and v.profile_id not in (select public.get_hidden_profile_ids())
        limit ${MAP_LIMIT}`);
-    return c.json({ listings: rows });
+    return c.json({ listings: rows.map((r) => r.listing) });
+  })
+
+  // ---------------- Geocodificación (proxy con caché) ----------------
+  .get("/geocode", async (c) => {
+    const user = requireUser(c);
+    const q = z.string().trim().min(2).max(MAX_NAME).parse(c.req.query("q")).toLowerCase();
+    const [cached] = await sql()<{ lat: number | null; lng: number | null }[]>`select lat, lng from app.geocode_cache where query = ${q}`;
+    if (cached) return c.json({ result: cached.lat === null ? null : { lat: cached.lat, lng: cached.lng } });
+    await enforce(`geocode:${user.id}`, LIMITS.write);
+    const url = `https://nominatim.openstreetmap.org/search?format=json&countrycodes=es&limit=1&q=${encodeURIComponent(q)}`;
+    const res = await fetch(url, { headers: { Accept: "application/json", "User-Agent": GEOCODE_AGENT } }).catch(() => null);
+    const data = res?.ok ? ((await res.json()) as { lat: string; lon: string }[]) : null;
+    if (!data) return c.json({ result: null });
+    const hit = data[0] ? { lat: Number(data[0].lat), lng: Number(data[0].lon) } : null;
+    await sql()`insert into app.geocode_cache (query, lat, lng) values (${q}, ${hit?.lat ?? null}, ${hit?.lng ?? null}) on conflict do nothing`;
+    return c.json({ result: hit });
   })
 
   // ---------------- Métricas internas ----------------

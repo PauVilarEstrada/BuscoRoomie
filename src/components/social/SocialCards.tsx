@@ -50,7 +50,7 @@ export default function SocialCards() {
           </span>
           <div className="flex-1">
             <h2 className="text-sm font-semibold">Invita y gana</h2>
-            <p className="text-sm text-zinc-500 dark:text-zinc-400">Comparte tu enlace: cuantos más roomies traigas, más ventajas.</p>
+            <p className="text-sm text-muted">Comparte tu enlace: cuantos más roomies traigas, más ventajas.</p>
           </div>
         </div>
         <div className="mt-3 flex gap-2">
@@ -70,7 +70,7 @@ export default function SocialCards() {
           </span>
           <div className="flex-1">
             <h2 className="text-sm font-semibold">Modo pareja</h2>
-            <p className="text-sm text-zinc-500 dark:text-zinc-400">
+            <p className="text-sm text-muted">
               {partner
                 ? <>Emparejado con <strong>{partner.partner_name}</strong>. Aparecéis juntos y compartís chats y anuncios.</>
                 : "Buscáis piso los dos juntos. Cada uno mantiene su perfil, pero aparecéis como pareja."}
@@ -89,7 +89,7 @@ export default function SocialCards() {
       {/* Modal invitación de pareja */}
       <Modal open={pairOpen} onClose={() => setPairOpen(false)}>
         <h2 className="text-lg font-bold">Invita a tu pareja</h2>
-        <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">
+        <p className="mt-2 text-sm text-muted">
           Comparte este enlace con la persona con quien buscas piso. Cuando lo acepte, quedaréis
           emparejados (caduca en 7 días).
         </p>

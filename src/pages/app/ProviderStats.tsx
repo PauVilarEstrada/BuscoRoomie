@@ -20,18 +20,18 @@ export default function ProviderStatsPage() {
       </Link>
       <div>
         <h1 className="text-2xl font-bold">Estadísticas de tu anuncio</h1>
-        <p className="text-sm text-zinc-500 dark:text-zinc-400">Cómo está funcionando tu habitación en BuscoRoomie.</p>
+        <p className="text-sm text-muted">Cómo está funcionando tu habitación en Convivo.</p>
       </div>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         {cards.map(({ icon: Icon, label, value, color }) => (
           <div key={label} className="rounded-2xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
             <span className={`mb-3 grid h-10 w-10 place-items-center rounded-xl ${color}`}><Icon size={20} /></span>
             <p className="text-3xl font-extrabold">{value ?? "—"}</p>
-            <p className="text-xs text-zinc-500 dark:text-zinc-400">{label}</p>
+            <p className="text-xs text-muted">{label}</p>
           </div>
         ))}
       </div>
-      <p className="text-sm text-zinc-500 dark:text-zinc-400">
+      <p className="text-sm text-muted">
         💡 Consejo: sube el vídeo del piso y completa la ficha (m², planta, orientación) para recibir más visitas y likes.
       </p>
     </div>

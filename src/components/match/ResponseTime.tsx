@@ -13,7 +13,7 @@ export default function ResponseTime({ userId }: { userId: string }) {
     : h < 24 ? `Suele responder en ~${Math.round(h)} h`
     : `Suele responder en ~${Math.round(h / 24)} día(s)`;
   return (
-    <span className="inline-flex items-center gap-1 text-xs text-zinc-500 dark:text-zinc-400">
+    <span className="inline-flex items-center gap-1 text-xs text-muted">
       <Clock size={12} /> {text}
     </span>
   );

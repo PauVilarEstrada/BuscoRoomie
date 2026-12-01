@@ -4,40 +4,34 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="description" content="Encuentra habitación, roomie o grupo con quien alquilar en España. Swipea como en Tinder y haz match con gente compatible. 100% gratis." />
-    <title>BuscoRoomie · Encuentra tu roomie ideal</title>
-    <link rel="icon" href="/favicon.ico" sizes="any" />
-    <link rel="icon" type="image/png" href="/favicon.png" />
+    <title>Convivo · Encuentra tu roomie ideal</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta name="theme-color" content="#ec4899" />
-    <link rel="canonical" href="https://buscoroomie.com/" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Convivo" />
+    <meta name="application-name" content="Convivo" />
+    <meta name="theme-color" content="#5b4bdb" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0c0c14" media="(prefers-color-scheme: dark)" />
 
     <!-- Open Graph / redes sociales -->
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="BuscoRoomie" />
-    <meta property="og:title" content="BuscoRoomie · Encuentra tu roomie ideal" />
+    <meta property="og:site_name" content="Convivo" />
+    <meta property="og:title" content="Convivo · Encuentra tu roomie ideal" />
     <meta property="og:description" content="Swipea como en Tinder para encontrar habitación, roomie o grupo con quien alquilar. Compatibilidad real, chat en tiempo real y mapa. Gratis." />
-    <meta property="og:image" content="https://buscoroomie.com/logo.png" />
-    <meta property="og:url" content="https://buscoroomie.com/" />
+    <meta property="og:image" content="/icons/icon-512.png" />
     <meta property="og:locale" content="es_ES" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="BuscoRoomie · Encuentra tu roomie ideal" />
+    <meta name="twitter:title" content="Convivo · Encuentra tu roomie ideal" />
     <meta name="twitter:description" content="Encuentra habitación, roomie o grupo con quien alquilar en España. Gratis." />
-    <meta name="twitter:image" content="https://buscoroomie.com/logo.png" />
-    <script>
-      // Aplica el tema antes del primer render para evitar parpadeo (FOUC).
-      // Sigue la preferencia del sistema por defecto; si el usuario lo cambió
-      // a mano, respetamos su elección (guardada en br-theme).
-      (function () {
-        var stored = localStorage.getItem("br-theme");
-        var dark = stored
-          ? stored === "dark"
-          : window.matchMedia("(prefers-color-scheme: dark)").matches;
-        document.documentElement.classList.toggle("dark", dark);
-      })();
-    </script>
+    <meta name="twitter:image" content="/icons/icon-512.png" />
+    <!-- Tema antes del primer render (sin parpadeo). Fichero externo para cumplir la CSP. -->
+    <script src="/theme-init.js"></script>
   </head>
   <body>
     <div id="root"></div>

@@ -36,7 +36,7 @@ export default function RoomieQuiz() {
 
   async function share() {
     const url = profile ? `${window.location.origin}/u/${profile.id}` : window.location.origin;
-    const text = result ? `Soy "${TYPES[result].title}" ${TYPES[result].emoji} en BuscoRoomie. ¿Y tú?` : "Descubre tu tipo de roomie en BuscoRoomie";
+    const text = result ? `Soy "${TYPES[result].title}" ${TYPES[result].emoji} en Convivo. ¿Y tú?` : "Descubre tu tipo de roomie en Convivo";
     if (navigator.share) void navigator.share({ title: "Mi tipo de roomie", text, url });
     else await navigator.clipboard.writeText(`${text} ${url}`).catch(() => {});
   }
@@ -71,7 +71,7 @@ export default function RoomieQuiz() {
                 {qq.a.map(([key, label]) => (
                   <button key={key} onClick={() => setAnswers((a) => ({ ...a, [i]: key }))}
                     className={`rounded-xl border px-4 py-2.5 text-left text-sm font-medium transition ${
-                      answers[i] === key ? "border-brand-500 bg-brand-50 text-brand-600 dark:bg-brand-500/10 dark:text-brand-400" : "border-zinc-200 dark:border-zinc-700"
+                      answers[i] === key ? "border-brand-500 bg-brand-50 text-brand-600 dark:bg-brand-500/10 dark:text-brand-400" : "border-line"
                     }`}>
                     {label}
                   </button>

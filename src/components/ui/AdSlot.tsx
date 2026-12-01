@@ -72,7 +72,8 @@ export default function AdSlot({ slot = "banner", format = "auto", className = "
     </div>
   );
 
-  if (!AD_CLIENT || !slotId) return placeholder;
+  // Sin AdSense configurado no se pinta nada (ni huecos vacíos).
+  if (!AD_CLIENT || !slotId) return null;
 
   return (
     <div className={`relative overflow-hidden ${className}`} aria-label={t("common.ad")}>

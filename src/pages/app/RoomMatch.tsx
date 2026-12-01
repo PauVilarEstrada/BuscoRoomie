@@ -348,7 +348,7 @@ export default function RoomMatch() {
               </span>
               <div>
                 <h2 className="text-lg font-bold">{t("match.no_more")}</h2>
-                <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
+                <p className="mt-1 text-sm text-muted">
                   {t("match.no_more_hint")}
                 </p>
               </div>
@@ -436,7 +436,7 @@ export default function RoomMatch() {
             <Star size={28} fill="currentColor" />
           </motion.span>
           <h2 className="text-xl font-extrabold">{t("rm.super_used_title")}</h2>
-          <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">
+          <p className="mt-2 text-sm text-muted">
             {t("rm.super_used_body")}
           </p>
           <Button className="mt-5 w-full" onClick={() => setSuperNotice(false)}>{t("rm.understood")}</Button>
@@ -465,7 +465,7 @@ export default function RoomMatch() {
         <div className="text-center">
           <span className="mx-auto mb-3 grid h-14 w-14 place-items-center rounded-2xl bg-sky-100 text-sky-500 dark:bg-sky-500/10"><Plane size={26} /></span>
           <h2 className="text-xl font-extrabold">{t("match.passport")}</h2>
-          <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
+          <p className="mt-1 text-sm text-muted">
             {t("rm.passport_desc")} {t("rm.passport_left", { count: passport?.left ?? 0 })}
             {passport && !passport.paying && ` ${t("rm.passport_free")}`}
           </p>
@@ -513,7 +513,7 @@ export default function RoomMatch() {
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.35 }}
-            className="mt-4 text-sm text-zinc-500 dark:text-zinc-400"
+            className="mt-4 text-sm text-muted"
           >
             {t("rm.match_body", { name: matched?.other.name })}
           </motion.p>

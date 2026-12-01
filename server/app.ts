@@ -8,6 +8,7 @@ import { bodyLimit } from "hono/body-limit";
 import { env, isProd } from "./env.js";
 import { AppError, fail, HTTP, type AppEnv } from "./http.js";
 import { loadSession } from "./security/session.js";
+import { publicBase } from "./storage.js";
 import { adminRoutes } from "./routes/admin.js";
 import { authRoutes } from "./routes/auth.js";
 import { chatRoutes } from "./routes/chat.js";
@@ -27,6 +28,7 @@ const PG_RAISE = "P0001";
 const PG_CHECK = "23514";
 const PG_UNIQUE = "23505";
 const PG_RLS = "42501";
+const PG_BAD_INPUT = ["22P02", "22007", "22008", "23502", "23503"]; // formato, fecha, nulo obligatorio, referencia inexistente
 
 function clientIp(headers: Headers): string {
   const fwd = headers.get("x-forwarded-for")?.split(",")[0]?.trim();
@@ -80,6 +82,7 @@ export function createApp() {
   app.get("/health", (c) => c.json({ ok: true }));
   app.get("/config", (c) =>
     c.json({
+      photosBase: publicBase(),
       realtime: env().SUPABASE_URL && env().SUPABASE_ANON_KEY
         ? { url: env().SUPABASE_URL, key: env().SUPABASE_ANON_KEY }
         : null,
@@ -104,6 +107,7 @@ export function createApp() {
     if (pg.code === PG_RAISE) return c.json({ error: "rule", message: pg.message }, HTTP.badRequest);
     if (pg.code === PG_CHECK) return c.json({ error: "invalid", message: "Algún dato no es válido." }, HTTP.badRequest);
     if (pg.code === PG_UNIQUE) return c.json({ error: "duplicate", message: "Eso ya existe." }, HTTP.conflict);
+    if (pg.code && PG_BAD_INPUT.includes(pg.code)) return c.json({ error: "invalid", message: "Algún dato no es válido." }, HTTP.badRequest);
     if (pg.code === PG_RLS) return c.json({ error: "forbidden", message: "No tienes permiso para hacer eso." }, HTTP.forbidden);
     console.error("[api]", c.req.method, c.req.path, err);
     return c.json({ error: "server", message: "Algo ha fallado. Inténtalo de nuevo." }, HTTP.server);

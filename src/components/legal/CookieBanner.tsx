@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { AnimatePresence, motion } from "framer-motion";
 import { Cookie } from "lucide-react";
 import Button from "../ui/Button";
-import { notifyConsentChange } from "../../lib/ads";
+import { AD_CLIENT, notifyConsentChange } from "../../lib/ads";
 
 export type Consent = "all" | "essential";
 
@@ -14,7 +14,9 @@ export function getConsent(): Consent | null {
 
 export default function CookieBanner() {
   const { t } = useTranslation();
-  const [visible, setVisible] = useState(() => getConsent() === null);
+  // Sin anuncios configurados solo usamos cookies técnicas (sesión), que no
+  // requieren consentimiento: el banner aparece cuando haya publicidad.
+  const [visible, setVisible] = useState(() => Boolean(AD_CLIENT) && getConsent() === null);
 
   function choose(consent: Consent) {
     localStorage.setItem("br-consent", consent);
@@ -41,7 +43,7 @@ export default function CookieBanner() {
               </span>
               <div>
                 <h2 className="font-bold">{t("cookies.title")}</h2>
-                <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
+                <p className="mt-1 text-sm text-muted">
                   {t("cookies.text")}{" "}
                   <a href="/legal/cookies.html" className="font-medium text-brand-500 hover:underline">
                     {t("cookies.more")}

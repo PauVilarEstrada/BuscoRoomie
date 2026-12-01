@@ -116,7 +116,7 @@ export default function ListingCard({ profile, me, footer, onReport, extraAction
 
         {/* Nombre + ubicación + rating */}
         <div className="mt-2 flex items-center gap-2">
-          <span className="inline-flex items-center gap-1 text-sm text-zinc-600 dark:text-zinc-400">
+          <span className="inline-flex items-center gap-1 text-sm text-muted">
             <MapPin size={14} /> {p.flat_location}
           </span>
           <ProfileBadges profile={profile} />
@@ -143,7 +143,7 @@ export default function ListingCard({ profile, me, footer, onReport, extraAction
 
         {/* Disponibilidad */}
         {p.available_from && (
-          <p className="mt-2 inline-flex items-center gap-1 text-xs text-zinc-500 dark:text-zinc-400">
+          <p className="mt-2 inline-flex items-center gap-1 text-xs text-muted">
             <Calendar size={12} /> Disponible desde {new Date(p.available_from).toLocaleDateString("es-ES")}
           </p>
         )}
@@ -156,7 +156,7 @@ export default function ListingCard({ profile, me, footer, onReport, extraAction
               <div key={r.id} className={`flex items-center justify-between rounded-xl border px-3 py-2 text-sm ${
                 r.status === "alquilada"
                   ? "border-zinc-200 bg-zinc-50 opacity-60 dark:border-zinc-800 dark:bg-zinc-800/40"
-                  : "border-zinc-200 dark:border-zinc-800"}`}>
+                  : "border-line"}`}>
                 <span className="min-w-0">
                   <span className="font-semibold">{r.name}</span>
                   {r.description && <span className="ml-1 text-xs text-zinc-400">· {r.description}</span>}
@@ -175,7 +175,7 @@ export default function ListingCard({ profile, me, footer, onReport, extraAction
         )}
 
         {/* Bio */}
-        {p.flat_bio && <p className={`mt-2 text-sm text-zinc-600 dark:text-zinc-400 ${open ? "" : "line-clamp-2"}`}>{p.flat_bio}</p>}
+        {p.flat_bio && <p className={`mt-2 text-sm text-muted ${open ? "" : "line-clamp-2"}`}>{p.flat_bio}</p>}
 
         {/* Ver más: servicios, vídeo, disponibilidad */}
         <button onClick={() => setOpen((v) => !v)} className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-brand-500">

@@ -1,4 +1,4 @@
-import { supabase } from "../lib/supabase";
+import { api } from "../lib/api";
 
 /**
  * Suscripción a notificaciones push (Web Push).
@@ -32,17 +32,7 @@ export async function subscribeToPush(): Promise<boolean> {
   });
 
   const json = sub.toJSON();
-  const { data: auth } = await supabase.auth.getUser();
-  if (!auth.user || !json.keys) return false;
-
-  await supabase.from("push_subscriptions").upsert(
-    {
-      user_id: auth.user.id,
-      endpoint: sub.endpoint,
-      p256dh: json.keys.p256dh,
-      auth: json.keys.auth,
-    },
-    { onConflict: "endpoint" }
-  );
+  if (!json.keys?.p256dh || !json.keys.auth) return false;
+  await api.put("/push-subscription", { endpoint: sub.endpoint, p256dh: json.keys.p256dh, auth: json.keys.auth });
   return true;
 }

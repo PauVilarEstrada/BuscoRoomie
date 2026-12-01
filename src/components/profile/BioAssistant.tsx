@@ -131,10 +131,10 @@ function Modal({
           </span>
           <div className="min-w-0 flex-1">
             <h2 className="text-lg font-extrabold">{t("assistant.title")}</h2>
-            <p className="text-xs text-zinc-500 dark:text-zinc-400">{t("assistant.subtitle")}</p>
+            <p className="text-xs text-muted">{t("assistant.subtitle")}</p>
           </div>
           <button onClick={onClose} aria-label="×"
-            className="grid h-8 w-8 place-items-center rounded-full text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800">
+            className="grid h-8 w-8 place-items-center rounded-full text-zinc-400 hover:bg-surface-2">
             <X size={18} />
           </button>
         </div>
@@ -146,7 +146,7 @@ function Modal({
               <Lock size={22} />
             </span>
             <h3 className="font-bold">{t("assistant.locked_title")}</h3>
-            <p className="mx-auto mt-2 max-w-sm text-sm text-zinc-500 dark:text-zinc-400">
+            <p className="mx-auto mt-2 max-w-sm text-sm text-muted">
               {t("assistant.locked_body")}
             </p>
             <Link to="/pricing" onClick={onClose} className="mt-5 inline-block">
@@ -155,7 +155,7 @@ function Modal({
           </div>
         ) : (
           <>
-            <p className="text-sm text-zinc-600 dark:text-zinc-400">{t("assistant.intro")}</p>
+            <p className="text-sm text-muted">{t("assistant.intro")}</p>
 
             <textarea
               value={ideas}
@@ -197,7 +197,7 @@ function Modal({
                     <p className="text-sm font-bold">{t("assistant.score")}</p>
                     <p className="text-2xl font-extrabold text-brand-500">{result.score}<span className="text-sm text-zinc-400">/100</span></p>
                   </div>
-                  <div className="mt-2 h-2 overflow-hidden rounded-full bg-zinc-100 dark:bg-zinc-800">
+                  <div className="mt-2 h-2 overflow-hidden rounded-full bg-surface-2">
                     <motion.div
                       initial={{ width: 0 }}
                       animate={{ width: `${result.score}%` }}

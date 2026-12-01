@@ -3,6 +3,6 @@
 #
 # Cuando tu cuenta de AdSense esté aprobada, descomenta la línea de abajo y
 # sustituye pub-0000000000000000 por tu ID de editor (AdSense → Cuenta → Configuración).
-# Debe quedar accesible en https://buscoroomie.com/ads.txt
+# Debe quedar accesible en https://convivo.example/ads.txt
 #
 # google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0

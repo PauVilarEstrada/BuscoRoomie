@@ -30,14 +30,14 @@ export default function TopPicks() {
         <h1 className="flex items-center gap-2 text-2xl font-bold">
           <Sparkles size={22} className="text-brand-500" /> Top Picks de hoy
         </h1>
-        <p className="text-sm text-zinc-500 dark:text-zinc-400">
+        <p className="text-sm text-muted">
           Los perfiles más compatibles contigo según el algoritmo. Se renuevan cada día.
         </p>
       </div>
       {loading ? (
         <><CardSkeleton /><CardSkeleton /></>
       ) : items.length === 0 ? (
-        <p className="py-16 text-center text-sm text-zinc-500 dark:text-zinc-400">Vuelve mañana para tu nueva selección.</p>
+        <p className="py-16 text-center text-sm text-muted">Vuelve mañana para tu nueva selección.</p>
       ) : (
         items.map((c) => (
           <ProfileCard key={c.profile.id} profile={c.profile} me={profile}

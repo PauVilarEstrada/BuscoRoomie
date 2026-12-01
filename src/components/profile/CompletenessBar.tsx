@@ -18,12 +18,12 @@ export default function CompletenessBar({ profile }: { profile: Profile | null }
         <span className="font-semibold">Perfil completo</span>
         <span className="font-bold text-brand-500">{percent}%</span>
       </div>
-      <div className="h-2 overflow-hidden rounded-full bg-zinc-100 dark:bg-zinc-800">
+      <div className="h-2 overflow-hidden rounded-full bg-surface-2">
         <motion.div className="h-full rounded-full bg-gradient-to-r from-brand-400 to-brand-600"
           initial={{ width: 0 }} animate={{ width: `${percent}%` }} transition={{ duration: 0.8 }} />
       </div>
       {missing.length > 0 && (
-        <p className="mt-2 text-xs text-zinc-500 dark:text-zinc-400">
+        <p className="mt-2 text-xs text-muted">
           Te falta: {missing.slice(0, 3).join(", ")}.
         </p>
       )}

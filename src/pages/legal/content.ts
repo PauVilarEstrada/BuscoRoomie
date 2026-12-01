@@ -19,12 +19,12 @@ export const LEGAL: Record<DocKey, Record<Lang, LegalDoc>> = {
       title: "Política de Privacidad",
       updated: UPDATED,
       intro:
-        "En BuscoRoomie nos tomamos muy en serio tus datos. Aquí te explicamos, sin letra pequeña, qué recogemos, para qué y qué derechos tienes según el Reglamento General de Protección de Datos (RGPD) y la LOPDGDD.",
+        "En Convivo nos tomamos muy en serio tus datos. Aquí te explicamos, sin letra pequeña, qué recogemos, para qué y qué derechos tienes según el Reglamento General de Protección de Datos (RGPD) y la LOPDGDD.",
       sections: [
         {
           h: "1. Responsable del tratamiento",
           p: [
-            "BuscoRoomie (proyecto en fase inicial). Contacto para cualquier cuestión de privacidad: pvilardev@gmail.com.",
+            "Convivo (proyecto en fase inicial). Contacto para cualquier cuestión de privacidad: pvilardev@gmail.com.",
           ],
         },
         {
@@ -70,7 +70,7 @@ export const LEGAL: Record<DocKey, Record<Lang, LegalDoc>> = {
         {
           h: "7. Menores",
           p: [
-            "BuscoRoomie es para mayores de 16 años. Verificamos la fecha de nacimiento en el registro y la base de datos rechaza perfiles por debajo de esa edad.",
+            "Convivo es para mayores de 16 años. Verificamos la fecha de nacimiento en el registro y la base de datos rechaza perfiles por debajo de esa edad.",
           ],
         },
         {
@@ -85,11 +85,11 @@ export const LEGAL: Record<DocKey, Record<Lang, LegalDoc>> = {
       title: "Privacy Policy",
       updated: UPDATED,
       intro:
-        "At BuscoRoomie we take your data seriously. Here is — with no fine print — what we collect, why, and the rights you have under the GDPR.",
+        "At Convivo we take your data seriously. Here is — with no fine print — what we collect, why, and the rights you have under the GDPR.",
       sections: [
         {
           h: "1. Data controller",
-          p: ["BuscoRoomie (early-stage project). Privacy contact: pvilardev@gmail.com."],
+          p: ["Convivo (early-stage project). Privacy contact: pvilardev@gmail.com."],
         },
         {
           h: "2. What we collect",
@@ -134,7 +134,7 @@ export const LEGAL: Record<DocKey, Record<Lang, LegalDoc>> = {
         {
           h: "7. Minors",
           p: [
-            "BuscoRoomie is for people aged 16 or over. Date of birth is checked at sign-up and enforced at database level.",
+            "Convivo is for people aged 16 or over. Date of birth is checked at sign-up and enforced at database level.",
           ],
         },
         {
@@ -229,10 +229,10 @@ export const LEGAL: Record<DocKey, Record<Lang, LegalDoc>> = {
       title: "Términos de Uso",
       updated: UPDATED,
       intro:
-        "Estas son las reglas del juego para usar BuscoRoomie. Al registrarte, las aceptas.",
+        "Estas son las reglas del juego para usar Convivo. Al registrarte, las aceptas.",
       sections: [
         {
-          h: "1. Qué es BuscoRoomie",
+          h: "1. Qué es Convivo",
           p: [
             "Una plataforma gratuita para poner en contacto a personas que buscan habitación, la ofrecen o quieren alquilar un piso en grupo. No somos agencia inmobiliaria ni parte de ningún contrato de alquiler entre usuarios.",
           ],
@@ -276,10 +276,10 @@ export const LEGAL: Record<DocKey, Record<Lang, LegalDoc>> = {
     en: {
       title: "Terms of Use",
       updated: UPDATED,
-      intro: "These are the rules for using BuscoRoomie. By signing up, you accept them.",
+      intro: "These are the rules for using Convivo. By signing up, you accept them.",
       sections: [
         {
-          h: "1. What BuscoRoomie is",
+          h: "1. What Convivo is",
           p: [
             "A free platform connecting people who look for a room, offer one, or want to rent a flat as a group. We are not a real-estate agency and we are not a party to any rental agreement between users.",
           ],

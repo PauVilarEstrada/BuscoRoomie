@@ -28,7 +28,7 @@ export default function Applications() {
       {loading ? (
         <div className="grid min-h-[30vh] place-items-center"><div className="h-8 w-8 animate-spin rounded-full border-2 border-brand-500 border-t-transparent" /></div>
       ) : apps.length === 0 ? (
-        <p className="py-16 text-center text-sm text-zinc-500 dark:text-zinc-400">
+        <p className="py-16 text-center text-sm text-muted">
           Aún no has recibido solicitudes para tu habitación.
         </p>
       ) : (
@@ -50,8 +50,8 @@ export default function Applications() {
                 )}
               </div>
               {a.message && <p className="mt-3 rounded-xl bg-zinc-50 p-3 text-sm dark:bg-zinc-800/50">{a.message}</p>}
-              {a.doc_path && (
-                <a href={documentUrl(a.doc_path)} target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center gap-1.5 text-sm font-medium text-brand-500 hover:underline">
+              {a.has_doc && (
+                <a href={documentUrl(a.id)} target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center gap-1.5 text-sm font-medium text-brand-500 hover:underline">
                   <FileText size={14} /> Ver documentación adjunta
                 </a>
               )}

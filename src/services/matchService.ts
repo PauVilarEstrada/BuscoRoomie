@@ -1,7 +1,7 @@
-import { supabase } from "../lib/supabase";
+import { api, ApiError, rpc } from "../lib/api";
 import { one, ageFrom } from "../types/db";
 import { isPaidUser } from "../lib/badges";
-import type { Profile, Role, GenderPref, Match } from "../types/db";
+import type { Profile, GenderPref, Match } from "../types/db";
 
 /* ============================================================
  * ALGORITMO DE ROOMMATCH v2 (inspirado en Tinder)
@@ -46,11 +46,6 @@ const W = {
 };
 const AFFINITY_TOTAL = W.sliders + W.habits + W.social + W.budget + W.fresh + W.quality; // 0.35
 
-const VISIBLE_ROLES: Record<Role, Role[]> = {
-  room_seeker: ["room_provider", "group_seeker"],
-  room_provider: ["room_seeker"],
-  group_seeker: ["group_seeker", "room_seeker"],
-};
 
 export interface ScoredCandidate {
   profile: Profile;
@@ -378,25 +373,10 @@ export async function fetchCandidates(
   mode: "deck" | "browse" = "deck",
 ): Promise<ScoredCandidate[]> {
   if (!me.role) return [];
-  const visibleRoles = VISIBLE_ROLES[me.role];
 
-  const [candidatesRes, swipesRes, hiddenRes] = await Promise.all([
-    supabase
-      .from("profiles")
-      .select("*, seeker_profiles(*), provider_profiles(*), group_profiles(*), photos(*)")
-      .neq("id", me.id)
-      .eq("is_admin", false) // los admins no son roomies: nunca en el deck/feed
-      .in("role", visibleRoles)
-      .limit(mode === "browse" ? 400 : 200),
-    supabase.from("swipes").select("swiped_id").eq("swiper_id", me.id),
-    supabase.rpc("get_hidden_profile_ids"),
-  ]);
-
-  const swiped = new Set((swipesRes.data ?? []).map((s: { swiped_id: string }) => s.swiped_id));
-  const hidden = new Set<string>((hiddenRes.data as string[] | null) ?? []);
-
-  return ((candidatesRes.data as Profile[]) ?? [])
-    .filter((c) => !swiped.has(c.id) && !hidden.has(c.id))
+  // El servidor ya excluye: yo, admins, baneados, swipeados y bloqueados.
+  const { candidates } = await api.get<{ candidates: Profile[] }>(`/candidates?mode=${mode}`);
+  return candidates
     // Anuncios marcados "ya encontré roomie" (available=false) no se muestran
     .filter((c) => one(c.provider_profiles)?.available !== false)
     // En "browse" no se descarta por preferencias: todo entra y se ordena.
@@ -417,48 +397,30 @@ export async function swipe(
   origin: "match" | "feed" = "match",
   isSuper = false
 ): Promise<Match | null> {
-  const { data: auth } = await supabase.auth.getUser();
-  if (!auth.user) throw new Error("No hay sesión");
-  const { error } = await supabase
-    .from("swipes")
-    .upsert(
-      { swiper_id: auth.user.id, swiped_id: targetId, liked, origin, is_super: isSuper },
-      { onConflict: "swiper_id,swiped_id" }
-    );
-  if (error) {
-    if (error.message.includes("superlikes")) throw new SuperLikeLimitError(error.message);
-    if (error.message.includes("limite diario")) throw new SwipeLimitError(error.message);
-    throw error;
+  try {
+    const { match } = await api.post<{ match: Match | null }>("/swipes", { target: targetId, liked, origin, super: isSuper });
+    return match;
+  } catch (err) {
+    const msg = err instanceof ApiError ? err.message : "";
+    if (msg.includes("superlikes")) throw new SuperLikeLimitError(msg);
+    if (msg.includes("limite diario")) throw new SwipeLimitError(msg);
+    throw err;
   }
-  if (!liked) return null;
-
-  const [a, b] = [auth.user.id, targetId].sort();
-  const { data } = await supabase
-    .from("matches")
-    .select("*")
-    .eq("profile_a", a)
-    .eq("profile_b", b)
-    .maybeSingle();
-  return (data as Match) ?? null;
 }
 
-/** Deshace el último swipe (rewind estilo Tinder): borra el registro. */
+/** Deshace el último swipe (rewind estilo Tinder). */
 export async function undoSwipe(targetId: string) {
-  const { data: auth } = await supabase.auth.getUser();
-  if (!auth.user) return;
-  await supabase.from("swipes").delete().eq("swiper_id", auth.user.id).eq("swiped_id", targetId);
+  await api.del(`/swipes/${targetId}`);
 }
 
-/** Swipes restantes hoy (-1 = ilimitado / premium). */
+const DEFAULT_SWIPES = 100;
+
+/** Swipes restantes hoy (-1 = ilimitado). */
 export async function getSwipesRemaining(): Promise<number> {
-  const { data, error } = await supabase.rpc("get_swipes_remaining");
-  if (error) return 100;
-  return data as number;
+  return rpc<number>("get_swipes_remaining").catch(() => DEFAULT_SWIPES);
 }
 
-/** Super likes restantes hoy (0 o 1; se reinicia a las 11:00). */
+/** Super likes restantes hoy. */
 export async function getSuperlikesRemaining(): Promise<number> {
-  const { data, error } = await supabase.rpc("get_superlikes_remaining");
-  if (error) return 1;
-  return data as number;
+  return rpc<number>("get_superlikes_remaining").catch(() => 1);
 }

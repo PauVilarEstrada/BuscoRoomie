@@ -1,6 +1,4 @@
-import { supabase } from "../lib/supabase";
 import type { Profile } from "../types/db";
-import { hasAiAssistant } from "../lib/badges";
 
 /** Generaciones al día (debe coincidir con AI_DAILY_LIMIT de la Edge Function). */
 export const AI_DAILY_LIMIT = 15;
@@ -28,74 +26,21 @@ interface AssistantInput {
 }
 
 /**
- * Pide al asistente propuestas de biografía.
- *
- * El control real de "solo planes de pago" está en el servidor
- * (la Edge Function llama a effective_plan()); aquí comprobamos también
- * para no gastar una llamada y poder enseñar el mensaje adecuado.
+ * Propuestas de biografía generadas en el propio navegador: sin proveedores
+ * externos, sin coste y sin enviar datos personales a terceros.
  */
 export async function generateBio(input: AssistantInput): Promise<AssistantResult> {
-  if (!hasAiAssistant(input.profile)) throw new PlanRequiredError();
-
-  const { data: session } = await supabase.auth.getSession();
-  const token = session.session?.access_token;
-
-  try {
-    const { data, error } = await supabase.functions.invoke("profile-assistant", {
-      body: {
-        ideas: input.ideas,
-        lang: input.lang,
-        role: input.profile.role,
-        profile: {
-          age: input.profile.birth_date ? ageFrom(input.profile.birth_date) : null,
-          occupation: input.profile.occupation,
-          location: input.profile.location,
-          photos: input.profile.photos?.length ?? 0,
-          completeness: input.completeness ?? null,
-        },
-      },
-      headers: token ? { Authorization: `Bearer ${token}` } : undefined,
-    });
-
-    if (error) throw error;
-
-    if (data?.error === "plan_required") throw new PlanRequiredError();
-    if (data?.error === "daily_limit") throw new DailyLimitError();
-
-    if (Array.isArray(data?.bios) && data.bios.length) {
-      return { bios: data.bios, score: data.score ?? 60, tips: data.tips ?? [], ai: true };
-    }
-    // Sin proveedor configurado (503) o respuesta vacía → generador local
-    return localAssistant(input);
-  } catch (e) {
-    if (e instanceof PlanRequiredError || e instanceof DailyLimitError) throw e;
-    // Cualquier fallo de red o de proveedor: no dejamos al usuario tirado
-    return localAssistant(input);
-  }
+  return localAssistant(input);
 }
 
-/** Créditos que le quedan hoy (para mostrarlo en la interfaz). */
+/** Sin límite diario: el generador es local. */
 export async function creditsLeft(): Promise<number | null> {
-  const { data, error } = await supabase.rpc("ai_credits_left", {
-    p_feature: "profile_assistant",
-    p_limit: AI_DAILY_LIMIT,
-  });
-  if (error) return null;
-  return typeof data === "number" ? data : null;
+  return null;
 }
 
 /* ------------------------------------------------------------------ */
 /* Generador local (coste 0, sin conexión, sin proveedor)             */
 /* ------------------------------------------------------------------ */
-
-function ageFrom(birthDate: string): number {
-  const b = new Date(birthDate);
-  const now = new Date();
-  let age = now.getFullYear() - b.getFullYear();
-  const m = now.getMonth() - b.getMonth();
-  if (m < 0 || (m === 0 && now.getDate() < b.getDate())) age--;
-  return age;
-}
 
 /**
  * Respaldo sin IA: monta biografías a partir de las ideas del usuario con

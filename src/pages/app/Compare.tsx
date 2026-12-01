@@ -42,7 +42,7 @@ export default function Compare() {
       {loading ? (
         <div className="grid min-h-[30vh] place-items-center"><div className="h-8 w-8 animate-spin rounded-full border-2 border-brand-500 border-t-transparent" /></div>
       ) : rooms.length < 2 ? (
-        <p className="py-16 text-center text-sm text-zinc-500 dark:text-zinc-400">
+        <p className="py-16 text-center text-sm text-muted">
           Guarda al menos 2 habitaciones en favoritos para compararlas.
         </p>
       ) : (
@@ -66,7 +66,7 @@ export default function Compare() {
             </thead>
             <tbody>
               {rowsDef.map((r) => (
-                <tr key={r.label} className="border-t border-zinc-100 dark:border-zinc-800">
+                <tr key={r.label} className="border-t border-line">
                   <td className="py-2 pr-2 text-xs font-medium text-zinc-500">{r.label}</td>
                   {rooms.map((p) => <td key={p.id} className="p-2 text-center">{r.get(p)}</td>)}
                 </tr>

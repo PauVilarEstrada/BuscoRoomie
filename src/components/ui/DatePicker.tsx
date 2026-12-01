@@ -194,7 +194,7 @@ export default function DatePicker({
                 type="button"
                 onClick={() => shiftMonth(-1)}
                 aria-label={t("date.prevMonth", "Mes anterior")}
-                className="rounded-lg p-1.5 text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800"
+                className="rounded-lg p-1.5 text-zinc-500 hover:bg-surface-2"
               >
                 <ChevronLeft size={18} className="rtl:rotate-180" />
               </button>
@@ -204,7 +204,7 @@ export default function DatePicker({
                   value={view.getMonth()}
                   onChange={(e) => setView(new Date(view.getFullYear(), Number(e.target.value), 1))}
                   aria-label={t("date.month", "Mes")}
-                  className="min-w-0 flex-1 rounded-lg bg-transparent px-1.5 py-1 text-sm font-semibold capitalize outline-none hover:bg-zinc-100 dark:hover:bg-zinc-800"
+                  className="min-w-0 flex-1 rounded-lg bg-transparent px-1.5 py-1 text-sm font-semibold capitalize outline-none hover:bg-surface-2"
                 >
                   {monthNames.map((name, m) => (
                     <option key={m} value={m} className="capitalize">
@@ -216,7 +216,7 @@ export default function DatePicker({
                   value={view.getFullYear()}
                   onChange={(e) => setView(new Date(Number(e.target.value), view.getMonth(), 1))}
                   aria-label={t("date.year", "Año")}
-                  className="rounded-lg bg-transparent px-1.5 py-1 text-sm font-semibold outline-none hover:bg-zinc-100 dark:hover:bg-zinc-800"
+                  className="rounded-lg bg-transparent px-1.5 py-1 text-sm font-semibold outline-none hover:bg-surface-2"
                 >
                   {years.map((y) => (
                     <option key={y} value={y}>
@@ -230,7 +230,7 @@ export default function DatePicker({
                 type="button"
                 onClick={() => shiftMonth(1)}
                 aria-label={t("date.nextMonth", "Mes siguiente")}
-                className="rounded-lg p-1.5 text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800"
+                className="rounded-lg p-1.5 text-zinc-500 hover:bg-surface-2"
               >
                 <ChevronRight size={18} className="rtl:rotate-180" />
               </button>
@@ -295,7 +295,7 @@ export default function DatePicker({
                     onChange("");
                     setOpen(false);
                   }}
-                  className="rounded-lg px-2 py-1 text-xs font-medium text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800"
+                  className="rounded-lg px-2 py-1 text-xs font-medium text-zinc-500 hover:bg-surface-2"
                 >
                   {t("date.clear", "Borrar")}
                 </button>

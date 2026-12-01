@@ -81,3 +81,14 @@ $$;
 -- Los administradores no tienen perfil de roomie, pero sí una fila mínima en
 -- profiles (is_admin = true) para que las funciones de admin existentes los
 -- reconozcan. Se crea con la función de alta de admin (scripts/seed-admin).
+
+-- ---------------------------------------------------------------------------
+-- Caché de geocodificación (la API consulta OpenStreetMap una sola vez por
+-- dirección y nunca expone la IP del usuario a terceros).
+-- ---------------------------------------------------------------------------
+create table if not exists app.geocode_cache (
+  query       text primary key,
+  lat         double precision,
+  lng         double precision,
+  created_at  timestamptz not null default now()
+);

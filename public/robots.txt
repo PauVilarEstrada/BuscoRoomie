@@ -4,4 +4,4 @@ Disallow: /app
 Disallow: /admin
 Disallow: /onboarding
 
-Sitemap: https://buscoroomie.com/sitemap.xml
+Sitemap: https://convivo.example/sitemap.xml

@@ -1,6 +1,6 @@
 {
   "app": {
-    "name": "BuscoRoomie"
+    "name": "Convivo"
   },
   "lang": {
     "label": "Language"
@@ -53,14 +53,58 @@
     "new_password": "New password",
     "repeat_password": "Repeat the password",
     "saving": "Saving…",
-    "change_password": "Change password"
+    "change_password": "Change password",
+    "back": "Back",
+    "change_subtitle": "For security, choose your own password before continuing.",
+    "change_title": "Change your temporary password",
+    "checking": "Checking you're human…",
+    "continue": "Continue",
+    "create": "Create account",
+    "create_account": "Create one for free",
+    "current_password": "Current password",
+    "have_account": "Already have an account?",
+    "invalid_link": "This link is not valid. Request a new one from “Forgot your password?”.",
+    "login": "Log in",
+    "login_subtitle": "Log in to keep looking for your roomie.",
+    "logout": "Log out",
+    "mfa_code": "Code",
+    "mfa_subtitle": "Enter the 6-digit code from your authenticator app or one of your recovery codes.",
+    "mfa_title": "Two-step verification",
+    "new_password_subtitle": "For security, we'll sign you out on all other devices.",
+    "no_captcha": "Bot protection without captchas or trackers.",
+    "no_mail_body": "Email sending isn't active yet. Write to support from the help chat and we'll send you a secure link to recover your account.",
+    "register_subtitle": "Free. Your profile will be ready in two minutes.",
+    "save_password": "Save password",
+    "shell": {
+      "privacy": "Your data stays in Convivo. No third parties, no personalised advertising.",
+      "title": "Find who to live with, not just where.",
+      "p1": "Real compatibility: habits, schedules and budget.",
+      "p2": "Private chat only when you both want to talk.",
+      "p3": "Verified profiles and active moderation."
+    },
+    "verified": "Email confirmed!",
+    "verified_body": "Your account is verified. You're all set.",
+    "verify": "Verify",
+    "verify_failed": "Invalid link",
+    "verify_failed_body": "The link has expired or was already used. You can request another one from Settings.",
+    "verifying": "Verifying…",
+    "min_length": "At least {{n}} characters",
+    "strength": {
+      "0": "Very weak",
+      "1": "Weak",
+      "2": "Fair",
+      "3": "Good",
+      "4": "Excellent"
+    },
+    "accept_terms": "I accept the <0>terms of use</0> and the <1>privacy policy</1>, and confirm I am 16 or older."
   },
   "nav": {
     "match": "Match",
     "feed": "Explore",
     "map": "Map",
     "messages": "Messages",
-    "settings": "Profile"
+    "settings": "Profile",
+    "admin": "Admin"
   },
   "common": {
     "save": "Save",
@@ -78,7 +122,8 @@
     "yes": "Yes",
     "no": "No",
     "coming_soon": "Coming soon",
-    "ad": "Advertisement"
+    "ad": "Advertisement",
+    "error": "Something went wrong. Please try again."
   },
   "settings": {
     "title": "Settings",
@@ -99,7 +144,7 @@
     "delete_account": "Delete my account",
     "my_badges": "My badges",
     "share_profile": "Share my profile",
-    "premium": "BuscoRoomie Premium",
+    "premium": "Convivo Premium",
     "stats": "Stats",
     "applications": "Applications",
     "calculator": "Expenses calculator",
@@ -147,7 +192,7 @@
     "premium_desc": "More likes, more chats, no ads",
     "manage_plan": "Manage your plan",
     "my_likes": "My likes",
-    "share_native_title": "My BuscoRoomie profile",
+    "share_native_title": "My Convivo profile",
     "link_copied": "Link copied ✓",
     "share_desc": "Send your public link to anyone.",
     "notif_on": "On: we notify you of likes, matches and messages",
@@ -195,7 +240,7 @@
   },
   "cookies": {
     "title": "🍪 One sec: cookies",
-    "text": "We use essential cookies to make the app work and, with your permission, advertising cookies to keep BuscoRoomie free. We never sell your data.",
+    "text": "We use essential cookies to make the app work and, with your permission, advertising cookies to keep Convivo free. We never sell your data.",
     "more": "Learn more",
     "essential": "Essential only",
     "accept_all": "Accept all"
@@ -212,10 +257,10 @@
     "title": "Help",
     "subtitle": "Automated assistant",
     "open": "Need help?",
-    "placeholder": "Ask me anything about BuscoRoomie…",
+    "placeholder": "Ask me anything about Convivo…",
     "send": "Send",
-    "greeting": "Hi! I'm the BuscoRoomie assistant. I can help with plans, modes, your profile, safety or privacy. What would you like to know?",
-    "fallback": "I'm sorry, I don't have that information. I can only answer questions about how BuscoRoomie works. For anything else, write to searchroomie@gmail.com — Monday to Sunday, 24 hours a day, and the team will get back to you.",
+    "greeting": "Hi! I'm the Convivo assistant. I can help with plans, modes, your profile, safety or privacy. What would you like to know?",
+    "fallback": "I'm sorry, I don't have that information. I can only answer questions about how Convivo works. For anything else, write to searchroomie@gmail.com — Monday to Sunday, 24 hours a day, and the team will get back to you.",
     "related": "You might also want to ask:",
     "email_cta": "Email the team",
     "clear": "New conversation",
@@ -312,7 +357,7 @@
       ]
     },
     "features": {
-      "heading": "Everything BuscoRoomie does",
+      "heading": "Everything Convivo does",
       "subtitle": "The essentials are free forever. Here's exactly what you'll find inside, point by point.",
       "groups": [
         {
@@ -547,7 +592,7 @@
     "free": {
       "title": "Why is it free?",
       "p1": "Because finding a home is already expensive enough. With the free plan you can create your profile, list your room, search the map, match, and chat. <strong>No fees and no card.</strong>",
-      "p2": "We sustain ourselves with <strong>discreet advertising</strong> and <strong>optional subscriptions</strong> from €2.99/mo for anyone who wants more likes, more chats, and ad-free browsing. We only connect people: we don't own flats, we don't manage rentals, and we don't charge for them.",
+      "p2": "We are supported by <strong>discreet advertising</strong>. We only connect people: we do not own flats, manage rentals or charge anything for them.",
       "chip1": "Unlimited matching",
       "chip2": "Unrestricted chat",
       "chip3": "Full map",
@@ -558,7 +603,7 @@
       "items": [
         {
           "q": "Is it really free?",
-          "a": "Yes. Creating your profile, listing your room, searching the map, matching, and chatting are free, no card. The free plan has daily limits (10 likes, 3 chats, 1 Super Like) and some ads. If you want more, there are optional subscriptions from €2.99/mo."
+          "a": "Yes, all of it: creating your profile, listing your room, searching the map, matching and chatting. No card and no paid plans. There is only a daily cap on likes and new chats to stop spam, reset every day at 11:00."
         },
         {
           "q": "How is it different from a property portal?",
@@ -573,7 +618,7 @@
           "a": "You can block them from the chat by telling us the reason. Those reports feed our moderation system: profiles with accumulated reports are removed from the platform."
         },
         {
-          "q": "Do I have to pay a deposit or anything to BuscoRoomie?",
+          "q": "Do I have to pay a deposit or anything to Convivo?",
           "a": "Never. We're not part of the rental and we never touch money. If someone asks you for an advance payment in the app's name, it's a scam: block and report them."
         },
         {
@@ -581,20 +626,12 @@
           "a": "Yes, in any city. The map and areas cover the whole country; the more people in your city, the better the matches."
         },
         {
-          "q": "What's the difference between the paid plans?",
-          "a": "Lite (€0.99/mo) is the cheapest: 20 likes, 5 chats, and 2 Super Likes a day, with ads. Plus (€2.99/mo) gives you 20 likes, 10 chats, and 3 Super Likes a day, ad-free and with the AI profile assistant. Pro (€4.99/mo) goes up to 50 likes, 20 chats, and 6 Super Likes, with top priority. Plus and Pro include seeing who liked you, daily Boost, monthly Passport, and a badge. Paying yearly saves money. You can cancel anytime."
-        },
-        {
           "q": "Do I have to verify to use it?",
           "a": "Only email is required. Phone is optional, and verifying it too. If you also upload your ID document, you get the highest trust badge. Only one account per email and per phone is allowed."
         },
         {
           "q": "Can I use it if I don't speak Spanish?",
-          "a": "Yes. The app is fully available in English, Spanish, French, German, Arabic, Catalan, Basque, Galician, Mandarin Chinese, and Italian. You can also translate chat messages with a tap."
-        },
-        {
-          "q": "Do you use artificial intelligence?",
-          "a": "Yes, in two specific places. The profile assistant (included in Plus and Pro) turns four loose ideas into a bio, scores your profile, and gives tips to improve it. And the help assistant, free for everyone, answers your questions about the app instantly in your language. Your data isn't used to train any model and we never publish anything on your profile unless you save it."
+          "a": "Yes. The app is fully available in English, Spanish, French, German, Arabic, Catalan, Basque, Galician, Mandarin Chinese, and Italian."
         },
         {
           "q": "How do I contact you?",
@@ -619,7 +656,7 @@
       "subtitle": "Creating your profile takes 2 minutes. Finding the right roomie can change your year.",
       "button": "Create my free profile"
     },
-    "footer_disclaimer": "BuscoRoomie connects people looking for a flat or a flatmate. We're not a real estate agency: we don't manage rentals, charge commissions, or take part in contracts. Our subscriptions only give perks inside the app."
+    "footer_disclaimer": "Convivo connects people looking for a flat or a flatmate. We're not a real estate agency: we don't manage rentals, charge commissions, or take part in contracts. Our subscriptions only give perks inside the app."
   },
   "enums": {
     "gender": {
@@ -889,7 +926,7 @@
   },
   "report": {
     "title": "Report profile",
-    "subtitle": "Tell us what's happening. This information helps us keep BuscoRoomie safe.",
+    "subtitle": "Tell us what's happening. This information helps us keep Convivo safe.",
     "thanks": "Thanks for letting us know",
     "thanks_body": "Our team will review it. Profiles with several reports are removed.",
     "details_ph": "Details (optional)",
@@ -921,7 +958,7 @@
   "rm": {
     "view_full": "See full profile",
     "likes_today": "{{n}} likes today",
-    "upgrade_plan": "upgrade",
+    "upgrade_plan": "reset at 11:00",
     "remove": "remove",
     "boost_active": "Boost active",
     "boost_used": "Boost used today",
@@ -938,8 +975,8 @@
     "passport_desc": "Find roomies in another city before moving.",
     "passport_left": "You have {{count}} left.",
     "passport_left_plural": "You have {{count}} left.",
-    "passport_free": "(1 free; with Plus or Pro you get 1 each month)",
-    "get_plus_pro": "Get it with Plus or Pro",
+    "passport_free": "(renews every month)",
+    "get_plus_pro": "Available again next month",
     "you": "You",
     "match_body": "{{name}} is interested too. You can talk now."
   },
@@ -961,7 +998,7 @@
     "visit_note_ph": "Note (e.g. at the building entrance)",
     "propose": "Propose",
     "block_title": "Block {{name}}",
-    "block_body": "You won't be able to message each other and will stop appearing to one another. Tell us why: this information helps us detect and remove users who break the rules and improve BuscoRoomie's safety.",
+    "block_body": "You won't be able to message each other and will stop appearing to one another. Tell us why: this information helps us detect and remove users who break the rules and improve Convivo's safety.",
     "block_details_ph": "Briefly explain what happened (optional but very helpful)",
     "blocking": "Blocking…",
     "block_btn": "Block"

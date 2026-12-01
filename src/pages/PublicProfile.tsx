@@ -13,7 +13,7 @@ import { inputClass } from "../components/ui/forms";
 
 export default function PublicProfilePage() {
   const { id } = useParams<{ id: string }>();
-  const { session } = useAuthStore();
+  const session = useAuthStore((s) => s.user);
   const [p, setP] = useState<PublicProfile | null>(null);
   const [reviews, setReviews] = useState<Review[]>([]);
   const [loading, setLoading] = useState(true);
@@ -44,7 +44,7 @@ export default function PublicProfilePage() {
   if (!p) return (
     <div className="grid min-h-dvh place-items-center px-4 text-center">
       <div><h1 className="text-2xl font-bold">Perfil no disponible</h1>
-      <Link to="/" className="mt-4 inline-block text-brand-500 hover:underline">Ir a BuscoRoomie</Link></div>
+      <Link to="/" className="mt-4 inline-block text-brand-500 hover:underline">Ir a Convivo</Link></div>
     </div>
   );
 
@@ -73,11 +73,11 @@ export default function PublicProfilePage() {
           </div>
         </div>
         <div className="flex flex-col gap-2 p-4">
-          <span className="inline-flex items-center gap-1 text-sm text-zinc-500 dark:text-zinc-400"><MapPin size={14} /> {p.location}</span>
+          <span className="inline-flex items-center gap-1 text-sm text-muted"><MapPin size={14} /> {p.location}</span>
           {p.rating_count > 0 && (
             <span className="inline-flex items-center gap-2 text-sm"><Stars value={p.rating_avg} /> {p.rating_avg.toFixed(1)} · {p.rating_count} reseña{p.rating_count !== 1 ? "s" : ""}</span>
           )}
-          {p.bio && <p className="text-sm text-zinc-600 dark:text-zinc-400">{p.bio}</p>}
+          {p.bio && <p className="text-sm text-muted">{p.bio}</p>}
         </div>
       </div>
 
@@ -104,7 +104,7 @@ export default function PublicProfilePage() {
           </div>
         )
       ) : !session ? (
-        <p className="text-sm text-zinc-500 dark:text-zinc-400">
+        <p className="text-sm text-muted">
           <Link to="/auth/login" className="font-semibold text-brand-500 hover:underline">Inicia sesión</Link> para dejar una reseña.
         </p>
       ) : null}
@@ -117,7 +117,7 @@ export default function PublicProfilePage() {
               <span className="font-semibold">{r.reviewer_name}</span>
               <Stars value={r.rating} size={13} />
             </div>
-            {r.comment && <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">{r.comment}</p>}
+            {r.comment && <p className="mt-1 text-sm text-muted">{r.comment}</p>}
           </div>
         ))}
       </div>

@@ -25,7 +25,7 @@ export default function PhoneVerifyCard() {
         </span>
         <div>
           <h2 className="text-sm font-semibold">Teléfono verificado ✓</h2>
-          <p className="text-sm text-zinc-500 dark:text-zinc-400">Tu perfil muestra la insignia de verificado.</p>
+          <p className="text-sm text-muted">Tu perfil muestra la insignia de verificado.</p>
         </div>
       </section>
     );
@@ -60,7 +60,7 @@ export default function PhoneVerifyCard() {
         </span>
         <div>
           <h2 className="text-sm font-semibold">Verifica tu teléfono</h2>
-          <p className="text-sm text-zinc-500 dark:text-zinc-400">
+          <p className="text-sm text-muted">
             Consigue la insignia de perfil verificado y genera más confianza.
           </p>
         </div>
@@ -76,7 +76,7 @@ export default function PhoneVerifyCard() {
             className="tracking-[0.3em] uppercase"
           />
         )}
-        {msg && <p className="text-xs text-zinc-500 dark:text-zinc-400">{msg}</p>}
+        {msg && <p className="text-xs text-muted">{msg}</p>}
         {step === "idle" ? (
           <Button variant="secondary" disabled={busy} onClick={send}>
             {busy ? "Enviando…" : "Enviarme un código por SMS"}

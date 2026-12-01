@@ -1,64 +1,32 @@
-import { motion } from "framer-motion";
-import { Crown, Infinity as InfinityIcon, Zap, EyeOff, Rocket } from "lucide-react";
+import { CalendarClock, ShieldCheck } from "lucide-react";
 import Modal from "../ui/Modal";
 import Button from "../ui/Button";
 
-const PERKS = [
-  { icon: InfinityIcon, text: "Swipes ilimitados (adiós al límite de 100/día)" },
-  { icon: EyeOff, text: "Sin anuncios en toda la app" },
-  { icon: Zap, text: "Tu perfil destacado: aparece antes en RoomMatch" },
-  { icon: Rocket, text: "Acceso anticipado a nuevas funciones" },
-];
-
-export default function PremiumModal({ open, onClose, reason }: {
+/**
+ * Aviso de límite diario. Convivo es gratis: los límites existen solo como
+ * protección anti-spam y se reinician cada día a las 11:00.
+ */
+export default function PremiumModal({ open, onClose }: {
   open: boolean;
   onClose: () => void;
-  /** "limit" cuando se abre por agotar los swipes del día */
   reason?: "limit";
 }) {
   return (
     <Modal open={open} onClose={onClose}>
       <div className="text-center">
-        <motion.span
-          initial={{ scale: 0, rotate: -20 }}
-          animate={{ scale: 1, rotate: 0 }}
-          transition={{ type: "spring", damping: 10, stiffness: 200 }}
-          className="mx-auto mb-3 grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-amber-300 to-amber-500 text-white shadow-lg shadow-amber-500/30"
-        >
-          <Crown size={28} />
-        </motion.span>
-        <h2 className="text-2xl font-extrabold">BuscoRoomie Premium</h2>
-        <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
-          {reason === "limit"
-            ? "Has agotado tus 100 swipes de hoy. Con Premium no hay límites."
-            : "Encuentra roomie antes, sin límites ni anuncios."}
+        <span className="mx-auto mb-4 grid h-14 w-14 place-items-center rounded-2xl bg-brand-50 text-brand-600 dark:bg-brand-500/10 dark:text-brand-300">
+          <CalendarClock size={26} />
+        </span>
+        <h2 className="text-xl font-bold tracking-tight">Has llegado al límite de hoy</h2>
+        <p className="mt-2 text-sm text-muted">
+          Convivo es 100&nbsp;% gratis. Para proteger a la comunidad del spam, cada cuenta tiene un
+          máximo diario de likes y chats nuevos. Se reinicia mañana a las 11:00.
+        </p>
+        <p className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300">
+          <ShieldCheck size={14} /> Mientras, responde a tus matches: los mensajes no tienen límite
         </p>
       </div>
-      <ul className="mt-5 flex flex-col gap-2.5">
-        {PERKS.map(({ icon: Icon, text }, i) => (
-          <motion.li
-            key={text}
-            initial={{ opacity: 0, x: -12 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.1 + i * 0.07 }}
-            className="flex items-center gap-3 text-sm"
-          >
-            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-amber-50 text-amber-500 dark:bg-amber-500/10">
-              <Icon size={16} />
-            </span>
-            {text}
-          </motion.li>
-        ))}
-      </ul>
-      <div className="mt-6 flex flex-col gap-2">
-        <Button disabled className="w-full !bg-gradient-to-r !from-amber-400 !to-amber-500">
-          <Crown size={16} />
-          Muy pronto — estamos en beta
-        </Button>
-        <button onClick={onClose} className="py-1 text-sm text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-300">
-          {reason === "limit" ? "Vuelvo mañana" : "Ahora no"}
-        </button>
-      </div>
+      <Button className="mt-6 w-full" onClick={onClose}>Entendido</Button>
     </Modal>
   );
 }

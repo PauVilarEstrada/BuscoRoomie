@@ -617,7 +617,7 @@ declare
 begin
   perform public.assert_admin();
   return query
-    select p.id, p.name, p.last_name, u.email, p.phone,
+    select p.id, p.name, p.last_name, u.email::text, p.phone,
            coalesce(p.plan::text, 'free'), p.role::text, p.location, p.created_at,
            p.last_active_at, p.is_banned, p.is_admin,
            p.rating_avg, p.rating_count, p.likes_received
@@ -815,7 +815,7 @@ begin
       select r.id, r.reason::text, r.details, r.status::text, r.admin_notes, r.created_at,
              r.reported_id, rp.name as reported_name, rp.last_name as reported_last_name,
              rp.phone as reported_phone, rp.is_banned, rp.id_doc_path,
-             (select email from app.users u where u.id = r.reported_id) as reported_email,
+             (select email::text from app.users u where u.id = r.reported_id) as reported_email,
              (select count(*) from public.reports r2 where r2.reported_id = r.reported_id) as total_reports,
              rr.name as reporter_name
       from public.reports r
@@ -1127,7 +1127,7 @@ begin
   if exists (select 1 from public.couples where app.uid() in (a_id, b_id)) then
     raise exception 'Ya estás en modo pareja';
   end if;
-  tok := replace(replace(replace(encode(gen_random_bytes(9), 'base64'), '/', '_'), '+', '-'), '=', '');
+  tok := replace(replace(replace(encode(extensions.gen_random_bytes(9), 'base64'), '/', '_'), '+', '-'), '=', '');
   insert into public.couple_invites (token, created_by) values (tok, app.uid());
   return tok;
 end $$;
@@ -1162,7 +1162,7 @@ begin
   if not public.is_group_member(p_group) then
     raise exception 'Solo los miembros pueden invitar';
   end if;
-  tok := encode(gen_random_bytes(9), 'base64');
+  tok := encode(extensions.gen_random_bytes(9), 'base64');
   tok := replace(replace(replace(tok, '/', '_'), '+', '-'), '=', '');
   insert into public.group_invites (group_id, token, created_by) values (p_group, tok, app.uid());
   return tok;
@@ -1809,7 +1809,7 @@ declare code text;
 begin
   select referral_code into code from public.profiles where id = app.uid();
   if code is null then
-    code := upper(substr(replace(replace(encode(gen_random_bytes(6), 'base64'), '/', ''), '+', ''), 1, 6));
+    code := upper(substr(replace(replace(encode(extensions.gen_random_bytes(6), 'base64'), '/', ''), '+', ''), 1, 6));
     update public.profiles set referral_code = code where id = app.uid();
   end if;
   return code;

@@ -49,11 +49,11 @@ export default function RoomsManager() {
     await updateRoom(id, patch).catch(() => {});
   }
 
-  if (loading) return <div className="h-16 animate-pulse rounded-xl bg-zinc-100 dark:bg-zinc-800" />;
+  if (loading) return <div className="h-16 animate-pulse rounded-xl bg-surface-2" />;
 
   return (
     <div className="space-y-3">
-      <p className="text-sm text-zinc-500 dark:text-zinc-400">
+      <p className="text-sm text-muted">
         Si tu piso tiene <strong>varias habitaciones</strong>, añádelas aquí con su precio y estado.
         Cuando alquiles una, márcala como alquilada: el anuncio sigue publicado mientras quede
         alguna libre.

@@ -31,7 +31,7 @@ export function LineChart({ data, keys, height = 160 }: { data: Point[]; keys: s
       </svg>
       <div className="mt-2 flex flex-wrap gap-3 text-xs">
         {keys.map((k, ki) => (
-          <span key={k} className="inline-flex items-center gap-1.5 text-zinc-500 dark:text-zinc-400">
+          <span key={k} className="inline-flex items-center gap-1.5 text-muted">
             <span className="h-2 w-2 rounded-full" style={{ background: COLORS[ki % COLORS.length] }} /> {k}
           </span>
         ))}

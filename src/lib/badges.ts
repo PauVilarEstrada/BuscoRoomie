@@ -3,7 +3,7 @@ import { isPremium } from "./plans";
 import { profileCompleteness } from "./completeness";
 
 /* ============================================================
- * SISTEMA DE INSIGNIAS DE BUSCOROOMIE
+ * SISTEMA DE INSIGNIAS DE CONVIVO
  * Hasta 10 insignias. Cada una se "gana" según los datos del perfil.
  * La de veteranía cambia de color según el tiempo en la app.
  * ============================================================ */
@@ -31,22 +31,20 @@ export function isPaidUser(p?: Profile | null): boolean {
   return Boolean(p.premium_until && new Date(p.premium_until) > new Date());
 }
 
-/** El asistente de perfil con IA es exclusivo de Plus y Pro (Lite NO lo incluye). */
+/** El asistente de biografía es local y gratuito para todos. */
 export function hasAiAssistant(p?: Profile | null): boolean {
-  if (!p) return false;
-  if (p.plan === "plus" || p.plan === "pro") return true;
-  return Boolean(p.premium_until && new Date(p.premium_until) > new Date());
+  return Boolean(p);
 }
 
 // ---- Veteranía: 10 tramos con color ascendente hasta el dorado 6+ ----
 const VETERAN_TIERS: { months: number; label: string; color: string }[] = [
   { months: 72, label: "Leyenda · 6+ años", color: "bg-gradient-to-r from-amber-300 to-yellow-500 text-amber-950" }, // dorado especial
-  { months: 60, label: "5 años en BuscoRoomie", color: "bg-rose-100 text-rose-600 dark:bg-rose-500/15 dark:text-rose-400" },
-  { months: 48, label: "4 años en BuscoRoomie", color: "bg-fuchsia-100 text-fuchsia-600 dark:bg-fuchsia-500/15 dark:text-fuchsia-400" },
-  { months: 36, label: "3 años en BuscoRoomie", color: "bg-violet-100 text-violet-600 dark:bg-violet-500/15 dark:text-violet-400" },
-  { months: 24, label: "2 años en BuscoRoomie", color: "bg-indigo-100 text-indigo-600 dark:bg-indigo-500/15 dark:text-indigo-400" },
+  { months: 60, label: "5 años en Convivo", color: "bg-rose-100 text-rose-600 dark:bg-rose-500/15 dark:text-rose-400" },
+  { months: 48, label: "4 años en Convivo", color: "bg-fuchsia-100 text-fuchsia-600 dark:bg-fuchsia-500/15 dark:text-fuchsia-400" },
+  { months: 36, label: "3 años en Convivo", color: "bg-violet-100 text-violet-600 dark:bg-violet-500/15 dark:text-violet-400" },
+  { months: 24, label: "2 años en Convivo", color: "bg-indigo-100 text-indigo-600 dark:bg-indigo-500/15 dark:text-indigo-400" },
   { months: 18, label: "Año y medio", color: "bg-blue-100 text-blue-600 dark:bg-blue-500/15 dark:text-blue-400" },
-  { months: 12, label: "1 año en BuscoRoomie", color: "bg-cyan-100 text-cyan-600 dark:bg-cyan-500/15 dark:text-cyan-400" },
+  { months: 12, label: "1 año en Convivo", color: "bg-cyan-100 text-cyan-600 dark:bg-cyan-500/15 dark:text-cyan-400" },
   { months: 6, label: "6 meses", color: "bg-teal-100 text-teal-600 dark:bg-teal-500/15 dark:text-teal-400" },
   { months: 3, label: "3 meses", color: "bg-emerald-100 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400" },
 ];

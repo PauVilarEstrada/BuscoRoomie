@@ -1,34 +1,50 @@
-import { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import { motion } from "framer-motion";
-import { MessageCircle, Users, Plus } from "lucide-react";
-import { listConversations, getUnreadCounts, type Conversation } from "../../services/chatService";
-import { listGroups, createGroup, groupUnreadCounts, type GroupSummary } from "../../services/groupService";
-import Modal from "../../components/ui/Modal";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { Link, NavLink, Outlet, useMatch, useNavigate } from "react-router-dom";
+import { Image as ImageIcon, MessageCircle, Mic, Plus, Search, Users } from "lucide-react";
+import Avatar from "../../components/ui/Avatar";
 import Button from "../../components/ui/Button";
+import Modal from "../../components/ui/Modal";
 import { TextInput } from "../../components/ui/forms";
-import { avatarUrl } from "../../lib/avatar";
+import { onSignal } from "../../lib/realtime";
+import { shortStamp } from "../../lib/time";
+import { listConversations, type Conversation } from "../../services/chatService";
+import { createGroup, groupUnreadCounts, listGroups, type GroupSummary } from "../../services/groupService";
 import { useProfileStore } from "../../stores/profileStore";
 
-type Tab = "matches" | "directos" | "grupos";
+type Tab = "all" | "matches" | "direct" | "groups";
 
-function Avatar({ conv }: { conv: Conversation }) {
-  const url = avatarUrl(conv.other.photos);
-  return url ? (
-    <img src={url} alt="" className="h-12 w-12 rounded-full object-cover" />
-  ) : (
-    <span className="grid h-12 w-12 place-items-center rounded-full bg-brand-50 text-lg font-bold text-brand-500 dark:bg-brand-500/10">
-      {conv.other.name[0]}
-    </span>
-  );
+const SKELETON_ROWS = 6;
+
+const TABS: { id: Tab; label: string }[] = [
+  { id: "all", label: "Todos" },
+  { id: "matches", label: "Matches" },
+  { id: "direct", label: "Directos" },
+  { id: "groups", label: "Grupos" },
+];
+
+function preview(c: Conversation, myId: string): React.ReactNode {
+  const m = c.last_message;
+  if (!m) return <span className="text-brand-600 dark:text-brand-300">¡Nuevo match! Saluda 👋</span>;
+  const prefix = m.sender_id === myId ? "Tú: " : "";
+  if (m.kind === "image") return <span className="inline-flex items-center gap-1">{prefix}<ImageIcon size={14} /> Foto</span>;
+  if (m.kind === "audio") return <span className="inline-flex items-center gap-1">{prefix}<Mic size={14} /> Nota de voz</span>;
+  if (m.kind === "deleted") return <span className="italic">{prefix}Mensaje eliminado</span>;
+  return `${prefix}${m.content}`;
 }
 
+/**
+ * Bandeja de mensajes. En escritorio es una vista de dos paneles (lista +
+ * conversación abierta); en móvil la conversación ocupa toda la pantalla.
+ */
 export default function Messages() {
   const profile = useProfileStore((s) => s.profile);
   const navigate = useNavigate();
-  const [tab, setTab] = useState<Tab>("matches");
+  const openChat = useMatch("/app/messages/:matchId");
+  const openGroup = useMatch("/app/messages/g/:groupId");
+  const detailOpen = Boolean(openChat || openGroup);
+  const [tab, setTab] = useState<Tab>("all");
+  const [query, setQuery] = useState("");
   const [convs, setConvs] = useState<Conversation[]>([]);
-  const [unread, setUnread] = useState<Map<string, number>>(new Map());
   const [groups, setGroups] = useState<GroupSummary[]>([]);
   const [groupUnread, setGroupUnread] = useState<Record<string, number>>({});
   const [loading, setLoading] = useState(true);
@@ -36,156 +52,163 @@ export default function Messages() {
   const [newName, setNewName] = useState("");
   const [creating, setCreating] = useState(false);
 
+  const load = useCallback(async () => {
+    const [c, g, gu] = await Promise.all([
+      listConversations().catch(() => []),
+      listGroups().catch(() => []),
+      groupUnreadCounts().catch(() => ({})),
+    ]);
+    setConvs(c);
+    setGroups(g);
+    setGroupUnread(gu);
+    setLoading(false);
+  }, []);
+
   useEffect(() => {
-    if (!profile) return;
-    Promise.all([listConversations(profile.id), getUnreadCounts(), listGroups(), groupUnreadCounts()])
-      .then(([c, u, g, gu]) => { setConvs(c); setUnread(u); setGroups(g); setGroupUnread(gu); })
-      .finally(() => setLoading(false));
-  }, [profile]);
+    void load();
+    return onSignal(() => void load());
+  }, [load]);
+
+  const items = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    const dms = convs
+      .filter((c) => tab === "all" || (tab === "matches" && c.source === "swipe") || (tab === "direct" && c.source === "direct"))
+      .map((c) => ({ kind: "dm" as const, id: c.id, at: c.last_message?.created_at ?? c.created_at, name: c.other.name, c }));
+    const grs = tab === "all" || tab === "groups"
+      ? groups.map((g) => ({ kind: "group" as const, id: g.id, at: g.last_at ?? "", name: g.name, g }))
+      : [];
+    return [...dms, ...grs]
+      .filter((i) => !q || i.name.toLowerCase().includes(q))
+      .sort((a, b) => (b.at > a.at ? 1 : -1));
+  }, [convs, groups, tab, query]);
 
   async function create() {
     if (!newName.trim()) return;
     setCreating(true);
     try {
       const gid = await createGroup(newName.trim());
-      navigate(`/app/groups/${gid}`);
-    } finally { setCreating(false); }
+      setNewOpen(false);
+      setNewName("");
+      navigate(`/app/messages/g/${gid}`);
+    } finally {
+      setCreating(false);
+    }
   }
 
-  const filtered = convs.filter((c) =>
-    tab === "matches" ? c.match.source === "swipe" : c.match.source === "direct"
-  );
-  const unreadOf = (id: string) => unread.get(id) ?? 0;
-  const tabUnread = (source: "swipe" | "direct") =>
-    convs.filter((c) => c.match.source === source).reduce((s, c) => s + unreadOf(c.match.id), 0);
+  const myId = profile?.id ?? "";
 
   return (
-    <div className="flex flex-col gap-4">
-      <h1 className="text-2xl font-bold">Mensajes</h1>
-
-      {/* Tabs: Matches (RoomMatch) · Directos (Feed) · Grupos */}
-      <div className="flex rounded-xl bg-zinc-100 p-1 dark:bg-zinc-800">
-        {(["matches", "directos", "grupos"] as Tab[]).map((tKey) => {
-          const n = tKey === "grupos" ? 0 : tabUnread(tKey === "matches" ? "swipe" : "direct");
-          return (
-            <button key={tKey} onClick={() => setTab(tKey)}
-              className={`flex flex-1 items-center justify-center gap-1.5 rounded-lg py-2 text-sm font-semibold capitalize transition ${
-                tab === tKey ? "bg-white shadow-sm dark:bg-zinc-900" : "text-zinc-500"
-              }`}>
-              {tKey}
-              {n > 0 && (
-                <span className="grid h-5 min-w-5 place-items-center rounded-full bg-brand-500 px-1 text-[10px] font-bold text-white">
-                  {n}
-                </span>
-              )}
+    <div className={`flex overflow-hidden md:h-dvh ${detailOpen ? "h-dvh" : "h-[calc(100dvh-4rem-env(safe-area-inset-bottom))]"}`}>
+      <section className={`${detailOpen ? "hidden md:flex" : "flex"} w-full shrink-0 flex-col border-line bg-surface md:w-[360px] md:border-r lg:w-[400px]`}>
+        <header className="space-y-3 px-4 pb-3 pt-4">
+          <div className="flex items-center justify-between">
+            <h1 className="text-2xl font-bold tracking-tight">Mensajes</h1>
+            <button onClick={() => setNewOpen(true)} aria-label="Nuevo grupo" title="Nuevo grupo" className="grid h-10 w-10 place-items-center rounded-full bg-surface-2 text-fg transition hover:bg-line">
+              <Plus size={20} />
             </button>
-          );
-        })}
-      </div>
-
-      {/* Grupos */}
-      {tab === "grupos" ? (
-        <div className="flex flex-col gap-3">
-          <div className="flex gap-2">
-            <Button onClick={() => setNewOpen(true)}><Plus size={16} /> Crear grupo</Button>
-            <Link to="/app/discover-groups"><Button variant="secondary"><Users size={16} /> Grupos abiertos</Button></Link>
           </div>
-          {groups.length === 0 ? (
-            <div className="flex min-h-[35vh] flex-col items-center justify-center gap-3 text-center">
-              <Users size={40} className="text-zinc-300 dark:text-zinc-700" />
-              <p className="max-w-xs text-sm text-zinc-500 dark:text-zinc-400">
-                Crea un grupo para buscar piso en equipo e invita a gente con un enlace. Ideal para la modalidad "Busco grupo".
-              </p>
+          <label className="relative block">
+            <Search size={17} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-subtle" />
+            <input
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Buscar conversaciones"
+              aria-label="Buscar conversaciones"
+              className="h-10 w-full rounded-full border border-line bg-surface-2 pl-10 pr-4 text-sm outline-none transition focus:border-brand-400 focus:bg-surface"
+            />
+          </label>
+          <div className="scrollbar-none flex gap-1.5 overflow-x-auto" role="tablist">
+            {TABS.map((t) => (
+              <button
+                key={t.id}
+                role="tab"
+                aria-selected={tab === t.id}
+                onClick={() => setTab(t.id)}
+                className={`h-8 shrink-0 rounded-full px-3.5 text-sm font-medium transition ${tab === t.id ? "bg-fg text-canvas" : "bg-surface-2 text-muted hover:text-fg"}`}
+              >
+                {t.label}
+              </button>
+            ))}
+          </div>
+        </header>
+
+        <div className="flex-1 overflow-y-auto px-2 pb-4">
+          {loading && Array.from({ length: SKELETON_ROWS }, (_, i) => (
+            <div key={i} className="flex animate-pulse items-center gap-3 px-2 py-3">
+              <span className="h-12 w-12 rounded-full bg-surface-2" />
+              <span className="flex-1 space-y-2"><span className="block h-3 w-1/3 rounded bg-surface-2" /><span className="block h-3 w-2/3 rounded bg-surface-2" /></span>
             </div>
-          ) : (
-            <ul className="divide-y divide-zinc-100 dark:divide-zinc-800">
-              {groups.map((g) => (
-                <li key={g.id}>
-                  <Link to={`/app/groups/${g.id}`} className="flex items-center gap-3 py-3">
-                    <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-brand-50 text-brand-500 dark:bg-brand-500/10">
-                      <Users size={22} />
-                    </span>
-                    <div className="min-w-0 flex-1">
-                      <p className="font-semibold">{g.name}</p>
-                      <p className={`truncate text-sm ${groupUnread[g.id] ? "font-semibold text-zinc-800 dark:text-zinc-200" : "text-zinc-500 dark:text-zinc-400"}`}>
-                        {g.last_message ?? `${g.members} miembro${g.members !== 1 ? "s" : ""}`}
-                      </p>
-                    </div>
-                    {groupUnread[g.id] > 0 && (
-                      <span className="grid h-5 min-w-5 place-items-center rounded-full bg-brand-500 px-1.5 text-[10px] font-bold text-white">
-                        {groupUnread[g.id]}
-                      </span>
-                    )}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+          ))}
+
+          {!loading && items.length === 0 && (
+            <div className="px-6 py-16 text-center">
+              <span className="mx-auto mb-4 grid h-14 w-14 place-items-center rounded-2xl bg-brand-50 text-brand-600 dark:bg-brand-500/10 dark:text-brand-300">
+                <MessageCircle size={26} />
+              </span>
+              <p className="font-semibold">{query ? "Sin resultados" : "Aún no tienes conversaciones"}</p>
+              <p className="mt-1 text-sm text-muted">{query ? "Prueba con otro nombre." : "Haz match en RoomMatch o escribe desde Explorar."}</p>
+              {!query && <Link to="/app/match" className="mt-5 inline-block"><Button size="sm">Ir a RoomMatch</Button></Link>}
+            </div>
           )}
 
-          <Modal open={newOpen} onClose={() => setNewOpen(false)}>
-            <h2 className="text-lg font-bold">Nuevo grupo</h2>
-            <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">Ponle un nombre y luego invita a tu gente.</p>
-            <TextInput className="mt-4" placeholder="Ej. Piso Gràcia septiembre" value={newName}
-              onChange={(e) => setNewName(e.target.value)} />
-            <div className="mt-5 flex gap-3">
-              <Button variant="secondary" className="flex-1" onClick={() => setNewOpen(false)}>Cancelar</Button>
-              <Button className="flex-1" disabled={creating || !newName.trim()} onClick={create}>
-                {creating ? "Creando…" : "Crear"}
-              </Button>
-            </div>
-          </Modal>
-        </div>
-      ) : loading ? (
-        <div className="grid min-h-[40vh] place-items-center">
-          <div className="h-8 w-8 animate-spin rounded-full border-2 border-brand-500 border-t-transparent" />
-        </div>
-      ) : filtered.length === 0 ? (
-        <div className="flex min-h-[40vh] flex-col items-center justify-center gap-3 text-center">
-          <MessageCircle size={40} className="text-zinc-300 dark:text-zinc-700" />
-          <p className="text-sm text-zinc-500 dark:text-zinc-400">
-            {tab === "matches"
-              ? "Aún no tienes matches. ¡Dale caña al RoomMatch! 🔥"
-              : "No tienes chats directos. Escribe a alguien desde Explorar."}
-          </p>
-        </div>
-      ) : (
-        <ul className="divide-y divide-zinc-100 dark:divide-zinc-800">
-          {filtered.map((c, i) => {
-            const n = unreadOf(c.match.id);
-            return (
-              <motion.li key={c.match.id}
-                initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: i * 0.04, duration: 0.25 }}>
-                <Link to={`/app/messages/${c.match.id}`} className="flex items-center gap-3 py-3">
-                  <Avatar conv={c} />
-                  <div className="min-w-0 flex-1">
-                    <p className="font-semibold">{c.other.name}</p>
-                    <p className={`truncate text-sm ${n > 0 ? "font-semibold text-zinc-800 dark:text-zinc-200" : "text-zinc-500 dark:text-zinc-400"}`}>
-                      {c.lastMessage
-                        ? c.lastMessage.content
-                        : c.match.source === "swipe"
-                          ? "¡Habéis hecho match! Di hola 👋"
-                          : "Conversación iniciada"}
-                    </p>
-                  </div>
-                  <div className="flex shrink-0 flex-col items-end gap-1">
-                    {c.lastMessage && (
-                      <span className="text-xs text-zinc-400">
-                        {new Date(c.lastMessage.created_at).toLocaleDateString("es-ES", { day: "numeric", month: "short" })}
-                      </span>
+          <ul>
+            {items.map((i) => {
+              const to = i.kind === "dm" ? `/app/messages/${i.id}` : `/app/messages/g/${i.id}`;
+              const unread = i.kind === "dm" ? i.c.unread : groupUnread[i.id] ?? 0;
+              return (
+                <li key={`${i.kind}-${i.id}`}>
+                  <NavLink
+                    to={to}
+                    className={({ isActive }) => `flex items-center gap-3 rounded-2xl px-2.5 py-2.5 transition ${isActive ? "bg-brand-50 dark:bg-brand-500/10" : "hover:bg-surface-2"}`}
+                  >
+                    {i.kind === "dm" ? (
+                      <Avatar name={i.c.other.name} photos={i.c.other.photos} size="lg" lastActiveAt={i.c.other.last_active_at} />
+                    ) : (
+                      <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-gradient-to-br from-brand-500 to-brand-700 text-white"><Users size={22} /></span>
                     )}
-                    {n > 0 && (
-                      <span className="grid h-5 min-w-5 place-items-center rounded-full bg-brand-500 px-1.5 text-[10px] font-bold text-white">
-                        {n}
+                    <span className="min-w-0 flex-1">
+                      <span className="flex items-baseline justify-between gap-2">
+                        <span className={`truncate ${unread ? "font-bold" : "font-semibold"}`}>{i.name}</span>
+                        {i.at && <span className={`shrink-0 text-xs ${unread ? "font-semibold text-brand-600 dark:text-brand-300" : "text-subtle"}`}>{shortStamp(i.at)}</span>}
                       </span>
-                    )}
-                  </div>
-                </Link>
-              </motion.li>
-            );
-          })}
-        </ul>
-      )}
+                      <span className="mt-0.5 flex items-center justify-between gap-2">
+                        <span className={`truncate text-sm ${unread ? "font-medium text-fg" : "text-muted"}`}>
+                          {i.kind === "dm" ? preview(i.c, myId) : i.g.last_message ?? `${i.g.members} miembros`}
+                        </span>
+                        {unread > 0 && <span className="grid h-5 min-w-5 shrink-0 place-items-center rounded-full bg-accent-500 px-1.5 text-[11px] font-bold text-white">{unread}</span>}
+                      </span>
+                    </span>
+                  </NavLink>
+                </li>
+              );
+            })}
+          </ul>
+
+          {(tab === "groups" || tab === "all") && !loading && (
+            <Link to="/app/discover-groups" className="mx-2 mt-3 flex items-center justify-center gap-2 rounded-2xl border border-dashed border-line py-3 text-sm font-medium text-muted transition hover:bg-surface-2 hover:text-fg">
+              <Users size={16} /> Descubrir grupos abiertos
+            </Link>
+          )}
+        </div>
+      </section>
+
+      <section className={`${detailOpen ? "flex" : "hidden md:flex"} min-w-0 flex-1 flex-col bg-canvas`}>
+        {detailOpen ? (
+          <Outlet context={{ refreshInbox: load }} />
+        ) : (
+          <div className="m-auto max-w-xs text-center">
+            <span className="mx-auto mb-4 grid h-16 w-16 place-items-center rounded-3xl bg-surface text-brand-600 shadow-[var(--shadow-card)]"><MessageCircle size={30} /></span>
+            <p className="text-lg font-semibold">Tus conversaciones</p>
+            <p className="mt-1 text-sm text-muted">Elige un chat de la lista para empezar a hablar.</p>
+          </div>
+        )}
+      </section>
+
+      <Modal open={newOpen} onClose={() => setNewOpen(false)} title="Nuevo grupo">
+        <p className="mb-4 text-sm text-muted">Crea un grupo para organizar el alquiler de un piso con varias personas.</p>
+        <TextInput value={newName} onChange={(e) => setNewName(e.target.value)} placeholder="Ej. Piso en Gràcia" maxLength={60} autoFocus />
+        <Button className="mt-4 w-full" onClick={() => void create()} loading={creating} disabled={!newName.trim()}>Crear grupo</Button>
+      </Modal>
     </div>
   );
 }

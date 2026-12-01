@@ -109,7 +109,7 @@ export const profileRoutes = new Hono<AppEnv>()
 
   .put("/profile/role", async (c) => {
     const user = requireUser(c);
-    const input = await body(c, z.object({ role: z.enum(["room_seeker", "room_provider", "group_seeker"]), data: z.record(z.unknown()) }));
+    const input = await body(c, z.object({ role: z.enum(["room_seeker", "room_provider", "group_seeker"]), data: z.record(z.string(), z.unknown()) }));
     const data = await cleanRoleData(input.role, input.data);
     const table = ROLE_TABLE[input.role];
     await asUser(user.id, async (tx) => {
@@ -125,7 +125,7 @@ export const profileRoutes = new Hono<AppEnv>()
 
   .patch("/profile/role", async (c) => {
     const user = requireUser(c);
-    const input = await body(c, z.object({ data: z.record(z.unknown()) }));
+    const input = await body(c, z.object({ data: z.record(z.string(), z.unknown()) }));
     await asUser(user.id, async (tx) => {
       const [p] = await tx<{ role: Role | null }[]>`select role from public.profiles where id = ${user.id}`;
       if (!p?.role) fail(HTTP.badRequest, "no_role", "Todavía no has elegido tu situación.");
@@ -139,7 +139,7 @@ export const profileRoutes = new Hono<AppEnv>()
 
   .patch("/profile", async (c) => {
     const user = requireUser(c);
-    const input = await body(c, z.record(z.unknown()));
+    const input = await body(c, z.record(z.string(), z.unknown()));
     const bad = Object.keys(input).filter((k) => !EDITABLE.has(k));
     if (bad.length) fail(HTTP.badRequest, "bad_fields", `Campos no editables: ${bad.join(", ")}`);
     const cols = Object.keys(input);

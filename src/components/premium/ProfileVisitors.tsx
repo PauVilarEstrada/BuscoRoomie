@@ -33,7 +33,7 @@ export default function ProfileVisitors() {
         </span>
       </div>
 
-      <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">
+      <p className="mt-2 text-sm text-muted">
         {count === null
           ? "…"
           : count === 0
@@ -67,7 +67,7 @@ export default function ProfileVisitors() {
         <div className="mt-3 rounded-xl bg-gradient-to-br from-amber-50 to-brand-50 p-4 text-center dark:from-amber-500/10 dark:to-brand-500/10">
           <Lock size={22} className="mx-auto text-amber-500" />
           <p className="mt-2 text-sm font-semibold">Descubre quién se ha fijado en ti</p>
-          <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
+          <p className="mt-1 text-xs text-muted">
             Ver la lista completa de tus visitantes es exclusivo del plan Pro.
           </p>
           <Link to="/pricing" className="mt-3 inline-block">

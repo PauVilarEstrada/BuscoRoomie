@@ -52,7 +52,7 @@ export default function FavoritesPage() {
         )}
       </div>
       {items.length > 0 && (
-        <p className="-mt-2 text-sm text-zinc-500 dark:text-zinc-400">
+        <p className="-mt-2 text-sm text-muted">
           Todos los anuncios y perfiles a los que has dado like. Escribe a quien quieras con calma.
         </p>
       )}
@@ -60,7 +60,7 @@ export default function FavoritesPage() {
       {items.length === 0 ? (
         <div className="flex min-h-[50vh] flex-col items-center justify-center gap-3 text-center">
           <Heart size={40} className="text-zinc-300 dark:text-zinc-700" />
-          <p className="text-sm text-zinc-500 dark:text-zinc-400">
+          <p className="text-sm text-muted">
             Da like con el corazón desde Explorar o el mapa y aquí tendrás todo lo que te gusta.
           </p>
         </div>

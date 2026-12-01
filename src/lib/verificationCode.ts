@@ -1,5 +1,5 @@
 /**
- * Código de verificación de BuscoRoomie.
+ * Código de verificación de Convivo.
  *
  * Especificación:
  *  - 6 caracteres: 5 números + 1 letra, en orden aleatorio.

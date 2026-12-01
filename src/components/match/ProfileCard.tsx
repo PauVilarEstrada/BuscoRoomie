@@ -119,7 +119,7 @@ export default function ProfileCard({
 
       {/* Datos */}
       <div className="flex flex-1 flex-col gap-2 p-4">
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-zinc-600 dark:text-zinc-400">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted">
           <span className="inline-flex items-center gap-1">
             <MapPin size={14} />
             {provider?.flat_location ?? (zones?.length ? zones.join(", ") : profile.location)}
@@ -174,7 +174,7 @@ export default function ProfileCard({
         )}
 
         {(provider?.flat_bio || profile.bio) && (
-          <p className={`text-sm text-zinc-600 dark:text-zinc-400 ${open ? "" : "line-clamp-3"}`}>
+          <p className={`text-sm text-muted ${open ? "" : "line-clamp-3"}`}>
             {provider?.flat_bio || profile.bio}
           </p>
         )}
@@ -206,7 +206,7 @@ export default function ProfileCard({
             {PROMPT_KEYS.filter((key) => profile.prompts?.[key]?.trim()).slice(0, open ? 5 : 2).map((key) => (
               <div key={key} className="rounded-xl bg-zinc-50 px-3 py-2 dark:bg-zinc-800/50">
                 <p className="text-[11px] font-semibold text-zinc-400">{promptLabel(key)}</p>
-                <p className="text-sm text-zinc-700 dark:text-zinc-300">{profile.prompts![key]}</p>
+                <p className="text-sm text-fg">{profile.prompts![key]}</p>
               </div>
             ))}
           </div>
@@ -261,7 +261,7 @@ function Details({ profile }: { profile: Profile }) {
   const group = one(profile.group_profiles);
 
   const Row = ({ icon: Icon, children }: { icon: typeof Bed; children: ReactNode }) => (
-    <div className="flex items-center gap-2 text-sm text-zinc-600 dark:text-zinc-400">
+    <div className="flex items-center gap-2 text-sm text-muted">
       <Icon size={14} className="shrink-0 text-brand-500" />
       {children}
     </div>

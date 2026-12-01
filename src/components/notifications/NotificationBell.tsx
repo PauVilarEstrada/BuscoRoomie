@@ -5,7 +5,6 @@ import { AnimatePresence, motion } from "framer-motion";
 import {
   fetchNotifications, markAllRead, subscribeToNotifications,
 } from "../../services/notificationService";
-import { closeChannel } from "../../lib/realtime";
 import { useProfileStore } from "../../stores/profileStore";
 import type { AppNotification, NotificationType } from "../../types/db";
 
@@ -17,7 +16,7 @@ const META: Record<NotificationType, { icon: typeof Bell; text: string }> = {
   search_alert: { icon: Search, text: "Nueva habitación que encaja con tu búsqueda" },
   review_received: { icon: ThumbsUp, text: "Has recibido una reseña" },
   application_update: { icon: FileCheck, text: "Han respondido a tu solicitud" },
-  plan_activated: { icon: Sparkles, text: "¡Plan activado! Ya tienes el asistente de perfil con IA" },
+  plan_activated: { icon: Sparkles, text: "Novedades en tu cuenta" },
 };
 
 /** Texto e icono de una notificación, resaltando los Super Like. */
@@ -47,20 +46,26 @@ export default function NotificationBell() {
 
   useEffect(() => {
     if (!profile) return;
-    fetchNotifications(profile.id).then(setItems);
-    const channel = subscribeToNotifications(profile.id, (n) => {
-      setItems((prev) => [n, ...prev].slice(0, 30));
-      // Notificación del sistema (PWA) si la pestaña no está visible y sin "No molestar"
-      const dnd = profile.dnd || Boolean(profile.dnd_until && new Date(profile.dnd_until) > new Date());
-      if (!dnd && typeof Notification !== "undefined" && Notification.permission === "granted" && document.hidden) {
-        const body = metaOf(n).text;
-        const url = n.payload.match_id ? `/app/messages/${n.payload.match_id}` : "/app/match";
+    const dnd = profile.dnd || Boolean(profile.dnd_until && new Date(profile.dnd_until) > new Date());
+    let known = new Set<string>();
+    const load = async (notify: boolean) => {
+      const list = await fetchNotifications().catch(() => null);
+      if (!list) return;
+      const fresh = list.filter((n) => !n.read && !known.has(n.id));
+      known = new Set(list.map((n) => n.id));
+      setItems(list);
+      // Aviso del sistema (PWA) si la pestaña no está visible y no hay "No molestar"
+      if (!notify || dnd || typeof Notification === "undefined" || Notification.permission !== "granted" || !document.hidden) return;
+      fresh.slice(0, 1).forEach((n) => {
         try {
-          new Notification("BuscoRoomie", { body, icon: "/favicon.png", tag: n.id, data: { url } });
-        } catch { /* algunos navegadores exigen service worker */ }
-      }
-    });
-    return () => closeChannel(channel);
+          new Notification("Convivo", { body: metaOf(n).text, icon: "/icons/icon-192.png", tag: n.id });
+        } catch {
+          /* algunos navegadores exigen service worker */
+        }
+      });
+    };
+    void load(false);
+    return subscribeToNotifications(() => void load(true));
   }, [profile]);
 
   // Cerrar al hacer clic fuera
@@ -77,7 +82,7 @@ export default function NotificationBell() {
     const next = !open;
     setOpen(next);
     if (next && unread > 0 && profile) {
-      void markAllRead(profile.id);
+      void markAllRead();
       setItems((prev) => prev.map((n) => ({ ...n, read: true })));
     }
   }
@@ -85,10 +90,10 @@ export default function NotificationBell() {
   return (
     <div className="relative" ref={panelRef}>
       <button onClick={toggle} aria-label="Notificaciones"
-        className="relative grid h-9 w-9 place-items-center rounded-full text-zinc-500 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-zinc-800">
+        className="relative grid h-10 w-10 place-items-center rounded-full text-muted transition hover:bg-surface-2 hover:text-fg">
         <Bell size={19} />
         {unread > 0 && (
-          <span className="absolute -top-0.5 -right-0.5 grid h-4.5 min-w-4.5 place-items-center rounded-full bg-brand-500 px-1 text-[10px] font-bold text-white">
+          <span className="absolute -top-0.5 -right-0.5 grid h-4.5 min-w-4.5 place-items-center rounded-full bg-accent-500 px-1 text-[10px] font-bold text-white ring-2 ring-surface">
             {unread > 9 ? "9+" : unread}
           </span>
         )}
@@ -101,33 +106,29 @@ export default function NotificationBell() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -6, scale: 0.98 }}
             transition={{ duration: 0.15 }}
-            className="absolute right-0 z-40 mt-2 w-80 overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-xl dark:border-zinc-800 dark:bg-zinc-900"
+            className="absolute right-0 z-40 mt-2 w-[min(22rem,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-line bg-surface shadow-[var(--shadow-pop)]"
           >
-            <div className="border-b border-zinc-100 px-4 py-3 text-sm font-bold dark:border-zinc-800">
+            <div className="border-b border-line px-4 py-3 text-sm font-bold">
               Notificaciones
             </div>
             <div className="max-h-96 overflow-y-auto">
               {items.length === 0 ? (
-                <p className="px-4 py-8 text-center text-sm text-zinc-400">
+                <p className="px-4 py-8 text-center text-sm text-subtle">
                   Nada por aquí todavía
                 </p>
               ) : (
                 items.map((n) => {
                   const { icon: Icon, text } = metaOf(n);
-                  const link = n.type === "plan_activated"
-                    ? "/app/ia"
-                    : n.payload.match_id
-                      ? `/app/messages/${n.payload.match_id}`
-                      : "/app/match";
+                  const link = n.payload.match_id ? `/app/messages/${n.payload.match_id}` : "/app/match";
                   return (
                     <Link key={n.id} to={link} onClick={() => setOpen(false)}
-                      className="flex items-start gap-3 px-4 py-3 transition hover:bg-zinc-50 dark:hover:bg-zinc-800/60">
+                      className="flex items-start gap-3 px-4 py-3 transition hover:bg-surface-2/60">
                       <span className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-brand-50 text-brand-500 dark:bg-brand-500/10 dark:text-brand-400">
                         <Icon size={15} />
                       </span>
                       <span className="min-w-0 flex-1">
                         <span className="block text-sm">{text}</span>
-                        <span className="text-xs text-zinc-400">{timeAgo(n.created_at)}</span>
+                        <span className="text-xs text-subtle">{timeAgo(n.created_at)}</span>
                       </span>
                     </Link>
                   );
