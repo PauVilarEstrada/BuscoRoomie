@@ -8,6 +8,7 @@ import Avatar from "../ui/Avatar";
 import NotificationBell from "../notifications/NotificationBell";
 import AdSlot from "../ui/AdSlot";
 import SupportChat from "../support/SupportChat";
+import IncomingCall from "../chat/IncomingCall";
 import { useThemeStore } from "../../stores/themeStore";
 import { touchActive } from "../../lib/presence";
 import { onSignal } from "../../lib/realtime";
@@ -104,6 +105,7 @@ export default function AppLayout() {
   return (
     <div className="flex min-h-dvh bg-canvas">
       {!inConversation && <SupportChat />}
+      <IncomingCall />
 
       {/* Barra lateral — tablet y escritorio */}
       <aside className="sticky top-0 hidden h-dvh w-[76px] print:!hidden shrink-0 flex-col items-center border-r border-line bg-surface py-5 md:flex xl:w-64 xl:items-stretch xl:px-4">

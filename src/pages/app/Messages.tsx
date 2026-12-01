@@ -29,6 +29,7 @@ function preview(c: Conversation, myId: string): React.ReactNode {
   if (m.kind === "image") return <span className="inline-flex items-center gap-1">{prefix}<ImageIcon size={14} /> Foto</span>;
   if (m.kind === "audio") return <span className="inline-flex items-center gap-1">{prefix}<Mic size={14} /> Nota de voz</span>;
   if (m.kind === "deleted") return <span className="italic">{prefix}Mensaje eliminado</span>;
+  if (m.kind === "card") return `${prefix}Ha compartido un perfil`;
   return `${prefix}${m.content}`;
 }
 

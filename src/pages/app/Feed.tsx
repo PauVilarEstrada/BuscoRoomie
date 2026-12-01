@@ -18,6 +18,7 @@ import { one } from "../../types/db";
 import type { Profile, Role, Usage } from "../../types/db";
 import PremiumModal from "../../components/premium/PremiumModal";
 import ReportModal from "../../components/match/ReportModal";
+import ShareToChat from "../../components/chat/ShareToChat";
 import ApplyModal from "../../components/match/ApplyModal";
 import { CardSkeleton } from "../../components/ui/Skeleton";
 import { verificationLevel } from "../../lib/badges";
@@ -89,6 +90,7 @@ export default function Feed() {
   const [usage, setUsage] = useState<Usage | null>(null);
   const [showPremium, setShowPremium] = useState(false);
   const [reportTarget, setReportTarget] = useState<string | null>(null);
+  const [shareTarget, setShareTarget] = useState<{ id: string; name: string } | null>(null);
   const [applyTarget, setApplyTarget] = useState<string | null>(null);
 
   useEffect(() => {
@@ -306,9 +308,9 @@ export default function Feed() {
                 const applyAction = c.profile.role === "room_provider"
                   ? { label: t("feed.apply_room"), onClick: () => setApplyTarget(c.profile.id) } : undefined;
                 return c.profile.role === "room_provider" ? (
-                  <ListingCard profile={c.profile} me={profile} onReport={() => setReportTarget(c.profile.id)} extraAction={applyAction} footer={cardFooter} />
+                  <ListingCard profile={c.profile} me={profile} onReport={() => setReportTarget(c.profile.id)} onShare={() => setShareTarget(c.profile)} extraAction={applyAction} footer={cardFooter} />
                 ) : (
-                  <ProfileCard profile={c.profile} me={profile} expandable onReport={() => setReportTarget(c.profile.id)} footer={cardFooter} />
+                  <ProfileCard profile={c.profile} me={profile} expandable onReport={() => setReportTarget(c.profile.id)} onShare={() => setShareTarget(c.profile)} footer={cardFooter} />
                 );
               })()}
             </motion.div>
@@ -319,6 +321,7 @@ export default function Feed() {
       <PremiumModal open={showPremium} onClose={() => setShowPremium(false)}
         reason={usage?.likes_left === 0 || usage?.chats_left === 0 ? "limit" : undefined} />
       <ReportModal targetId={reportTarget} onClose={() => setReportTarget(null)} />
+      <ShareToChat profileId={shareTarget?.id ?? null} profileName={shareTarget?.name} onClose={() => setShareTarget(null)} />
       <ApplyModal providerId={applyTarget} onClose={() => setApplyTarget(null)} />
     </div>
   );

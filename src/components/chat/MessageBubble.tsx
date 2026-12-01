@@ -1,5 +1,8 @@
 import { memo, useRef, useState } from "react";
-import { Check, CheckCheck, Clock, Copy, CornerUpLeft, Pencil, RotateCw, SmilePlus, Trash2 } from "lucide-react";
+import { AlertTriangle, Check, CheckCheck, Clock, Copy, CornerUpLeft, Pencil, RotateCw, SmilePlus, Trash2 } from "lucide-react";
+import { Link } from "react-router-dom";
+import Avatar from "../ui/Avatar";
+import type { Photo } from "../../types/db";
 import VoicePlayer from "./VoicePlayer";
 import { timeOf } from "../../lib/time";
 
@@ -21,7 +24,21 @@ export interface BubbleMessage {
   read?: boolean;
   reactions: { emoji: string; user_id: string }[];
   status?: "sending" | "failed";
+  card?: { id: string; name: string; role?: string | null; photos: Pick<Photo, "storage_path" | "kind" | "is_avatar" | "position">[] } | null;
+  risk?: "payment" | "external_link" | "off_platform" | null;
 }
+
+const RISK_TEXT: Record<NonNullable<BubbleMessage["risk"]>, string> = {
+  payment: "Cuidado: nunca pagues fianza ni reserva antes de ver el piso y firmar un contrato.",
+  external_link: "Este mensaje lleva un enlace externo. No introduzcas datos de pago ni contraseñas.",
+  off_platform: "Desconfía si no puede enseñarte el piso en persona o por videollamada.",
+};
+
+const ROLE_LABEL: Record<string, string> = {
+  room_provider: "Ofrece habitación",
+  room_seeker: "Busca habitación",
+  group_seeker: "Busca grupo",
+};
 
 interface Props {
   m: BubbleMessage;
@@ -95,6 +112,16 @@ function MessageBubble({ m, mine, myId, first, last, senderName, replyName, onRe
 
           {deleted && <span className="text-sm">Mensaje eliminado</span>}
 
+          {!deleted && m.card && (
+            <Link to={`/u/${m.card.id}`} className={`-mx-1 mb-1.5 flex items-center gap-3 rounded-xl p-2 ${mine ? "bg-white/15" : "bg-surface-2"}`}>
+              <Avatar name={m.card.name} photos={m.card.photos} size="md" />
+              <span className="min-w-0">
+                <span className="block truncate text-sm font-semibold">{m.card.name}</span>
+                <span className={`block text-xs ${mine ? "text-white/80" : "text-muted"}`}>{ROLE_LABEL[m.card.role ?? ""] ?? "Ver perfil"} · Ver perfil</span>
+              </span>
+            </Link>
+          )}
+
           {!deleted && m.image_url && (
             <button onClick={() => onOpenImage(m.image_url ?? "")} className="-mx-1.5 -mt-0.5 mb-1 block overflow-hidden rounded-xl">
               <img src={m.image_url} alt="Imagen enviada" loading="lazy" className="max-h-72 w-full min-w-40 object-cover" />
@@ -129,6 +156,12 @@ function MessageBubble({ m, mine, myId, first, last, senderName, replyName, onRe
               </button>
             ))}
           </div>
+        )}
+
+        {!mine && !deleted && m.risk && (
+          <p role="alert" className="mt-1 flex max-w-full items-start gap-1.5 rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-xs text-amber-900 dark:border-amber-500/40 dark:bg-amber-500/10 dark:text-amber-200">
+            <AlertTriangle size={14} className="mt-px shrink-0" /> {RISK_TEXT[m.risk]}
+          </p>
         )}
 
         {m.status === "failed" && (

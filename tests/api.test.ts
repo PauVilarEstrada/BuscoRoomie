@@ -268,6 +268,40 @@ describe("API Convivo", () => {
     });
   });
 
+  describe("social", () => {
+    it("forma un grupo de amigos de hasta 3 personas", async () => {
+      const token = (await a.post<{ data: string }>("/api/rpc/create_squad_invite", { args: { p_kind: "friends" } })).json.data;
+      const info = await new Client().post<{ data: { capacity: number } }>("/api/rpc/squad_invite_info", { args: { p_token: token } });
+      expect(info.json.data.capacity).toBe(3);
+      expect((await b.post("/api/rpc/accept_squad", { args: { p_token: token } })).status).toBe(STATUS.ok);
+      const card = await b.get<{ profile: { squad: { kind: string; members: { name: string }[] } } }>(`/api/profiles/${aId}`);
+      expect(card.json.profile.squad.kind).toBe("friends");
+      expect(card.json.profile.squad.members.map((m) => m.name)).toContain("Marc");
+      await b.post("/api/rpc/leave_squad");
+    });
+
+    it("da un Boost extra a quien invita y a quien se registra", async () => {
+      const code = (await a.post<{ data: string }>("/api/rpc/my_referral_code")).json.data;
+      const invited = new Client();
+      await registerUser(invited, uniqueEmail("invited"));
+      await invited.put("/api/profile/base", seeker);
+      await invited.post("/api/rpc/apply_referral", { args: { p_code: code } });
+      const state = await a.post<{ data: { bonus_boosts: number; referrals: number } }>("/api/rpc/get_boost_state");
+      expect(state.json.data.bonus_boosts).toBeGreaterThanOrEqual(1);
+      expect(state.json.data.referrals).toBeGreaterThanOrEqual(1);
+    });
+
+    it("avisa de posibles estafas a quien recibe el mensaje", async () => {
+      const res = await b.post<{ message: { risk: string } }>(`/api/conversations/${matchId}/messages`, { content: "Para reservar hazme un bizum de 200 € antes de verlo" });
+      expect(res.json.message.risk).toBe("payment");
+    });
+
+    it("comparte un perfil como tarjeta en el chat", async () => {
+      const res = await a.post<{ message: { card: { id: string } } }>(`/api/conversations/${matchId}/messages`, { card_profile_id: bId });
+      expect(res.json.message.card.id).toBe(bId);
+    });
+  });
+
   describe("plataforma", () => {
     it("obliga a los administradores a activar el doble factor", async () => {
       const email = uniqueEmail("admin-mfa");

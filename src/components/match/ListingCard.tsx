@@ -2,7 +2,7 @@ import { useState, useEffect, type ReactNode } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   MapPin, Maximize2, Users, Building2, Compass, Zap, BedDouble, Bath, ChevronDown, Check,
-  Calendar, Flag,
+  Calendar, Flag, Share2,
 } from "lucide-react";
 import type { Profile } from "../../types/db";
 import { one } from "../../types/db";
@@ -23,12 +23,13 @@ import type { Room } from "../../types/db";
  * cabecera de precio, specs clave en rejilla, servicios, y detalle expandible.
  * Se usa en el Feed para perfiles que ofrecen habitación.
  */
-export default function ListingCard({ profile, me, footer, onReport, extraAction }: {
+export default function ListingCard({ profile, me, footer, onReport, onShare, extraAction }: {
   profile: Profile;
   me?: Profile | null;
   footer?: ReactNode;
   onReport?: () => void;
   extraAction?: { label: string; onClick: () => void };
+  onShare?: () => void;
 }) {
   const [open, setOpen] = useState(false);
   const [zoneAvg, setZoneAvg] = useState<number | null>(null);
@@ -76,12 +77,20 @@ export default function ListingCard({ profile, me, footer, onReport, extraAction
             <CompatRing percent={compat.percent} size={46} />
           </div>
         )}
-        {onReport && (
-          <button onClick={onReport} aria-label="Reportar"
-            className="absolute top-3 left-3 z-10 grid h-8 w-8 place-items-center rounded-full bg-black/35 text-white/90 backdrop-blur hover:bg-red-500">
-            <Flag size={14} />
-          </button>
-        )}
+        <div className="absolute left-3 top-3 z-10 flex gap-1.5">
+          {onReport && (
+            <button onClick={onReport} aria-label="Denunciar" title="Denunciar"
+              className="grid h-8 w-8 place-items-center rounded-full bg-black/35 text-white/90 backdrop-blur hover:bg-red-500">
+              <Flag size={14} />
+            </button>
+          )}
+          {onShare && (
+            <button onClick={onShare} aria-label="Compartir en un chat" title="Compartir en un chat"
+              className="grid h-8 w-8 place-items-center rounded-full bg-black/35 text-white/90 backdrop-blur hover:bg-brand-600">
+              <Share2 size={14} />
+            </button>
+          )}
+        </div>
       </div>
 
       <div className="p-4">

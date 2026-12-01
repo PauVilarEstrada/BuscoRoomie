@@ -10,7 +10,7 @@
  */
 import { api } from "./api";
 
-export type SignalEvent = "msg" | "gmsg" | "notif" | "match" | "sync";
+export type SignalEvent = "msg" | "gmsg" | "notif" | "match" | "sync" | "call";
 export interface Signal {
   event: SignalEvent;
   payload: Record<string, unknown>;
@@ -46,6 +46,9 @@ let stopped = true;
 
 const nextRef = () => String((ref += 1));
 const emit = (s: Signal) => handlers.forEach((h) => h(s));
+
+/** ¿Hay conexión de tiempo real (necesaria para videollamadas)? */
+export const isRealtimeConnected = () => socket?.readyState === WebSocket.OPEN;
 
 /** Escucha señales globales del usuario. Devuelve la función para dejar de escuchar. */
 export function onSignal(handler: Handler): () => void {

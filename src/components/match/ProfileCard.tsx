@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   MapPin, Euro, Cigarette, Sparkles, PartyPopper, ChevronDown, Check,
-  Calendar, Clock, Bed, Bath, Dog, Briefcase, Home as HomeIcon, Flag, Video,
+  Calendar, Clock, Bed, Bath, Dog, Briefcase, Home as HomeIcon, Flag, Video, Share2,
 } from "lucide-react";
 import type { Profile } from "../../types/db";
 import { one, ageFrom } from "../../types/db";
@@ -25,13 +25,14 @@ import { roleLabel, occupationLabel, stayLengthLabel, groupStatusLabel, bedTypeL
  * `me` habilita el anillo de compatibilidad y los motivos de match.
  */
 export default function ProfileCard({
-  profile, me, footer, expandable = false, onReport, extraAction,
+  profile, me, footer, expandable = false, onReport, onShare, extraAction,
 }: {
   profile: Profile;
   me?: Profile | null;
   footer?: ReactNode;
   expandable?: boolean;
   onReport?: () => void;
+  onShare?: () => void;
   extraAction?: { label: string; onClick: () => void };
 }) {
   const { t } = useTranslation();
@@ -99,22 +100,37 @@ export default function ProfileCard({
                 <Stars value={profile.rating_avg ?? 0} size={13} /> {(profile.rating_avg ?? 0).toFixed(1)}
               </span>
             )}
-            {profile.partner_name && (
+            {profile.squad?.members?.length ? (
               <span className="inline-flex items-center gap-1 rounded-full bg-white/20 px-2 py-0.5 text-[11px] font-bold text-white backdrop-blur">
-                💑 {t("pc.couple_with", { name: profile.partner_name })}
+                {profile.squad.kind === "couple" ? "💑" : "👯"} Busca con {profile.squad.members.map((m) => m.name).join(" y ")}
               </span>
-            )}
+            ) : null}
           </div>
         </div>
-        {onReport && (
-          <button
-            onClick={(e) => { e.stopPropagation(); onReport(); }}
-            aria-label={t("pc.report_profile")}
-            className="absolute top-3 left-3 z-10 grid h-8 w-8 place-items-center rounded-full bg-black/35 text-white/90 backdrop-blur transition hover:bg-red-500"
-          >
-            <Flag size={15} />
-          </button>
-        )}
+        <div className="absolute left-3 top-3 z-10 flex gap-1.5">
+          {onReport && (
+            <button
+              onClick={(e) => { e.stopPropagation(); onReport(); }}
+              onPointerDown={(e) => e.stopPropagation()}
+              aria-label={t("pc.report_profile")}
+              title="Denunciar"
+              className="grid h-8 w-8 place-items-center rounded-full bg-black/35 text-white/90 backdrop-blur transition hover:bg-red-500"
+            >
+              <Flag size={15} />
+            </button>
+          )}
+          {onShare && (
+            <button
+              onClick={(e) => { e.stopPropagation(); onShare(); }}
+              onPointerDown={(e) => e.stopPropagation()}
+              aria-label="Compartir en un chat"
+              title="Compartir en un chat"
+              className="grid h-8 w-8 place-items-center rounded-full bg-black/35 text-white/90 backdrop-blur transition hover:bg-brand-600"
+            >
+              <Share2 size={15} />
+            </button>
+          )}
+        </div>
       </div>
 
       {/* Datos */}

@@ -128,6 +128,11 @@ export interface GroupProfile {
   verified_at?: string | null;
 }
 
+export interface Squad {
+  kind: "couple" | "friends";
+  members: { id: string; name: string }[] | null;
+}
+
 export interface Profile {
   id: string;
   name: string;
@@ -166,6 +171,7 @@ export interface Profile {
   passport_city?: string | null;
   partner_id?: string | null;
   partner_name?: string | null;
+  squad?: Squad | null;
   id_verified?: boolean;
   intro_video_url?: string | null;
   languages?: string[];

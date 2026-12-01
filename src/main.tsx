@@ -17,6 +17,14 @@ void (async () => {
   );
 })();
 
+// Enlace de invitación (?ref=CÓDIGO): se guarda para aplicarlo tras registrarse.
+try {
+  const ref = new URLSearchParams(location.search).get("ref");
+  if (ref) sessionStorage.setItem("br-ref", ref.slice(0, 12));
+} catch {
+  /* almacenamiento bloqueado: la invitación no se aplica */
+}
+
 // PWA: instalación y service worker; registro propio de errores
 initPwa();
 initErrorReporting();

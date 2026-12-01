@@ -4,6 +4,8 @@ import { useNavigate } from "react-router-dom";
 import { motion, useMotionValue, useTransform, AnimatePresence, animate } from "framer-motion";
 import { X, Heart, Flame, RotateCcw, Star, Plane, Zap, Info } from "lucide-react";
 import ProfileCard from "../../components/match/ProfileCard";
+import ReportModal from "../../components/match/ReportModal";
+import ShareToChat from "../../components/chat/ShareToChat";
 import Button from "../../components/ui/Button";
 import Modal from "../../components/ui/Modal";
 import AdSwipeCard, { randomAd, type Ad } from "../../components/match/AdSwipeCard";
@@ -30,7 +32,7 @@ type Decision = "like" | "nope" | "superlike";
 
 /* ---------- Tarjeta swipeable con física estilo Tinder ---------- */
 function SwipeCard({
-  profile, me, active, index, programmatic, onDecide, onInfo,
+  profile, me, active, index, programmatic, onDecide, onInfo, onReport, onShare,
 }: {
   profile: Profile;
   me: Profile | null;
@@ -39,6 +41,8 @@ function SwipeCard({
   programmatic: Decision | null; // dispara salida animada desde los botones
   onDecide: (d: Decision) => void;
   onInfo: () => void;
+  onReport: () => void;
+  onShare: () => void;
 }) {
   const { t } = useTranslation();
   const x = useMotionValue(0);
@@ -90,7 +94,7 @@ function SwipeCard({
       transition={{ type: "spring", damping: 26, stiffness: 260 }}
     >
       <div className="relative h-full">
-        <ProfileCard profile={profile} me={me} />
+        <ProfileCard profile={profile} me={me} onReport={active ? onReport : undefined} onShare={active ? onShare : undefined} />
         {active && (
           <>
             <motion.span style={{ opacity: likeOpacity }}
@@ -174,6 +178,8 @@ export default function RoomMatch() {
   const [usage, setUsage] = useState<Usage | null>(null);
   const [superNotice, setSuperNotice] = useState(false);
   const [showPremium, setShowPremium] = useState(false);
+  const [reportTarget, setReportTarget] = useState<string | null>(null);
+  const [shareTarget, setShareTarget] = useState<Profile | null>(null);
   const [programmatic, setProgrammatic] = useState<Decision | null>(null);
   const [passport, setPassport] = useState<PassportState | null>(null);
   const [passportOpen, setPassportOpen] = useState(false);
@@ -371,6 +377,8 @@ export default function RoomMatch() {
                 programmatic={c.profile.id === deck[0]?.profile.id ? programmatic : null}
                 onDecide={decide}
                 onInfo={() => setDetail(c.profile)}
+                onReport={() => setReportTarget(c.profile.id)}
+                onShare={() => setShareTarget(c.profile)}
               />
             );
           })}
@@ -423,6 +431,8 @@ export default function RoomMatch() {
         />
       )}
 
+      <ReportModal targetId={reportTarget} onClose={() => setReportTarget(null)} />
+      <ShareToChat profileId={shareTarget?.id ?? null} profileName={shareTarget?.name} onClose={() => setShareTarget(null)} />
       <PremiumModal open={showPremium} onClose={() => setShowPremium(false)}
         reason={likesLeft === 0 ? "limit" : undefined} />
 

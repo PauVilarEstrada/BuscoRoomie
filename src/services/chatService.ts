@@ -37,6 +37,10 @@ export interface ChatMessage {
   read?: boolean;
   read_at?: string | null;
   reactions: Reaction[];
+  /** Perfil o anuncio compartido como tarjeta. */
+  card?: MiniProfile | null;
+  /** Posible estafa detectada por el servidor (solo se avisa a quien lo recibe). */
+  risk?: "payment" | "external_link" | "off_platform" | null;
   /** Solo en cliente: mensaje enviándose o fallido. */
   status?: "sending" | "failed";
 }
@@ -48,7 +52,7 @@ export interface Conversation {
   started_by: string | null;
   signal_key: string;
   other: MiniProfile;
-  last_message: { id: string; sender_id: string; created_at: string; content: string; kind: "text" | "image" | "audio" | "deleted"; read: boolean } | null;
+  last_message: { id: string; sender_id: string; created_at: string; content: string; kind: "text" | "image" | "audio" | "card" | "deleted"; read: boolean } | null;
   unread: number;
 }
 
@@ -102,6 +106,17 @@ export async function sendAudioMessage(matchId: string, blob: Blob, secs: number
     `/conversations/${matchId}/messages`, blob, { kind: "audio", secs: Math.max(1, Math.round(secs)) }, "voice",
   );
   return message;
+}
+
+/** Comparte un perfil o anuncio como tarjeta en una conversación. */
+export async function sendCard(matchId: string, profileId: string, comment = ""): Promise<ChatMessage> {
+  const { message } = await api.post<{ message: ChatMessage }>(`/conversations/${matchId}/messages`, { content: comment, card_profile_id: profileId });
+  return message;
+}
+
+/** Avisa al otro participante de una videollamada entrante (o la cancela). */
+export async function ringCall(matchId: string, action: "ring" | "cancel") {
+  await api.post(`/conversations/${matchId}/call`, { action });
 }
 
 export async function editMessage(id: string, content: string) {

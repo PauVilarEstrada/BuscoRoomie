@@ -25,6 +25,7 @@ export const USER_RPCS = [
   "create_group", "create_couple_invite", "clear_passport", "can_review", "break_couple",
   "apply_referral", "accept_couple", "activate_boost", "get_hidden_profile_ids", "update_group_meta",
   "public_profile", "get_invite", "respond_application", "provider_insights",
+  "my_squad", "create_squad_invite", "squad_invite_info", "accept_squad", "leave_squad",
 ] as const;
 
 export const ADMIN_RPCS = [
@@ -37,7 +38,7 @@ export const ADMIN_RPCS = [
 ] as const;
 
 /** Funciones que también puede llamar un visitante sin sesión (páginas públicas). */
-const ANONYMOUS = new Set<string>(["public_profile", "get_invite"]);
+const ANONYMOUS = new Set<string>(["public_profile", "get_invite", "squad_invite_info"]);
 const ALLOWED = new Set<string>([...USER_RPCS, ...ADMIN_RPCS]);
 const ADMIN = new Set<string>(ADMIN_RPCS);
 const NO_USER = "00000000-0000-0000-0000-000000000000";

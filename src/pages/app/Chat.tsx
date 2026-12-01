@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { Link, useNavigate, useOutletContext, useParams } from "react-router-dom";
+import { Link, useNavigate, useOutletContext, useParams, useSearchParams } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowDown, ArrowLeft, CalendarCheck, CalendarPlus, MoreVertical, ShieldBan, UserRound, X } from "lucide-react";
+import { ArrowDown, ArrowLeft, CalendarCheck, CalendarDays, CalendarPlus, Flag, FileSignature, MoreVertical, ShieldBan, UserRound, Video, X } from "lucide-react";
+import VideoCall from "../../components/chat/VideoCall";
+import ReportModal from "../../components/match/ReportModal";
 import Composer, { type ComposerContext } from "../../components/chat/Composer";
 import ImageEditor from "../../components/chat/ImageEditor";
 import MessageBubble, { type BubbleMessage } from "../../components/chat/MessageBubble";
@@ -68,6 +70,14 @@ export default function Chat() {
   const [visitNote, setVisitNote] = useState("");
   const [visits, setVisits] = useState<Visit[]>([]);
   const [busy, setBusy] = useState(false);
+  const [params, setParams] = useSearchParams();
+  const [callRole, setCallRole] = useState<"caller" | "callee" | null>(params.get("call") === "answer" ? "callee" : null);
+  const [reportOpen, setReportOpen] = useState(false);
+
+  // Al llegar desde "Contestar", se limpia el parámetro para no reabrir la llamada al recargar.
+  useEffect(() => {
+    if (params.get("call")) setParams({}, { replace: true });
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const [showJump, setShowJump] = useState(false);
 
   const scroller = useRef<HTMLDivElement>(null);
@@ -329,6 +339,9 @@ export default function Chat() {
         ) : (
           <span className="flex flex-1 animate-pulse items-center gap-3"><span className="h-11 w-11 rounded-full bg-surface-2" /><span className="h-3 w-32 rounded bg-surface-2" /></span>
         )}
+        <button onClick={() => setCallRole("caller")} disabled={!conv} aria-label="Videollamada" title="Videollamada (visita virtual)" className="grid h-10 w-10 place-items-center rounded-full text-muted hover:bg-surface-2 hover:text-fg">
+          <Video size={20} />
+        </button>
         <button onClick={() => setVisitOpen(true)} aria-label="Proponer visita" title="Proponer visita" className="grid h-10 w-10 place-items-center rounded-full text-muted hover:bg-surface-2 hover:text-fg">
           <CalendarPlus size={20} />
         </button>
@@ -342,6 +355,13 @@ export default function Chat() {
               <div className="absolute right-0 top-full z-30 mt-1 w-56 overflow-hidden rounded-2xl border border-line bg-surface py-1 shadow-[var(--shadow-pop)]">
                 {conv && (
                   <Link to={`/u/${conv.other.id}`} className="flex items-center gap-3 px-4 py-2.5 text-sm hover:bg-surface-2"><UserRound size={16} /> Ver perfil</Link>
+                )}
+                <Link to="/app/visits" className="flex items-center gap-3 px-4 py-2.5 text-sm hover:bg-surface-2"><CalendarDays size={16} /> Mis visitas</Link>
+                <Link to={`/app/contract?match=${matchId}`} className="flex items-center gap-3 px-4 py-2.5 text-sm hover:bg-surface-2"><FileSignature size={16} /> Contrato y entrada</Link>
+                {conv && (
+                  <button onClick={() => { setMenuOpen(false); setReportOpen(true); }} className="flex w-full items-center gap-3 px-4 py-2.5 text-sm hover:bg-surface-2">
+                    <Flag size={16} /> Denunciar
+                  </button>
                 )}
                 <button onClick={() => { setMenuOpen(false); setBlockOpen(true); }} className="flex w-full items-center gap-3 px-4 py-2.5 text-sm text-red-600 hover:bg-surface-2">
                   <ShieldBan size={16} /> Bloquear y denunciar
@@ -454,6 +474,12 @@ export default function Chat() {
           />
         )}
       </AnimatePresence>
+
+      {callRole && conv && (
+        <VideoCall matchId={matchId} signalKey={conv.signal_key} myId={myId} other={conv.other} role={callRole} onClose={() => setCallRole(null)} />
+      )}
+
+      <ReportModal targetId={reportOpen ? conv?.other.id ?? null : null} onClose={() => setReportOpen(false)} />
 
       {/* Visor de imagen */}
       {lightbox && (

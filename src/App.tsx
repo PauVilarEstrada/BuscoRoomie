@@ -91,6 +91,7 @@ export const router = createBrowserRouter([
                   { path: "compare", lazy: page(() => import("./pages/app/Compare")) },
                   { path: "applications", lazy: page(() => import("./pages/app/Applications")) },
                   { path: "contract", lazy: page(() => import("./pages/app/Contract")) },
+                  { path: "visits", lazy: page(() => import("./pages/app/Visits")) },
                   { path: "quiz", lazy: page(() => import("./pages/app/RoomieQuiz")) },
                 ],
               },

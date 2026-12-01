@@ -113,6 +113,10 @@ export function createApp() {
     c.json({
       photosBase: publicBase(),
       vapidPublicKey: env().VAPID_PUBLIC_KEY ?? null,
+      iceServers: [
+        { urls: env().STUN_URLS.split(",").map((u) => u.trim()).filter(Boolean) },
+        ...(env().TURN_URL ? [{ urls: env().TURN_URL, username: env().TURN_USERNAME, credential: env().TURN_CREDENTIAL }] : []),
+      ],
       realtime: env().SUPABASE_URL && env().SUPABASE_ANON_KEY
         ? { url: env().SUPABASE_URL, key: env().SUPABASE_ANON_KEY }
         : null,

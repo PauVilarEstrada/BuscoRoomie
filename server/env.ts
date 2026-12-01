@@ -27,6 +27,11 @@ const schema = z.object({
   VAPID_PUBLIC_KEY: z.string().optional(),
   VAPID_PRIVATE_KEY: z.string().optional(),
   VAPID_SUBJECT: z.string().optional(),
+  /** Videollamadas WebRTC: servidores STUN (coma) y TURN opcional para redes restrictivas. */
+  STUN_URLS: z.string().default("stun:stun.l.google.com:19302"),
+  TURN_URL: z.string().optional(),
+  TURN_USERNAME: z.string().optional(),
+  TURN_CREDENTIAL: z.string().optional(),
   /** Protege los endpoints de cron de Vercel. */
   CRON_SECRET: z.string().optional(),
   /** Directorio de ficheros cuando no hay Supabase Storage (desarrollo). */

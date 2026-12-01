@@ -8,7 +8,8 @@
  */
 import { Hono } from "hono";
 import { z } from "zod";
-import { asUser, type Tx } from "../db.js";
+import { asUser, sql, type Tx } from "../db.js";
+import { detectRisk } from "../safety.js";
 import { body, fail, HTTP, query, requireUser, uuid, type AppEnv, type Ctx } from "../http.js";
 import { enforce, LIMITS } from "../security/rateLimit.js";
 import { IMAGE_MAX_DIM, prepareUpload, putFile, randomPath, signedUrl } from "../storage.js";
@@ -40,7 +41,8 @@ const MESSAGE_JSON = (table: "messages" | "group_messages", reactions: string, m
     'content', case when m.deleted_at is null then m.content else '' end,
     'image_url', case when m.image_path is not null and m.deleted_at is null then '${mediaPrefix}' || m.id || '?k=image' end,
     ${table === "messages" ? `'audio_url', case when m.audio_path is not null and m.deleted_at is null then '${mediaPrefix}' || m.id || '?k=audio' end,
-    'audio_secs', m.audio_secs, 'read', m.read, 'read_at', m.read_at,` : ""}
+    'audio_secs', m.audio_secs, 'read', m.read, 'read_at', m.read_at, 'risk', m.risk,
+    'card', case when m.card_profile_id is not null and m.deleted_at is null then public.profile_mini(m.card_profile_id) end,` : ""}
     'reply', (select jsonb_build_object('id', r.id, 'sender_id', r.sender_id,
                 'content', case when r.deleted_at is null then left(r.content, 140) else '' end,
                 'has_image', r.image_path is not null)
@@ -66,6 +68,7 @@ async function assertMember(tx: Tx, groupId: string) {
 interface Outgoing {
   content: string;
   replyTo: string | null;
+  cardProfileId?: string | null;
   image?: { path: string };
   audio?: { path: string; secs: number };
 }
@@ -74,8 +77,12 @@ interface Outgoing {
 async function readOutgoing(c: Ctx, uid: string, allowAudio: boolean): Promise<Outgoing> {
   const type = c.req.header("content-type") ?? "";
   if (!type.startsWith("multipart/form-data")) {
-    const input = await body(c, z.object({ content: z.string().trim().min(1).max(MAX_MESSAGE), reply_to: uuid.nullish() }));
-    return { content: input.content, replyTo: input.reply_to ?? null };
+    const input = await body(c, z.object({
+      content: z.string().trim().max(MAX_MESSAGE).default(""),
+      reply_to: uuid.nullish(),
+      card_profile_id: uuid.nullish(),
+    }).refine((v) => v.content.length > 0 || v.card_profile_id, { message: "Mensaje vacío" }));
+    return { content: input.content, replyTo: input.reply_to ?? null, cardProfileId: input.card_profile_id ?? null };
   }
   await enforce(`upload:${uid}`, LIMITS.upload);
   const form = await c.req.parseBody();
@@ -106,7 +113,7 @@ export const chatRoutes = new Hono<AppEnv>()
              (select jsonb_build_object('id', l.id, 'sender_id', l.sender_id, 'created_at', l.created_at,
                       'content', case when l.deleted_at is null then l.content else '' end,
                       'kind', case when l.deleted_at is not null then 'deleted' when l.image_path is not null then 'image'
-                                   when l.audio_path is not null then 'audio' else 'text' end, 'read', l.read)
+                                   when l.audio_path is not null then 'audio' when l.card_profile_id is not null then 'card' else 'text' end, 'read', l.read)
                 from public.messages l where l.match_id = m.id order by l.created_at desc limit 1) as last_message,
              (select count(*)::int from public.messages u where u.match_id = m.id and u.sender_id <> ${user.id} and not u.read) as unread
         from public.matches m
@@ -147,22 +154,55 @@ export const chatRoutes = new Hono<AppEnv>()
     const id = uuid.parse(c.req.param("id"));
     await enforce(`msg:${user.id}`, LIMITS.message);
     const out = await readOutgoing(c, user.id, true);
+    const risk = detectRisk(out.content);
     const [row] = await asUser(user.id, async (tx) => {
       await assertParticipant(tx, id, user.id);
       return tx<{ msg: unknown }[]>`
         with ins as (
-          insert into public.messages (match_id, sender_id, content, reply_to, image_path, audio_path, audio_secs)
+          insert into public.messages (match_id, sender_id, content, reply_to, image_path, audio_path, audio_secs, card_profile_id, risk)
           values (${id}, ${user.id}, ${out.content}, ${out.replyTo}, ${out.image?.path ?? null},
-                  ${out.audio?.path ?? null}, ${out.audio?.secs ?? null})
+                  ${out.audio?.path ?? null}, ${out.audio?.secs ?? null}, ${out.cardProfileId ?? null}, ${risk})
           returning *)
         select jsonb_build_object('id', m.id, 'sender_id', m.sender_id, 'created_at', m.created_at,
-               'content', m.content, 'reply_to', m.reply_to, 'read', false, 'reactions', '[]'::jsonb,
+               'content', m.content, 'reply_to', m.reply_to, 'read', false, 'reactions', '[]'::jsonb, 'risk', m.risk,
+               'card', case when m.card_profile_id is not null then public.profile_mini(m.card_profile_id) end,
                'image_url', case when m.image_path is not null then '/api/media/m/' || m.id || '?k=image' end,
                'audio_url', case when m.audio_path is not null then '/api/media/m/' || m.id || '?k=audio' end,
                'audio_secs', m.audio_secs) as msg
           from ins m`;
     });
+    if (risk) {
+      await asUser(user.id, (tx) => tx`insert into public.app_events (user_id, type, target) values (${user.id}, 'scam_flag', ${risk})`);
+    }
     return c.json({ message: row?.msg });
+  })
+
+  /** Aviso de llamada al otro participante (la señalización WebRTC va por el tema de la conversación). */
+  .post("/conversations/:id/call", async (c) => {
+    const user = requireUser(c);
+    const id = uuid.parse(c.req.param("id"));
+    const { action } = await body(c, z.object({ action: z.enum(["ring", "cancel"]) }));
+    await enforce(`call:${user.id}`, LIMITS.message);
+    const [conv] = await asUser(user.id, (tx) => tx<{ other: string; name: string }[]>`
+      select case when m.profile_a = ${user.id} then m.profile_b else m.profile_a end as other,
+             (select name from public.profiles where id = ${user.id}) as name
+        from public.matches m where m.id = ${id} and ${user.id} in (m.profile_a, m.profile_b)`);
+    if (!conv) return fail(HTTP.notFound, "not_found", "Conversación no encontrada.");
+    await sql()`select app.signal(${conv.other}, 'call', ${sql().json({ conv: id, action, from: conv.name })})`;
+    return c.json({ ok: true });
+  })
+
+  /** Todas mis visitas (calendario). */
+  .get("/visits", async (c) => {
+    const user = requireUser(c);
+    const rows = await asUser(user.id, (tx) => tx`
+      select v.id, v.match_id, v.proposer_id, v.scheduled_at, v.note, v.status, v.created_at,
+             public.profile_mini(case when m.profile_a = ${user.id} then m.profile_b else m.profile_a end) as other,
+             (select pv.flat_location from public.provider_profiles pv where pv.profile_id in (m.profile_a, m.profile_b) limit 1) as address
+        from public.visits v join public.matches m on m.id = v.match_id
+       where ${user.id} in (m.profile_a, m.profile_b)
+       order by v.scheduled_at`);
+    return c.json({ visits: rows });
   })
 
   .post("/conversations/:id/read", async (c) => {
