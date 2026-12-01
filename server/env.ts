@@ -23,6 +23,10 @@ const schema = z.object({
   /** SMTP opcional (smtps://usuario:clave@host:465). Sin él, los correos se registran en el log. */
   SMTP_URL: z.string().optional(),
   MAIL_FROM: z.string().optional(),
+  /** Web Push (claves VAPID propias: npx web-push generate-vapid-keys). */
+  VAPID_PUBLIC_KEY: z.string().optional(),
+  VAPID_PRIVATE_KEY: z.string().optional(),
+  VAPID_SUBJECT: z.string().optional(),
   /** Protege los endpoints de cron de Vercel. */
   CRON_SECRET: z.string().optional(),
   /** Directorio de ficheros cuando no hay Supabase Storage (desarrollo). */

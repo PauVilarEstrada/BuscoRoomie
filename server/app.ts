@@ -8,6 +8,7 @@ import { env, isProd } from "./env.js";
 import { AppError, fail, HTTP, type AppEnv } from "./http.js";
 import { loadSession } from "./security/session.js";
 import { recordError } from "./errors.js";
+import { deliverPending } from "./notify.js";
 import { enforce, LIMITS } from "./security/rateLimit.js";
 import { z, ZodError } from "zod";
 import { publicBase } from "./storage.js";
@@ -73,6 +74,11 @@ export function createApp() {
   app.use("*", async (c, next) => {
     c.set("user", await loadSession(c));
     await next();
+    // Tras cualquier escritura, entrega las notificaciones que haya generado la BD
+    // (likes, matches, mensajes…). Así no hace falta un proceso aparte ni un cron por minuto.
+    if (!SAFE_METHODS.has(c.req.method) && c.res.status < HTTP.badRequest && !c.req.path.startsWith("/api/cron/")) {
+      await deliverPending(env().APP_ORIGIN ?? new URL(c.req.url).origin);
+    }
   });
 
   // Hasta cambiar la contraseña temporal (o, si eres admin, activar el doble factor), solo se permite /api/auth.
@@ -105,6 +111,7 @@ export function createApp() {
   app.get("/config", (c) =>
     c.json({
       photosBase: publicBase(),
+      vapidPublicKey: env().VAPID_PUBLIC_KEY ?? null,
       realtime: env().SUPABASE_URL && env().SUPABASE_ANON_KEY
         ? { url: env().SUPABASE_URL, key: env().SUPABASE_ANON_KEY }
         : null,

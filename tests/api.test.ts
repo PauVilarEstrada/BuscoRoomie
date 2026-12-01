@@ -175,6 +175,27 @@ describe("API Convivo", () => {
       expect((await intruder.post(`/api/conversations/${matchId}/messages`, { content: "hola" })).status).toBe(404);
     });
 
+    it("entrega las notificaciones generadas (like, match, mensaje)", async () => {
+      const [row] = await sql()<{ pending: number }[]>`
+        select count(*)::int as pending from public.notifications
+         where user_id in (${aId}, ${bId}) and delivered_at is null`;
+      expect(row?.pending).toBe(0);
+    });
+
+    it("programa recordatorios de visitas aceptadas con el cron diario", async () => {
+      const when = new Date(Date.now() + 5 * 3_600_000).toISOString();
+      await a.post("/api/rpc/propose_visit", { args: { p_match: matchId, p_when: when, p_note: "Portal 2" } });
+      const visits = await b.get<{ visits: { id: string }[] }>(`/api/conversations/${matchId}/visits`);
+      await b.post("/api/rpc/respond_visit", { args: { p_visit: visits.json.visits[0]?.id, p_status: "accepted" } });
+      const { createApp } = await import("../server/app.js");
+      const unauth = await createApp().request("http://localhost/api/cron/daily");
+      expect(unauth.status).toBe(STATUS.unauthorized);
+      const res = await createApp().request("http://localhost/api/cron/daily", { headers: { authorization: "Bearer test-cron-secret" } });
+      expect(res.status).toBe(STATUS.ok);
+      const [n] = await sql()<{ n: number }[]>`select count(*)::int as n from public.notifications where type = 'visit_reminder' and user_id in (${aId}, ${bId})`;
+      expect(n?.n).toBe(2);
+    });
+
     it("edita y borra mensajes propios", async () => {
       const sent = await a.post<{ message: { id: string } }>(`/api/conversations/${matchId}/messages`, { content: "Me equivoqué" });
       const edited = await a.patch(`/api/messages/${sent.json.message.id}`, { content: "Corregido" });
