@@ -11,7 +11,7 @@ import { Hono } from "hono";
 import { z } from "zod";
 import { sql } from "../db.js";
 import { env } from "../env.js";
-import { body, fail, HTTP, requireUser, type AppEnv, type Ctx } from "../http.js";
+import { body, fail, HTTP, requireUser, type AppEnv, type Ctx, type SessionUser } from "../http.js";
 import { isMailConfigured, sendMail } from "../mail.js";
 import { audit } from "../security/audit.js";
 import {
@@ -62,8 +62,9 @@ function checkPow(input: z.infer<typeof pow>) {
   }
 }
 
-function publicUser(u: { id: string; email: string; emailConfirmed: boolean; mfaEnabled: boolean; mustChangePassword: boolean; signalKey: string }) {
-  return u;
+function publicUser(u: SessionUser) {
+  const { sessionId: _session, ...rest } = u;
+  return rest;
 }
 
 async function issueToken(userId: string, purpose: "reset_password" | "verify_email" | "mfa_challenge", ttlMs: number) {
@@ -317,6 +318,7 @@ export const authRoutes = new Hono<AppEnv>()
 
   .post("/mfa/disable", async (c) => {
     const user = requireUser(c);
+    if (user.isAdmin) fail(HTTP.forbidden, "mfa_required", "Las cuentas de administración no pueden desactivar la verificación en dos pasos.");
     const input = await body(c, z.object({ password, code: z.string().max(MAX_TOTP_INPUT) }));
     await enforce(`mfa:${user.id}`, LIMITS.mfa);
     const [row] = await sql()<{ password_hash: string; mfa_secret: string | null }[]>`

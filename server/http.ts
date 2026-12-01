@@ -14,6 +14,8 @@ export interface SessionUser {
   mfaEnabled: boolean;
   mustChangePassword: boolean;
   signalKey: string;
+  isAdmin: boolean;
+  mfaSetupRequired: boolean;
 }
 
 export interface AppEnv {

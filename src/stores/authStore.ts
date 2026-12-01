@@ -9,6 +9,8 @@ export interface AuthUser {
   mfaEnabled: boolean;
   mustChangePassword: boolean;
   signalKey: string;
+  isAdmin: boolean;
+  mfaSetupRequired: boolean;
 }
 
 interface AuthState {
@@ -48,7 +50,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     const res = await api.get<{ user: AuthUser | null; mailEnabled: boolean }>("/auth/me").catch(() => null);
     const user = res?.user ?? null;
     set({ user, loading: false, mailEnabled: res?.mailEnabled ?? false });
-    if (user && !user.mustChangePassword) void startRealtime(user.signalKey);
+    if (user && !user.mustChangePassword && !user.mfaSetupRequired) void startRealtime(user.signalKey);
     return user;
   },
 
@@ -58,6 +60,14 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     set({ user: null });
   },
 }));
+
+/** Siguiente pantalla obligatoria antes de usar la app, si la hay. */
+export function pendingAuthStep(user: AuthUser | null): string | null {
+  if (!user) return null;
+  if (user.mustChangePassword) return "/auth/change-password";
+  if (user.mfaSetupRequired) return "/auth/setup-mfa";
+  return null;
+}
 
 /** Id del usuario con sesión (para servicios). Lanza si no hay sesión. */
 export function currentUserId(): string {

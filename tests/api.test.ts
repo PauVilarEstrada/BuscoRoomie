@@ -184,7 +184,8 @@ describe("API Convivo", () => {
     });
 
     it("sube y sirve una imagen privada de chat solo a los participantes", async () => {
-      const png = Uint8Array.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 0]);
+      const { default: sharp } = await import("sharp");
+      const png = new Uint8Array(await sharp({ create: { width: 8, height: 8, channels: 3, background: "#5b4bdb" } }).png().toBuffer());
       const form = new FormData();
       form.set("kind", "image");
       form.set("file", new File([png], "x.png", { type: "image/png" }));
@@ -192,6 +193,7 @@ describe("API Convivo", () => {
       expect(res.status).toBe(STATUS.ok);
       const media = await b.get(res.json.message.image_url);
       expect(media.status).toBe(302);
+      expect(res.json.message.image_url).toContain("/api/media/");
       const outsider = new Client();
       await registerUser(outsider, uniqueEmail("outsider"));
       expect((await outsider.get(res.json.message.image_url)).status).toBe(404);
@@ -202,6 +204,36 @@ describe("API Convivo", () => {
       form.set("kind", "image");
       form.set("file", new File([new TextEncoder().encode("<script>alert(1)</script>")], "x.png", { type: "image/png" }));
       expect((await a.post(`/api/conversations/${matchId}/messages`, form)).status).toBe(415);
+    });
+  });
+
+  describe("plataforma", () => {
+    it("obliga a los administradores a activar el doble factor", async () => {
+      const email = uniqueEmail("admin-mfa");
+      const [row] = await sql()<{ id: string }[]>`insert into app.users (email, password_hash) values (${email}, ${await hashPassword(PASSWORD)}) returning id`;
+      await sql()`insert into public.profiles (id, name, birth_date, location, gender, occupation, is_admin)
+                  values (${row?.id ?? ""}, 'Admin', '1990-01-01', 'Madrid', 'prefiero_no_decirlo', 'teletrabajo', true)`;
+      const c = new Client();
+      await c.post("/api/auth/login", { email, password: PASSWORD });
+      expect((await c.get<{ user: { mfaSetupRequired: boolean } }>("/api/auth/me")).json.user.mfaSetupRequired).toBe(true);
+      expect((await c.get("/api/profile/me")).json.error).toBe("mfa_setup_required");
+      expect((await c.post("/api/rpc/admin_overview")).status).toBe(STATUS.forbidden);
+    });
+
+    it("registra errores del navegador agrupados", async () => {
+      const message = `Fallo de prueba ${Date.now()}`;
+      await a.post("/api/errors", { message, stack: "Error\n    at x (app.js:1:1)", url: "/app" });
+      await a.post("/api/errors", { message, stack: "Error\n    at x (app.js:1:1)", url: "/app" });
+      const [row] = await sql()<{ occurrences: number }[]>`select occurrences from app.error_events where message = ${message}`;
+      expect(row?.occurrences).toBe(2);
+    });
+
+    it("recuerda el dispositivo al iniciar sesión", async () => {
+      const email = uniqueEmail("device");
+      await registerUser(new Client(), email);
+      const [row] = await sql()<{ n: number }[]>`
+        select count(*)::int as n from app.user_devices d join app.users u on u.id = d.user_id where u.email = ${email}`;
+      expect(row?.n).toBe(1);
     });
   });
 

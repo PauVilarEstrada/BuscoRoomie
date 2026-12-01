@@ -7,7 +7,7 @@ import { z } from "zod";
 import { asUser, sql } from "../db.js";
 import { body, fail, HTTP, requireUser, uuid, type AppEnv } from "../http.js";
 import { enforce, LIMITS } from "../security/rateLimit.js";
-import { assertFile, putFile, randomPath, signedUrl } from "../storage.js";
+import { IMAGE_MAX_DIM, prepareUpload, putFile, randomPath, signedUrl } from "../storage.js";
 
 const NO_USER = "00000000-0000-0000-0000-000000000000";
 const NOTIFICATIONS_LIMIT = 50;
@@ -165,9 +165,9 @@ export const dataRoutes = new Hono<AppEnv>()
       if (!(file instanceof File)) return null;
       await enforce(`upload:${user.id}`, LIMITS.upload);
       const data = new Uint8Array(await file.arrayBuffer());
-      const sig = assertFile(data, ["image", "pdf"], MAX_DOC_BYTES);
-      const path = randomPath(user.id, "application", sig.ext);
-      await putFile("documents", path, data, sig.mime);
+      const prepared = await prepareUpload(data, ["image", "pdf"], MAX_DOC_BYTES, IMAGE_MAX_DIM.document);
+      const path = randomPath(user.id, "application", prepared.ext);
+      await putFile("documents", path, prepared.data, prepared.mime);
       return path;
     })();
     await asUser(user.id, (tx) => tx`

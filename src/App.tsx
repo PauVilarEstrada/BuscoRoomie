@@ -2,6 +2,7 @@ import type { ComponentType } from "react";
 import { createBrowserRouter, Navigate, Outlet } from "react-router-dom";
 import Landing from "./pages/Landing";
 import CookieBanner from "./components/legal/CookieBanner";
+import ErrorPage from "./components/layout/ErrorPage";
 
 /**
  * Code-splitting: cada vista se carga en su propio chunk bajo demanda.
@@ -22,6 +23,7 @@ const guards = () => import("./components/layout/Guards");
 
 export const router = createBrowserRouter([
   {
+    errorElement: <ErrorPage />,
     element: (
       <>
         <Outlet />
@@ -41,6 +43,7 @@ export const router = createBrowserRouter([
       { path: "/auth/reset", lazy: page(() => import("./pages/auth/ResetPassword")) },
       { path: "/auth/verify", lazy: page(() => import("./pages/auth/VerifyEmail")) },
       { path: "/auth/change-password", lazy: page(() => import("./pages/auth/ChangePassword")) },
+      { path: "/auth/setup-mfa", lazy: page(() => import("./pages/auth/SetupMfa")) },
       { path: "/legal/:doc", lazy: page(() => import("./pages/legal/LegalPage")) },
       // Convivo es gratis: la antigua página de precios lleva a la portada.
       { path: "/pricing", element: <Navigate to="/#gratis" replace /> },
@@ -79,7 +82,6 @@ export const router = createBrowserRouter([
                   { path: "discover-groups", lazy: page(() => import("./pages/app/DiscoverGroups")) },
                   { path: "settings", lazy: page(() => import("./pages/app/Settings")) },
                   { path: "settings/preferences", lazy: page(() => import("./pages/app/EditPreferences")) },
-                  { path: "ia", lazy: page(() => import("./pages/app/AiWelcome")) },
                   { path: "likes", lazy: page(() => import("./pages/app/WhoLikedYou")) },
                   { path: "favorites", lazy: page(() => import("./pages/app/FavoritesPage")) },
                   { path: "searches", lazy: page(() => import("./pages/app/SavedSearches")) },

@@ -1,10 +1,11 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
-import qrcode from "qrcode-generator";
+import { useCallback, useEffect, useState } from "react";
 import { CheckCircle2, KeyRound, Laptop, LogOut, MailWarning, ShieldCheck, Smartphone } from "lucide-react";
 import Button from "../ui/Button";
 import Modal from "../ui/Modal";
 import { Field, TextInput } from "../ui/forms";
 import PasswordField from "../auth/PasswordField";
+import MfaSetup from "../auth/MfaSetup";
+import PasskeyList from "./PasskeyList";
 import { api, ApiError } from "../../lib/api";
 import { useAuthStore } from "../../stores/authStore";
 import { resendEmailVerification } from "../../services/verificationService";
@@ -18,10 +19,6 @@ interface Session {
   current: boolean;
 }
 
-const QR_TYPE = 0; // tamaño automático
-const QR_CELL = 5;
-const QR_MARGIN = 2;
-const TOTP_DIGITS = 6;
 
 // Detecta móvil en el user-agent: "iPhone", "Android" sí; "Windows NT" no.
 // https://regex101.com/?flavor=javascript&regex=iphone%7Candroid%7Cmobile&flags=i&testString=Mozilla%2F5.0%20(iPhone)%0AWindows%20NT
@@ -96,10 +93,15 @@ export default function SecuritySettings() {
           title="Verificación en dos pasos"
           subtitle={user.mfaEnabled ? "Activada con app de autenticación" : "Añade un código de tu móvil al iniciar sesión"}
           action={user.mfaEnabled
-            ? <Button size="sm" variant="ghost" onClick={() => setDisableOpen(true)}>Desactivar</Button>
+            ? (user.isAdmin ? <CheckCircle2 className="text-emerald-500" size={20} /> : <Button size="sm" variant="ghost" onClick={() => setDisableOpen(true)}>Desactivar</Button>)
             : <Button size="sm" onClick={() => setMfaOpen(true)}>Activar</Button>}
         />
+        {user.isAdmin && user.mfaEnabled && (
+          <p className="pb-2 text-xs text-subtle">Como administrador, la verificación en dos pasos es obligatoria y no se puede desactivar.</p>
+        )}
       </div>
+
+      <PasskeyList />
 
       <div className="mt-5">
         <div className="mb-2 flex items-center justify-between">
@@ -181,79 +183,9 @@ function ChangePasswordModal({ open, onClose, onDone }: { open: boolean; onClose
 }
 
 function EnableMfaModal({ open, onClose }: { open: boolean; onClose: () => void }) {
-  const [setup, setSetup] = useState<{ secret: string; uri: string } | null>(null);
-  const [code, setCode] = useState("");
-  const [codes, setCodes] = useState<string[] | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  const [loading, setLoading] = useState(false);
-
-  useEffect(() => {
-    if (!open) return;
-    setCodes(null);
-    setCode("");
-    setError(null);
-    void (async () => {
-      try {
-        setSetup(await api.post<{ secret: string; uri: string }>("/auth/mfa/setup"));
-      } catch (err) {
-        setError(errorText(err));
-      }
-    })();
-  }, [open]);
-
-  // QR generado en el navegador como imagen (sin servicios externos ni HTML inyectado).
-  const qrImage = useMemo(() => {
-    if (!setup) return "";
-    const qr = qrcode(QR_TYPE, "M");
-    qr.addData(setup.uri);
-    qr.make();
-    return qr.createDataURL(QR_CELL, QR_MARGIN);
-  }, [setup]);
-
-  async function enable() {
-    setError(null);
-    setLoading(true);
-    try {
-      const res = await api.post<{ recoveryCodes: string[] }>("/auth/mfa/enable", { code });
-      setCodes(res.recoveryCodes);
-    } catch (err) {
-      setError(errorText(err));
-    } finally {
-      setLoading(false);
-    }
-  }
-
   return (
     <Modal open={open} onClose={onClose} title="Verificación en dos pasos">
-      {codes ? (
-        <div className="space-y-4">
-          <p className="text-sm text-muted">¡Activada! Guarda estos códigos de recuperación en un lugar seguro. Cada uno sirve una vez si pierdes el móvil.</p>
-          <ul className="grid grid-cols-2 gap-2 rounded-xl bg-surface-2 p-3 font-mono text-sm">
-            {codes.map((c) => <li key={c}>{c}</li>)}
-          </ul>
-          <Button variant="outline" className="w-full" onClick={() => void navigator.clipboard?.writeText(codes.join("\n"))}>Copiar códigos</Button>
-          <Button className="w-full" onClick={onClose}>He guardado los códigos</Button>
-        </div>
-      ) : (
-        <div className="space-y-4">
-          <ol className="list-decimal space-y-1 pl-5 text-sm text-muted">
-            <li>Abre tu app de autenticación (Google Authenticator, Microsoft Authenticator, 1Password…).</li>
-            <li>Escanea el código QR o introduce la clave manualmente.</li>
-            <li>Escribe el código de 6 dígitos que aparece.</li>
-          </ol>
-          {setup && (
-            <>
-              <img src={qrImage} alt="Código QR para tu app de autenticación" className="mx-auto w-48 rounded-2xl bg-white p-2 [image-rendering:pixelated]" />
-              <p className="break-all rounded-xl bg-surface-2 px-3 py-2 text-center font-mono text-xs">{setup.secret}</p>
-            </>
-          )}
-          <Field label="Código de verificación">
-            <TextInput value={code} onChange={(e) => setCode(e.target.value)} inputMode="numeric" autoComplete="one-time-code" maxLength={8} className="text-center font-mono tracking-[0.4em]" />
-          </Field>
-          {error && <p className="text-sm text-red-600">{error}</p>}
-          <Button className="w-full" onClick={() => void enable()} loading={loading} disabled={!setup || code.length < TOTP_DIGITS}>Activar</Button>
-        </div>
-      )}
+      {open && <MfaSetup onDone={onClose} />}
     </Modal>
   );
 }

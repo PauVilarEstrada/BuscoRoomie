@@ -12,7 +12,6 @@ import IdVerifyCard from "../../components/verify/IdVerifyCard";
 import SocialCards from "../../components/social/SocialCards";
 import CompletenessBar from "../../components/profile/CompletenessBar";
 import BadgeShowcase from "../../components/profile/BadgeShowcase";
-import BioAssistant from "../../components/profile/BioAssistant";
 import LanguageSelect from "../../components/ui/LanguageSelect";
 import { Share2, BarChart3, Sparkles, FileText, Calculator } from "lucide-react";
 import { subscribeToPush } from "../../services/pushService";
@@ -307,11 +306,6 @@ export default function Settings() {
           </Field>
           <Field label={t("settings.f_bio")}>
             <textarea rows={3} value={form.bio} onChange={(e) => set("bio", e.target.value)} className={inputClass} />
-            {profile && (
-              <div className="mt-2">
-                <BioAssistant profile={profile} onUse={(bio) => set("bio", bio)} />
-              </div>
-            )}
           </Field>
           <div className="grid grid-cols-2 gap-3">
             <Field label="Instagram">

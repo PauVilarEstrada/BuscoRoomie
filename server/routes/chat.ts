@@ -11,7 +11,7 @@ import { z } from "zod";
 import { asUser, type Tx } from "../db.js";
 import { body, fail, HTTP, query, requireUser, uuid, type AppEnv, type Ctx } from "../http.js";
 import { enforce, LIMITS } from "../security/rateLimit.js";
-import { assertFile, putFile, randomPath, signedUrl } from "../storage.js";
+import { IMAGE_MAX_DIM, prepareUpload, putFile, randomPath, signedUrl } from "../storage.js";
 
 const MAX_MESSAGE = 2000;
 const MAX_CAPTION = 1000;
@@ -84,9 +84,9 @@ async function readOutgoing(c: Ctx, uid: string, allowAudio: boolean): Promise<O
   const data = new Uint8Array(await file.arrayBuffer());
   const kind = z.enum(["image", "audio"]).parse(form.kind);
   if (kind === "audio" && !allowAudio) fail(HTTP.badRequest, "no_audio", "Las notas de voz no están disponibles aquí.");
-  const sig = assertFile(data, [kind], kind === "image" ? MAX_IMAGE_BYTES : MAX_AUDIO_BYTES);
-  const path = randomPath(uid, kind, sig.ext);
-  await putFile("chat", path, data, sig.mime);
+  const prepared = await prepareUpload(data, [kind], kind === "image" ? MAX_IMAGE_BYTES : MAX_AUDIO_BYTES, IMAGE_MAX_DIM.chat);
+  const path = randomPath(uid, kind, prepared.ext);
+  await putFile("chat", path, prepared.data, prepared.mime);
   const caption = z.string().max(MAX_CAPTION).default("").parse(form.caption ?? "");
   const replyTo = uuid.nullish().parse(form.reply_to || null) ?? null;
   if (kind === "image") return { content: caption, replyTo, image: { path } };

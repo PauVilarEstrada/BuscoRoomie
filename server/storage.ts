@@ -9,7 +9,7 @@
  *  · chat      → privado (imágenes y audios de chats; URL firmada tras comprobar permiso).
  *  · documents → privado (documentos de identidad; solo admins).
  */
-import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdir, readdir, readFile, rm, stat, writeFile } from "node:fs/promises";
 import { dirname, join, normalize, resolve } from "node:path";
 import { env } from "./env.js";
 import { fail, HTTP } from "./http.js";
@@ -79,6 +79,34 @@ export function assertFile(data: Uint8Array, allowed: readonly FileKind[], maxBy
   const sig = sniff(data);
   if (!sig || !allowed.includes(sig.kind)) return fail(HTTP.unsupported, "bad_type", "Formato de archivo no permitido.");
   return sig;
+}
+
+const WEBP_QUALITY = 80;
+export const IMAGE_MAX_DIM = { photo: 1600, chat: 1600, document: 2200 } as const;
+
+export interface PreparedFile {
+  data: Uint8Array;
+  mime: string;
+  ext: string;
+  kind: FileKind;
+}
+
+/**
+ * Valida el fichero y, si es imagen, la normaliza: orientación correcta,
+ * tamaño máximo, formato WebP y SIN metadatos (se eliminan EXIF/GPS, que
+ * revelarían la ubicación exacta de quien hizo la foto).
+ */
+export async function prepareUpload(data: Uint8Array, allowed: readonly FileKind[], maxBytes: number, maxDim: number): Promise<PreparedFile> {
+  const sig = assertFile(data, allowed, maxBytes);
+  if (sig.kind !== "image") return { data, mime: sig.mime, ext: sig.ext, kind: sig.kind };
+  const { default: sharp } = await import("sharp");
+  const out = await sharp(data, { failOn: "error" })
+    .rotate()
+    .resize({ width: maxDim, height: maxDim, fit: "inside", withoutEnlargement: true })
+    .webp({ quality: WEBP_QUALITY })
+    .toBuffer()
+    .catch(() => fail(HTTP.unsupported, "bad_image", "La imagen está dañada o no se puede leer."));
+  return { data: new Uint8Array(out), mime: "image/webp", ext: "webp", kind: "image" };
 }
 
 /** Nombre de fichero aleatorio dentro de la carpeta del usuario. */
@@ -156,4 +184,54 @@ export async function ensureBuckets(): Promise<void> {
       }),
     ),
   );
+}
+
+// ---------------------------------------------------------------------------
+// Listado de ficheros (para limpiar huérfanos)
+// ---------------------------------------------------------------------------
+export interface StoredObject {
+  path: string;
+  createdAt: Date;
+}
+
+const LIST_PAGE = 1000;
+
+interface SupabaseEntry {
+  name: string;
+  id: string | null;
+  created_at: string | null;
+}
+
+async function listSupabase(bucket: Bucket, prefix: string): Promise<StoredObject[]> {
+  const res = await fetch(`${env().SUPABASE_URL}/storage/v1/object/list/${bucket}`, {
+    method: "POST",
+    headers: supabaseHeaders({ "Content-Type": "application/json" }),
+    body: JSON.stringify({ prefix, limit: LIST_PAGE, offset: 0 }),
+  });
+  if (!res.ok) return [];
+  const entries = (await res.json()) as SupabaseEntry[];
+  const nested = await Promise.all(
+    entries.map((e) => {
+      const path = prefix ? `${prefix}/${e.name}` : e.name;
+      // Las carpetas no tienen id: se recorren (un nivel: carpeta del usuario).
+      return e.id === null ? listSupabase(bucket, path) : Promise.resolve([{ path, createdAt: new Date(e.created_at ?? 0) }]);
+    }),
+  );
+  return nested.flat();
+}
+
+async function listLocal(bucket: Bucket): Promise<StoredObject[]> {
+  const root = join(resolve(env().LOCAL_STORAGE_DIR), bucket);
+  const users = await readdir(root).catch(() => [] as string[]);
+  const nested = await Promise.all(
+    users.map(async (u) => {
+      const files = await readdir(join(root, u)).catch(() => [] as string[]);
+      return Promise.all(files.map(async (f) => ({ path: `${u}/${f}`, createdAt: (await stat(join(root, u, f))).mtime })));
+    }),
+  );
+  return nested.flat();
+}
+
+export function listObjects(bucket: Bucket): Promise<StoredObject[]> {
+  return useSupabase() ? listSupabase(bucket, "") : listLocal(bucket);
 }

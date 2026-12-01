@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { Navigate, Outlet, useLocation } from "react-router-dom";
 import { LogoMark } from "../ui/Logo";
-import { useAuthStore } from "../../stores/authStore";
+import { pendingAuthStep, useAuthStore } from "../../stores/authStore";
 import { useProfileStore } from "../../stores/profileStore";
 
 export function Splash() {
@@ -22,7 +22,8 @@ export function RequireAuth() {
 
   if (loading) return <Splash />;
   if (!user) return <Navigate to="/auth/login" replace state={{ from: location.pathname }} />;
-  if (user.mustChangePassword) return <Navigate to="/auth/change-password" replace />;
+  const step = pendingAuthStep(user);
+  if (step) return <Navigate to={step} replace />;
   return <Outlet />;
 }
 
@@ -59,6 +60,6 @@ export function GuestOnly() {
     void init();
   }, [init]);
   if (loading) return <Splash />;
-  if (user) return <Navigate to={user.mustChangePassword ? "/auth/change-password" : "/app"} replace />;
+  if (user) return <Navigate to={pendingAuthStep(user) ?? "/app"} replace />;
   return <Outlet />;
 }

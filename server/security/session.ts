@@ -10,6 +10,7 @@ import { sql } from "../db.js";
 import { isProd } from "../env.js";
 import type { Ctx, SessionUser } from "../http.js";
 import { randomToken, sha256 } from "./crypto.js";
+import { rememberDevice } from "./devices.js";
 
 const DAY_MS = 86_400_000;
 const HOUR_MS = 3_600_000;
@@ -28,6 +29,7 @@ interface SessionRow {
   mfa_enabled_at: Date | null;
   must_change_password: boolean;
   signal_key: string;
+  is_admin: boolean | null;
 }
 
 export async function createSession(c: Ctx, userId: string): Promise<void> {
@@ -38,6 +40,7 @@ export async function createSession(c: Ctx, userId: string): Promise<void> {
     values (${userId}, ${sha256(token)}, ${c.get("ip")}, ${c.get("userAgent").slice(0, MAX_USER_AGENT)}, ${expires})
   `;
   await sql()`update app.users set last_sign_in_at = now() where id = ${userId}`;
+  await rememberDevice(c, userId);
   setCookie(c, cookieName(), token, {
     httpOnly: true,
     secure: isProd(),
@@ -53,9 +56,10 @@ export async function loadSession(c: Ctx): Promise<SessionUser | null> {
   if (!token) return null;
   const [row] = await sql()<SessionRow[]>`
     select s.id as session_id, s.last_seen_at, u.id, u.email::text as email,
-           u.email_confirmed_at, u.mfa_enabled_at, u.must_change_password, u.signal_key
+           u.email_confirmed_at, u.mfa_enabled_at, u.must_change_password, u.signal_key, p.is_admin
       from app.sessions s
       join app.users u on u.id = s.user_id
+      left join public.profiles p on p.id = u.id
      where s.token_hash = ${sha256(token)} and s.expires_at > now()
   `;
   if (!row) {
@@ -76,6 +80,9 @@ export async function loadSession(c: Ctx): Promise<SessionUser | null> {
     mfaEnabled: row.mfa_enabled_at !== null,
     mustChangePassword: row.must_change_password,
     signalKey: row.signal_key,
+    isAdmin: Boolean(row.is_admin),
+    // Los administradores deben activar la verificación en dos pasos.
+    mfaSetupRequired: Boolean(row.is_admin) && row.mfa_enabled_at === null,
   };
 }
 

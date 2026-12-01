@@ -5,7 +5,7 @@ import AuthShell, { FormError } from "../../components/auth/AuthShell";
 import PasswordField from "../../components/auth/PasswordField";
 import Button from "../../components/ui/Button";
 import { api, ApiError } from "../../lib/api";
-import { useAuthStore } from "../../stores/authStore";
+import { pendingAuthStep, useAuthStore } from "../../stores/authStore";
 
 /** Cambio obligatorio de la contraseña temporal (p. ej. la cuenta de administración inicial). */
 export default function ChangePassword() {
@@ -33,8 +33,8 @@ export default function ChangePassword() {
     setLoading(true);
     try {
       await api.post("/auth/password", { current, next });
-      await refresh();
-      navigate("/app", { replace: true });
+      const user = await refresh();
+      navigate(pendingAuthStep(user) ?? "/app", { replace: true });
     } catch (err) {
       setError(err instanceof ApiError ? err.message : t("common.error", "Algo ha fallado. Inténtalo de nuevo."));
     } finally {

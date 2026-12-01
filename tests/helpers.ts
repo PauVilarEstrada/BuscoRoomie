@@ -25,10 +25,11 @@ function encodeBody(payload: unknown): BodyInit | undefined {
 export class Client {
   private cookie = "";
   private readonly ip = `10.${randomOctet()}.${randomOctet()}.${randomOctet()}`;
+  private readonly device = crypto.randomUUID();
 
   async req<T = Record<string, unknown>>(method: string, path: string, payload?: unknown): Promise<Res<T>> {
     const isForm = payload instanceof FormData;
-    const headers: Record<string, string> = { origin: ORIGIN, cookie: this.cookie, "x-forwarded-for": this.ip };
+    const headers: Record<string, string> = { origin: ORIGIN, cookie: this.cookie, "x-forwarded-for": this.ip, "x-device-id": this.device };
     if (payload !== undefined && !isForm) headers["content-type"] = "application/json";
     const res = await app.request(`http://localhost${path}`, {
       method,

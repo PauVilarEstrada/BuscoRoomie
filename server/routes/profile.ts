@@ -10,7 +10,7 @@ import { audit } from "../security/audit.js";
 import { verifyPassword } from "../security/crypto.js";
 import { enforce, LIMITS } from "../security/rateLimit.js";
 import { destroySession } from "../security/session.js";
-import { assertFile, putFile, randomPath, removeFiles } from "../storage.js";
+import { IMAGE_MAX_DIM, prepareUpload, putFile, randomPath, removeFiles } from "../storage.js";
 
 const MAX_PHOTO_BYTES = 6_291_456; // 6 MiB (el cliente ya comprime)
 const MAX_DOC_BYTES = 8_388_608; // 8 MiB
@@ -169,9 +169,9 @@ export const profileRoutes = new Hono<AppEnv>()
     const { form, data } = await multipartFile(c);
     const kind = z.enum(["person", "flat"]).parse(form.kind);
     const ahash = z.string().max(MAX_HASH).optional().parse(form.ahash || undefined);
-    const sig = assertFile(data, ["image"], MAX_PHOTO_BYTES);
-    const path = randomPath(user.id, kind, sig.ext);
-    await putFile("photos", path, data, sig.mime);
+    const file = await prepareUpload(data, ["image"], MAX_PHOTO_BYTES, IMAGE_MAX_DIM.photo);
+    const path = randomPath(user.id, kind, file.ext);
+    await putFile("photos", path, file.data, file.mime);
     try {
       const photo = await asUser(user.id, async (tx) => {
         const [{ n }] = await tx<{ n: number }[]>`
@@ -213,9 +213,9 @@ export const profileRoutes = new Hono<AppEnv>()
     const user = requireUser(c);
     await enforce(`upload:${user.id}`, LIMITS.upload);
     const { data } = await multipartFile(c);
-    const sig = assertFile(data, ["image", "pdf"], MAX_DOC_BYTES);
-    const path = randomPath(user.id, "id", sig.ext);
-    await putFile("documents", path, data, sig.mime);
+    const file = await prepareUpload(data, ["image", "pdf"], MAX_DOC_BYTES, IMAGE_MAX_DIM.document);
+    const path = randomPath(user.id, "id", file.ext);
+    await putFile("documents", path, file.data, file.mime);
     await asUser(user.id, (tx) => tx`select public.request_id_verification(${path})`);
     return c.json({ ok: true });
   })

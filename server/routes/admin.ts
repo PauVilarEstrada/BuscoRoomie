@@ -72,6 +72,43 @@ export const adminRoutes = new Hono<AppEnv>()
     return c.json({ ok: true });
   })
 
+  .get("/errors", async (c) => {
+    await requireAdmin(c);
+    const { status } = query(c, z.object({ status: z.enum(["open", "resolved", "all"]).default("open") }));
+    const rows = await sql()`
+      select id, source, message, stack, url, user_agent, occurrences, first_seen, last_seen, resolved_at
+        from app.error_events
+       where (${status} = 'all' or (${status} = 'open' and resolved_at is null) or (${status} = 'resolved' and resolved_at is not null))
+       order by last_seen desc limit ${AUDIT_LIMIT}`;
+    return c.json({ errors: rows });
+  })
+
+  .post("/errors/:id/resolve", async (c) => {
+    const admin = await requireAdmin(c);
+    const id = z.coerce.number().int().parse(c.req.param("id"));
+    await sql()`update app.error_events set resolved_at = now() where id = ${id}`;
+    await audit("admin_action", { userId: admin.id, ip: c.get("ip"), meta: { action: "resolve_error", id } });
+    return c.json({ ok: true });
+  })
+
+  /** Dispositivos usados por varias cuentas (posibles duplicados o multicuentas tras un baneo). */
+  .get("/duplicates", async (c) => {
+    await requireAdmin(c);
+    const rows = await sql()`
+      select d.device_hash,
+             max(d.label) as label,
+             jsonb_agg(jsonb_build_object('id', u.id, 'email', u.email::text, 'name', p.name,
+                       'banned', coalesce(p.is_banned, false), 'last_seen', d.last_seen) order by d.last_seen desc) as accounts
+        from app.user_devices d
+        join app.users u on u.id = d.user_id
+        left join public.profiles p on p.id = u.id
+       group by d.device_hash
+      having count(*) > 1
+       order by max(d.last_seen) desc
+       limit ${AUDIT_LIMIT}`;
+    return c.json({ devices: rows.map(({ device_hash: _hash, ...r }) => r) });
+  })
+
   .get("/audit", async (c) => {
     await requireAdmin(c);
     const { event } = query(c, z.object({ event: z.string().max(MAX_EVENT).optional() }));

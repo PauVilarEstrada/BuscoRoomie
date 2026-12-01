@@ -28,7 +28,7 @@ describe("funciones SQL expuestas", () => {
     });
     const email = uniqueEmail("admin");
     const [row] = await sql()<{ id: string }[]>`
-      insert into app.users (email, password_hash) values (${email}, ${await hashPassword(ADMIN_PASSWORD)}) returning id`;
+      insert into app.users (email, password_hash, mfa_secret, mfa_enabled_at) values (${email}, ${await hashPassword(ADMIN_PASSWORD)}, 'JBSWY3DPEHPK3PXP', now()) returning id`;
     await sql()`
       insert into public.profiles (id, name, birth_date, location, gender, occupation, is_admin)
       values (${row?.id ?? ""}, 'Admin', '1990-01-01', 'España', 'prefiero_no_decirlo', 'teletrabajo', true)`;

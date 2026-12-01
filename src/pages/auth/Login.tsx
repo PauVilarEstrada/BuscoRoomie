@@ -1,13 +1,14 @@
 import { useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { KeyRound } from "lucide-react";
+import { Fingerprint, KeyRound } from "lucide-react";
 import AuthShell, { FormError } from "../../components/auth/AuthShell";
 import PasswordField from "../../components/auth/PasswordField";
 import Button from "../../components/ui/Button";
 import { Field, TextInput } from "../../components/ui/forms";
 import { api, ApiError } from "../../lib/api";
-import { useAuthStore } from "../../stores/authStore";
+import { loginWithPasskey, passkeysSupported } from "../../lib/passkeys";
+import { pendingAuthStep, useAuthStore } from "../../stores/authStore";
 import { useProfileStore } from "../../stores/profileStore";
 
 const TOTP_LENGTH = 6;
@@ -31,7 +32,7 @@ export default function Login() {
   async function finish() {
     clearProfile();
     const user = await refresh();
-    navigate(user?.mustChangePassword ? "/auth/change-password" : from, { replace: true });
+    navigate(pendingAuthStep(user) ?? from, { replace: true });
   }
 
   async function run(action: () => Promise<void>) {
@@ -53,6 +54,18 @@ export default function Login() {
       if (res.mfaRequired && res.challenge) {
         setChallenge(res.challenge);
         return;
+      }
+      await finish();
+    });
+  };
+
+  const onPasskey = () => {
+    void run(async () => {
+      try {
+        await loginWithPasskey();
+      } catch (err) {
+        if (err instanceof Error && err.name === "NotAllowedError") return;
+        throw err;
       }
       await finish();
     });
@@ -125,6 +138,14 @@ export default function Login() {
         <Button type="submit" size="lg" className="w-full" loading={loading}>
           {t("auth.login", "Iniciar sesión")}
         </Button>
+        {passkeysSupported() && (
+          <>
+            <div className="flex items-center gap-3 text-xs text-subtle"><span className="h-px flex-1 bg-line" />{t("auth.or", "o")}<span className="h-px flex-1 bg-line" /></div>
+            <Button type="button" variant="outline" size="lg" className="w-full" onClick={onPasskey} disabled={loading}>
+              <Fingerprint size={18} /> {t("auth.passkey_login", "Entrar con passkey")}
+            </Button>
+          </>
+        )}
       </form>
     </AuthShell>
   );

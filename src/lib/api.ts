@@ -25,12 +25,29 @@ export function onUnauthenticated(fn: Listener): () => void {
   return () => unauthenticatedListeners.delete(fn);
 }
 
+const DEVICE_KEY = "cv-device";
+
+/** Identificador aleatorio de este navegador (para avisar de inicios de sesión desde dispositivos nuevos). */
+function deviceId(): string {
+  try {
+    const existing = localStorage.getItem(DEVICE_KEY);
+    if (existing) return existing;
+    const id = crypto.randomUUID();
+    localStorage.setItem(DEVICE_KEY, id);
+    return id;
+  } catch {
+    return "";
+  }
+}
+
 async function request<T>(method: string, path: string, payload?: unknown): Promise<T> {
   const isForm = payload instanceof FormData;
+  const headers: Record<string, string> = { "X-Device-Id": deviceId() };
+  if (payload !== undefined && !isForm) headers["Content-Type"] = "application/json";
   const init: RequestInit = {
     method,
     credentials: "same-origin",
-    headers: payload === undefined || isForm ? {} : { "Content-Type": "application/json" },
+    headers,
     body: encode(payload),
   };
   const res = await fetch(`/api${path}`, init).catch(() => {

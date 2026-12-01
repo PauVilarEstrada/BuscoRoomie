@@ -3,14 +3,17 @@
  * (api/[[...route]].ts) y en local (server/dev.ts).
  */
 import { Hono } from "hono";
-import { ZodError } from "zod";
 import { bodyLimit } from "hono/body-limit";
 import { env, isProd } from "./env.js";
 import { AppError, fail, HTTP, type AppEnv } from "./http.js";
 import { loadSession } from "./security/session.js";
+import { recordError } from "./errors.js";
+import { enforce, LIMITS } from "./security/rateLimit.js";
+import { z, ZodError } from "zod";
 import { publicBase } from "./storage.js";
 import { adminRoutes } from "./routes/admin.js";
 import { authRoutes } from "./routes/auth.js";
+import { passkeyRoutes } from "./routes/passkeys.js";
 import { chatRoutes } from "./routes/chat.js";
 import { cronRoutes } from "./routes/cron.js";
 import { dataRoutes } from "./routes/data.js";
@@ -20,6 +23,8 @@ import { rpcRoutes } from "./routes/rpc.js";
 
 const MAX_BODY_BYTES = 8_388_608; // 8 MiB
 const MAX_UA = 300;
+const MAX_ERROR_FIELD = 1000;
+const STACK_FACTOR = 4;
 const SAFE_METHODS = new Set(["GET", "HEAD", "OPTIONS"]);
 
 // Mensajes de error de Postgres lanzados con RAISE EXCEPTION (código P0001) se
@@ -70,16 +75,33 @@ export function createApp() {
     await next();
   });
 
-  // Hasta cambiar la contraseña temporal, solo se permite auth (cambiarla / salir).
+  // Hasta cambiar la contraseña temporal (o, si eres admin, activar el doble factor), solo se permite /api/auth.
   app.use("*", async (c, next) => {
     const user = c.get("user");
     if (user?.mustChangePassword && !c.req.path.startsWith("/api/auth/")) {
       fail(HTTP.forbidden, "must_change_password", "Debes cambiar tu contraseña temporal antes de continuar.");
     }
+    if (user?.mfaSetupRequired && !c.req.path.startsWith("/api/auth/")) {
+      fail(HTTP.forbidden, "mfa_setup_required", "Las cuentas de administración deben activar la verificación en dos pasos.");
+    }
     await next();
   });
 
   app.get("/health", (c) => c.json({ ok: true }));
+
+  // Errores del navegador (ErrorBoundary, window.onerror, promesas sin capturar)
+  app.post("/errors", async (c) => {
+    await enforce(`errors:${c.get("ip")}`, LIMITS.report);
+    const input = z.object({
+      message: z.string().min(1).max(MAX_ERROR_FIELD),
+      stack: z.string().max(MAX_ERROR_FIELD * STACK_FACTOR).nullish(),
+      url: z.string().max(MAX_ERROR_FIELD).nullish(),
+    }).safeParse(await c.req.json().catch(() => null));
+    if (input.success) {
+      await recordError({ source: "client", ...input.data, userAgent: c.get("userAgent"), userId: c.get("user")?.id });
+    }
+    return c.json({ ok: true });
+  });
   app.get("/config", (c) =>
     c.json({
       photosBase: publicBase(),
@@ -89,6 +111,7 @@ export function createApp() {
     }),
   );
 
+  app.route("/auth/passkeys", passkeyRoutes);
   app.route("/auth", authRoutes);
   app.route("/rpc", rpcRoutes);
   app.route("/admin", adminRoutes);
@@ -110,6 +133,15 @@ export function createApp() {
     if (pg.code && PG_BAD_INPUT.includes(pg.code)) return c.json({ error: "invalid", message: "Algún dato no es válido." }, HTTP.badRequest);
     if (pg.code === PG_RLS) return c.json({ error: "forbidden", message: "No tienes permiso para hacer eso." }, HTTP.forbidden);
     console.error("[api]", c.req.method, c.req.path, err);
+    const e = err as Error;
+    void recordError({
+      source: "server",
+      message: `${c.req.method} ${c.req.routePath}: ${e.message ?? String(err)}`,
+      stack: e.stack,
+      url: c.req.path,
+      userAgent: c.get("userAgent"),
+      userId: c.get("user")?.id,
+    });
     return c.json({ error: "server", message: "Algo ha fallado. Inténtalo de nuevo." }, HTTP.server);
   });
 
