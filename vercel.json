@@ -5,6 +5,18 @@
   "outputDirectory": "dist",
   "rewrites": [
     {
+      "source": "/habitaciones",
+      "destination": "/api/seo/habitaciones"
+    },
+    {
+      "source": "/habitaciones/:path*",
+      "destination": "/api/seo/habitaciones/:path*"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/api/seo/sitemap.xml"
+    },
+    {
       "source": "/((?!api/).*)",
       "destination": "/index.html"
     }

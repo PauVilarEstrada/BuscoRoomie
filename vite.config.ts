@@ -7,7 +7,11 @@ export default defineConfig(() => {
     plugins: [react(), tailwindcss()],
     // En desarrollo, /api lo atiende el servidor local (npm run dev:api).
     server: {
-      proxy: { "/api": { target: "http://localhost:8787", changeOrigin: false } },
+      proxy: {
+        "/api": { target: "http://localhost:8787", changeOrigin: false },
+        "/habitaciones": { target: "http://localhost:8787", rewrite: (p) => `/api/seo${p}` },
+        "/sitemap.xml": { target: "http://localhost:8787", rewrite: () => "/api/seo/sitemap.xml" },
+      },
     },
     build: {
       // Separa las librerías grandes en chunks propios para cachearlas mejor

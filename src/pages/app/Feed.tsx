@@ -162,8 +162,8 @@ export default function Feed() {
   }
 
   const chipBase = "rounded-full border px-3 py-1.5 text-xs font-medium transition";
-  const chipOn = "border-brand-500 bg-brand-50 text-brand-600 dark:bg-brand-500/10 dark:text-brand-400";
-  const chipOff = "border-zinc-300 text-zinc-500 dark:border-zinc-700 dark:text-zinc-400";
+  const chipOn = "border-brand-500 bg-brand-50 text-brand-700 dark:bg-brand-500/15 dark:text-brand-200";
+  const chipOff = "border-line text-muted hover:text-fg";
 
   return (
     <div className="flex flex-col gap-4">

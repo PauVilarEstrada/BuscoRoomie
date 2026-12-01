@@ -1,6 +1,8 @@
 import { useTranslation } from "react-i18next";
 import type { StayLength, GenderPref, GroupStatus, Occupation } from "../../types/db";
 import { Field, TextInput, Select, Toggle, Slider, ChipsInput } from "../../components/ui/forms";
+import AreaInput from "../../components/ui/AreaInput";
+import { areaSuggestions } from "../../lib/cities";
 import DatePicker from "../../components/ui/DatePicker";
 import {
   STAY_LENGTH_KEYS, GENDER_PREF_KEYS, GROUP_STATUS_KEYS, BED_TYPES, OCCUPATION_KEYS,
@@ -66,7 +68,7 @@ export function SeekerForm({ data, onChange }: { data: SeekerData; onChange: (d:
         <TextInput type="number" min={50} required value={data.budget_max}
           onChange={(e) => set("budget_max", Number(e.target.value))} />
       </Field>
-      <ChipsInput label={t("rf.zones_seek")} values={data.zones}
+      <ChipsInput suggest={areaSuggestions} label={t("rf.zones_seek")} values={data.zones}
         onChange={(v) => set("zones", v)} placeholder={t("rf.zones_ph_seek")} />
       <Field label={t("rf.move_in")}>
         <DatePicker required value={data.move_in_date}
@@ -210,8 +212,7 @@ export function ProviderForm({ data, onChange }: { data: ProviderData; onChange:
   return (
     <div className="flex flex-col gap-4">
       <Field label={t("rf.flat_location")} hint={t("rf.flat_location_hint")}>
-        <TextInput required placeholder={t("rf.flat_location_ph")} value={data.flat_location}
-          onChange={(e) => set("flat_location", e.target.value)} />
+        <AreaInput required placeholder={t("rf.flat_location_ph")} value={data.flat_location} onChange={(v) => set("flat_location", v)} />
       </Field>
       <div className="grid grid-cols-2 gap-3">
         <Field label={t("rf.price")}>
@@ -400,7 +401,7 @@ export function GroupForm({ data, onChange }: { data: GroupData; onChange: (d: G
         <TextInput type="number" min={50} required value={data.budget_per_person}
           onChange={(e) => set("budget_per_person", Number(e.target.value))} />
       </Field>
-      <ChipsInput label={t("rf.zones_group")} values={data.zones} onChange={(v) => set("zones", v)} placeholder={t("rf.zones_ph_group")} />
+      <ChipsInput suggest={areaSuggestions} label={t("rf.zones_group")} values={data.zones} onChange={(v) => set("zones", v)} placeholder={t("rf.zones_ph_group")} />
       <Field label={t("rf.move_date")}>
         <DatePicker required value={data.move_date} onChange={(v) => set("move_date", v)} />
       </Field>

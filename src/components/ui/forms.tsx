@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import type { InputHTMLAttributes, SelectHTMLAttributes, ReactNode } from "react";
 import { X } from "lucide-react";
 
@@ -75,13 +75,17 @@ export function Slider({ label, value, onChange, minLabel, maxLabel }: {
 }
 
 /** Input de zonas tipo "chips": escribe y pulsa Enter o el botón +. */
-export function ChipsInput({ label, values, onChange, placeholder }: {
+export function ChipsInput({ label, values, onChange, placeholder, suggest }: {
   label: string;
   values: string[];
   onChange: (v: string[]) => void;
   placeholder: string;
+  /** Sugerencias mientras se escribe (p. ej. barrios). */
+  suggest?: (query: string) => string[];
 }) {
   const [draft, setDraft] = useState("");
+  const listId = useId();
+  const options = suggest ? suggest(draft) : [];
   const add = () => {
     const v = draft.trim();
     if (v && !values.includes(v)) onChange([...values, v]);
@@ -93,15 +97,17 @@ export function ChipsInput({ label, values, onChange, placeholder }: {
       <div className="flex gap-2">
         <input
           value={draft}
+          list={suggest ? listId : undefined}
           onChange={(e) => setDraft(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), add())}
           placeholder={placeholder}
           className={inputClass}
         />
+        {suggest && <datalist id={listId}>{options.map((o) => <option key={o} value={o} />)}</datalist>}
         <button
           type="button"
           onClick={add}
-          className="shrink-0 rounded-xl bg-brand-500 px-4 text-sm font-semibold text-white hover:bg-brand-600"
+          className="shrink-0 rounded-xl bg-brand-600 px-4 text-sm font-semibold text-white hover:bg-brand-700"
         >
           +
         </button>

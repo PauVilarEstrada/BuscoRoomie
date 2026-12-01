@@ -11,6 +11,7 @@ import {
   Bot,
 } from "lucide-react";
 import Logo from "../components/ui/Logo";
+import { METROS } from "../lib/cities";
 import InstallApp from "../components/pwa/InstallApp";
 import Button from "../components/ui/Button";
 import AdSlot from "../components/ui/AdSlot";
@@ -376,6 +377,24 @@ export default function Landing() {
                 </motion.div>
               );
             })}
+          </div>
+        </section>
+
+        {/* ===== CIUDADES ===== */}
+        <section id="ciudades" className="scroll-mt-24 py-14">
+          <motion.div {...fadeUp} className="mb-8 text-center">
+            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">{t("home.cities.title", "Empezamos en tres ciudades")}</h2>
+            <p className="mx-auto mt-3 max-w-2xl text-muted">{t("home.cities.subtitle", "Barcelona, Madrid y Valencia con sus áreas metropolitanas. Más gente en tu ciudad significa mejores matches.")}</p>
+          </motion.div>
+          <div className="grid gap-4 sm:grid-cols-3">
+            {METROS.map((m) => (
+              <a key={m.id} href={`/habitaciones/${m.id}`} className="card group p-6 transition hover:-translate-y-0.5 hover:shadow-[var(--shadow-pop)]">
+                <MapPin className="text-brand-600" />
+                <p className="mt-4 text-xl font-bold">{m.name}</p>
+                <p className="mt-1 text-sm text-muted">{m.neighborhoods.slice(0, 4).join(", ")}…</p>
+                <p className="mt-4 text-sm font-semibold text-brand-600 group-hover:underline dark:text-brand-300">{t("home.cities.cta", "Ver habitaciones")} →</p>
+              </a>
+            ))}
           </div>
         </section>
 

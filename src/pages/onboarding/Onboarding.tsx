@@ -15,6 +15,9 @@ import {
 } from "../../lib/labels";
 import { geocode } from "../../lib/geocode";
 import { saveBaseProfile, saveRole, uploadPhotos, updateProfileFields } from "../../services/profileService";
+import AreaInput from "../../components/ui/AreaInput";
+
+const MIN_FLAT_PHOTOS = 3;
 import { useProfileStore } from "../../stores/profileStore";
 import type { Role, Gender, Occupation } from "../../types/db";
 import {
@@ -76,6 +79,22 @@ export default function Onboarding() {
   const [personPhotos, setPersonPhotos] = useState<File[]>([]);
   const [flatPhotos, setFlatPhotos] = useState<File[]>([]);
   const [saving, setSaving] = useState(false);
+
+  // Si ya guardó sus datos básicos en otro dispositivo, se retoma desde la situación.
+  useEffect(() => {
+    if (draft || !adminProfile || adminProfile.role || !adminProfile.name) return;
+    setBase((b) => ({
+      ...b,
+      name: adminProfile.name,
+      last_name: adminProfile.last_name ?? "",
+      birth_date: adminProfile.birth_date,
+      location: adminProfile.location,
+      gender: adminProfile.gender,
+      occupation: adminProfile.occupation,
+      bio: adminProfile.bio ?? "",
+    }));
+    setStep((st) => Math.max(st, 1));
+  }, [adminProfile]); // eslint-disable-line react-hooks/exhaustive-deps
   const [error, setError] = useState<string | null>(null);
 
   const setB = <K extends keyof BaseData>(k: K, v: BaseData[K]) => setBase({ ...base, [k]: v });
@@ -89,10 +108,32 @@ export default function Onboarding() {
     return Boolean(base.name && base.birth_date && base.birth_date <= MAX_BIRTH && base.location && base.gender && base.occupation);
   }
 
-  async function finish() {
+  /** Guarda los datos básicos en el servidor: el progreso se conserva en cualquier dispositivo. */
+  async function saveBaseStep() {
+    setSaving(true);
+    setError(null);
+    try {
+      await saveBaseProfile({
+        name: base.name.trim(),
+        last_name: base.last_name.trim() || null,
+        birth_date: base.birth_date,
+        location: base.location.trim(),
+        gender: base.gender,
+        occupation: base.occupation,
+        bio: base.bio.trim(),
+      });
+      setStep(1);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : t("onb.err_save"));
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  async function finish(skipPhotos = false) {
     if (!role) return;
-    if (personPhotos.length < 1) { setError(t("onb.err_photo_person")); return; }
-    if (role === "room_provider" && flatPhotos.length < 3) { setError(t("onb.err_photo_flat")); return; }
+    if (!skipPhotos && personPhotos.length < 1) { setError(t("onb.err_photo_person")); return; }
+    if (!skipPhotos && role === "room_provider" && flatPhotos.length < MIN_FLAT_PHOTOS) { setError(t("onb.err_photo_flat")); return; }
     setSaving(true);
     setError(null);
     try {
@@ -174,7 +215,7 @@ export default function Onboarding() {
                 <DatePicker required max={MAX_BIRTH} value={base.birth_date} onChange={(v) => setB("birth_date", v)} />
               </Field>
               <Field label={t("onb.field_location")}>
-                <TextInput required placeholder={t("onb.location_ph")} value={base.location} onChange={(e) => setB("location", e.target.value)} />
+                <AreaInput required value={base.location} onChange={(v) => setB("location", v)} />
               </Field>
               <Field label={t("onb.field_gender")}>
                 <Select required value={base.gender} onChange={(e) => setB("gender", e.target.value as Gender)}>
@@ -192,17 +233,20 @@ export default function Onboarding() {
                 <textarea rows={3} value={base.bio} onChange={(e) => setB("bio", e.target.value)} className={inputClass} />
               </Field>
 
-              <div>
-                <p className="text-sm font-medium">{t("onb.more_title")} <span className="text-zinc-400">{t("onb.more_optional")}</span></p>
-                <div className="mt-2 flex flex-col gap-2">
+              <details className="group rounded-2xl border border-line bg-surface px-4 py-3">
+                <summary className="cursor-pointer list-none text-sm font-medium">
+                  {t("onb.more_title")} <span className="text-subtle">{t("onb.more_optional")} · puedes hacerlo más tarde</span>
+                </summary>
+                <div className="mt-3 flex flex-col gap-2">
                   {PROMPT_KEYS.map((key) => (
                     <input key={key} value={prompts[key] ?? ""} placeholder={promptLabel(key)}
                       onChange={(e) => setPrompts({ ...prompts, [key]: e.target.value })} className={inputClass} />
                   ))}
                 </div>
-              </div>
+              </details>
 
-              <Button disabled={!baseValid()} onClick={() => setStep(1)}>{t("common.continue")}</Button>
+              {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
+              <Button size="lg" disabled={!baseValid() || saving} loading={saving} onClick={() => void saveBaseStep()}>{t("common.continue")}</Button>
             </div>
           )}
 
@@ -225,7 +269,10 @@ export default function Onboarding() {
                   </span>
                 </button>
               ))}
-              <Button disabled={!role} onClick={() => setConfirmOpen(true)}>{t("common.continue")}</Button>
+              <div className="flex gap-3">
+                <Button variant="outline" onClick={() => setStep(0)}>Atrás</Button>
+                <Button className="flex-1" disabled={!role} onClick={() => setConfirmOpen(true)}>{t("common.continue")}</Button>
+              </div>
             </div>
           )}
 
@@ -235,7 +282,10 @@ export default function Onboarding() {
               {role === "room_seeker" && <SeekerForm data={seeker} onChange={setSeeker} />}
               {role === "room_provider" && <ProviderForm data={provider} onChange={setProvider} />}
               {role === "group_seeker" && <GroupForm data={group} onChange={setGroup} />}
-              <Button onClick={() => setStep(3)}>{t("common.continue")}</Button>
+              <div className="flex gap-3">
+                <Button variant="outline" onClick={() => setStep(1)}>Atrás</Button>
+                <Button className="flex-1" onClick={() => setStep(3)}>{t("common.continue")}</Button>
+              </div>
             </div>
           )}
 
@@ -247,9 +297,13 @@ export default function Onboarding() {
                 <ImageUploader label={t("onb.photos_flat")} min={3} max={10} files={flatPhotos} onChange={setFlatPhotos} />
               )}
               {error && <p className="text-sm text-red-500">{error}</p>}
-              <Button disabled={saving} onClick={finish}>
+              <Button size="lg" loading={saving} onClick={() => void finish()}>
                 {saving ? t("onb.saving") : t("onb.finish")}
               </Button>
+              <button type="button" disabled={saving} onClick={() => void finish(true)} className="text-sm font-medium text-muted hover:text-fg">
+                Añadir las fotos más tarde
+              </button>
+              <p className="-mt-3 text-center text-xs text-subtle">Los perfiles con fotos reciben muchos más likes. Te lo recordaremos.</p>
             </div>
           )}
         </motion.div>

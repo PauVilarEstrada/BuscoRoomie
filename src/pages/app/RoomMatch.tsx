@@ -1,9 +1,11 @@
 import { useEffect, useState, useCallback, useRef } from "react";
 import { useTranslation } from "react-i18next";
+import { Link } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
 import { motion, useMotionValue, useTransform, AnimatePresence, animate } from "framer-motion";
 import { X, Heart, Flame, RotateCcw, Star, Plane, Zap, Info } from "lucide-react";
 import ProfileCard from "../../components/match/ProfileCard";
+import FirstSteps from "../../components/onboarding/FirstSteps";
 import ReportModal from "../../components/match/ReportModal";
 import ShareToChat from "../../components/chat/ShareToChat";
 import Button from "../../components/ui/Button";
@@ -308,6 +310,7 @@ export default function RoomMatch() {
 
   return (
     <div className="flex flex-col items-center">
+      <div className="w-full max-w-md"><FirstSteps /></div>
       {/* Barra superior: likes, passport y boost */}
       <div className="mb-3 flex flex-wrap items-center justify-center gap-2">
         {usage && (
@@ -358,8 +361,12 @@ export default function RoomMatch() {
                   {t("match.no_more_hint")}
                 </p>
               </div>
+              <div className="flex flex-wrap justify-center gap-2">
+                <Link to="/app/feed"><Button size="sm">Ver todos en Explorar</Button></Link>
+                <Link to="/app/settings/preferences"><Button size="sm" variant="outline">Ampliar zonas o presupuesto</Button></Link>
+              </div>
               {history.length > 0 && (
-                <Button variant="secondary" onClick={rewind}>
+                <Button variant="ghost" size="sm" onClick={rewind}>
                   <RotateCcw size={16} /> {t("rm.undo_last")}
                 </Button>
               )}

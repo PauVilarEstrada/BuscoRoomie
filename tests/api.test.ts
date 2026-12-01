@@ -302,6 +302,21 @@ describe("API Convivo", () => {
     });
   });
 
+  describe("SEO", () => {
+    it("publica páginas por ciudad y barrio con los anuncios", async () => {
+      const { createApp } = await import("../server/app.js");
+      const city = await createApp().request("http://localhost/api/seo/habitaciones/barcelona");
+      const html = await city.text();
+      expect(city.status).toBe(STATUS.ok);
+      expect(html).toContain("<title>Habitaciones en Barcelona");
+      expect(html).toContain("520 €/mes");
+      const area = await createApp().request("http://localhost/api/seo/habitaciones/barcelona/gracia");
+      expect(await area.text()).toContain("Habitaciones en Gràcia");
+      const sitemap = await (await createApp().request("http://localhost/api/seo/sitemap.xml")).text();
+      expect(sitemap).toContain("/habitaciones/madrid/malasana");
+    });
+  });
+
   describe("plataforma", () => {
     it("obliga a los administradores a activar el doble factor", async () => {
       const email = uniqueEmail("admin-mfa");

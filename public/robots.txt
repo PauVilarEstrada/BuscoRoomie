@@ -4,4 +4,4 @@ Disallow: /app
 Disallow: /admin
 Disallow: /onboarding
 
-Sitemap: https://convivo.example/sitemap.xml
+# El sitemap se genera dinámicamente en /sitemap.xml (añade la URL completa al publicarlo en tu dominio).
