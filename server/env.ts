@@ -1,0 +1,47 @@
+/**
+ * Configuración del servidor, validada al arrancar. Ningún secreto llega al
+ * navegador: el frontend solo conoce /api y, opcionalmente, la URL pública de
+ * Supabase Realtime (que no da acceso a datos, solo a señales).
+ */
+import { z } from "zod";
+
+const MIN_SECRET_LENGTH = 32;
+
+const schema = z.object({
+  NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
+  /** Cadena de conexión Postgres (Supabase: pooler en modo transacción, puerto 6543). */
+  DATABASE_URL: z.string().min(1),
+  /** Secreto para firmar retos (captcha de prueba de trabajo, MFA). ≥ 32 caracteres. */
+  APP_SECRET: z.string().min(MIN_SECRET_LENGTH),
+  /** Origen público de la web (https://tudominio.com). Se usa para CSRF y enlaces. */
+  APP_ORIGIN: z.string().url().optional(),
+  /** Supabase: solo para Storage (ficheros) y Realtime (señales). Opcional en local. */
+  SUPABASE_URL: z.string().url().optional(),
+  SUPABASE_SERVICE_ROLE_KEY: z.string().optional(),
+  /** Clave pública (anon/publishable): el navegador la usa solo para escuchar señales de Realtime. */
+  SUPABASE_ANON_KEY: z.string().optional(),
+  /** SMTP opcional (smtps://usuario:clave@host:465). Sin él, los correos se registran en el log. */
+  SMTP_URL: z.string().optional(),
+  MAIL_FROM: z.string().optional(),
+  /** Protege los endpoints de cron de Vercel. */
+  CRON_SECRET: z.string().optional(),
+  /** Directorio de ficheros cuando no hay Supabase Storage (desarrollo). */
+  LOCAL_STORAGE_DIR: z.string().default(".data/uploads"),
+});
+
+export type Env = z.infer<typeof schema>;
+
+let cached: Env | null = null;
+
+export function env(): Env {
+  if (cached) return cached;
+  const parsed = schema.safeParse(process.env);
+  if (!parsed.success) {
+    const fields = parsed.error.issues.map((i) => i.path.join(".")).join(", ");
+    throw new Error(`Configuración del servidor inválida: ${fields}`);
+  }
+  cached = parsed.data;
+  return cached;
+}
+
+export const isProd = () => env().NODE_ENV === "production";

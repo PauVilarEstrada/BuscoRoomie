@@ -7,3 +7,4 @@ dist
 
 # local patch artifacts
 *.patch
+.data

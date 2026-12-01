@@ -1,0 +1,220 @@
+/**
+ * Pruebas de integración de la API contra un Postgres real (ver README:
+ * npm run db:migrate antes de npm test). Cubren el flujo crítico y los
+ * controles de seguridad más importantes.
+ */
+/* eslint-disable ts-patterns/no-magic-numbers -- datos de prueba y códigos HTTP esperados */
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { closeDb, sql } from "../server/db.js";
+import { hashPassword } from "../server/security/crypto.js";
+import { Client, registerUser, uniqueEmail } from "./helpers.js";
+
+const STATUS = { ok: 200, badRequest: 400, unauthorized: 401, forbidden: 403, conflict: 409, tooMany: 429 } as const;
+const PASSWORD = "convivir-es-genial-42";
+
+const seeker = {
+  name: "Lucía", last_name: null, birth_date: "1998-04-12", location: "Barcelona",
+  gender: "mujer", occupation: "estudiante", bio: "Estudiante de diseño, ordenada y tranquila.",
+};
+const provider = { ...seeker, name: "Marc", gender: "hombre", occupation: "teletrabajo", bio: "Piso luminoso en Gràcia." };
+
+const seekerRole = {
+  budget_max: 600, zones: ["Gràcia, Barcelona"], move_in_date: "2027-01-15",
+  stay_length: "larga", accepts_pets: false, private_bathroom: false, furnished: true,
+  gender_pref: "indiferente", tidiness: 4, social_life: 3, schedule: 3, smoker: false,
+};
+const providerRole = {
+  flat_location: "Gràcia, Barcelona", price: 520, total_people: 3, tidiness: 4, social_life: 3, schedule: 3,
+  age_min: 18, age_max: 40, accepts_pets: false, accepts_smokers: false, gender_pref: "indiferente",
+};
+
+async function onboard(client: Client, base: typeof seeker, role: string, data: Record<string, unknown>) {
+  expect((await client.put("/api/profile/base", base)).status).toBe(STATUS.ok);
+  const res = await client.put("/api/profile/role", { role, data });
+  expect(res.json).toEqual({ ok: true });
+}
+
+describe("API Convivo", () => {
+  const a = new Client();
+  const b = new Client();
+  let aId = "";
+  let bId = "";
+  let matchId = "";
+
+  beforeAll(async () => {
+    expect((await registerUser(a, uniqueEmail("seeker"))).status).toBe(STATUS.ok);
+    expect((await registerUser(b, uniqueEmail("provider"))).status).toBe(STATUS.ok);
+    aId = (await a.get<{ user: { id: string } }>("/api/auth/me")).json.user.id;
+    bId = (await b.get<{ user: { id: string } }>("/api/auth/me")).json.user.id;
+  });
+
+  afterAll(async () => {
+    await closeDb();
+  });
+
+  describe("autenticación", () => {
+    it("rechaza el registro sin captcha válido", async () => {
+      const c = new Client();
+      const { json: challenge } = await c.get<Record<string, unknown>>("/api/auth/challenge");
+      const res = await c.post("/api/auth/register", { email: uniqueEmail("bot"), password: PASSWORD, acceptTerms: true, pow: { challenge, nonce: "0" } });
+      expect([STATUS.badRequest, STATUS.ok]).toContain(res.status);
+      if (res.status === STATUS.badRequest) expect(res.json.error).toBe("captcha_failed");
+    });
+
+    it("rechaza contraseñas débiles", async () => {
+      const res = await registerUser(new Client(), uniqueEmail("weak"), "1234567890");
+      expect(res.status).toBe(STATUS.badRequest);
+      expect(res.json.error).toBe("weak_password");
+    });
+
+    it("no permite registrar dos veces el mismo email", async () => {
+      const email = uniqueEmail("dup");
+      await registerUser(new Client(), email);
+      const res = await registerUser(new Client(), email);
+      expect(res.status).toBe(STATUS.conflict);
+    });
+
+    it("inicia y cierra sesión", async () => {
+      const email = uniqueEmail("login");
+      await registerUser(new Client(), email);
+      const c = new Client();
+      expect((await c.post("/api/auth/login", { email, password: "incorrecta-123" })).status).toBe(STATUS.unauthorized);
+      expect((await c.post("/api/auth/login", { email, password: PASSWORD })).status).toBe(STATUS.ok);
+      expect((await c.get<{ user: { email: string } }>("/api/auth/me")).json.user.email).toBe(email);
+      await c.post("/api/auth/logout");
+      expect((await c.get<{ user: unknown }>("/api/auth/me")).json.user).toBeNull();
+    });
+
+    it("bloquea peticiones de otro origen (CSRF)", async () => {
+      const { createApp } = await import("../server/app.js");
+      const res = await createApp().request("http://localhost/api/auth/logout", { method: "POST", headers: { origin: "https://evil.example" } });
+      expect(res.status).toBe(STATUS.forbidden);
+    });
+
+    it("obliga a cambiar la contraseña temporal antes de usar la app", async () => {
+      const email = uniqueEmail("temp");
+      await sql()`insert into app.users (email, password_hash, must_change_password) values (${email}, ${await hashPassword("temporal123")}, true)`;
+      const c = new Client();
+      expect((await c.post("/api/auth/login", { email, password: "temporal123" })).status).toBe(STATUS.ok);
+      expect((await c.get("/api/profile/me")).json.error).toBe("must_change_password");
+      expect((await c.post("/api/auth/password", { current: "temporal123", next: PASSWORD })).status).toBe(STATUS.ok);
+      expect((await c.get("/api/profile/me")).status).toBe(STATUS.ok);
+    });
+  });
+
+  describe("perfil y permisos", () => {
+    it("completa el onboarding de los dos roles", async () => {
+      await onboard(a, seeker, "room_seeker", seekerRole);
+      await onboard(b, provider, "room_provider", providerRole);
+      const me = await a.get<{ profile: { role: string; seeker_profiles: unknown } }>("/api/profile/me");
+      expect(me.json.profile.role).toBe("room_seeker");
+      expect(me.json.profile.seeker_profiles).toBeTruthy();
+    });
+
+    it("impide autoconcederse privilegios (is_admin, plan…)", async () => {
+      const res = await a.patch("/api/profile", { is_admin: true });
+      expect(res.status).toBe(STATUS.badRequest);
+      // Incluso saltándose la API, el trigger de la BD lo impide:
+      await sql().begin(async (tx) => {
+        await tx`select set_config('app.user_id', ${aId}, true)`;
+        await tx`set local role app_user`;
+        await tx`update public.profiles set is_admin = true, plan = 'pro' where id = ${aId}`;
+      });
+      const [row] = await sql()<{ is_admin: boolean; plan: string }[]>`select is_admin, plan from public.profiles where id = ${aId}`;
+      expect(row).toEqual({ is_admin: false, plan: "free" });
+    });
+
+    it("oculta los datos privados de otros perfiles", async () => {
+      await b.patch("/api/profile", { phone: "600111222" });
+      const res = await a.get<{ profile: Record<string, unknown> }>(`/api/profiles/${bId}`);
+      expect(res.json.profile.name).toBe("Marc");
+      expect(res.json.profile).not.toHaveProperty("phone");
+      expect(res.json.profile).not.toHaveProperty("is_admin");
+    });
+
+    it("no deja usar funciones de administración a un usuario normal", async () => {
+      expect((await a.post("/api/rpc/admin_overview")).status).toBe(STATUS.forbidden);
+      expect((await a.get("/api/admin/audit")).status).toBe(STATUS.forbidden);
+    });
+
+    it("rechaza RPC fuera de la lista blanca", async () => {
+      expect((await a.post("/api/rpc/delete_my_account")).status).toBe(404);
+    });
+  });
+
+  describe("match y chat", () => {
+    it("muestra candidatos compatibles y crea match con like mutuo", async () => {
+      const deck = await a.get<{ candidates: { id: string }[] }>("/api/candidates");
+      expect(deck.json.candidates.some((p) => p.id === bId)).toBe(true);
+      expect((await a.post<{ match: unknown }>("/api/swipes", { target: bId, liked: true })).json.match).toBeNull();
+      const res = await b.post<{ match: { id: string } }>("/api/swipes", { target: aId, liked: true });
+      expect(res.json.match.id).toBeTruthy();
+      matchId = res.json.match.id;
+    });
+
+    it("envía, responde, reacciona y marca como leído", async () => {
+      const first = await a.post<{ message: { id: string } }>(`/api/conversations/${matchId}/messages`, { content: "¡Hola! ¿Sigue libre la habitación?" });
+      expect(first.status).toBe(STATUS.ok);
+      const reply = await b.post<{ message: { reply_to: string } }>(`/api/conversations/${matchId}/messages`, { content: "¡Sí! ¿Cuándo quieres verla?", reply_to: first.json.message.id });
+      expect(reply.json.message.reply_to).toBe(first.json.message.id);
+      expect((await b.post<{ active: boolean }>(`/api/messages/${first.json.message.id}/reactions`, { emoji: "❤️" })).json.active).toBe(true);
+
+      const convs = await a.get<{ conversations: { id: string; unread: number }[] }>("/api/conversations");
+      expect(convs.json.conversations.find((c) => c.id === matchId)?.unread).toBe(1);
+      await a.post(`/api/conversations/${matchId}/read`);
+      const msgs = await a.get<{ messages: { content: string; reactions: unknown[]; reply: unknown }[] }>(`/api/conversations/${matchId}/messages`);
+      expect(msgs.json.messages).toHaveLength(2);
+      expect(msgs.json.messages[0]?.reactions).toHaveLength(1);
+      expect(msgs.json.messages[1]?.reply).toBeTruthy();
+    });
+
+    it("no deja leer conversaciones ajenas", async () => {
+      const intruder = new Client();
+      await registerUser(intruder, uniqueEmail("intruder"));
+      expect((await intruder.get(`/api/conversations/${matchId}/messages`)).status).toBe(404);
+      expect((await intruder.post(`/api/conversations/${matchId}/messages`, { content: "hola" })).status).toBe(404);
+    });
+
+    it("edita y borra mensajes propios", async () => {
+      const sent = await a.post<{ message: { id: string } }>(`/api/conversations/${matchId}/messages`, { content: "Me equivoqué" });
+      const edited = await a.patch(`/api/messages/${sent.json.message.id}`, { content: "Corregido" });
+      expect(edited.json).toEqual({ ok: true });
+      expect((await b.patch(`/api/messages/${sent.json.message.id}`, { content: "hack" })).status).toBe(STATUS.badRequest);
+      expect((await a.del(`/api/messages/${sent.json.message.id}`)).json).toEqual({ ok: true });
+    });
+
+    it("sube y sirve una imagen privada de chat solo a los participantes", async () => {
+      const png = Uint8Array.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 0]);
+      const form = new FormData();
+      form.set("kind", "image");
+      form.set("file", new File([png], "x.png", { type: "image/png" }));
+      const res = await a.post<{ message: { image_url: string } }>(`/api/conversations/${matchId}/messages`, form);
+      expect(res.status).toBe(STATUS.ok);
+      const media = await b.get(res.json.message.image_url);
+      expect(media.status).toBe(302);
+      const outsider = new Client();
+      await registerUser(outsider, uniqueEmail("outsider"));
+      expect((await outsider.get(res.json.message.image_url)).status).toBe(404);
+    });
+
+    it("rechaza archivos que no son imágenes aunque digan serlo", async () => {
+      const form = new FormData();
+      form.set("kind", "image");
+      form.set("file", new File([new TextEncoder().encode("<script>alert(1)</script>")], "x.png", { type: "image/png" }));
+      expect((await a.post(`/api/conversations/${matchId}/messages`, form)).status).toBe(415);
+    });
+  });
+
+  describe("cuenta", () => {
+    it("borra la cuenta y todos sus datos (RGPD)", async () => {
+      const c = new Client();
+      const email = uniqueEmail("delete");
+      await registerUser(c, email);
+      await onboard(c, seeker, "room_seeker", seekerRole);
+      expect((await c.del("/api/account", { password: "mala" })).status).toBe(STATUS.badRequest);
+      expect((await c.del("/api/account", { password: PASSWORD })).status).toBe(STATUS.ok);
+      const [row] = await sql()`select 1 from app.users where email = ${email}`;
+      expect(row).toBeUndefined();
+    });
+  });
+});

@@ -1,0 +1,113 @@
+/**
+ * Aplicación HTTP (Hono). La misma app corre en Vercel Functions
+ * (api/[[...route]].ts) y en local (server/dev.ts).
+ */
+import { Hono } from "hono";
+import { ZodError } from "zod";
+import { bodyLimit } from "hono/body-limit";
+import { env, isProd } from "./env.js";
+import { AppError, fail, HTTP, type AppEnv } from "./http.js";
+import { loadSession } from "./security/session.js";
+import { adminRoutes } from "./routes/admin.js";
+import { authRoutes } from "./routes/auth.js";
+import { chatRoutes } from "./routes/chat.js";
+import { cronRoutes } from "./routes/cron.js";
+import { dataRoutes } from "./routes/data.js";
+import { fileRoutes } from "./routes/files.js";
+import { profileRoutes } from "./routes/profile.js";
+import { rpcRoutes } from "./routes/rpc.js";
+
+const MAX_BODY_BYTES = 8_388_608; // 8 MiB
+const MAX_UA = 300;
+const SAFE_METHODS = new Set(["GET", "HEAD", "OPTIONS"]);
+
+// Mensajes de error de Postgres lanzados con RAISE EXCEPTION (código P0001) se
+// muestran al usuario: son reglas de negocio ("Límite diario alcanzado"…).
+const PG_RAISE = "P0001";
+const PG_CHECK = "23514";
+const PG_UNIQUE = "23505";
+const PG_RLS = "42501";
+
+function clientIp(headers: Headers): string {
+  const fwd = headers.get("x-forwarded-for")?.split(",")[0]?.trim();
+  return fwd || headers.get("x-real-ip") || "unknown";
+}
+
+export function createApp() {
+  const app = new Hono<AppEnv>().basePath("/api");
+
+  // Contexto de la petición + cabeceras de seguridad para las respuestas de la API
+  app.use("*", async (c, next) => {
+    c.set("ip", clientIp(c.req.raw.headers));
+    c.set("userAgent", (c.req.header("user-agent") ?? "").slice(0, MAX_UA));
+    await next();
+    c.header("Cache-Control", c.res.headers.get("Cache-Control") ?? "no-store");
+    c.header("X-Content-Type-Options", "nosniff");
+    c.header("Referrer-Policy", "strict-origin-when-cross-origin");
+    c.header("Cross-Origin-Resource-Policy", "same-origin");
+  });
+
+  // CSRF: toda petición que modifica datos debe venir de nuestro propio origen.
+  // (Además la cookie es SameSite=Lax y el cuerpo es JSON o multipart.)
+  app.use("*", async (c, next) => {
+    if (!SAFE_METHODS.has(c.req.method) && !c.req.path.startsWith("/api/cron/")) {
+      const allowed = env().APP_ORIGIN ?? new URL(c.req.url).origin;
+      const origin = c.req.header("origin");
+      if (isProd() && origin !== allowed) fail(HTTP.forbidden, "bad_origin", "Origen no permitido.");
+      if (!isProd() && origin && origin !== allowed && !origin.startsWith("http://localhost")) {
+        fail(HTTP.forbidden, "bad_origin", "Origen no permitido.");
+      }
+    }
+    await next();
+  });
+
+  app.use("*", bodyLimit({ maxSize: MAX_BODY_BYTES, onError: () => fail(HTTP.payloadTooLarge, "too_large", "El archivo es demasiado grande.") }));
+
+  app.use("*", async (c, next) => {
+    c.set("user", await loadSession(c));
+    await next();
+  });
+
+  // Hasta cambiar la contraseña temporal, solo se permite auth (cambiarla / salir).
+  app.use("*", async (c, next) => {
+    const user = c.get("user");
+    if (user?.mustChangePassword && !c.req.path.startsWith("/api/auth/")) {
+      fail(HTTP.forbidden, "must_change_password", "Debes cambiar tu contraseña temporal antes de continuar.");
+    }
+    await next();
+  });
+
+  app.get("/health", (c) => c.json({ ok: true }));
+  app.get("/config", (c) =>
+    c.json({
+      realtime: env().SUPABASE_URL && env().SUPABASE_ANON_KEY
+        ? { url: env().SUPABASE_URL, key: env().SUPABASE_ANON_KEY }
+        : null,
+    }),
+  );
+
+  app.route("/auth", authRoutes);
+  app.route("/rpc", rpcRoutes);
+  app.route("/admin", adminRoutes);
+  app.route("/cron", cronRoutes);
+  app.route("/files", fileRoutes);
+  app.route("/", profileRoutes);
+  app.route("/", chatRoutes);
+  app.route("/", dataRoutes);
+
+  app.notFound((c) => c.json({ error: "not_found", message: "No encontrado." }, HTTP.notFound));
+
+  app.onError((err, c) => {
+    if (err instanceof AppError) return c.json({ error: err.code, message: err.message }, err.status);
+    if (err instanceof ZodError) return c.json({ error: "invalid", message: "Datos no válidos." }, HTTP.badRequest);
+    const pg = err as { code?: string; message?: string };
+    if (pg.code === PG_RAISE) return c.json({ error: "rule", message: pg.message }, HTTP.badRequest);
+    if (pg.code === PG_CHECK) return c.json({ error: "invalid", message: "Algún dato no es válido." }, HTTP.badRequest);
+    if (pg.code === PG_UNIQUE) return c.json({ error: "duplicate", message: "Eso ya existe." }, HTTP.conflict);
+    if (pg.code === PG_RLS) return c.json({ error: "forbidden", message: "No tienes permiso para hacer eso." }, HTTP.forbidden);
+    console.error("[api]", c.req.method, c.req.path, err);
+    return c.json({ error: "server", message: "Algo ha fallado. Inténtalo de nuevo." }, HTTP.server);
+  });
+
+  return app;
+}
