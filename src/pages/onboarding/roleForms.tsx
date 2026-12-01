@@ -33,6 +33,8 @@ export interface SeekerData {
   lgbt_pref: boolean;
   is_erasmus: boolean;
   short_term: boolean;
+  semester_from?: string | null;
+  semester_to?: string | null;
 }
 
 export const defaultSeeker: SeekerData = {
@@ -94,6 +96,16 @@ export function SeekerForm({ data, onChange }: { data: SeekerData; onChange: (d:
       <Toggle label={t("rf.lgbt_pref")} checked={data.lgbt_pref} onChange={(v) => set("lgbt_pref", v)} />
       <Toggle label={t("rf.erasmus")} checked={data.is_erasmus} onChange={(v) => set("is_erasmus", v)} />
       <Toggle label={t("rf.short_term_seek")} checked={data.short_term} onChange={(v) => set("short_term", v)} />
+      {(data.is_erasmus || data.short_term) && (
+        <div className="grid grid-cols-2 gap-3">
+          <Field label={t("rf.semester_from", "Desde")}>
+            <DatePicker value={data.semester_from ?? ""} onChange={(v) => set("semester_from", v || null)} />
+          </Field>
+          <Field label={t("rf.semester_to", "Hasta")}>
+            <DatePicker value={data.semester_to ?? ""} onChange={(v) => set("semester_to", v || null)} />
+          </Field>
+        </div>
+      )}
     </div>
   );
 }

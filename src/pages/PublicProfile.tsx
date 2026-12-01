@@ -84,8 +84,8 @@ export default function PublicProfilePage() {
       {/* Reseñas */}
       <h2 className="mt-8 mb-3 text-lg font-bold">Reseñas</h2>
       {session && !allowed && (
-        <p className="rounded-xl bg-zinc-50 p-4 text-sm text-zinc-500 dark:bg-zinc-800/50 dark:text-zinc-400">
-          Solo puedes reseñar a alguien con quien hayas hecho match o hablado por el chat.
+        <p className="rounded-xl bg-surface-2 p-4 text-sm text-muted">
+          Las reseñas de Convivo son verificadas: podrás dejar una cuando hayáis conversado de verdad (al menos 3 mensajes cada uno y un día desde el match).
         </p>
       )}
       {session && allowed ? (
@@ -93,7 +93,7 @@ export default function PublicProfilePage() {
           <p className="rounded-xl bg-emerald-50 p-4 text-sm text-emerald-600 dark:bg-emerald-500/10">¡Gracias por tu reseña!</p>
         ) : (
           <div className="rounded-2xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
-            <p className="mb-2 text-sm font-medium">Deja tu reseña</p>
+            <p className="mb-2 text-sm font-medium">Deja tu reseña verificada</p>
             <Stars value={rating} size={24} onChange={setRating} />
             <textarea rows={2} maxLength={150} value={comment} onChange={(e) => setComment(e.target.value)}
               placeholder="Cuenta cómo fue convivir (máx. 150 caracteres)" className={`${inputClass} mt-3`} />

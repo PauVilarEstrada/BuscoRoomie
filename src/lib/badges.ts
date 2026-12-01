@@ -1,4 +1,4 @@
-import type { Profile } from "../types/db";
+import { one, type Profile } from "../types/db";
 import { isPremium } from "./plans";
 import { profileCompleteness } from "./completeness";
 
@@ -82,10 +82,21 @@ export function computeBadges(p: Profile): Badge[] {
     badges.push({ id: "verified", priority: 0, short: level === 3 ? "Verificado+" : "Verificado", ...meta });
   }
 
-  // 2) Miembro de pago
-  if (isPaidUser(p)) {
-    badges.push({ id: "pro", label: "Miembro de pago", emoji: "👑", short: "PRO",
-      color: "bg-amber-100 text-amber-600 dark:bg-amber-500/15 dark:text-amber-400", priority: 1 });
+  // 2) Piso verificado por el equipo (foto en el piso o videollamada)
+  if (one(p.provider_profiles)?.verified_at) {
+    badges.push({ id: "flat_verified", label: "Piso verificado por Convivo", emoji: "🏠", short: "Piso verificado",
+      color: "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300", priority: 1 });
+  }
+
+  // 2b) Erasmus y estancias por semestres
+  const seeker = one(p.seeker_profiles);
+  if (seeker?.is_erasmus) {
+    badges.push({ id: "erasmus", label: "Estudiante Erasmus", emoji: "🎓", short: "Erasmus",
+      color: "bg-sky-100 text-sky-700 dark:bg-sky-500/15 dark:text-sky-300", priority: 2 });
+  }
+  if (seeker?.short_term || one(p.provider_profiles)?.short_term) {
+    badges.push({ id: "semester", label: "Estancias por semestres", emoji: "📅", short: "Por semestres",
+      color: "bg-violet-100 text-violet-700 dark:bg-violet-500/15 dark:text-violet-300", priority: 2 });
   }
 
   // 3) Veteranía (multicolor)
@@ -141,7 +152,8 @@ export function computeBadges(p: Profile): Badge[] {
 export function badgeCatalog(): { id: string; label: string; emoji: string; how: string }[] {
   return [
     { id: "verified", label: "Verificado", emoji: "✅", how: "Verifica tu teléfono o tu DNI (3 niveles con color)." },
-    { id: "pro", label: "Miembro PRO", emoji: "👑", how: "Suscríbete a Plus o Pro." },
+    { id: "flat_verified", label: "Piso verificado", emoji: "🏠", how: "Verifica tu piso con una foto desde allí o una videollamada." },
+    { id: "erasmus", label: "Erasmus", emoji: "🎓", how: "Indica que eres estudiante Erasmus en tus preferencias." },
     { id: "veteran", label: "Veteranía", emoji: "⏳", how: "Cambia de color con el tiempo: 3m, 6m, 1a… hasta el dorado 6+ años." },
     { id: "roomie", label: "Encontró roomie", emoji: "🤝", how: "Haz tu primer match." },
     { id: "rated", label: "Bien valorado", emoji: "⭐", how: "Consigue 3+ reseñas con media ≥ 4." },

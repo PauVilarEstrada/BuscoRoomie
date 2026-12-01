@@ -1,39 +1,133 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowLeft, Eye, Heart, Flame } from "lucide-react";
-import { getProviderStats, type ProviderStats } from "../../services/extrasService";
+import { BadgeCheck, Eye, FileText, Flame, Heart, MessageCircle, Star, TrendingUp, Trophy } from "lucide-react";
+import Button from "../../components/ui/Button";
+import PageHeader, { EmptyState } from "../../components/ui/PageHeader";
+import ListingVerification from "../../components/provider/ListingVerification";
+import { rpc } from "../../lib/api";
 
+interface Insights {
+  views_total: number;
+  views_7d: number;
+  views_30d: number;
+  likes_total: number;
+  likes_7d: number;
+  superlikes: number;
+  matches: number;
+  conversations: number;
+  applications: { pending: number; accepted: number; rejected: number };
+  rank: number | null;
+  rank_total: number | null;
+  city: string;
+  price: number;
+  zone_avg_price: number | null;
+  verified: boolean;
+  daily_views: { day: string; views: number }[];
+}
+
+const PERCENT = 100;
+const CHART_HEIGHT = 96;
+const MIN_BAR_PX = 2;
+
+function priceVerdict(diff: number): string {
+  if (diff > 0) return `Estás un ${diff} % por encima.`;
+  if (diff < 0) return `Estás un ${-diff} % por debajo.`;
+  return "Estás en la media.";
+}
+
+function Kpi({ icon, label, value, hint }: { icon: React.ReactNode; label: string; value: number | string; hint?: string }) {
+  return (
+    <div className="card p-4">
+      <span className="mb-3 grid h-9 w-9 place-items-center rounded-xl bg-surface-2 text-brand-600 dark:text-brand-300">{icon}</span>
+      <p className="text-2xl font-bold tabular-nums">{value}</p>
+      <p className="text-xs text-muted">{label}</p>
+      {hint && <p className="mt-1 text-xs font-medium text-emerald-600 dark:text-emerald-400">{hint}</p>}
+    </div>
+  );
+}
+
+/** Estadísticas del anuncio: visitas, likes, posición en tu ciudad y precio frente a la zona. */
 export default function ProviderStatsPage() {
-  const [stats, setStats] = useState<ProviderStats | null>(null);
-  useEffect(() => { getProviderStats().then(setStats); }, []);
+  const [data, setData] = useState<Insights | null | undefined>(undefined);
 
-  const cards = [
-    { icon: Eye, label: "Visitas a tu anuncio", value: stats?.views, color: "text-sky-500 bg-sky-50 dark:bg-sky-500/10" },
-    { icon: Heart, label: "Likes recibidos", value: stats?.likes, color: "text-brand-500 bg-brand-50 dark:bg-brand-500/10" },
-    { icon: Flame, label: "Matches", value: stats?.matches, color: "text-amber-500 bg-amber-50 dark:bg-amber-500/10" },
-  ];
+  useEffect(() => {
+    void (async () => setData(await rpc<Insights | null>("provider_insights").catch(() => null)))();
+  }, []);
+
+  if (data === undefined) return <div className="card h-64 animate-pulse" />;
+  if (data === null) {
+    return (
+      <>
+        <PageHeader title="Estadísticas" back="/app/settings" backLabel="Perfil" />
+        <EmptyState icon={<TrendingUp size={26} />} title="Solo para anuncios" body="Publica una habitación para ver cuántas personas la visitan y cómo se posiciona." />
+      </>
+    );
+  }
+
+  const max = Math.max(1, ...data.daily_views.map((d) => d.views));
+  const priceDiff = data.zone_avg_price ? Math.round(((data.price - data.zone_avg_price) / data.zone_avg_price) * PERCENT) : null;
 
   return (
-    <div className="flex flex-col gap-4">
-      <Link to="/app/settings" className="inline-flex items-center gap-1.5 text-sm text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100">
-        <ArrowLeft size={16} /> Configuración
-      </Link>
-      <div>
-        <h1 className="text-2xl font-bold">Estadísticas de tu anuncio</h1>
-        <p className="text-sm text-muted">Cómo está funcionando tu habitación en Convivo.</p>
+    <div>
+      <PageHeader title="Estadísticas de tu anuncio" subtitle={`Cómo está funcionando tu habitación en ${data.city || "tu ciudad"}.`} back="/app/settings" backLabel="Perfil" />
+
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <Kpi icon={<Eye size={18} />} label="Visitas (30 días)" value={data.views_30d} hint={data.views_7d ? `+${data.views_7d} esta semana` : undefined} />
+        <Kpi icon={<Heart size={18} />} label="Likes recibidos" value={data.likes_total} hint={data.likes_7d ? `+${data.likes_7d} esta semana` : undefined} />
+        <Kpi icon={<Flame size={18} />} label="Matches" value={data.matches} />
+        <Kpi icon={<MessageCircle size={18} />} label="Conversaciones" value={data.conversations} />
       </div>
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-        {cards.map(({ icon: Icon, label, value, color }) => (
-          <div key={label} className="rounded-2xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
-            <span className={`mb-3 grid h-10 w-10 place-items-center rounded-xl ${color}`}><Icon size={20} /></span>
-            <p className="text-3xl font-extrabold">{value ?? "—"}</p>
-            <p className="text-xs text-muted">{label}</p>
-          </div>
-        ))}
+
+      <section className="card mt-4 p-5">
+        <h2 className="mb-4 font-semibold">Visitas de los últimos 14 días</h2>
+        <div className="flex h-28 items-end gap-1.5" role="img" aria-label="Gráfico de visitas diarias">
+          {data.daily_views.map((d) => (
+            <div key={d.day} className="group flex flex-1 flex-col items-center gap-1">
+              <div className="w-full rounded-t-md bg-brand-500/80 transition group-hover:bg-brand-600" style={{ height: `${Math.max(MIN_BAR_PX, (d.views / max) * CHART_HEIGHT)}px` }} title={`${d.views} visitas`} />
+              <span className="text-[10px] text-subtle">{new Date(d.day).getDate()}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <div className="mt-4 grid gap-3 sm:grid-cols-2">
+        <section className="card p-5">
+          <h2 className="mb-1 flex items-center gap-2 font-semibold"><Trophy size={18} className="text-amber-500" /> Posición en {data.city || "tu ciudad"}</h2>
+          {data.rank && data.rank_total ? (
+            <p className="text-sm text-muted">Tu anuncio es el <b className="text-fg">nº {data.rank}</b> de {data.rank_total} por interés en los últimos 30 días.</p>
+          ) : (
+            <p className="text-sm text-muted">Aún no hay datos suficientes.</p>
+          )}
+        </section>
+        <section className="card p-5">
+          <h2 className="mb-1 flex items-center gap-2 font-semibold"><Star size={18} className="text-brand-500" /> Precio frente a la zona</h2>
+          {priceDiff !== null ? (
+            <p className="text-sm text-muted">
+              Pides <b className="text-fg">{data.price} €</b>; la media es {data.zone_avg_price} €.{" "}
+              {priceVerdict(priceDiff)}
+            </p>
+          ) : (
+            <p className="text-sm text-muted">No hay suficientes anuncios en tu zona para comparar.</p>
+          )}
+        </section>
       </div>
-      <p className="text-sm text-muted">
-        💡 Consejo: sube el vídeo del piso y completa la ficha (m², planta, orientación) para recibir más visitas y likes.
-      </p>
+
+      <section className="card mt-4 flex items-center gap-4 p-5">
+        <FileText size={22} className="text-brand-600" />
+        <div className="flex-1 text-sm">
+          <p className="font-semibold">Solicitudes</p>
+          <p className="text-muted">{data.applications.pending} pendientes · {data.applications.accepted} aceptadas · {data.applications.rejected} rechazadas</p>
+        </div>
+        <Link to="/app/applications"><Button size="sm" variant="outline">Ver</Button></Link>
+      </section>
+
+      <div className="mt-4">
+        {data.verified ? (
+          <p className="card flex items-center gap-3 p-5 text-sm"><BadgeCheck className="text-emerald-500" /> Tu piso está verificado y muestra la insignia en tu anuncio.</p>
+        ) : (
+          <ListingVerification />
+        )}
+      </div>
     </div>
   );
 }

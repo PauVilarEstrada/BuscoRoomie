@@ -24,7 +24,7 @@ export const USER_RPCS = [
   "get_passport", "get_boost_state", "found_roomie", "discover_groups", "create_group_invite",
   "create_group", "create_couple_invite", "clear_passport", "can_review", "break_couple",
   "apply_referral", "accept_couple", "activate_boost", "get_hidden_profile_ids", "update_group_meta",
-  "public_profile", "get_invite",
+  "public_profile", "get_invite", "respond_application", "provider_insights",
 ] as const;
 
 export const ADMIN_RPCS = [

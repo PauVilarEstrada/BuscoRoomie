@@ -21,6 +21,7 @@ import { dataRoutes } from "./routes/data.js";
 import { fileRoutes } from "./routes/files.js";
 import { profileRoutes } from "./routes/profile.js";
 import { rpcRoutes } from "./routes/rpc.js";
+import { verificationRoutes } from "./routes/verification.js";
 
 const MAX_BODY_BYTES = 8_388_608; // 8 MiB
 const MAX_UA = 300;
@@ -127,6 +128,7 @@ export function createApp() {
   app.route("/", profileRoutes);
   app.route("/", chatRoutes);
   app.route("/", dataRoutes);
+  app.route("/", verificationRoutes);
 
   app.notFound((c) => c.json({ error: "not_found", message: "No encontrado." }, HTTP.notFound));
 

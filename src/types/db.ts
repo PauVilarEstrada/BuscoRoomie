@@ -41,6 +41,7 @@ export interface SeekerProfile {
   lgbt_pref?: boolean;
   is_erasmus?: boolean;
   short_term?: boolean;
+  verified_at?: string | null;
   semester_from?: string | null;
   semester_to?: string | null;
 }
@@ -90,6 +91,7 @@ export interface ProviderProfile {
   housemates_age_max?: number | null;
   has_couple?: boolean;
   short_term?: boolean;
+  verified_at?: string | null;
   prev_price?: number | null;
   available?: boolean;
 }
@@ -123,6 +125,7 @@ export interface GroupProfile {
   db_pet_friendly?: boolean;
   is_erasmus?: boolean;
   short_term?: boolean;
+  verified_at?: string | null;
 }
 
 export interface Profile {

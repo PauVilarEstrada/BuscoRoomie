@@ -182,10 +182,26 @@ export const dataRoutes = new Hono<AppEnv>()
   .get("/applications/received", async (c) => {
     const user = requireUser(c);
     const rows = await asUser(user.id, (tx) => tx`
-      select a.id, a.applicant_id, a.provider_id, a.message, a.move_in, a.status, a.created_at,
+      select a.id, a.applicant_id, a.provider_id, a.message, a.move_in, a.status, a.response_note, a.responded_at, a.created_at,
              a.doc_path is not null as has_doc, public.profile_card(a.applicant_id) as applicant
         from public.applications a where a.provider_id = ${user.id} order by a.created_at desc`);
     return c.json({ applications: rows });
+  })
+
+  .get("/applications/sent", async (c) => {
+    const user = requireUser(c);
+    const rows = await asUser(user.id, (tx) => tx`
+      select a.id, a.provider_id, a.message, a.move_in, a.status, a.response_note, a.responded_at, a.created_at,
+             a.doc_path is not null as has_doc, public.profile_card(a.provider_id) as provider
+        from public.applications a where a.applicant_id = ${user.id} order by a.created_at desc`);
+    return c.json({ applications: rows });
+  })
+
+  .delete("/applications/:id", async (c) => {
+    const user = requireUser(c);
+    const id = uuid.parse(c.req.param("id"));
+    await asUser(user.id, (tx) => tx`delete from public.applications where id = ${id} and applicant_id = ${user.id} and status = 'pending'`);
+    return c.json({ ok: true });
   })
 
   .get("/applications/:id/doc", async (c) => {

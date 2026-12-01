@@ -24,7 +24,7 @@ const seekerRole = {
   gender_pref: "indiferente", tidiness: 4, social_life: 3, schedule: 3, smoker: false,
 };
 const providerRole = {
-  flat_location: "Gràcia, Barcelona", price: 520, total_people: 3, tidiness: 4, social_life: 3, schedule: 3,
+  flat_location: "Gràcia, Barcelona", lat: 41.403, lng: 2.157, price: 520, total_people: 3, tidiness: 4, social_life: 3, schedule: 3,
   age_min: 18, age_max: 40, accepts_pets: false, accepts_smokers: false, gender_pref: "indiferente",
 };
 
@@ -225,6 +225,46 @@ describe("API Convivo", () => {
       form.set("kind", "image");
       form.set("file", new File([new TextEncoder().encode("<script>alert(1)</script>")], "x.png", { type: "image/png" }));
       expect((await a.post(`/api/conversations/${matchId}/messages`, form)).status).toBe(415);
+    });
+  });
+
+  describe("producto", () => {
+    it("gestiona una solicitud formal de principio a fin", async () => {
+      const form = new FormData();
+      form.set("provider_id", bId);
+      form.set("message", "Hola, me encaja la habitación");
+      form.set("move_in", "2027-02-01");
+      expect((await a.post("/api/applications", form)).status).toBe(STATUS.ok);
+      const received = await b.get<{ applications: { id: string; status: string }[] }>("/api/applications/received");
+      const app = received.json.applications[0];
+      expect(app?.status).toBe("pending");
+      await b.post("/api/rpc/respond_application", { args: { p_app: app?.id, p_status: "accepted", p_note: "¡Tuya!" } });
+      const sent = await a.get<{ applications: { status: string; response_note: string }[] }>("/api/applications/sent");
+      expect(sent.json.applications[0]).toMatchObject({ status: "accepted", response_note: "¡Tuya!" });
+    });
+
+    it("verifica el piso con foto y aprobación del admin", async () => {
+      const { default: sharp } = await import("sharp");
+      const jpg = new Uint8Array(await sharp({ create: { width: 16, height: 16, channels: 3, background: "#ffffff" } }).jpeg().toBuffer());
+      const form = new FormData();
+      form.set("file", new File([jpg], "piso.jpg", { type: "image/jpeg" }));
+      form.set("lat", "41.403");
+      form.set("lng", "2.157");
+      expect((await b.post("/api/listing-verification", form)).status).toBe(STATUS.ok);
+      const [req] = await sql()<{ id: string; distance_m: number }[]>`select id, distance_m from public.listing_verifications where provider_id = ${bId}`;
+      expect(req?.distance_m).toBe(0);
+      expect((await a.post(`/api/admin/verifications/${req?.id}`, { approve: true })).status).toBe(STATUS.forbidden);
+    });
+
+    it("solo permite reseñas tras una conversación real", async () => {
+      const res = await a.post("/api/reviews", { reviewed_id: bId, rating: 5, comment: "Genial" });
+      expect(res.status).toBe(STATUS.forbidden);
+    });
+
+    it("muestra estadísticas al anunciante", async () => {
+      const res = await b.post<{ data: { likes_total: number; matches: number } }>("/api/rpc/provider_insights");
+      expect(res.json.data.likes_total).toBeGreaterThanOrEqual(1);
+      expect(res.json.data.matches).toBeGreaterThanOrEqual(1);
     });
   });
 

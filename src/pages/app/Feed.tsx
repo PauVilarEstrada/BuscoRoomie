@@ -20,7 +20,9 @@ import PremiumModal from "../../components/premium/PremiumModal";
 import ReportModal from "../../components/match/ReportModal";
 import ApplyModal from "../../components/match/ApplyModal";
 import { CardSkeleton } from "../../components/ui/Skeleton";
-import { isPaidUser } from "../../lib/badges";
+import { verificationLevel } from "../../lib/badges";
+
+const VERIFIED_LEVEL = 2;
 import { roleLabel } from "../../lib/labels";
 
 const AD_EVERY = 3;
@@ -69,7 +71,7 @@ function matchesFilters(p: Profile, f: Filters): boolean {
   }
   if (f.lgbt && !(provider?.lgbt_friendly || seeker?.lgbt_pref)) return false;
   if (f.shortTerm && !(provider?.short_term || seeker?.short_term || group?.short_term)) return false;
-  if (f.premiumOnly && !isPaidUser(p)) return false;
+  if (f.premiumOnly && !(provider?.verified_at || verificationLevel(p) >= VERIFIED_LEVEL)) return false;
   return true;
 }
 
@@ -231,7 +233,7 @@ export default function Feed() {
                 📅 {t("feed.short_term")}
               </button>
               <button onClick={() => setF("premiumOnly", !filters.premiumOnly)} className={`${chipBase} ${filters.premiumOnly ? chipOn : chipOff}`}>
-                👑 {t("feed.premium_only")}
+                ✅ {t("feed.verified_only", "Verificados")}
               </button>
               {activeCount > 0 && (
                 <button onClick={() => setFilters(DEFAULT_FILTERS)} className={`${chipBase} ${chipOff}`}>

@@ -1,70 +1,156 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowLeft, FileText, Check, X, Calendar } from "lucide-react";
+import { Calendar, Check, FileText, Inbox, Send, X } from "lucide-react";
+import Avatar from "../../components/ui/Avatar";
 import Button from "../../components/ui/Button";
-import { getReceivedApplications, setApplicationStatus, documentUrl, type Application } from "../../services/applicationService";
-import { avatarUrl } from "../../lib/avatar";
-import { ageFrom } from "../../types/db";
+import Modal from "../../components/ui/Modal";
+import PageHeader, { EmptyState } from "../../components/ui/PageHeader";
+import { inputClass } from "../../components/ui/forms";
+import {
+  documentUrl, getReceivedApplications, getSentApplications, setApplicationStatus, withdrawApplication, type Application,
+} from "../../services/applicationService";
+import { useProfileStore } from "../../stores/profileStore";
+import { ageFrom, one } from "../../types/db";
 
-/** Solicitudes formales recibidas (para quien ofrece habitación). */
+type Tab = "received" | "sent";
+
+const STATUS: Record<Application["status"], { label: string; tone: string }> = {
+  pending: { label: "Pendiente", tone: "bg-amber-100 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300" },
+  accepted: { label: "Aceptada", tone: "bg-emerald-100 text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300" },
+  rejected: { label: "Rechazada", tone: "bg-red-100 text-red-700 dark:bg-red-500/15 dark:text-red-300" },
+};
+
+function StatusChip({ status }: { status: Application["status"] }) {
+  return <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${STATUS[status].tone}`}>{STATUS[status].label}</span>;
+}
+
+/** Solicitudes formales de habitación: recibidas (anunciante) y enviadas (quien busca). */
 export default function Applications() {
-  const [apps, setApps] = useState<Application[]>([]);
+  const profile = useProfileStore((s) => s.profile);
+  const isProvider = profile?.role === "room_provider";
+  const [tab, setTab] = useState<Tab>(isProvider ? "received" : "sent");
+  const [received, setReceived] = useState<Application[]>([]);
+  const [sent, setSent] = useState<Application[]>([]);
   const [loading, setLoading] = useState(true);
+  const [answer, setAnswer] = useState<{ app: Application; status: "accepted" | "rejected" } | null>(null);
+  const [note, setNote] = useState("");
 
-  useEffect(() => { getReceivedApplications().then(setApps).finally(() => setLoading(false)); }, []);
+  useEffect(() => {
+    void (async () => {
+      const [r, s] = await Promise.all([getReceivedApplications().catch(() => []), getSentApplications().catch(() => [])]);
+      setReceived(r);
+      setSent(s);
+      setLoading(false);
+    })();
+  }, []);
 
-  async function decide(a: Application, status: "accepted" | "rejected") {
-    setApps((xs) => xs.map((x) => (x.id === a.id ? { ...x, status } : x)));
-    await setApplicationStatus(a.id, status);
+  const pendingCount = useMemo(() => received.filter((a) => a.status === "pending").length, [received]);
+
+  async function confirmAnswer() {
+    if (!answer) return;
+    const { app, status } = answer;
+    setReceived((xs) => xs.map((x) => (x.id === app.id ? { ...x, status, response_note: note } : x)));
+    setAnswer(null);
+    await setApplicationStatus(app.id, status, note);
+    setNote("");
   }
 
-  return (
-    <div className="flex flex-col gap-4">
-      <Link to="/app/settings" className="inline-flex items-center gap-1.5 text-sm text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100">
-        <ArrowLeft size={16} /> Configuración
-      </Link>
-      <h1 className="flex items-center gap-2 text-2xl font-bold"><FileText size={22} className="text-brand-500" /> Solicitudes recibidas</h1>
+  async function withdraw(a: Application) {
+    if (!window.confirm("¿Retirar esta solicitud?")) return;
+    setSent((xs) => xs.filter((x) => x.id !== a.id));
+    await withdrawApplication(a.id);
+  }
 
-      {loading ? (
-        <div className="grid min-h-[30vh] place-items-center"><div className="h-8 w-8 animate-spin rounded-full border-2 border-brand-500 border-t-transparent" /></div>
-      ) : apps.length === 0 ? (
-        <p className="py-16 text-center text-sm text-muted">
-          Aún no has recibido solicitudes para tu habitación.
-        </p>
-      ) : (
-        apps.map((a) => {
-          const url = a.applicant ? avatarUrl(a.applicant.photos) : null;
+  const list = tab === "received" ? received : sent;
+
+  return (
+    <div>
+      <PageHeader title="Solicitudes" subtitle="Peticiones formales para reservar una habitación." back="/app/settings" backLabel="Perfil" />
+
+      <div className="mb-4 inline-flex rounded-full bg-surface-2 p-1" role="tablist">
+        {([["received", "Recibidas", Inbox], ["sent", "Enviadas", Send]] as const).map(([id, label, Icon]) => (
+          <button
+            key={id}
+            role="tab"
+            aria-selected={tab === id}
+            onClick={() => setTab(id)}
+            className={`flex h-9 items-center gap-2 rounded-full px-4 text-sm font-medium transition ${tab === id ? "bg-surface text-fg shadow-sm" : "text-muted hover:text-fg"}`}
+          >
+            <Icon size={16} /> {label}
+            {id === "received" && pendingCount > 0 && <span className="rounded-full bg-accent-500 px-1.5 text-[11px] font-bold text-white">{pendingCount}</span>}
+          </button>
+        ))}
+      </div>
+
+      {loading && <div className="card h-40 animate-pulse" />}
+
+      {!loading && list.length === 0 && (
+        tab === "received" ? (
+          <EmptyState icon={<Inbox size={26} />} title="Aún no has recibido solicitudes" body="Cuando alguien quiera reservar tu habitación, lo verás aquí con su mensaje y documentación." />
+        ) : (
+          <EmptyState
+            icon={<Send size={26} />}
+            title="No has enviado solicitudes"
+            body="Desde un anuncio en Explorar puedes pedir la habitación formalmente con tu fecha de entrada."
+            action={<Link to="/app/feed"><Button>Ir a Explorar</Button></Link>}
+          />
+        )
+      )}
+
+      <ul className="space-y-3">
+        {list.map((a) => {
+          const person = tab === "received" ? a.applicant : a.provider;
+          const flat = tab === "sent" ? one(a.provider?.provider_profiles) : null;
           return (
-            <div key={a.id} className="rounded-2xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
+            <li key={a.id} className="card p-4">
               <div className="flex items-center gap-3">
-                {url ? <img src={url} alt="" className="h-12 w-12 rounded-full object-cover" />
-                  : <span className="grid h-12 w-12 place-items-center rounded-full bg-brand-50 font-bold text-brand-500 dark:bg-brand-500/10">{a.applicant?.name?.[0] ?? "?"}</span>}
+                <Avatar name={person?.name ?? "?"} photos={person?.photos} size="lg" />
                 <div className="min-w-0 flex-1">
-                  <p className="font-semibold">{a.applicant?.name}{a.applicant ? `, ${ageFrom(a.applicant.birth_date)}` : ""}</p>
-                  {a.move_in && <p className="inline-flex items-center gap-1 text-xs text-zinc-400"><Calendar size={12} /> Entrada: {new Date(a.move_in).toLocaleDateString("es-ES")}</p>}
+                  <p className="truncate font-semibold">
+                    {person?.name}{person?.birth_date && tab === "received" ? `, ${ageFrom(person.birth_date)}` : ""}
+                  </p>
+                  <p className="truncate text-sm text-muted">
+                    {flat ? `${flat.flat_location} · ${flat.price} €/mes` : person?.location}
+                  </p>
+                  {a.move_in && <p className="mt-0.5 inline-flex items-center gap-1 text-xs text-subtle"><Calendar size={12} /> Entrada: {new Date(a.move_in).toLocaleDateString()}</p>}
                 </div>
-                {a.status !== "pending" && (
-                  <span className={`rounded-full px-2.5 py-1 text-[11px] font-bold ${a.status === "accepted" ? "bg-emerald-100 text-emerald-600 dark:bg-emerald-500/10" : "bg-red-100 text-red-600 dark:bg-red-500/10"}`}>
-                    {a.status === "accepted" ? "Aceptada" : "Rechazada"}
-                  </span>
+                <StatusChip status={a.status} />
+              </div>
+              {a.message && <p className="mt-3 rounded-xl bg-surface-2 p-3 text-sm">{a.message}</p>}
+              {a.response_note && <p className="mt-2 text-sm text-muted"><b className="text-fg">Respuesta:</b> {a.response_note}</p>}
+              <div className="mt-3 flex flex-wrap items-center gap-2">
+                {a.has_doc && (
+                  <a href={documentUrl(a.id)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-sm font-medium text-brand-600 hover:underline dark:text-brand-300">
+                    <FileText size={14} /> Documentación adjunta
+                  </a>
+                )}
+                <span className="flex-1" />
+                {tab === "received" && a.status === "pending" && (
+                  <>
+                    <Button size="sm" variant="outline" onClick={() => setAnswer({ app: a, status: "rejected" })}><X size={15} /> Rechazar</Button>
+                    <Button size="sm" onClick={() => setAnswer({ app: a, status: "accepted" })}><Check size={15} /> Aceptar</Button>
+                  </>
+                )}
+                {tab === "sent" && a.status === "pending" && (
+                  <Button size="sm" variant="ghost" onClick={() => void withdraw(a)}>Retirar</Button>
                 )}
               </div>
-              {a.message && <p className="mt-3 rounded-xl bg-zinc-50 p-3 text-sm dark:bg-zinc-800/50">{a.message}</p>}
-              {a.has_doc && (
-                <a href={documentUrl(a.id)} target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center gap-1.5 text-sm font-medium text-brand-500 hover:underline">
-                  <FileText size={14} /> Ver documentación adjunta
-                </a>
-              )}
-              {a.status === "pending" && (
-                <div className="mt-3 flex gap-2">
-                  <Button className="flex-1" onClick={() => decide(a, "accepted")}><Check size={16} /> Aceptar</Button>
-                  <Button variant="secondary" className="flex-1 !text-red-500" onClick={() => decide(a, "rejected")}><X size={16} /> Rechazar</Button>
-                </div>
-              )}
-            </div>
+            </li>
           );
-        })
-      )}
+        })}
+      </ul>
+
+      <Modal open={answer !== null} onClose={() => setAnswer(null)} title={answer?.status === "accepted" ? "Aceptar solicitud" : "Rechazar solicitud"}>
+        <p className="mb-3 text-sm text-muted">
+          {answer?.status === "accepted"
+            ? "Le avisaremos de que la habitación es suya. Añade los siguientes pasos (fianza, firma, llaves)."
+            : "Le avisaremos con amabilidad. Puedes explicar el motivo si quieres."}
+        </p>
+        <textarea value={note} onChange={(e) => setNote(e.target.value)} rows={3} maxLength={500} placeholder="Mensaje opcional" className={`${inputClass} h-auto py-2.5`} />
+        <Button className="mt-4 w-full" variant={answer?.status === "accepted" ? "primary" : "danger"} onClick={() => void confirmAnswer()}>
+          {answer?.status === "accepted" ? "Aceptar" : "Rechazar"}
+        </Button>
+      </Modal>
     </div>
   );
 }

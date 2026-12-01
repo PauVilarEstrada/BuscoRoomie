@@ -90,6 +90,7 @@ export const router = createBrowserRouter([
                   { path: "calculator", lazy: page(() => import("./pages/app/ExpensesCalculator")) },
                   { path: "compare", lazy: page(() => import("./pages/app/Compare")) },
                   { path: "applications", lazy: page(() => import("./pages/app/Applications")) },
+                  { path: "contract", lazy: page(() => import("./pages/app/Contract")) },
                   { path: "quiz", lazy: page(() => import("./pages/app/RoomieQuiz")) },
                 ],
               },

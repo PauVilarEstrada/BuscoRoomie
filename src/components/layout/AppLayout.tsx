@@ -106,7 +106,7 @@ export default function AppLayout() {
       {!inConversation && <SupportChat />}
 
       {/* Barra lateral — tablet y escritorio */}
-      <aside className="sticky top-0 hidden h-dvh w-[76px] shrink-0 flex-col items-center border-r border-line bg-surface py-5 md:flex xl:w-64 xl:items-stretch xl:px-4">
+      <aside className="sticky top-0 hidden h-dvh w-[76px] print:!hidden shrink-0 flex-col items-center border-r border-line bg-surface py-5 md:flex xl:w-64 xl:items-stretch xl:px-4">
         <div className="mb-8 xl:px-2">
           <span className="xl:hidden"><Logo to="/app" compact /></span>
           <span className="hidden xl:block"><Logo to="/app" /></span>
@@ -149,7 +149,7 @@ export default function AppLayout() {
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Cabecera móvil (no en la bandeja ni en el chat, que tienen la suya) */}
         {!inMessages && (
-          <header className="pt-safe sticky top-0 z-20 border-b border-line bg-surface/85 backdrop-blur-xl md:hidden">
+          <header className="pt-safe sticky top-0 z-20 border-b print:hidden border-line bg-surface/85 backdrop-blur-xl md:hidden">
             <div className="flex h-14 items-center justify-between px-4">
               <Logo to="/app" />
               <div className="flex items-center">
@@ -164,7 +164,7 @@ export default function AppLayout() {
 
         {/* Acciones superiores en escritorio */}
         {!fullBleed && (
-          <div className="sticky top-0 z-20 hidden items-center justify-end gap-1 px-8 pt-5 md:flex">
+          <div className="sticky top-0 z-20 hidden items-center justify-end gap-1 px-8 pt-5 md:flex print:!hidden">
             <NavLink to="/app/favorites" aria-label="Favoritos" className={({ isActive }) => `grid h-10 w-10 place-items-center rounded-full transition hover:bg-surface-2 ${isActive ? "text-accent-500" : "text-muted"}`}>
               <Heart size={20} />
             </NavLink>
@@ -199,7 +199,7 @@ export default function AppLayout() {
 
         {/* Barra inferior — móvil (oculta dentro de una conversación) */}
         {!inConversation && (
-          <nav aria-label="Principal" className="pb-safe fixed inset-x-0 bottom-0 z-30 border-t border-line bg-surface/90 backdrop-blur-xl md:hidden">
+          <nav aria-label="Principal" className="pb-safe fixed inset-x-0 bottom-0 z-30 print:hidden border-t border-line bg-surface/90 backdrop-blur-xl md:hidden">
             <div className="grid h-16 grid-cols-5">
               {TABS.map(({ to, key, label, icon: Icon }) => (
                 <NavLink
