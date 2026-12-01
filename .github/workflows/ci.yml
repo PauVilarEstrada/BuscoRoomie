@@ -88,3 +88,45 @@ jobs:
           name: playwright-report
           path: playwright-report/
           retention-days: 7
+
+  lighthouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    needs: check
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: convivo
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      NODE_ENV: test
+      DATABASE_URL: postgres://postgres:postgres@localhost:5432/convivo
+      APP_SECRET: ci-secret-ci-secret-ci-secret-ci-secret-00
+      LOCAL_STORAGE_DIR: .data/uploads
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Migraciones
+        run: npx tsx scripts/migrate.ts
+      - name: Build de producción
+        run: npx vite build
+      - name: Lighthouse con presupuesto de rendimiento
+        run: |
+          nohup npx tsx server/dev.ts > api.log 2>&1 &
+          npx lhci autorun
+      - name: Informe de Lighthouse
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-report
+          path: lighthouse-report/
+          retention-days: 7

@@ -3,10 +3,13 @@ import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig(({ command }) => {
-  // El build siempre es de producción, aunque NODE_ENV venga de .env o de la CI.
-  const build = command === "build";
+  // El build siempre es de producción (React y el runtime JSX), aunque NODE_ENV
+  // venga de .env (development) o de la CI (test).
+  if (command === "build") {
+    process.env.NODE_ENV = "production";
+    process.env.VITE_USER_NODE_ENV = "production";
+  }
   return {
-    define: build ? { "process.env.NODE_ENV": JSON.stringify("production") } : undefined,
     plugins: [react(), tailwindcss()],
     // En desarrollo, /api lo atiende el servidor local (npm run dev:api).
     server: {
