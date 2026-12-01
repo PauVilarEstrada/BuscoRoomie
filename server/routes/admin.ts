@@ -10,12 +10,14 @@ import { env } from "../env.js";
 import { fail, HTTP, query, requireUser, uuid, type AppEnv, type Ctx } from "../http.js";
 import { audit } from "../security/audit.js";
 import { randomToken, sha256 } from "../security/crypto.js";
-import { signedUrl } from "../storage.js";
+import { publicBase, signedUrl } from "../storage.js";
 
 const RESET_LINK_TTL_MS = 86_400_000; // 24 h
 const DOC_TTL_S = 300;
 const AUDIT_LIMIT = 200;
 const MAX_EVENT = 40;
+const ANOMALY_RATIO = 0.6;
+const MIN_ZONE_SAMPLES = 5;
 
 async function requireAdmin(c: Ctx) {
   const user = requireUser(c);
@@ -118,4 +120,47 @@ export const adminRoutes = new Hono<AppEnv>()
        where (${event ?? null}::text is null or a.event = ${event ?? null})
        order by a.created_at desc limit ${AUDIT_LIMIT}`;
     return c.json({ events: rows });
+  })
+
+  /** Fotos casi idénticas en cuentas distintas (posible anuncio copiado). */
+  .get("/photo-flags", async (c) => {
+    await requireAdmin(c);
+    const base = publicBase();
+    const rows = await sql()`
+      select f.photo_id, f.match_id, f.distance, f.created_at,
+             a.storage_path as photo_path, a.profile_id as photo_owner, pa.name as photo_owner_name, pa.created_at as photo_owner_since,
+             b.storage_path as match_path, b.profile_id as match_owner, pb.name as match_owner_name, pb.created_at as match_owner_since
+        from app.photo_flags f
+        join public.photos a on a.id = f.photo_id join public.profiles pa on pa.id = a.profile_id
+        join public.photos b on b.id = f.match_id join public.profiles pb on pb.id = b.profile_id
+       where f.reviewed_at is null
+       order by f.created_at desc limit ${AUDIT_LIMIT}`;
+    return c.json({ base, flags: rows });
+  })
+
+  .post("/photo-flags/review", async (c) => {
+    const admin = await requireAdmin(c);
+    const input = z.object({ photo_id: uuid, match_id: uuid }).parse(await c.req.json());
+    await sql()`update app.photo_flags set reviewed_at = now() where photo_id = ${input.photo_id} and match_id = ${input.match_id}`;
+    await audit("admin_action", { userId: admin.id, ip: c.get("ip"), meta: { action: "review_photo_flag", ...input } });
+    return c.json({ ok: true });
+  })
+
+  /** Anuncios con precio muy por debajo de la media de su ciudad (posible estafa). */
+  .get("/price-anomalies", async (c) => {
+    await requireAdmin(c);
+    const rows = await sql()`
+      with listings as (
+        select v.profile_id, v.price, v.flat_location, lower(trim(split_part(v.flat_location, ',', -1))) as city
+          from public.provider_profiles v join public.profiles p on p.id = v.profile_id
+         where v.available and not p.is_banned
+      ), stats as (
+        select city, round(avg(price))::int as avg_price, count(*)::int as samples from listings group by city
+      )
+      select l.profile_id, p.name, l.flat_location, l.price, s.avg_price, s.samples, p.created_at
+        from listings l join stats s using (city) join public.profiles p on p.id = l.profile_id
+       where s.samples >= ${MIN_ZONE_SAMPLES} and l.price < s.avg_price * ${ANOMALY_RATIO}
+       order by l.price::float / s.avg_price
+       limit ${AUDIT_LIMIT}`;
+    return c.json({ listings: rows });
   });

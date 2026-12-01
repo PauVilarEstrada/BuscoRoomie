@@ -13,6 +13,8 @@ const schema = z.object({
   DATABASE_URL: z.string().min(1),
   /** Secreto para firmar retos (captcha de prueba de trabajo, MFA). ≥ 32 caracteres. */
   APP_SECRET: z.string().min(MIN_SECRET_LENGTH),
+  /** Secreto anterior durante una rotación: se acepta al verificar, nunca se usa para firmar. */
+  APP_SECRET_PREVIOUS: z.string().min(MIN_SECRET_LENGTH).optional(),
   /** Origen público de la web (https://tudominio.com). Se usa para CSRF y enlaces. */
   APP_ORIGIN: z.string().url().optional(),
   /** Supabase: solo para Storage (ficheros) y Realtime (señales). Opcional en local. */
@@ -54,3 +56,7 @@ export function env(): Env {
 }
 
 export const isProd = () => env().NODE_ENV === "production";
+
+/** Secretos válidos para verificar firmas (el actual primero). */
+export const verifySecrets = (): string[] => [env().APP_SECRET, env().APP_SECRET_PREVIOUS].filter((x): x is string => Boolean(x));
+

@@ -12,7 +12,7 @@ const MAX_UA = 300;
 const STACK_FRAME_LINE = 1;
 
 export interface ErrorReport {
-  source: "client" | "server";
+  source: "client" | "server" | "csp";
   message: string;
   stack?: string | null;
   url?: string | null;

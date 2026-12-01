@@ -28,6 +28,9 @@ const MAX_BODY_BYTES = 8_388_608; // 8 MiB
 const MAX_UA = 300;
 const MAX_ERROR_FIELD = 1000;
 const STACK_FACTOR = 4;
+const MAX_CSP_REPORTS = 10;
+const HTTP_NO_CONTENT = 204;
+const EXTENSION_SCHEMES = ["chrome-extension:", "moz-extension:", "safari-extension:", "safari-web-extension:", "ms-browser-extension:"];
 const SAFE_METHODS = new Set(["GET", "HEAD", "OPTIONS"]);
 
 // Mensajes de error de Postgres lanzados con RAISE EXCEPTION (código P0001) se
@@ -60,7 +63,8 @@ export function createApp() {
   // CSRF: toda petición que modifica datos debe venir de nuestro propio origen.
   // (Además la cookie es SameSite=Lax y el cuerpo es JSON o multipart.)
   app.use("*", async (c, next) => {
-    if (!SAFE_METHODS.has(c.req.method) && !c.req.path.startsWith("/api/cron/")) {
+    // Los informes CSP los envía el navegador sin Origin y no modifican datos del usuario.
+    if (!SAFE_METHODS.has(c.req.method) && !c.req.path.startsWith("/api/cron/") && c.req.path !== "/api/csp-report") {
       const allowed = env().APP_ORIGIN ?? new URL(c.req.url).origin;
       const origin = c.req.header("origin");
       if (isProd() && origin !== allowed) fail(HTTP.forbidden, "bad_origin", "Origen no permitido.");
@@ -109,6 +113,32 @@ export function createApp() {
       await recordError({ source: "client", ...input.data, userAgent: c.get("userAgent"), userId: c.get("user")?.id });
     }
     return c.json({ ok: true });
+  });
+  /**
+   * Informes de violación de CSP (report-uri y Reporting API). Se agrupan por
+   * directiva y origen bloqueado; se descartan los de extensiones del navegador.
+   */
+  app.post("/csp-report", async (c) => {
+    await enforce(`csp:${c.get("ip")}`, LIMITS.report);
+    const raw = await c.req.json().catch(() => null) as unknown;
+    const reports = (Array.isArray(raw) ? raw.map((r: { body?: unknown }) => r?.body) : [(raw as { "csp-report"?: unknown } | null)?.["csp-report"]])
+      .filter((r): r is Record<string, unknown> => Boolean(r) && typeof r === "object")
+      .slice(0, MAX_CSP_REPORTS);
+    await Promise.all(reports.map(async (r) => {
+      const directive = String(r["effectiveDirective"] ?? r["effective-directive"] ?? r["violated-directive"] ?? "?");
+      const blocked = String(r["blockedURL"] ?? r["blocked-uri"] ?? "inline");
+      const source = String(r["sourceFile"] ?? r["source-file"] ?? "");
+      if (EXTENSION_SCHEMES.some((p) => blocked.startsWith(p) || source.startsWith(p))) return;
+      const host = (() => { try { return new URL(blocked).host || blocked; } catch { return blocked; } })();
+      await recordError({
+        source: "csp",
+        message: `CSP ${directive} bloqueó ${host}`.slice(0, MAX_ERROR_FIELD),
+        stack: JSON.stringify(r).slice(0, MAX_ERROR_FIELD),
+        url: String(r["documentURL"] ?? r["document-uri"] ?? ""),
+        userAgent: c.get("userAgent"),
+      });
+    }));
+    return c.body(null, HTTP_NO_CONTENT);
   });
   app.get("/config", (c) =>
     c.json({

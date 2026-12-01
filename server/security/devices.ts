@@ -8,7 +8,7 @@
  * reutilizables fuera de Convivo.
  */
 import { sql } from "../db.js";
-import { env } from "../env.js";
+import { env, verifySecrets } from "../env.js";
 import type { Ctx } from "../http.js";
 import { isMailConfigured, sendMail } from "../mail.js";
 import { audit } from "./audit.js";
@@ -30,18 +30,23 @@ export function deviceLabel(ua: string): string {
   return `${browser} · ${os}`.slice(0, LABEL_MAX);
 }
 
-function deviceHash(c: Ctx): string | null {
+/** HMAC del identificador con cada secreto válido (el actual primero). */
+function deviceHashes(c: Ctx): string[] {
   const raw = c.req.header("x-device-id")?.slice(0, DEVICE_ID_MAX);
-  return raw ? hmac(env().APP_SECRET, `device:${raw}`) : null;
+  return raw ? verifySecrets().map((k) => hmac(k, `device:${raw}`)) : [];
 }
 
 /** Registra el dispositivo y avisa por correo si es nuevo y la cuenta ya tenía otros. */
 export async function rememberDevice(c: Ctx, userId: string): Promise<void> {
-  const hash = deviceHash(c);
+  const [hash, ...older] = deviceHashes(c);
   if (!hash) return;
   const label = deviceLabel(c.get("userAgent"));
   const [known] = await sql()<{ n: number; seen: boolean }[]>`
-    select count(*)::int as n, bool_or(device_hash = ${hash}) as seen from app.user_devices where user_id = ${userId}`;
+    select count(*)::int as n, bool_or(device_hash = any(${[hash, ...older]})) as seen from app.user_devices where user_id = ${userId}`;
+  // Tras una rotación, migra el hash antiguo al nuevo para no avisar en falso.
+  if (older.length > 0) {
+    await sql()`delete from app.user_devices where user_id = ${userId} and device_hash = any(${older})`;
+  }
   await sql()`
     insert into app.user_devices (user_id, device_hash, label) values (${userId}, ${hash}, ${label})
     on conflict (user_id, device_hash) do update set last_seen = now(), label = excluded.label`;

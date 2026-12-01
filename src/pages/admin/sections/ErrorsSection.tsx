@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Bug, Check, Monitor, Server } from "lucide-react";
+import { Bug, Check, Monitor, Server, ShieldBan } from "lucide-react";
 import Button from "../../../components/ui/Button";
 import { card, Empty, when } from "../../../components/admin/AdminUi";
 import { getErrors, resolveError, type ErrorEvent } from "../../../services/adminService";
@@ -39,7 +39,7 @@ export default function ErrorsSection() {
       {rows?.map((e) => (
         <article key={e.id} className={card}>
           <div className="flex items-start gap-3">
-            <span className="mt-0.5 text-subtle">{e.source === "server" ? <Server size={17} /> : <Monitor size={17} />}</span>
+            <span className="mt-0.5 text-subtle">{e.source === "server" && <Server size={17} />}{e.source === "client" && <Monitor size={17} />}{e.source === "csp" && <ShieldBan size={17} />}</span>
             <button className="min-w-0 flex-1 text-left" onClick={() => setOpen(open === e.id ? null : e.id)}>
               <p className="break-words font-mono text-sm font-semibold">{e.message}</p>
               <p className="mt-1 text-xs text-muted">

@@ -206,3 +206,7 @@ returns jsonb language sql stable set search_path = public, extensions as $$
   from public.profiles p
   where p.id = p_id
 $$;
+
+-- Informes de violación de CSP en el mismo registro de errores.
+alter table app.error_events drop constraint if exists error_events_source_check;
+alter table app.error_events add constraint error_events_source_check check (source in ('client', 'server', 'csp'));

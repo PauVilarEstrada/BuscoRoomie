@@ -46,3 +46,24 @@ Resumen de los controles aplicados y de dónde están en el código.
 ## Pendiente (ver `docs/INFORME.md`)
 
 Passkeys (WebAuthn), aviso de inicio de sesión desde dispositivo nuevo por correo, rotación periódica de `APP_SECRET`, pruebas de penetración externas y escaneo DAST en CI (HawkScan necesita `HAWK_API_KEY`).
+
+## Rotación de `APP_SECRET`
+
+`APP_SECRET` firma los enlaces temporales de ficheros privados, los retos anti-bots y la huella de dispositivo. Las sesiones no dependen de él (se guardan como hash del token), así que rotarlo **no cierra sesiones**.
+
+1. Genera un secreto nuevo: `node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"`.
+2. En Vercel, copia el valor actual de `APP_SECRET` a `APP_SECRET_PREVIOUS` y pon el nuevo en `APP_SECRET`. Vuelve a desplegar.
+3. Durante la transición se firman las cosas con el nuevo y se aceptan las firmadas con cualquiera de los dos. Los dispositivos conocidos se migran al nuevo hash en su siguiente inicio de sesión (sin avisos falsos de «dispositivo nuevo»).
+4. Pasada una semana, borra `APP_SECRET_PREVIOUS` y vuelve a desplegar.
+
+## Antifraude
+
+- **Fotos copiadas:** cada foto subida recibe una huella perceptual (dHash de 64 bits, calculada en el servidor). Si coincide casi exactamente con una foto de otra cuenta, queda marcada en *Admin → Antifraude*.
+- **Precio anómalo:** los anuncios por debajo del 60 % de la media de la zona (con muestra mínima) muestran un aviso a quien los ve y aparecen en *Admin → Antifraude*.
+- **Cuentas sin email verificado:** máximo 30 mensajes al día hasta confirmar el email.
+- **Detector de mensajes de estafa** en el chat (pago por adelantado, sacar la conversación fuera, enlaces).
+
+## Informes de CSP
+
+La política de seguridad de contenidos envía las violaciones a `/api/csp-report` (`report-uri` y `Reporting-Endpoints`). Se agrupan en *Admin → Errores* con el icono de escudo. Los informes causados por extensiones del navegador se descartan.
+

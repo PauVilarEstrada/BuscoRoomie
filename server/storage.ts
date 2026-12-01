@@ -11,7 +11,7 @@
  */
 import { mkdir, readdir, readFile, rm, stat, writeFile } from "node:fs/promises";
 import { dirname, join, normalize, resolve } from "node:path";
-import { env } from "./env.js";
+import { env, verifySecrets } from "./env.js";
 import { fail, HTTP } from "./http.js";
 import { hmac, randomToken, safeEqual } from "./security/crypto.js";
 
@@ -109,6 +109,24 @@ export async function prepareUpload(data: Uint8Array, allowed: readonly FileKind
   return { data: new Uint8Array(out), mime: "image/webp", ext: "webp", kind: "image" };
 }
 
+const DHASH_W = 9;
+const DHASH_H = 8;
+
+/**
+ * Huella perceptual (dHash de 64 bits) como cadena de "0"/"1" para bit(64).
+ * Resiste recompresión, cambios de tamaño y pequeños retoques: sirve para
+ * detectar fotos copiadas de otros anuncios.
+ */
+export async function perceptualHash(data: Uint8Array): Promise<string | null> {
+  const { default: sharp } = await import("sharp");
+  const px = await sharp(data).greyscale().resize(DHASH_W, DHASH_H, { fit: "fill" }).raw().toBuffer().catch(() => null);
+  if (!px) return null;
+  const bits = Array.from({ length: DHASH_H }, (_, y) =>
+    Array.from({ length: DHASH_W - 1 }, (_, x) => ((px[y * DHASH_W + x] ?? 0) > (px[y * DHASH_W + x + 1] ?? 0) ? "1" : "0")).join(""),
+  ).join("");
+  return bits;
+}
+
 /** Nombre de fichero aleatorio dentro de la carpeta del usuario. */
 export const randomPath = (userId: string, prefix: string, ext: string) =>
   `${userId}/${prefix}-${randomToken(RANDOM_NAME_BYTES)}.${ext}`;
@@ -167,7 +185,7 @@ export function publicBase(): string {
 export async function readLocal(bucket: Bucket, path: string, exp?: string, sig?: string): Promise<Uint8Array> {
   if (!BUCKETS[bucket].public) {
     const valid = exp && sig && Number(exp) > Date.now() / MS_PER_S &&
-      safeEqual(hmac(env().APP_SECRET, `file:${bucket}:${path}:${exp}`), sig);
+      verifySecrets().some((k) => safeEqual(hmac(k, `file:${bucket}:${path}:${exp}`), sig));
     if (!valid) fail(HTTP.forbidden, "bad_signature", "Enlace caducado.");
   }
   return readFile(localPath(bucket, path));

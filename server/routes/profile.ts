@@ -10,7 +10,7 @@ import { audit } from "../security/audit.js";
 import { verifyPassword } from "../security/crypto.js";
 import { enforce, LIMITS } from "../security/rateLimit.js";
 import { destroySession } from "../security/session.js";
-import { IMAGE_MAX_DIM, prepareUpload, putFile, randomPath, removeFiles } from "../storage.js";
+import { IMAGE_MAX_DIM, perceptualHash, prepareUpload, putFile, randomPath, removeFiles } from "../storage.js";
 
 const MAX_PHOTO_BYTES = 6_291_456; // 6 MiB (el cliente ya comprime)
 const MAX_DOC_BYTES = 8_388_608; // 8 MiB
@@ -31,6 +31,23 @@ const VISIBLE_ROLES: Record<Role, Role[]> = {
   room_provider: ["room_seeker"],
   group_seeker: ["group_seeker", "room_seeker"],
 };
+
+const SIMILAR_MAX_BITS = 6; // de 64: casi idénticas
+const MIN_TEXTURE_BITS = 6; // imágenes lisas (todo 0 o todo 1) no se comparan
+
+/** Marca para revisión las fotos casi idénticas de otras cuentas (posible anuncio copiado). */
+async function flagSimilarPhotos(photoId: string, ownerId: string, phash: string): Promise<void> {
+  const ones = phash.split("").filter((b) => b === "1").length;
+  if (ones < MIN_TEXTURE_BITS || ones > phash.length - MIN_TEXTURE_BITS) return;
+  await sql()`
+    insert into app.photo_flags (photo_id, match_id, distance)
+    select ${photoId}, ph.id, bit_count(ph.phash # ${phash}::bit(64))
+      from public.photos ph
+     where ph.phash is not null and ph.profile_id <> ${ownerId}
+       and bit_count(ph.phash # ${phash}::bit(64)) <= ${SIMILAR_MAX_BITS}
+     limit 20
+    on conflict do nothing`;
+}
 
 /** Columnas del perfil que el propio usuario puede editar. */
 const EDITABLE = new Set([
@@ -170,18 +187,20 @@ export const profileRoutes = new Hono<AppEnv>()
     const kind = z.enum(["person", "flat"]).parse(form.kind);
     const ahash = z.string().max(MAX_HASH).optional().parse(form.ahash || undefined);
     const file = await prepareUpload(data, ["image"], MAX_PHOTO_BYTES, IMAGE_MAX_DIM.photo);
+    const phash = await perceptualHash(file.data);
     const path = randomPath(user.id, kind, file.ext);
     await putFile("photos", path, file.data, file.mime);
     try {
       const photo = await asUser(user.id, async (tx) => {
         const [{ n }] = await tx<{ n: number }[]>`
           select count(*)::int as n from public.photos where profile_id = ${user.id} and kind = ${kind}`;
-        const [row] = await tx`
-          insert into public.photos (profile_id, kind, storage_path, position, ahash)
-          values (${user.id}, ${kind}, ${path}, ${n}, ${ahash ?? null})
+        const [row] = await tx<{ id: string }[]>`
+          insert into public.photos (profile_id, kind, storage_path, position, ahash, phash)
+          values (${user.id}, ${kind}, ${path}, ${n}, ${ahash ?? null}, ${phash}::bit(64))
           returning id, profile_id, kind, storage_path, position, is_avatar, created_at`;
         return row;
       });
+      if (photo && phash) await flagSimilarPhotos(photo.id, user.id, phash);
       return c.json({ photo });
     } catch (err) {
       await removeFiles("photos", [path]);

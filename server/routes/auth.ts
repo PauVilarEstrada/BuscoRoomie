@@ -10,7 +10,7 @@
 import { Hono } from "hono";
 import { z } from "zod";
 import { sql } from "../db.js";
-import { env } from "../env.js";
+import { env, verifySecrets } from "../env.js";
 import { body, fail, HTTP, requireUser, type AppEnv, type Ctx, type SessionUser } from "../http.js";
 import { isMailConfigured, sendMail } from "../mail.js";
 import { audit } from "../security/audit.js";
@@ -57,7 +57,7 @@ const origin = (c: Ctx) => env().APP_ORIGIN ?? new URL(c.req.url).origin;
 const meta = (c: Ctx) => ({ ip: c.get("ip"), userAgent: c.get("userAgent") });
 
 function checkPow(input: z.infer<typeof pow>) {
-  if (!verifyPow(env().APP_SECRET, input.challenge, input.nonce)) {
+  if (!verifySecrets().some((k) => verifyPow(k, input.challenge, input.nonce))) {
     fail(HTTP.badRequest, "captcha_failed", "La verificación anti-bots ha caducado. Vuelve a intentarlo.");
   }
 }

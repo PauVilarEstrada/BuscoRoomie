@@ -11,7 +11,7 @@ import { z } from "zod";
 import { asUser, sql, type Tx } from "../db.js";
 import { detectRisk } from "../safety.js";
 import { body, fail, HTTP, query, requireUser, uuid, type AppEnv, type Ctx } from "../http.js";
-import { enforce, LIMITS } from "../security/rateLimit.js";
+import { enforce, enforceMessage, LIMITS } from "../security/rateLimit.js";
 import { IMAGE_MAX_DIM, prepareUpload, putFile, randomPath, signedUrl } from "../storage.js";
 
 const MAX_MESSAGE = 2000;
@@ -153,7 +153,7 @@ export const chatRoutes = new Hono<AppEnv>()
   .post("/conversations/:id/messages", async (c) => {
     const user = requireUser(c);
     const id = uuid.parse(c.req.param("id"));
-    await enforce(`msg:${user.id}`, LIMITS.message);
+    await enforceMessage(user);
     const out = await readOutgoing(c, user.id, true);
     const risk = detectRisk(out.content);
     const [row] = await asUser(user.id, async (tx) => {
@@ -296,7 +296,7 @@ export const chatRoutes = new Hono<AppEnv>()
   .post("/groups/:id/messages", async (c) => {
     const user = requireUser(c);
     const id = uuid.parse(c.req.param("id"));
-    await enforce(`msg:${user.id}`, LIMITS.message);
+    await enforceMessage(user);
     const out = await readOutgoing(c, user.id, false);
     const [row] = await asUser(user.id, async (tx) => {
       await assertMember(tx, id);

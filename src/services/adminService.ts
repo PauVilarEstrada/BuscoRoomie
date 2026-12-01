@@ -221,7 +221,7 @@ export async function getUserStats(userId: string): Promise<AdminUserStats | nul
 
 // ---------- Errores de la app (monitorización propia) ----------
 export interface ErrorEvent {
-  id: number; source: "client" | "server"; message: string; stack: string | null; url: string | null;
+  id: number; source: "client" | "server" | "csp"; message: string; stack: string | null; url: string | null;
   user_agent: string | null; occurrences: number; first_seen: string; last_seen: string; resolved_at: string | null;
 }
 export async function getErrors(status: "open" | "resolved" | "all" = "open"): Promise<ErrorEvent[]> {
@@ -253,4 +253,21 @@ export async function getListingVerifications(): Promise<ListingVerificationRequ
 }
 export async function reviewListingVerification(id: string, approve: boolean, note = "") {
   await api.post(`/admin/verifications/${id}`, { approve, note });
+}
+
+// ---------- Antifraude ----------
+export interface PhotoFlag {
+  photo_id: string; match_id: string; distance: number; created_at: string;
+  photo_path: string; photo_owner: string; photo_owner_name: string; photo_owner_since: string;
+  match_path: string; match_owner: string; match_owner_name: string; match_owner_since: string;
+}
+export async function getPhotoFlags(): Promise<{ base: string; flags: PhotoFlag[] }> {
+  return api.get<{ base: string; flags: PhotoFlag[] }>("/admin/photo-flags");
+}
+export async function reviewPhotoFlag(photo_id: string, match_id: string) {
+  await api.post("/admin/photo-flags/review", { photo_id, match_id });
+}
+export interface PriceAnomaly { profile_id: string; name: string; flat_location: string; price: number; avg_price: number; samples: number; created_at: string }
+export async function getPriceAnomalies(): Promise<PriceAnomaly[]> {
+  return (await api.get<{ listings: PriceAnomaly[] }>("/admin/price-anomalies")).listings;
 }

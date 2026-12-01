@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useOutletContext, useParams, useSearchParams } from "react-router";
+import { ApiError } from "../../lib/api";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowDown, ArrowLeft, CalendarCheck, CalendarDays, CalendarPlus, Flag, FileSignature, MoreVertical, ShieldBan, UserRound, Video, X } from "lucide-react";
 import VideoCall from "../../components/chat/VideoCall";
@@ -58,6 +59,7 @@ export default function Chat() {
   const [loadingOlder, setLoadingOlder] = useState(false);
   const [context, setContext] = useState<ComposerContext | null>(null);
   const [typing, setTyping] = useState(false);
+  const [notice, setNotice] = useState<string | null>(null);
   const [lightbox, setLightbox] = useState<string | null>(null);
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [caption, setCaption] = useState("");
@@ -196,8 +198,10 @@ export default function Chat() {
       const saved = await sendMessage(matchId, text, replyTo);
       setMessages((cur) => cur.map((m) => (m.id === id ? { ...saved, reply: optimistic.reply } : m)));
       outlet?.refreshInbox?.();
-    } catch {
+      setNotice(null);
+    } catch (err) {
       setMessages((cur) => cur.map((m) => (m.id === id ? { ...m, status: "failed" } : m)));
+      if (err instanceof ApiError && (err.code === "verify_email_to_continue" || err.code === "rate_limited")) setNotice(err.message);
     }
   }, [context, matchId, messages, myId, outlet, refresh]);
 
@@ -448,6 +452,13 @@ export default function Chat() {
         </button>
       )}
 
+      {notice && (
+        <div role="alert" className="flex items-center gap-2 border-t border-amber-200 bg-amber-50 px-4 py-2 text-sm text-amber-900 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200">
+          <span className="flex-1">{notice}</span>
+          <Link to="/app/settings?tab=cuenta" className="font-semibold underline">Confirmar email</Link>
+          <button onClick={() => setNotice(null)} aria-label="Cerrar aviso" className="px-1">×</button>
+        </div>
+      )}
       <Composer
         quickReplies
         onSend={(text) => void sendText(text, context?.kind === "reply" ? context.id : null)}
