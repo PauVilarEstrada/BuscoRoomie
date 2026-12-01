@@ -1,7 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /app
-Disallow: /admin
-Disallow: /onboarding
-
-# El sitemap se genera dinámicamente en /sitemap.xml (añade la URL completa al publicarlo en tu dominio).

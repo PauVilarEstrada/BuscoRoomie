@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
-import { Check, Search, Send } from "lucide-react";
+import { Check, Link2, Search, Send } from "lucide-react";
 import Avatar from "../ui/Avatar";
 import Modal from "../ui/Modal";
 import { listConversations, sendCard, type Conversation } from "../../services/chatService";
@@ -11,6 +11,19 @@ export default function ShareToChat({ profileId, profileName, onClose }: { profi
   const [convs, setConvs] = useState<Conversation[]>([]);
   const [query, setQuery] = useState("");
   const [sent, setSent] = useState<Set<string>>(new Set());
+  const [copied, setCopied] = useState(false);
+
+  /** Fuera de Convivo (WhatsApp, Instagram…) con vista previa: /s/:id */
+  async function shareOutside() {
+    if (!profileId) return;
+    const url = `${window.location.origin}/s/${profileId}`;
+    if (navigator.share) {
+      await navigator.share({ title: profileName ? `${profileName} en Convivo` : "Convivo", url }).catch(() => undefined);
+      return;
+    }
+    await navigator.clipboard.writeText(url).catch(() => undefined);
+    setCopied(true);
+  }
 
   useEffect(() => {
     if (!profileId) return;
@@ -28,6 +41,10 @@ export default function ShareToChat({ profileId, profileName, onClose }: { profi
 
   return (
     <Modal open={profileId !== null} onClose={onClose} title={`Compartir ${profileName ?? "perfil"}`}>
+      <button onClick={() => void shareOutside()} className="mb-3 flex w-full items-center gap-3 rounded-xl border border-line px-3 py-2.5 text-left text-sm font-medium hover:bg-surface-2">
+        <span className="grid h-9 w-9 place-items-center rounded-full bg-surface-2"><Link2 size={17} /></span>
+        <span className="flex-1">{copied ? "Enlace copiado" : "Compartir fuera de Convivo (WhatsApp, Instagram…)"}</span>
+      </button>
       <label className="relative mb-3 block">
         <Search size={16} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-subtle" />
         <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Buscar conversación" className="h-10 w-full rounded-full border border-line bg-surface-2 pl-10 pr-4 text-sm outline-none focus:border-brand-400" />

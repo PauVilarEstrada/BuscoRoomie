@@ -35,7 +35,7 @@ export default function RoomieQuiz() {
   }
 
   async function share() {
-    const url = profile ? `${window.location.origin}/u/${profile.id}` : window.location.origin;
+    const url = profile ? `${window.location.origin}/s/${profile.id}` : window.location.origin;
     const text = result ? `Soy "${TYPES[result].title}" ${TYPES[result].emoji} en Convivo. ¿Y tú?` : "Descubre tu tipo de roomie en Convivo";
     if (navigator.share) void navigator.share({ title: "Mi tipo de roomie", text, url });
     else await navigator.clipboard.writeText(`${text} ${url}`).catch(() => {});

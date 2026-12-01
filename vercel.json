@@ -5,6 +5,14 @@
   "outputDirectory": "dist",
   "rewrites": [
     {
+      "source": "/robots.txt",
+      "destination": "/api/seo/robots.txt"
+    },
+    {
+      "source": "/s/:id",
+      "destination": "/api/seo/s/:id"
+    },
+    {
       "source": "/habitaciones",
       "destination": "/api/seo/habitaciones"
     },

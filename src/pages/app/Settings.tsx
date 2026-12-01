@@ -56,7 +56,7 @@ export default function Settings() {
 
   async function shareProfile() {
     if (!profile) return;
-    const url = `${window.location.origin}/u/${profile.id}`;
+    const url = `${window.location.origin}/s/${profile.id}`;
     if (navigator.share) {
       await navigator.share({ title: t("settings.share_native_title"), url }).catch(() => undefined);
       return;

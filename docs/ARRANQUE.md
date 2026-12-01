@@ -190,6 +190,17 @@ Al terminar, **borra el `.env` de producción** de tu ordenador o cámbialo por 
 3. Actualiza `APP_ORIGIN` en Vercel con el dominio definitivo y vuelve a desplegar.
 4. HSTS ya está activado en `vercel.json`. Cuando todo funcione, puedes solicitar la inclusión en la lista de precarga HSTS de los navegadores.
 
+### 7.1 Google Search Console (indexación)
+
+1. Entra en Google Search Console → *Añadir propiedad* → **Dominio** → escribe `tu-dominio` (sin https).
+2. Google te da un registro **TXT** (`google-site-verification=…`). Créalo en el DNS del dominio y pulsa *Verificar* (puede tardar unos minutos). Con la verificación por DNS no hay que tocar el código.
+3. *Sitemaps* → añade `https://tu-dominio/sitemap.xml` → *Enviar*. Incluye las páginas de ciudad, barrio y universidad (`/habitaciones/...`).
+4. `https://tu-dominio/robots.txt` se genera solo con la URL correcta del sitemap.
+5. Comprueba los datos estructurados con *Inspección de URLs* o con la Prueba de resultados enriquecidos de Google sobre `https://tu-dominio/habitaciones/barcelona`.
+6. Repite el alta en **Bing Webmaster Tools** (permite importar la propiedad desde Search Console).
+
+> Las páginas para compartir (`/s/:id`) llevan `noindex`: sirven para la vista previa en WhatsApp, Instagram o Telegram y redirigen al perfil, pero no compiten en buscadores con las páginas de ciudad.
+
 ---
 
 ## 8. Correo (SMTP)
@@ -366,7 +377,7 @@ Infraestructura preparada y **apagada**. Para activarla:
 | 8 | Correo de verificación recibido (SPF, DKIM y DMARC publicados) | ☐ |
 | 9 | Push activado y recibido en Android y en iPhone (app instalada) | ☐ |
 | 10 | Dos cuentas: match, chat en tiempo real, foto, videollamada | ☐ |
-| 11 | Página `/habitaciones/barcelona` y `sitemap.xml` accesibles; sitemap enviado a Google Search Console | ☐ |
+| 11 | Página `/habitaciones/barcelona` y `sitemap.xml` accesibles; dominio verificado y sitemap enviado a Google Search Console (§7.1) | ☐ |
 | 12 | Cron diario visible en Vercel | ☐ |
 | 13 | Copia de seguridad de la base de datos programada | ☐ |
 | 14 | Textos legales revisados con el nombre y dominio definitivos | ☐ |

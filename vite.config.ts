@@ -13,6 +13,8 @@ export default defineConfig(({ command }) => {
       proxy: {
         "/api": { target: "http://localhost:8787", changeOrigin: false },
         "/habitaciones": { target: "http://localhost:8787", rewrite: (p) => `/api/seo${p}` },
+        "/robots.txt": { target: "http://localhost:8787", rewrite: () => "/api/seo/robots.txt" },
+        "/s/": { target: "http://localhost:8787", rewrite: (p) => `/api/seo${p}` },
         "/sitemap.xml": { target: "http://localhost:8787", rewrite: () => "/api/seo/sitemap.xml" },
       },
     },
