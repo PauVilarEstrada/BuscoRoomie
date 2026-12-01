@@ -147,6 +147,7 @@ export const cronRoutes = new Hono<AppEnv>()
     await purgeExpiredSessions();
     const reminders = await visitReminders();
     const listings = await listingChecks();
+    await sql()`delete from app.request_metrics where hour < now() - interval '30 days'`;
     const delivered = await deliverPending(originOf(c));
     const monday = new Date().getUTCDay() === MONDAY;
     const weekly = monday ? await weeklySummary(originOf(c)) : 0;

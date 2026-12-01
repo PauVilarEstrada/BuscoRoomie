@@ -64,7 +64,7 @@ export default function NotificationSettings() {
           <Toggle label={t("settings.notif_email")} checked={profile?.weekly_email ?? false} onChange={(v) => void togglePref("weekly_email", v)} />
         </div>
         <Link to="/app/searches" className="mt-3 flex items-center justify-between rounded-xl border border-line px-4 py-3 text-sm font-medium transition hover:border-brand-300">
-          <span className="flex items-center gap-2"><SlidersHorizontal size={16} className="text-brand-600" /> {t("settings.saved_searches")}</span>
+          <span className="flex items-center gap-2"><SlidersHorizontal size={16} className="text-brand-600 dark:text-brand-300" /> {t("settings.saved_searches")}</span>
           <ChevronRight size={16} className="text-subtle" />
         </Link>
       </section>

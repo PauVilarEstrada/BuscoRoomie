@@ -61,7 +61,7 @@ function SquadCard() {
 
   return (
     <section className="card p-5">
-      <h2 className="flex items-center gap-2 font-semibold"><Users size={18} className="text-brand-600" /> Buscar acompañado</h2>
+      <h2 className="flex items-center gap-2 font-semibold"><Users size={18} className="text-brand-600 dark:text-brand-300" /> Buscar acompañado</h2>
       {!squad ? (
         <>
           <p className="mt-1 text-sm text-muted">Busca piso como una unidad: tu tarjeta mostrará con quién vas y los anunciantes sabrán cuántas habitaciones necesitáis.</p>

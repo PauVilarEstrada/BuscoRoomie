@@ -11,6 +11,7 @@ import { fail, HTTP, query, requireUser, uuid, type AppEnv, type Ctx } from "../
 import { audit } from "../security/audit.js";
 import { randomToken, sha256 } from "../security/crypto.js";
 import { publicBase, signedUrl } from "../storage.js";
+import { BUCKETS_MS, flushMetrics } from "../metrics.js";
 
 const RESET_LINK_TTL_MS = 86_400_000; // 24 h
 const DOC_TTL_S = 300;
@@ -19,6 +20,9 @@ const MAX_EVENT = 40;
 const ANOMALY_RATIO = 0.6;
 const MIN_ZONE_SAMPLES = 5;
 const AMBASSADOR_BOOSTS = 5;
+const P95 = 0.95;
+const P50 = 0.5;
+const MAX_HOURS = 720;
 
 async function requireAdmin(c: Ctx) {
   const user = requireUser(c);
@@ -217,4 +221,39 @@ export const adminRoutes = new Hono<AppEnv>()
     await sql()`insert into public.notifications (user_id, type, payload) values (${id}, 'ambassador_update', ${sql().json({ status })})`;
     await audit("admin_action", { userId: admin.id, ip: c.get("ip"), meta: { action: "ambassador", id, status } });
     return c.json({ ok: true });
+  })
+
+  /** Latencia por endpoint en las últimas horas (percentiles aproximados por histograma). */
+  .get("/latency", async (c) => {
+    await requireAdmin(c);
+    await flushMetrics(true);
+    const { hours } = query(c, z.object({ hours: z.coerce.number().int().min(1).max(MAX_HOURS).default(24) }));
+    const raw = await sql()<{ route: string; count: number; errors: number; total_ms: string; max_ms: number; buckets: number[] }[]>`
+      select route, count, errors, total_ms, max_ms, buckets from app.request_metrics
+       where hour > now() - make_interval(hours => ${hours})`;
+    const byRoute = raw.reduce((m, r) => {
+      const cur = m.get(r.route) ?? { route: r.route, count: 0, errors: 0, total_ms: 0, max_ms: 0, buckets: Array<number>(BUCKETS_MS.length + 1).fill(0) };
+      cur.count += r.count;
+      cur.errors += r.errors;
+      cur.total_ms += Number(r.total_ms);
+      cur.max_ms = Math.max(cur.max_ms, r.max_ms);
+      cur.buckets = cur.buckets.map((n, i) => n + (r.buckets[i] ?? 0));
+      return m.set(r.route, cur);
+    }, new Map<string, { route: string; count: number; errors: number; total_ms: number; max_ms: number; buckets: number[] }>());
+    const rows = [...byRoute.values()];
+    const percentile = (buckets: number[], total: number, p: number) => {
+      const target = total * p;
+      const idx = buckets.reduce<{ acc: number; at: number }>((st, n, i) => (st.at >= 0 ? st : { acc: st.acc + n, at: st.acc + n >= target ? i : -1 }), { acc: 0, at: -1 }).at;
+      return idx >= 0 && idx < BUCKETS_MS.length ? BUCKETS_MS[idx] : null;
+    };
+    const routes = rows.map((r) => ({
+      route: r.route,
+      count: r.count,
+      errors: r.errors,
+      avg_ms: r.count ? Math.round(r.total_ms / r.count) : 0,
+      p50_lt_ms: percentile(r.buckets, r.count, P50),
+      p95_lt_ms: percentile(r.buckets, r.count, P95),
+      max_ms: r.max_ms,
+    })).sort((a, b) => b.count * b.avg_ms - a.count * a.avg_ms);
+    return c.json({ hours, routes });
   });

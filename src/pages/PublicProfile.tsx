@@ -44,7 +44,7 @@ export default function PublicProfilePage() {
   if (!p) return (
     <div className="grid min-h-dvh place-items-center px-4 text-center">
       <div><h1 className="text-2xl font-bold">Perfil no disponible</h1>
-      <Link to="/" className="mt-4 inline-block text-brand-500 hover:underline">Ir a Convivo</Link></div>
+      <Link to="/" className="mt-4 inline-block text-brand-500 dark:text-brand-300 hover:underline">Ir a Convivo</Link></div>
     </div>
   );
 
@@ -57,7 +57,7 @@ export default function PublicProfilePage() {
         <ButtonLink to={session ? "/app" : "/auth/register"} variant="secondary">{session ? "Abrir app" : "Únete gratis"}</ButtonLink>
       </div>
 
-      <div className="overflow-hidden rounded-3xl border border-line bg-white">
+      <div className="overflow-hidden rounded-3xl border border-line bg-surface">
         <div className="relative h-64 bg-line">
           {photos[0]
             ? <img src={photoUrl(photos[0].storage_path)} alt={p.name} className="h-full w-full object-cover" />
@@ -90,7 +90,7 @@ export default function PublicProfilePage() {
         sent ? (
           <p className="rounded-xl bg-emerald-50 p-4 text-sm text-emerald-600 dark:bg-emerald-500/10">¡Gracias por tu reseña!</p>
         ) : (
-          <div className="rounded-2xl border border-line bg-white p-4">
+          <div className="rounded-2xl border border-line bg-surface p-4">
             <p className="mb-2 text-sm font-medium">Deja tu reseña verificada</p>
             <Stars value={rating} size={24} onChange={setRating} />
             <textarea rows={2} maxLength={150} value={comment} onChange={(e) => setComment(e.target.value)}
@@ -103,14 +103,14 @@ export default function PublicProfilePage() {
         )
       ) : !session ? (
         <p className="text-sm text-muted">
-          <Link to="/auth/login" className="font-semibold text-brand-500 hover:underline">Inicia sesión</Link> para dejar una reseña.
+          <Link to="/auth/login" className="font-semibold text-brand-500 dark:text-brand-300 hover:underline">Inicia sesión</Link> para dejar una reseña.
         </p>
       ) : null}
 
       <div className="mt-4 flex flex-col gap-3">
         {reviews.length === 0 && <p className="text-sm text-subtle">Todavía no hay reseñas.</p>}
         {reviews.map((r) => (
-          <div key={r.id} className="rounded-2xl border border-line bg-white p-4">
+          <div key={r.id} className="rounded-2xl border border-line bg-surface p-4">
             <div className="flex items-center justify-between">
               <span className="font-semibold">{r.reviewer_name}</span>
               <Stars value={r.rating} size={13} />

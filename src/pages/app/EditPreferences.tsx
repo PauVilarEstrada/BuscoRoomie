@@ -114,7 +114,7 @@ export default function EditPreferences() {
         </p>
       )}
 
-      <div className="rounded-2xl border border-line bg-white p-5">
+      <div className="rounded-2xl border border-line bg-surface p-5">
         {profile.role === "room_seeker" && <SeekerForm data={seeker} onChange={setSeeker} />}
         {profile.role === "room_provider" && <ProviderForm data={provider} onChange={setProvider} />}
         {profile.role === "group_seeker" && <GroupForm data={group} onChange={setGroup} />}

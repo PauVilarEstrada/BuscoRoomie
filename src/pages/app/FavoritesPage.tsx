@@ -45,7 +45,7 @@ export default function FavoritesPage() {
     <div className="flex flex-col gap-4">
       <div className="flex items-center justify-between">
         <h1 className="flex items-center gap-2 text-2xl font-bold">
-          <Heart size={22} className="text-brand-500" fill="currentColor" /> Mis likes
+          <Heart size={22} className="text-brand-500 dark:text-brand-300" fill="currentColor" /> Mis likes
         </h1>
         {items.length >= 2 && (
           <ButtonLink to="/app/compare" variant="secondary"><GitCompare size={16} /> Comparar</ButtonLink>

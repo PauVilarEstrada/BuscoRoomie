@@ -26,13 +26,13 @@ export default function ExpensesCalculator() {
       <Link to="/app/settings?tab=actividad" className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-fg">
         <ArrowLeft size={16} /> Configuración
       </Link>
-      <h1 className="flex items-center gap-2 text-2xl font-bold"><Calculator size={22} className="text-brand-500" /> Calculadora de gastos</h1>
+      <h1 className="flex items-center gap-2 text-2xl font-bold"><Calculator size={22} className="text-brand-500 dark:text-brand-300" /> Calculadora de gastos</h1>
 
-      <div className="rounded-2xl border border-line bg-white p-5">
+      <div className="rounded-2xl border border-line bg-surface p-5">
         <label className="mb-3 flex items-center justify-between text-sm font-medium">
           Número de personas
           <input type="number" min={1} max={12} value={people} onChange={(e) => setPeople(Number(e.target.value) || 1)}
-            className="w-20 rounded-lg border border-line bg-white px-2 py-1 text-center" />
+            className="w-20 rounded-lg border border-line bg-surface px-2 py-1 text-center" />
         </label>
 
         <div className="flex flex-col gap-2">

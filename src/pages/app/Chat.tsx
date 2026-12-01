@@ -378,7 +378,7 @@ export default function Chat() {
 
       {pendingVisit && (
         <div className="flex items-center gap-3 border-b border-line bg-brand-50 px-4 py-2.5 text-sm dark:bg-brand-500/10">
-          <CalendarCheck size={18} className="shrink-0 text-brand-600" />
+          <CalendarCheck size={18} className="shrink-0 text-brand-600 dark:text-brand-300" />
           <span className="flex-1">
             Visita {pendingVisit.status === "accepted" ? "confirmada" : "propuesta"} el{" "}
             <b>{new Date(pendingVisit.scheduled_at).toLocaleString(undefined, { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</b>

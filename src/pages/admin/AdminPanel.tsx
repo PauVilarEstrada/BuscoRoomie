@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { Link, useSearchParams } from "react-router";
 import {
   ArrowLeft, ShieldCheck, LayoutDashboard, Users, BadgeCheck, Flag, MousePointerClick,
-  MapPin, UserCog, LifeBuoy, Bug, Fingerprint, ShieldAlert, GraduationCap, type LucideIcon,
+  MapPin, UserCog, LifeBuoy, Bug, Fingerprint, ShieldAlert, GraduationCap, Gauge, type LucideIcon,
 } from "lucide-react";
 import Logo from "../../components/ui/Logo";
 import { card } from "../../components/admin/AdminUi";
@@ -22,10 +22,11 @@ const ErrorsSection = lazy(() => import("./sections/ErrorsSection"));
 const SecuritySection = lazy(() => import("./sections/SecuritySection"));
 const FraudSection = lazy(() => import("./sections/FraudSection"));
 const AmbassadorsSection = lazy(() => import("./sections/AmbassadorsSection"));
+const PerformanceSection = lazy(() => import("./sections/PerformanceSection"));
 
 type Section =
   | "resumen" | "usuarios" | "verificaciones" | "denuncias" | "soporte"
-  | "actividad" | "mapa" | "errores" | "seguridad" | "fraude" | "embajadores" | "admins";
+  | "actividad" | "mapa" | "errores" | "rendimiento" | "seguridad" | "fraude" | "embajadores" | "admins";
 
 const SECTIONS: { id: Section; label: string; icon: LucideIcon }[] = [
   { id: "resumen", label: "adm.sec_summary", icon: LayoutDashboard },
@@ -36,6 +37,7 @@ const SECTIONS: { id: Section; label: string; icon: LucideIcon }[] = [
   { id: "actividad", label: "adm.sec_activity", icon: MousePointerClick },
   { id: "mapa", label: "adm.sec_connections", icon: MapPin },
   { id: "errores", label: "Errores", icon: Bug },
+  { id: "rendimiento", label: "Rendimiento", icon: Gauge },
   { id: "seguridad", label: "Seguridad", icon: Fingerprint },
   { id: "fraude", label: "Antifraude", icon: ShieldAlert },
   { id: "embajadores", label: "Embajadores", icon: GraduationCap },
@@ -82,6 +84,7 @@ export default function AdminPanel() {
     actividad: <ActivitySection overview={overview} />,
     mapa: <ConnectionsSection />,
     errores: <ErrorsSection />,
+    rendimiento: <PerformanceSection />,
     seguridad: <SecuritySection />,
     fraude: <FraudSection />,
     embajadores: <AmbassadorsSection />,

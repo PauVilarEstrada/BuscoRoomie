@@ -72,7 +72,7 @@ export default function LivingSheet() {
         <header className="flex items-start gap-5 border-b border-line pb-5">
           {avatar && <img src={photoUrl(avatar.storage_path)} alt="" className="h-28 w-28 rounded-2xl object-cover" />}
           <div className="min-w-0 flex-1">
-            <p className="text-xs font-bold uppercase tracking-wide text-brand-600">Ficha de convivencia · Convivo</p>
+            <p className="text-xs font-bold uppercase tracking-wide text-brand-600 dark:text-brand-300">Ficha de convivencia · Convivo</p>
             <h1 className="mt-1 text-3xl font-extrabold">{profile.name} {profile.last_name ?? ""}</h1>
             <p className="text-muted">
               {ageFrom(profile.birth_date)} años · {occupationLabel(profile.occupation)} · {profile.location}

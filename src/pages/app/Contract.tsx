@@ -136,7 +136,7 @@ export default function Contract() {
         </section>
 
         <section className="card mt-4 p-5">
-          <h2 className="mb-1 flex items-center gap-2 font-semibold"><CheckSquare size={18} className="text-brand-600" /> Checklist de entrada ({done}/{CHECKLIST.length})</h2>
+          <h2 className="mb-1 flex items-center gap-2 font-semibold"><CheckSquare size={18} className="text-brand-600 dark:text-brand-300" /> Checklist de entrada ({done}/{CHECKLIST.length})</h2>
           <p className="mb-3 text-sm text-muted">Repasadlo juntos el día de la entrada. Se guarda en este dispositivo.</p>
           <ul className="space-y-1">
             {CHECKLIST.map((c) => (

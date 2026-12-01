@@ -198,7 +198,7 @@ export default function Messages() {
           <Outlet context={{ refreshInbox: load }} />
         ) : (
           <div className="m-auto max-w-xs text-center">
-            <span className="mx-auto mb-4 grid h-16 w-16 place-items-center rounded-3xl bg-surface text-brand-600 shadow-[var(--shadow-card)]"><MessageCircle size={30} /></span>
+            <span className="mx-auto mb-4 grid h-16 w-16 place-items-center rounded-3xl bg-surface text-brand-600 dark:text-brand-300 shadow-[var(--shadow-card)]"><MessageCircle size={30} /></span>
             <p className="text-lg font-semibold">Tus conversaciones</p>
             <p className="mt-1 text-sm text-muted">Elige un chat de la lista para empezar a hablar.</p>
           </div>

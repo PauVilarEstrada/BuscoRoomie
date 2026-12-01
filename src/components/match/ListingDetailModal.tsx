@@ -139,7 +139,7 @@ export default function ListingDetailModal({
             )}
 
             {!loading && !profile && (
-              <div className="grid h-48 place-items-center rounded-3xl bg-white p-6 text-center text-sm text-subtle">
+              <div className="grid h-48 place-items-center rounded-3xl bg-surface p-6 text-center text-sm text-subtle">
                 No se pudo cargar el anuncio.
               </div>
             )}

@@ -350,7 +350,7 @@ export function ProviderForm({ data, onChange }: { data: ProviderData; onChange:
       <Slider label={t("rf.schedule_flat")} value={data.schedule} onChange={(v) => set("schedule", v)} minLabel={t("rf.sched_min")} maxLabel={t("rf.sched_max")} />
       <Field label={t("rf.describe_flat")}>
         <textarea rows={3} required value={data.flat_bio} onChange={(e) => set("flat_bio", e.target.value)}
-          className="w-full rounded-xl border border-line bg-white px-4 py-2.5 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20" />
+          className="w-full rounded-xl border border-line bg-surface px-4 py-2.5 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20" />
       </Field>
     </div>
   );

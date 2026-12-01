@@ -52,7 +52,7 @@ export default function StatusBanners() {
       )}
       {asking && (
         <div role="status" className="card flex flex-wrap items-center gap-3 border-brand-200 bg-brand-50 p-4 dark:border-brand-500/30 dark:bg-brand-500/10">
-          <Home size={20} className="shrink-0 text-brand-600" />
+          <Home size={20} className="shrink-0 text-brand-600 dark:text-brand-300" />
           <p className="min-w-0 flex-1 text-sm">
             <b>¿Tu habitación sigue disponible?</b> Confírmalo para que el anuncio siga visible
             {listing?.expires_at ? ` (se ocultará el ${dateEs(listing.expires_at)})` : ""}.

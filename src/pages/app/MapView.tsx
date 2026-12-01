@@ -337,7 +337,7 @@ export default function MapView() {
             onChange={(e) => setF("q", e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && search()}
             placeholder="Buscar ciudad o barrio (ej. Malasaña, Madrid)"
-            className="w-full rounded-xl border border-line bg-white py-2.5 pr-3 pl-9 text-sm outline-none focus:border-brand-500"
+            className="w-full rounded-xl border border-line bg-surface py-2.5 pr-3 pl-9 text-sm outline-none focus:border-brand-500"
           />
         </div>
         <button onClick={search} disabled={searching}
@@ -350,7 +350,7 @@ export default function MapView() {
         </button>
         <button onClick={() => setShowFilters((v) => !v)}
           className={`relative grid h-10 w-10 shrink-0 place-items-center rounded-xl border transition ${
-            activeCount > 0 ? "border-brand-500 text-brand-500" : "border-line text-muted"
+            activeCount > 0 ? "border-brand-500 text-brand-500 dark:text-brand-300" : "border-line text-muted"
           }`}>
           <SlidersHorizontal size={18} />
           {activeCount > 0 && (
@@ -378,7 +378,7 @@ export default function MapView() {
         </button>
         {!drawing && zone.length === 0 && (
           <button onClick={() => { setDrawing(true); setZone([]); }}
-            className="shrink-0 rounded-full border border-brand-300 px-3 py-1.5 text-xs font-semibold text-brand-500">
+            className="shrink-0 rounded-full border border-brand-300 px-3 py-1.5 text-xs font-semibold text-brand-500 dark:text-brand-300">
             ✏️ Dibujar mi zona
           </button>
         )}
@@ -402,12 +402,12 @@ export default function MapView() {
         )}
       </div>
       {drawing && (
-        <p className="text-xs text-brand-500">Toca el mapa para marcar los vértices de tu zona de búsqueda.</p>
+        <p className="text-xs text-brand-500 dark:text-brand-300">Toca el mapa para marcar los vértices de tu zona de búsqueda.</p>
       )}
 
       {/* Panel de filtros avanzados */}
       {showFilters && (
-        <div className="max-h-[45vh] overflow-y-auto rounded-2xl border border-line bg-white p-4">
+        <div className="max-h-[45vh] overflow-y-auto rounded-2xl border border-line bg-surface p-4">
           <div className="mb-3 flex items-center justify-between">
             <h2 className="text-sm font-bold">Filtros</h2>
             <button onClick={() => { setFilters(DEFAULTS); setCenter(null); setNearUni(""); setZone([]); }}
@@ -419,17 +419,17 @@ export default function MapView() {
           <div className="mb-3 grid grid-cols-2 gap-2">
             <input type="number" placeholder="Precio mín. €" value={filters.priceMin}
               onChange={(e) => setF("priceMin", e.target.value === "" ? "" : Number(e.target.value))}
-              className="rounded-xl border border-line bg-white px-3 py-2 text-sm outline-none focus:border-brand-500" />
+              className="rounded-xl border border-line bg-surface px-3 py-2 text-sm outline-none focus:border-brand-500" />
             <input type="number" placeholder="Precio máx. €" value={filters.priceMax}
               onChange={(e) => setF("priceMax", e.target.value === "" ? "" : Number(e.target.value))}
-              className="rounded-xl border border-line bg-white px-3 py-2 text-sm outline-none focus:border-brand-500" />
+              className="rounded-xl border border-line bg-surface px-3 py-2 text-sm outline-none focus:border-brand-500" />
           </div>
 
           {/* Radio de zona */}
           <div className="mb-3">
             <div className="mb-1 flex items-center justify-between text-sm">
               <span className="font-medium">Radio de búsqueda</span>
-              <span className="font-bold text-brand-500">
+              <span className="font-bold text-brand-500 dark:text-brand-300">
                 {filters.radiusKm === 0 ? "Toda España" : `${filters.radiusKm} km`}
               </span>
             </div>
@@ -445,7 +445,7 @@ export default function MapView() {
           <div className="mb-3">
             <span className="mb-1.5 block text-sm font-medium">🎓 Cerca de una universidad (3 km)</span>
             <select value={nearUni} onChange={(e) => { setNearUni(e.target.value); const u = UNIVERSITIES.find((x) => x.name === e.target.value); if (u) mapRef.current?.flyTo(u.c, 13, { duration: 0.8 }); }}
-              className="w-full rounded-xl border border-line bg-white px-3 py-2 text-sm outline-none focus:border-brand-500">
+              className="w-full rounded-xl border border-line bg-surface px-3 py-2 text-sm outline-none focus:border-brand-500">
               <option value="">Cualquiera</option>
               {UNIVERSITIES.map((u) => <option key={u.name} value={u.name}>{u.name}</option>)}
             </select>

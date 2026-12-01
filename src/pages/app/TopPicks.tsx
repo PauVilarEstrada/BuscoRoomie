@@ -28,7 +28,7 @@ export default function TopPicks() {
     <div className="flex flex-col gap-4">
       <div>
         <h1 className="flex items-center gap-2 text-2xl font-bold">
-          <Sparkles size={22} className="text-brand-500" /> Top Picks de hoy
+          <Sparkles size={22} className="text-brand-500 dark:text-brand-300" /> Top Picks de hoy
         </h1>
         <p className="text-sm text-muted">
           Los perfiles más compatibles contigo según el algoritmo. Se renuevan cada día.

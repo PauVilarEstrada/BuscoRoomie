@@ -27,7 +27,7 @@ export default function DiscoverGroups() {
         <ArrowLeft size={16} /> Mensajes
       </Link>
       <div>
-        <h1 className="flex items-center gap-2 text-2xl font-bold"><Users size={22} className="text-brand-500" /> Grupos abiertos</h1>
+        <h1 className="flex items-center gap-2 text-2xl font-bold"><Users size={22} className="text-brand-500 dark:text-brand-300" /> Grupos abiertos</h1>
         <p className="text-sm text-muted">Grupos que buscan gente para alquilar juntos. Únete al que encaje contigo.</p>
       </div>
 
@@ -37,7 +37,7 @@ export default function DiscoverGroups() {
         <p className="py-16 text-center text-sm text-muted">No hay grupos abiertos ahora mismo. ¡Crea el tuyo!</p>
       ) : (
         groups.map((g) => (
-          <div key={g.id} className="rounded-2xl border border-line bg-white p-4">
+          <div key={g.id} className="rounded-2xl border border-line bg-surface p-4">
             <div className="flex items-center justify-between">
               <div>
                 <p className="font-bold">{g.name}</p>
@@ -55,7 +55,7 @@ export default function DiscoverGroups() {
                   const url = avatarUrl(m.photos);
                   return url
                     ? <img key={i} src={url} alt="" className="h-8 w-8 rounded-full border-2 border-white object-cover" />
-                    : <span key={i} className="grid h-8 w-8 place-items-center rounded-full border-2 border-white bg-brand-100 text-xs font-bold text-brand-600">{m.name[0]}</span>;
+                    : <span key={i} className="grid h-8 w-8 place-items-center rounded-full border-2 border-white bg-brand-100 text-xs font-bold text-brand-600 dark:text-brand-300">{m.name[0]}</span>;
                 })}
               </div>
             )}

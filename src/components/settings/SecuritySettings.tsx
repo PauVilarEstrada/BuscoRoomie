@@ -73,7 +73,7 @@ export default function SecuritySettings() {
 
   return (
     <section className="card p-5">
-      <h2 className="mb-4 flex items-center gap-2 font-semibold"><ShieldCheck size={18} className="text-brand-600" /> Seguridad</h2>
+      <h2 className="mb-4 flex items-center gap-2 font-semibold"><ShieldCheck size={18} className="text-brand-600 dark:text-brand-300" /> Seguridad</h2>
 
       <div className="divide-y divide-line">
         <Row

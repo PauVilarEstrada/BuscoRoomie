@@ -57,9 +57,9 @@ export default function LegalPage() {
       )}
 
       <div className="mt-10 flex gap-4 border-t border-line pt-6 text-sm">
-        <Link to="/legal/privacy" className="text-brand-500 hover:underline">{t("legal.privacy")}</Link>
-        <Link to="/legal/cookies" className="text-brand-500 hover:underline">{t("legal.cookies")}</Link>
-        <Link to="/legal/terms" className="text-brand-500 hover:underline">{t("legal.terms")}</Link>
+        <Link to="/legal/privacy" className="text-brand-500 dark:text-brand-300 hover:underline">{t("legal.privacy")}</Link>
+        <Link to="/legal/cookies" className="text-brand-500 dark:text-brand-300 hover:underline">{t("legal.cookies")}</Link>
+        <Link to="/legal/terms" className="text-brand-500 dark:text-brand-300 hover:underline">{t("legal.terms")}</Link>
       </div>
     </div>
   );

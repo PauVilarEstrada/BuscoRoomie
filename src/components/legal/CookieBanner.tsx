@@ -36,7 +36,7 @@ export default function CookieBanner() {
           transition={{ type: "spring", damping: 24, stiffness: 260 }}
           className="fixed inset-x-0 bottom-0 z-[60] p-3 sm:p-4"
         >
-          <div className="mx-auto flex max-w-2xl flex-col gap-3 rounded-2xl border border-line bg-white p-5 shadow-2xl">
+          <div className="mx-auto flex max-w-2xl flex-col gap-3 rounded-2xl border border-line bg-surface p-5 shadow-2xl">
             <div className="flex items-start gap-3">
               <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-500 dark:bg-brand-500/10 dark:text-brand-400">
                 <Cookie size={20} />
@@ -45,7 +45,7 @@ export default function CookieBanner() {
                 <h2 className="font-bold">{t("cookies.title")}</h2>
                 <p className="mt-1 text-sm text-muted">
                   {t("cookies.text")}{" "}
-                  <a href="/legal/cookies.html" className="font-medium text-brand-500 hover:underline">
+                  <a href="/legal/cookies.html" className="font-medium text-brand-500 dark:text-brand-300 hover:underline">
                     {t("cookies.more")}
                   </a>
                 </p>

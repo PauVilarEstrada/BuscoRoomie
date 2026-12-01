@@ -4,7 +4,7 @@ import Button from "../ui/Button";
 import { requestIdVerification } from "../../services/profileService";
 import { useProfileStore } from "../../stores/profileStore";
 
-const cardClass = "rounded-2xl border border-line bg-white p-5";
+const cardClass = "rounded-2xl border border-line bg-surface p-5";
 
 /** Verificación de identidad (DNI): sube el documento; un admin lo revisa. */
 export default function IdVerifyCard() {

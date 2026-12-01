@@ -16,6 +16,7 @@ import { adminRoutes } from "./routes/admin.js";
 import { authRoutes } from "./routes/auth.js";
 import { passkeyRoutes } from "./routes/passkeys.js";
 import { chatRoutes } from "./routes/chat.js";
+import { metricsMiddleware } from "./metrics.js";
 import { ambassadorRoutes } from "./routes/ambassadors.js";
 import { cronRoutes } from "./routes/cron.js";
 import { dataRoutes } from "./routes/data.js";
@@ -49,6 +50,9 @@ function clientIp(headers: Headers): string {
 
 export function createApp() {
   const app = new Hono<AppEnv>().basePath("/api");
+
+  // Latencia por endpoint (panel de administración → Rendimiento)
+  app.use("*", metricsMiddleware);
 
   // Contexto de la petición + cabeceras de seguridad para las respuestas de la API
   app.use("*", async (c, next) => {

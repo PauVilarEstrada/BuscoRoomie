@@ -164,7 +164,7 @@ export default function GroupChat() {
       <div ref={scroller} className="flex-1 overflow-y-auto px-3 py-4 sm:px-6" role="log" aria-live="polite">
         {messages.length === 0 && (
           <div className="mx-auto mt-10 max-w-xs text-center text-sm text-muted">
-            <PartyPopper className="mx-auto mb-3 text-brand-500" />
+            <PartyPopper className="mx-auto mb-3 text-brand-500 dark:text-brand-300" />
             Aquí empieza el grupo. Presentaos y acordad zona y presupuesto.
           </div>
         )}

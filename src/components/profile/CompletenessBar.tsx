@@ -13,10 +13,10 @@ export default function CompletenessBar({ profile }: { profile: Profile | null }
     );
   }
   return (
-    <div className="rounded-2xl border border-line bg-white p-4">
+    <div className="rounded-2xl border border-line bg-surface p-4">
       <div className="mb-2 flex items-center justify-between text-sm">
         <span className="font-semibold">Perfil completo</span>
-        <span className="font-bold text-brand-500">{percent}%</span>
+        <span className="font-bold text-brand-500 dark:text-brand-300">{percent}%</span>
       </div>
       <div className="h-2 overflow-hidden rounded-full bg-surface-2">
         <motion.div className="h-full rounded-full bg-gradient-to-r from-brand-400 to-brand-600"

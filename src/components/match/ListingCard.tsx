@@ -79,7 +79,7 @@ export default function ListingCard({ profile, me, footer, onReport, onShare, ex
   ] as [string, boolean][]).filter(([, v]) => v).map(([l]) => l);
 
   return (
-    <div className="overflow-hidden rounded-3xl border border-line bg-white shadow-sm">
+    <div className="overflow-hidden rounded-3xl border border-line bg-surface shadow-sm">
       {/* Galería */}
       <div className="relative h-56 sm:h-64">
         <PhotoCarousel urls={gallery} alt={profile.name} />
@@ -108,7 +108,7 @@ export default function ListingCard({ profile, me, footer, onReport, onShare, ex
         {/* Cabecera de precio */}
         <div className="flex items-end justify-between">
           <div>
-            <p className="flex items-center gap-2 text-2xl font-extrabold text-brand-500">
+            <p className="flex items-center gap-2 text-2xl font-extrabold text-brand-500 dark:text-brand-300">
               {p.price} <span className="text-base font-semibold">€/mes</span>
               {p.prev_price && p.prev_price > p.price && (
                 <span className="rounded-md bg-emerald-100 px-1.5 py-0.5 text-[11px] font-bold text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400">
@@ -153,7 +153,7 @@ export default function ListingCard({ profile, me, footer, onReport, onShare, ex
         <div className="mt-3 flex flex-wrap gap-2">
           {specs.map((s) => (
             <span key={s.label} className="inline-flex items-center gap-1.5 rounded-lg bg-surface-2 px-2.5 py-1.5 text-xs font-medium">
-              <s.icon size={13} className="text-brand-500" /> {s.label}
+              <s.icon size={13} className="text-brand-500 dark:text-brand-300" /> {s.label}
             </span>
           ))}
         </div>
@@ -188,7 +188,7 @@ export default function ListingCard({ profile, me, footer, onReport, onShare, ex
                   {r.description && <span className="ml-1 text-xs text-subtle">· {r.description}</span>}
                 </span>
                 <span className="flex shrink-0 items-center gap-2">
-                  <span className="font-bold text-brand-500">{r.price} €</span>
+                  <span className="font-bold text-brand-500 dark:text-brand-300">{r.price} €</span>
                   {r.status === "alquilada" ? (
                     <span className="rounded-full bg-zinc-200 px-2 py-0.5 text-[10px] font-bold text-muted dark:bg-zinc-700 dark:text-zinc-300">Alquilada</span>
                   ) : (
@@ -207,7 +207,7 @@ export default function ListingCard({ profile, me, footer, onReport, onShare, ex
         {me && compat && <div className="mt-3"><WhyMatch me={me} profile={profile} /></div>}
 
         {/* Ver más: servicios, vídeo, disponibilidad */}
-        <button onClick={() => setOpen((v) => !v)} className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-brand-500">
+        <button onClick={() => setOpen((v) => !v)} className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-brand-500 dark:text-brand-300">
           {open ? "Ver menos" : "Ver más"}
           <motion.span animate={{ rotate: open ? 180 : 0 }}><ChevronDown size={16} /></motion.span>
         </button>

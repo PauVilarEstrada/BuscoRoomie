@@ -75,7 +75,7 @@ export default function ReportsSection({ onChange }: { onChange: () => void }) {
             </div>
             {ticket.id_doc_path && (
               <button onClick={async () => setDocUrl(await admin.getIdDocUrl(ticket.reported_id))}
-                className="mt-2 text-sm font-medium text-brand-500 hover:underline">{t("adm.view_id_doc")}</button>
+                className="mt-2 text-sm font-medium text-brand-500 dark:text-brand-300 hover:underline">{t("adm.view_id_doc")}</button>
             )}
             <textarea rows={2} value={ticketNotes} onChange={(e) => setTicketNotes(e.target.value)}
               placeholder={t("adm.internal_notes")} className={`${inputClass} mt-3`} />

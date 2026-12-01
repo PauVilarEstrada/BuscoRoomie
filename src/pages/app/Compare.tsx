@@ -37,7 +37,7 @@ export default function Compare() {
       <Link to="/app/favorites" className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-fg">
         <ArrowLeft size={16} /> Favoritos
       </Link>
-      <h1 className="flex items-center gap-2 text-2xl font-bold"><GitCompare size={22} className="text-brand-500" /> Comparar habitaciones</h1>
+      <h1 className="flex items-center gap-2 text-2xl font-bold"><GitCompare size={22} className="text-brand-500 dark:text-brand-300" /> Comparar habitaciones</h1>
 
       {loading ? (
         <div className="grid min-h-[30vh] place-items-center"><div className="h-8 w-8 animate-spin rounded-full border-2 border-brand-500 border-t-transparent" /></div>

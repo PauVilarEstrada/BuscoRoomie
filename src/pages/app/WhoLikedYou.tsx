@@ -31,7 +31,7 @@ export default function WhoLikedYou() {
     <div className="flex flex-col gap-4">
       <div>
         <h1 className="flex items-center gap-2 text-2xl font-bold">
-          <Heart size={22} className="text-brand-500" fill="currentColor" /> Te han dado like
+          <Heart size={22} className="text-brand-500 dark:text-brand-300" fill="currentColor" /> Te han dado like
         </h1>
         <p className="text-sm text-muted">
           {count === 0 ? "Todavía nadie, ¡sigue swipeando!" : `${count} persona${count !== 1 ? "s" : ""} quiere${count === 1 ? "" : "n"} conocerte`}
@@ -49,7 +49,7 @@ export default function WhoLikedYou() {
           <p className="mt-1 text-white/90">
             Descubre quién te ha dado like y devuélveselo al instante con Plus o Pro.
           </p>
-          <Button className="mt-5 !bg-white !text-brand-600 hover:!bg-white/90" onClick={() => navigate("/pricing")}>
+          <Button className="mt-5 !bg-surface !text-brand-600 dark:text-brand-300 hover:!bg-white/90" onClick={() => navigate("/pricing")}>
             <Crown size={16} /> Ver quién ha sido
           </Button>
         </motion.div>

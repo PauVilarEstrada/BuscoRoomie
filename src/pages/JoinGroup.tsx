@@ -51,7 +51,7 @@ export default function JoinGroup() {
           <>
             <h1 className="text-2xl font-bold">Invitación no válida</h1>
             <p className="mt-2 text-sm text-muted">Este enlace no existe.</p>
-            <Link to="/" className="mt-6 inline-block text-sm font-semibold text-brand-500 hover:underline">Ir al inicio</Link>
+            <Link to="/" className="mt-6 inline-block text-sm font-semibold text-brand-500 dark:text-brand-300 hover:underline">Ir al inicio</Link>
           </>
         ) : info.expired ? (
           <>

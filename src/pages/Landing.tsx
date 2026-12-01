@@ -119,7 +119,7 @@ function Faq() {
   const faqs = t("home.faq.items", { returnObjects: true }) as { q: string; a: string }[];
   const [open, setOpen] = useState<number | null>(0);
   return (
-    <div className="mx-auto max-w-2xl divide-y divide-zinc-200 rounded-2xl border border-line bg-white dark:divide-zinc-800">
+    <div className="mx-auto max-w-2xl divide-y divide-line rounded-2xl border border-line bg-surface">
       {faqs.map((f, i) => (
         <div key={f.q}>
           <button
@@ -263,7 +263,7 @@ export default function Landing() {
         {/* ===== BANDA DE MÉTRICAS ===== */}
         <section className="py-6">
           <motion.div {...fadeUp}
-            className="grid grid-cols-2 gap-4 rounded-3xl border border-line bg-white p-6 text-center sm:grid-cols-4">
+            className="grid grid-cols-2 gap-4 rounded-3xl border border-line bg-surface p-6 text-center sm:grid-cols-4">
             {[
               { to: 3, suffix: "", label: metricLabels.modalidades },
               { to: 15, suffix: "+", label: metricLabels.criteria },
@@ -271,7 +271,7 @@ export default function Landing() {
               { to: 0, prefix: "", suffix: " €", label: metricLabels.commission },
             ].map((s) => (
               <div key={s.label}>
-                <p className="text-3xl font-extrabold text-brand-500">
+                <p className="text-3xl font-extrabold text-brand-500 dark:text-brand-300">
                   <Counter to={s.to} suffix={s.suffix} prefix={s.prefix ?? ""} />
                 </p>
                 <p className="mt-1 text-xs text-muted">{s.label}</p>
@@ -289,7 +289,7 @@ export default function Landing() {
             {steps.map((step, i) => {
               const Icon = STEP_ICONS[i] ?? Flame;
               return (
-                <motion.div key={step.title} {...fadeUp} transition={{ duration: 0.5, delay: i * 0.1 }} className="relative rounded-3xl border border-line bg-white p-6">
+                <motion.div key={step.title} {...fadeUp} transition={{ duration: 0.5, delay: i * 0.1 }} className="relative rounded-3xl border border-line bg-surface p-6">
                   <span className="absolute top-4 right-5 text-4xl font-extrabold text-zinc-100 dark:text-zinc-800">
                     {i + 1}
                   </span>
@@ -327,7 +327,7 @@ export default function Landing() {
                     const Icon = FEATURE_ICONS[gi]?.[i] ?? Sparkles;
                     return (
                       <motion.div key={item.title} {...fadeUp} transition={{ duration: 0.45, delay: (i % 3) * 0.06 }}
-                        className="rounded-3xl border border-line bg-white p-6 transition-shadow hover:shadow-lg">
+                        className="rounded-3xl border border-line bg-surface p-6 transition-shadow hover:shadow-lg">
                         <span className="mb-4 grid h-11 w-11 place-items-center rounded-xl bg-brand-50 text-brand-500 dark:bg-brand-500/10 dark:text-brand-400">
                           <Icon size={22} />
                         </span>
@@ -360,7 +360,7 @@ export default function Landing() {
               const Icon = TRUST_ICONS[i] ?? ShieldCheck;
               return (
                 <motion.div key={item.title} {...fadeUp} transition={{ duration: 0.45, delay: (i % 3) * 0.06 }}
-                  className="rounded-3xl border border-line bg-white p-6">
+                  className="rounded-3xl border border-line bg-surface p-6">
                   <span className="mb-4 grid h-11 w-11 place-items-center rounded-xl bg-emerald-50 text-emerald-600 dark:bg-emerald-500/10 dark:text-emerald-400">
                     <Icon size={22} />
                   </span>
@@ -381,7 +381,7 @@ export default function Landing() {
           <div className="grid gap-4 sm:grid-cols-3">
             {METROS.map((m) => (
               <a key={m.id} href={`/habitaciones/${m.id}`} className="card group p-6 transition hover:-translate-y-0.5 hover:shadow-[var(--shadow-pop)]">
-                <MapPin className="text-brand-600" />
+                <MapPin className="text-brand-600 dark:text-brand-300" />
                 <p className="mt-4 text-xl font-bold">{m.name}</p>
                 <p className="mt-1 text-sm text-muted">{m.neighborhoods.slice(0, 4).join(", ")}…</p>
                 <p className="mt-4 text-sm font-semibold text-brand-600 group-hover:underline dark:text-brand-300">{t("home.cities.cta", "Ver habitaciones")} →</p>
@@ -448,7 +448,7 @@ export default function Landing() {
             </motion.a>
 
             <motion.div {...fadeUp} transition={{ duration: 0.5, delay: 0.08 }} className="flex flex-col gap-4">
-              <div className="flex-1 rounded-3xl border border-line bg-white p-6">
+              <div className="flex-1 rounded-3xl border border-line bg-surface p-6">
                 <span className="mb-4 grid h-11 w-11 place-items-center rounded-xl bg-brand-50 text-brand-500 dark:bg-brand-500/10 dark:text-brand-400">
                   <Clock size={22} />
                 </span>
@@ -457,7 +457,7 @@ export default function Landing() {
                   {t("home.contact.hours_desc")}
                 </p>
               </div>
-              <div className="flex-1 rounded-3xl border border-line bg-white p-6">
+              <div className="flex-1 rounded-3xl border border-line bg-surface p-6">
                 <span className="mb-4 grid h-11 w-11 place-items-center rounded-xl bg-emerald-50 text-emerald-600 dark:bg-emerald-500/10 dark:text-emerald-400">
                   <ShieldCheck size={22} />
                 </span>

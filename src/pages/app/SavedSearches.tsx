@@ -50,13 +50,13 @@ export default function SavedSearches() {
       ) : (
         <ul className="flex flex-col gap-2">
           {items.map((s) => (
-            <li key={s.id} className="flex items-center gap-3 rounded-2xl border border-line bg-white p-4">
+            <li key={s.id} className="flex items-center gap-3 rounded-2xl border border-line bg-surface p-4">
               <div className="min-w-0 flex-1">
                 <p className="font-semibold">{s.name}</p>
                 <p className="truncate text-sm text-muted">{describe(s.filters)}</p>
               </div>
               <button onClick={() => flip(s)} aria-label="Alertas"
-                className={`grid h-9 w-9 place-items-center rounded-full ${s.alerts ? "text-brand-500" : "text-subtle"}`}>
+                className={`grid h-9 w-9 place-items-center rounded-full ${s.alerts ? "text-brand-500 dark:text-brand-300" : "text-subtle"}`}>
                 {s.alerts ? <BellRing size={18} /> : <BellOff size={18} />}
               </button>
               <button onClick={() => remove(s.id)} aria-label="Borrar"

@@ -114,7 +114,7 @@ function SwipeCard({
             </motion.span>
             {/* Botón de detalle estilo Badi */}
             <button onClick={(e) => { e.stopPropagation(); onInfo(); }} aria-label={t("rm.view_full")}
-              className="absolute right-4 bottom-4 z-20 grid h-10 w-10 place-items-center rounded-full bg-white/90 text-brand-500 shadow-lg backdrop-blur">
+              className="absolute right-4 bottom-4 z-20 grid h-10 w-10 place-items-center rounded-full bg-white/90 text-brand-500 dark:text-brand-300 shadow-lg backdrop-blur">
               <Info size={20} />
             </button>
           </>
@@ -159,7 +159,7 @@ function MatchAvatar({ url, name, from }: { url: string | null; name: string; fr
       {url ? (
         <img src={url} alt={name} className="h-full w-full object-cover" />
       ) : (
-        <span className="grid h-full w-full place-items-center bg-brand-50 text-2xl font-bold text-brand-500 dark:bg-brand-500/10">
+        <span className="grid h-full w-full place-items-center bg-brand-50 text-2xl font-bold text-brand-500 dark:text-brand-300 dark:bg-brand-500/10">
           {name[0] ?? "?"}
         </span>
       )}
@@ -404,7 +404,7 @@ export default function RoomMatch() {
             className="grid h-14 w-14 place-items-center rounded-full border-2 border-red-400 text-red-400 transition hover:scale-110 hover:bg-red-50 dark:hover:bg-red-500/10">
             <X size={26} strokeWidth={3} />
           </button>
-          <button onClick={() => decide("superlike")} aria-label={t("match.super_like")}
+          <button onClick={() => decide("superlike")} aria-label={superLeft > 0 ? `${t("match.super_like")}: ${superLeft}` : t("match.super_like")}
             className={`relative grid h-12 w-12 place-items-center rounded-full border-2 transition hover:scale-110 ${
               superLeft > 0
                 ? "border-sky-400 text-sky-500 hover:bg-sky-50 dark:hover:bg-sky-500/10"
@@ -412,7 +412,7 @@ export default function RoomMatch() {
             }`}>
             <Star size={20} fill="currentColor" />
             {superLeft > 0 && (
-              <span className="absolute -top-1 -right-1 grid h-4 min-w-4 place-items-center rounded-full bg-sky-500 px-1 text-[9px] font-bold text-white">
+              <span className="absolute -top-1 -right-1 grid h-4 min-w-4 place-items-center rounded-full bg-sky-700 px-1 text-[10px] font-bold text-white">
                 {superLeft}
               </span>
             )}
@@ -466,7 +466,7 @@ export default function RoomMatch() {
         {detail && (
           <div className="-m-6 max-h-[80vh] overflow-y-auto">
             <ProfileCard profile={detail} me={profile} expandable />
-            <div className="sticky bottom-0 flex gap-3 border-t border-line bg-white p-4">
+            <div className="sticky bottom-0 flex gap-3 border-t border-line bg-surface p-4">
               <Button variant="secondary" className="flex-1" onClick={() => { setDetail(null); decide("nope"); }}>
                 <X size={16} /> {t("rm.pass")}
               </Button>

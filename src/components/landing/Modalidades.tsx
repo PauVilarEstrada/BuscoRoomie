@@ -120,7 +120,7 @@ export default function Modalidades() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -16 }}
           transition={{ duration: 0.3 }}
-          className="grid items-center gap-8 rounded-3xl border border-line bg-white p-6 sm:p-8 md:grid-cols-2"
+          className="grid items-center gap-8 rounded-3xl border border-line bg-surface p-6 sm:p-8 md:grid-cols-2"
         >
           {/* Texto */}
           <div>
@@ -133,7 +133,7 @@ export default function Modalidades() {
             <ul className="mt-2 flex flex-col gap-1.5">
               {m.fill.map((f) => (
                 <li key={f} className="flex items-start gap-2 text-sm text-muted">
-                  <Check size={15} className="mt-0.5 shrink-0 text-brand-500" /> {f}
+                  <Check size={15} className="mt-0.5 shrink-0 text-brand-500 dark:text-brand-300" /> {f}
                 </li>
               ))}
             </ul>
@@ -162,7 +162,7 @@ export default function Modalidades() {
               initial={{ scale: 0.9, rotate: -3 }}
               animate={{ scale: 1, rotate: 0 }}
               transition={{ type: "spring", damping: 16 }}
-              className="w-60 overflow-hidden rounded-3xl border border-line bg-white shadow-xl"
+              className="w-60 overflow-hidden rounded-3xl border border-line bg-surface shadow-xl"
             >
               <div className={`flex h-40 items-end bg-gradient-to-br ${m.color} p-4`}>
                 <div>

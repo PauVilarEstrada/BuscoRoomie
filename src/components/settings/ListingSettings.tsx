@@ -83,7 +83,7 @@ export default function ListingSettings() {
         </div>
         <Link to="/app/settings/preferences"
           className="mt-3 flex items-center justify-between rounded-xl border border-line px-4 py-3 text-sm font-medium transition hover:border-brand-300">
-          <span className="flex items-center gap-2"><SlidersHorizontal size={16} className="text-brand-600" />
+          <span className="flex items-center gap-2"><SlidersHorizontal size={16} className="text-brand-600 dark:text-brand-300" />
             {provider ? t("settings.edit_listing") : t("settings.edit_prefs_long")}</span>
           <ChevronRight size={16} className="text-subtle" />
         </Link>
@@ -91,7 +91,7 @@ export default function ListingSettings() {
 
       {provider && (
         <section id="anuncio" className="card p-5">
-          <h2 className="mb-1 flex items-center gap-2 text-base font-semibold"><DoorOpen size={17} className="text-brand-600" /> {t("settings.rooms_title")}</h2>
+          <h2 className="mb-1 flex items-center gap-2 text-base font-semibold"><DoorOpen size={17} className="text-brand-600 dark:text-brand-300" /> {t("settings.rooms_title")}</h2>
           {status?.available && (
             <p className="mb-2 text-xs text-subtle">
               Cada 14 días te preguntaremos si sigue disponible. Próxima comprobación: {new Date(status.next_check_at).toLocaleDateString("es-ES")}.

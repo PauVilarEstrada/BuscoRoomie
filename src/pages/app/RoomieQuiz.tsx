@@ -48,7 +48,7 @@ export default function RoomieQuiz() {
       <Link to="/app/settings?tab=actividad" className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-fg">
         <ArrowLeft size={16} /> Configuración
       </Link>
-      <h1 className="flex items-center gap-2 text-2xl font-bold"><Sparkles size={22} className="text-brand-500" /> ¿Qué tipo de roomie eres?</h1>
+      <h1 className="flex items-center gap-2 text-2xl font-bold"><Sparkles size={22} className="text-brand-500 dark:text-brand-300" /> ¿Qué tipo de roomie eres?</h1>
 
       {result ? (
         <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}
@@ -57,7 +57,7 @@ export default function RoomieQuiz() {
           <h2 className="mt-3 text-2xl font-extrabold">{TYPES[result].title}</h2>
           <p className="mt-2 text-white/90">{TYPES[result].desc}</p>
           <div className="mt-5 flex justify-center gap-3">
-            <Button className="!bg-white !text-brand-600 hover:!bg-white/90" onClick={share}><Share2 size={16} /> Compartir</Button>
+            <Button className="!bg-surface !text-brand-600 dark:text-brand-300 hover:!bg-white/90" onClick={share}><Share2 size={16} /> Compartir</Button>
             <Button variant="secondary" className="!bg-white/15 !text-white" onClick={() => { setResult(null); setAnswers({}); }}>Repetir</Button>
           </div>
           <p className="mt-3 text-xs text-white/70">Se ha añadido a tu perfil para que otros vean tu rollo.</p>
@@ -65,7 +65,7 @@ export default function RoomieQuiz() {
       ) : (
         <>
           {QUESTIONS.map((qq, i) => (
-            <div key={i} className="rounded-2xl border border-line bg-white p-4">
+            <div key={i} className="rounded-2xl border border-line bg-surface p-4">
               <p className="mb-3 font-semibold">{i + 1}. {qq.q}</p>
               <div className="flex flex-col gap-2">
                 {qq.a.map(([key, label]) => (

@@ -6,7 +6,7 @@ export function Skeleton({ className = "" }: { className?: string }) {
 /** Skeleton de una tarjeta de perfil (RoomMatch / Feed). */
 export function CardSkeleton() {
   return (
-    <div className="overflow-hidden rounded-3xl border border-line bg-white">
+    <div className="overflow-hidden rounded-3xl border border-line bg-surface">
       <Skeleton className="h-72 rounded-none sm:h-80" />
       <div className="flex flex-col gap-3 p-4">
         <Skeleton className="h-4 w-1/2" />

@@ -39,14 +39,14 @@ export function hasAiAssistant(p?: Profile | null): boolean {
 // ---- Veteranía: 10 tramos con color ascendente hasta el dorado 6+ ----
 const VETERAN_TIERS: { months: number; label: string; color: string }[] = [
   { months: 72, label: "Leyenda · 6+ años", color: "bg-gradient-to-r from-amber-300 to-yellow-500 text-amber-950" }, // dorado especial
-  { months: 60, label: "5 años en Convivo", color: "bg-rose-100 text-rose-600 dark:bg-rose-500/15 dark:text-rose-400" },
-  { months: 48, label: "4 años en Convivo", color: "bg-fuchsia-100 text-fuchsia-600 dark:bg-fuchsia-500/15 dark:text-fuchsia-400" },
-  { months: 36, label: "3 años en Convivo", color: "bg-violet-100 text-violet-600 dark:bg-violet-500/15 dark:text-violet-400" },
-  { months: 24, label: "2 años en Convivo", color: "bg-indigo-100 text-indigo-600 dark:bg-indigo-500/15 dark:text-indigo-400" },
-  { months: 18, label: "Año y medio", color: "bg-blue-100 text-blue-600 dark:bg-blue-500/15 dark:text-blue-400" },
-  { months: 12, label: "1 año en Convivo", color: "bg-cyan-100 text-cyan-600 dark:bg-cyan-500/15 dark:text-cyan-400" },
-  { months: 6, label: "6 meses", color: "bg-teal-100 text-teal-600 dark:bg-teal-500/15 dark:text-teal-400" },
-  { months: 3, label: "3 meses", color: "bg-emerald-100 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400" },
+  { months: 60, label: "5 años en Convivo", color: "bg-rose-100 text-rose-700 dark:bg-rose-500/15 dark:text-rose-400" },
+  { months: 48, label: "4 años en Convivo", color: "bg-fuchsia-100 text-fuchsia-700 dark:bg-fuchsia-500/15 dark:text-fuchsia-400" },
+  { months: 36, label: "3 años en Convivo", color: "bg-violet-100 text-violet-700 dark:bg-violet-500/15 dark:text-violet-400" },
+  { months: 24, label: "2 años en Convivo", color: "bg-indigo-100 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-400" },
+  { months: 18, label: "Año y medio", color: "bg-blue-100 text-blue-700 dark:bg-blue-500/15 dark:text-blue-400" },
+  { months: 12, label: "1 año en Convivo", color: "bg-cyan-100 text-cyan-700 dark:bg-cyan-500/15 dark:text-cyan-400" },
+  { months: 6, label: "6 meses", color: "bg-teal-100 text-teal-700 dark:bg-teal-500/15 dark:text-teal-400" },
+  { months: 3, label: "3 meses", color: "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400" },
 ];
 
 function monthsSince(iso?: string): number {
@@ -77,8 +77,8 @@ export function computeBadges(p: Profile): Badge[] {
   // 1) Verificación (color por nivel)
   if (level >= 2) {
     const meta = level === 3
-      ? { label: "Identidad verificada (DNI)", color: "bg-emerald-100 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400", emoji: "🛡️" }
-      : { label: "Teléfono verificado", color: "bg-sky-100 text-sky-600 dark:bg-sky-500/15 dark:text-sky-400", emoji: "✅" };
+      ? { label: "Identidad verificada (DNI)", color: "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400", emoji: "🛡️" }
+      : { label: "Teléfono verificado", color: "bg-sky-100 text-sky-700 dark:bg-sky-500/15 dark:text-sky-400", emoji: "✅" };
     badges.push({ id: "verified", priority: 0, short: level === 3 ? "Verificado+" : "Verificado", ...meta });
   }
 
@@ -106,43 +106,43 @@ export function computeBadges(p: Profile): Badge[] {
   // 4) Ya encontró roomie
   if (p.found_roomie) {
     badges.push({ id: "roomie", label: "Ya ha encontrado roomie aquí", emoji: "🤝", short: "Roomie ✓",
-      color: "bg-pink-100 text-pink-600 dark:bg-pink-500/15 dark:text-pink-400", priority: 3 });
+      color: "bg-pink-100 text-pink-700 dark:bg-pink-500/15 dark:text-pink-400", priority: 3 });
   }
 
   // 5) Bien valorado
   if ((p.rating_count ?? 0) >= 3 && (p.rating_avg ?? 0) >= 4) {
     badges.push({ id: "rated", label: `Bien valorado (${(p.rating_avg ?? 0).toFixed(1)}★)`, emoji: "⭐", short: "Top valorado",
-      color: "bg-yellow-100 text-yellow-600 dark:bg-yellow-500/15 dark:text-yellow-400", priority: 4 });
+      color: "bg-yellow-100 text-yellow-700 dark:bg-yellow-500/15 dark:text-yellow-400", priority: 4 });
   }
 
   // 6) Popular
   if ((p.likes_received ?? 0) >= 15) {
     badges.push({ id: "popular", label: "Perfil muy popular", emoji: "🔥", short: "Popular",
-      color: "bg-orange-100 text-orange-600 dark:bg-orange-500/15 dark:text-orange-400", priority: 5 });
+      color: "bg-orange-100 text-orange-700 dark:bg-orange-500/15 dark:text-orange-400", priority: 5 });
   }
 
   // 7) Perfil completo
   if (profileCompleteness(p).percent >= 100) {
     badges.push({ id: "complete", label: "Perfil completo al 100%", emoji: "💯", short: "Completo",
-      color: "bg-emerald-100 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400", priority: 6 });
+      color: "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400", priority: 6 });
   }
 
   // 8) Embajador universitario (programa oficial, aprobado por el equipo)
   if (p.ambassador) {
     badges.push({ id: "ambassador", label: "Embajador/a de Convivo en su universidad", emoji: "📣", short: "Embajador/a",
-      color: "bg-brand-50 text-brand-600 dark:bg-brand-500/10 dark:text-brand-400", priority: 7 });
+      color: "bg-brand-50 text-brand-700 dark:bg-brand-500/10 dark:text-brand-400", priority: 7 });
   }
 
   // 9) En pareja
   if (p.partner_name) {
     badges.push({ id: "couple", label: `En pareja con ${p.partner_name}`, emoji: "💑", short: "En pareja",
-      color: "bg-rose-100 text-rose-600 dark:bg-rose-500/15 dark:text-rose-400", priority: 8 });
+      color: "bg-rose-100 text-rose-700 dark:bg-rose-500/15 dark:text-rose-400", priority: 8 });
   }
 
   // 10) Melómano (Spotify conectado)
   if ((p.spotify_artists?.length ?? 0) > 0) {
     badges.push({ id: "music", label: "Gustos musicales conectados", emoji: "🎧", short: "Melómano",
-      color: "bg-green-100 text-green-600 dark:bg-green-500/15 dark:text-green-400", priority: 9 });
+      color: "bg-green-100 text-green-700 dark:bg-green-500/15 dark:text-green-400", priority: 9 });
   }
 
   return badges.sort((a, b) => a.priority - b.priority);

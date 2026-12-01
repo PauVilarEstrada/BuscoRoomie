@@ -22,7 +22,7 @@ export default function ImageUploader({ label, min, max, files, onChange }: Prop
     <div>
       <div className="mb-1.5 flex items-baseline justify-between">
         <span className="text-sm font-medium">{label}</span>
-        <span className={`text-xs ${files.length < min ? "text-brand-500" : "text-subtle"}`}>
+        <span className={`text-xs ${files.length < min ? "text-brand-500 dark:text-brand-300" : "text-subtle"}`}>
           {files.length}/{max} (mín. {min})
         </span>
       </div>

@@ -99,7 +99,7 @@ export default function Composer({ onSend, onImage, onVoice, onTyping, context, 
     <div className="border-t border-line bg-surface pb-safe">
       {context && (
         <div className="flex items-center gap-3 border-b border-line px-4 py-2">
-          {context.kind === "edit" ? <Pencil size={16} className="text-brand-600" /> : <span className="h-8 w-1 rounded-full bg-brand-500" />}
+          {context.kind === "edit" ? <Pencil size={16} className="text-brand-600 dark:text-brand-300" /> : <span className="h-8 w-1 rounded-full bg-brand-500" />}
           <div className="min-w-0 flex-1 text-sm">
             <p className="font-semibold text-brand-600 dark:text-brand-300">{context.label}</p>
             <p className="truncate text-muted">{context.preview}</p>
@@ -117,7 +117,7 @@ export default function Composer({ onSend, onImage, onVoice, onTyping, context, 
       <div className="flex items-end gap-2 px-3 py-2.5">
         {quickReplies && context?.kind !== "edit" && (
           <button onClick={() => setShowQuick((v) => !v)} aria-label="Respuestas rápidas" aria-expanded={showQuick}
-            className={`grid h-11 w-11 shrink-0 place-items-center rounded-full transition hover:bg-surface-2 ${showQuick ? "text-brand-600" : "text-muted hover:text-fg"}`}>
+            className={`grid h-11 w-11 shrink-0 place-items-center rounded-full transition hover:bg-surface-2 ${showQuick ? "text-brand-600 dark:text-brand-300" : "text-muted hover:text-fg"}`}>
             <Zap size={20} />
           </button>
         )}

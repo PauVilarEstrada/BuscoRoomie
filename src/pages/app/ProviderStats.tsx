@@ -100,7 +100,7 @@ export default function ProviderStatsPage() {
           )}
         </section>
         <section className="card p-5">
-          <h2 className="mb-1 flex items-center gap-2 font-semibold"><Star size={18} className="text-brand-500" /> Precio frente a la zona</h2>
+          <h2 className="mb-1 flex items-center gap-2 font-semibold"><Star size={18} className="text-brand-500 dark:text-brand-300" /> Precio frente a la zona</h2>
           {priceDiff !== null ? (
             <p className="text-sm text-muted">
               Pides <b className="text-fg">{data.price} €</b>; la media es {data.zone_avg_price} €.{" "}
@@ -113,7 +113,7 @@ export default function ProviderStatsPage() {
       </div>
 
       <section className="card mt-4 flex items-center gap-4 p-5">
-        <FileText size={22} className="text-brand-600" />
+        <FileText size={22} className="text-brand-600 dark:text-brand-300" />
         <div className="flex-1 text-sm">
           <p className="font-semibold">Solicitudes</p>
           <p className="text-muted">{data.applications.pending} pendientes · {data.applications.accepted} aceptadas · {data.applications.rejected} rechazadas</p>

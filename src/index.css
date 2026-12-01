@@ -15,7 +15,7 @@
   --color-brand-200: #cbcefb;
   --color-brand-300: #a9acf7;
   --color-brand-400: #8a86f1;
-  --color-brand-500: #6d65e8;
+  --color-brand-500: #615ae0;
   --color-brand-600: #5b4bdb;
   --color-brand-700: #4d3dc1;
   --color-brand-800: #40349c;
@@ -53,7 +53,7 @@
   --line: #e6e6ee;
   --fg: #14141f;
   --muted: #5d5d72;
-  --subtle: #8e8ea3;
+  --subtle: #6b6b81;
   color-scheme: light;
 }
 
@@ -64,7 +64,7 @@
   --line: #2a2a3a;
   --fg: #ededf5;
   --muted: #a3a3b8;
-  --subtle: #74748a;
+  --subtle: #8f8fa6;
   color-scheme: dark;
 }
 

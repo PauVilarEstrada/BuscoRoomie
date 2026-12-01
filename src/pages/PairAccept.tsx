@@ -42,7 +42,7 @@ export default function PairAccept() {
   if (info === undefined) return <AuthShell title="Cargando invitación…"><div className="card h-24 animate-pulse" /></AuthShell>;
   if (!info) {
     return (
-      <AuthShell title="Invitación no válida" footer={<Link to="/" className="font-semibold text-brand-600">Ir a Convivo</Link>}>
+      <AuthShell title="Invitación no válida" footer={<Link to="/" className="font-semibold text-brand-600 dark:text-brand-300">Ir a Convivo</Link>}>
         <p className="text-sm text-muted">El enlace ha caducado o el grupo ya está completo. Pide uno nuevo a quien te invitó.</p>
       </AuthShell>
     );
@@ -57,7 +57,7 @@ export default function PairAccept() {
       <div className="card flex items-center gap-4 p-5">
         <Avatar name={info.from.name} photos={info.from.photos} size="lg" />
         <div className="text-sm">
-          <p className="flex items-center gap-1.5 font-semibold">{couple ? <Heart size={16} className="text-accent-500" /> : <Users size={16} className="text-brand-600" />} {info.from.name}</p>
+          <p className="flex items-center gap-1.5 font-semibold">{couple ? <Heart size={16} className="text-accent-500" /> : <Users size={16} className="text-brand-600 dark:text-brand-300" />} {info.from.name}</p>
           <p className="text-muted">{info.members} de {info.capacity} personas en el grupo</p>
         </div>
       </div>
