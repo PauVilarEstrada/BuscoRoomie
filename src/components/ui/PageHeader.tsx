@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { ArrowLeft } from "lucide-react";
 
 /** Cabecera estándar de las páginas interiores: volver, título, subtítulo y acciones. */

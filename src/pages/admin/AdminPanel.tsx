@@ -1,6 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router";
 import {
   ArrowLeft, ShieldCheck, LayoutDashboard, Users, BadgeCheck, Flag, MousePointerClick,
   MapPin, UserCog, LifeBuoy, Bug, Fingerprint, type LucideIcon,

@@ -1,5 +1,5 @@
 import { useId } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 
 /** Isotipo de Convivo: dos casas que comparten tejado (SVG propio, sin imágenes). */
 export function LogoMark({ className = "h-9 w-9" }: { className?: string }) {

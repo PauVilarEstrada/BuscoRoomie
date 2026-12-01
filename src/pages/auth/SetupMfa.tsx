@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import AuthShell from "../../components/auth/AuthShell";
 import MfaSetup from "../../components/auth/MfaSetup";
 import { pendingAuthStep, useAuthStore } from "../../stores/authStore";

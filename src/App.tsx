@@ -1,5 +1,5 @@
 import type { ComponentType } from "react";
-import { createBrowserRouter, Navigate, Outlet } from "react-router-dom";
+import { createBrowserRouter, Navigate, Outlet } from "react-router";
 import Landing from "./pages/Landing";
 import CookieBanner from "./components/legal/CookieBanner";
 import ErrorPage from "./components/layout/ErrorPage";

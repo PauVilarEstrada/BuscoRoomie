@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router";
 import { Heart, Users } from "lucide-react";
 import AuthShell, { FormError } from "../components/auth/AuthShell";
 import Avatar from "../components/ui/Avatar";

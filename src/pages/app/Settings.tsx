@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router";
 import {
   BarChart3, Bell, Calculator, CalendarDays, ChevronRight, FileText, Heart, Palette, Share2,
   ShieldCheck, Sparkles, Star, User, type LucideIcon,

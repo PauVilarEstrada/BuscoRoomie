@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { Eye, MapPin } from "lucide-react";
 import Avatar from "../ui/Avatar";
 import { myVisitors, type Visitor } from "../../services/visitorsService";

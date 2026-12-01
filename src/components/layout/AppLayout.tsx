@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, NavLink, useLocation, useNavigate, useOutlet } from "react-router-dom";
+import { Link, NavLink, useLocation, useNavigate, useOutlet } from "react-router";
 import { useTranslation } from "react-i18next";
 import { AnimatePresence, motion } from "framer-motion";
 import { Flame, Heart, LayoutGrid, LifeBuoy, MapPin, MessageCircle, Moon, ShieldCheck, Sun, UserRound } from "lucide-react";

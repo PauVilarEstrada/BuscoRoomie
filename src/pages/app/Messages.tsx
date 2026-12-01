@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Link, NavLink, Outlet, useMatch, useNavigate } from "react-router-dom";
+import { Link, NavLink, Outlet, useMatch, useNavigate } from "react-router";
 import { Image as ImageIcon, MessageCircle, Mic, Plus, Search, Users } from "lucide-react";
 import Avatar from "../../components/ui/Avatar";
 import Button, { ButtonLink } from "../../components/ui/Button";

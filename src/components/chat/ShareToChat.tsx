@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import { Check, Search, Send } from "lucide-react";
 import Avatar from "../ui/Avatar";
 import Modal from "../ui/Modal";

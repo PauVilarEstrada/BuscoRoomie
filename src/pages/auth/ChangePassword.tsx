@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import AuthShell, { FormError } from "../../components/auth/AuthShell";
 import PasswordField from "../../components/auth/PasswordField";
 import Button from "../../components/ui/Button";

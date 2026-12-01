@@ -1,6 +1,6 @@
 import { memo, useRef, useState } from "react";
 import { AlertTriangle, Check, CheckCheck, Clock, Copy, CornerUpLeft, Pencil, RotateCw, SmilePlus, Trash2 } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import Avatar from "../ui/Avatar";
 import type { Photo } from "../../types/db";
 import VoicePlayer from "./VoicePlayer";

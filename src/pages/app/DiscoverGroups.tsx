@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate, Link } from "react-router";
 import { ArrowLeft, Users, MapPin, Euro } from "lucide-react";
 import Button from "../../components/ui/Button";
 import { discoverGroups, joinOpenGroup, type OpenGroup } from "../../services/groupService";

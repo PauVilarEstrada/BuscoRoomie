@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import { Phone, PhoneOff, Video } from "lucide-react";
 import { onSignal } from "../../lib/realtime";
 

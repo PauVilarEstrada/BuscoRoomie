@@ -1,6 +1,6 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
-import { RouterProvider } from "react-router-dom";
+import { RouterProvider } from "react-router";
 import { router } from "./App";
 import { initPwa } from "./lib/pwa";
 import { initErrorReporting } from "./lib/errorReporter";

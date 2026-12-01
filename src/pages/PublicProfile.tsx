@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useParams, Link } from "react-router-dom";
+import { useParams, Link } from "react-router";
 import { MapPin, BadgeCheck } from "lucide-react";
 import Logo from "../components/ui/Logo";
 import Button, { ButtonLink } from "../components/ui/Button";

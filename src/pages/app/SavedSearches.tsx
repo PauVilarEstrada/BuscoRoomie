@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { ArrowLeft, BellRing, BellOff, Trash2, Search } from "lucide-react";
 import { listSavedSearches, toggleAlerts, deleteSearch, type SavedSearch } from "../../services/savedSearchService";
 

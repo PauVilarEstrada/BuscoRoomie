@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import { Heart, MessageCircle, GitCompare } from "lucide-react";
 import Button, { ButtonLink } from "../../components/ui/Button";
 import ProfileCard from "../../components/match/ProfileCard";

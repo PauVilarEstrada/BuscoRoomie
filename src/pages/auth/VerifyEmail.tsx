@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useSearchParams } from "react-router-dom";
+import { useSearchParams } from "react-router";
 import { CheckCircle2, XCircle } from "lucide-react";
 import AuthShell from "../../components/auth/AuthShell";
 import { ButtonLink } from "../../components/ui/Button";

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router";
 import { AlertTriangle, ChevronRight, CircleCheck, DoorOpen, RefreshCcw, SlidersHorizontal, Trash2 } from "lucide-react";
 import Button from "../ui/Button";
 import Modal from "../ui/Modal";

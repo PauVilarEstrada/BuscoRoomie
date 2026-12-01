@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router";
 import { Fingerprint, KeyRound } from "lucide-react";
 import AuthShell, { FormError } from "../../components/auth/AuthShell";
 import PasswordField from "../../components/auth/PasswordField";

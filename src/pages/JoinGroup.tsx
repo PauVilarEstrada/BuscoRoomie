@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useParams, useNavigate, Link } from "react-router-dom";
+import { useParams, useNavigate, Link } from "react-router";
 import { Users } from "lucide-react";
 import Logo from "../components/ui/Logo";
 import Button from "../components/ui/Button";

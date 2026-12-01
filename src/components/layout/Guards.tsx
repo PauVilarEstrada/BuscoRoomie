@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { Navigate, Outlet, useLocation } from "react-router-dom";
+import { Navigate, Outlet, useLocation } from "react-router";
 import { LogoMark } from "../ui/Logo";
 import { pendingAuthStep, useAuthStore } from "../../stores/authStore";
 import { useProfileStore } from "../../stores/profileStore";

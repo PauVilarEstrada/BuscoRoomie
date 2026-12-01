@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { Bell, Heart, Flame, MessageCircle, Mail, Star, Search, ThumbsUp, FileCheck, Sparkles } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import {

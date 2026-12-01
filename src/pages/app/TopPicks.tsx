@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import { Sparkles, MessageCircle } from "lucide-react";
 import ProfileCard from "../../components/match/ProfileCard";
 import Button from "../../components/ui/Button";

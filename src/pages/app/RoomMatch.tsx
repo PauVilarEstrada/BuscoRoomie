@@ -1,7 +1,7 @@
 import { useEffect, useState, useCallback, useRef } from "react";
 import { useTranslation } from "react-i18next";
 
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import { motion, useMotionValue, useTransform, AnimatePresence, animate } from "framer-motion";
 import { X, Heart, Flame, RotateCcw, Star, Plane, Zap, Info } from "lucide-react";
 import ProfileCard from "../../components/match/ProfileCard";

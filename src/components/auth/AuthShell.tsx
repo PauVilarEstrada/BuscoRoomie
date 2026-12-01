@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { HeartHandshake, Lock, MessageCircle, ShieldCheck } from "lucide-react";
 import Logo, { LogoMark } from "../ui/Logo";
 

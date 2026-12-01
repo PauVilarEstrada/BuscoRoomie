@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { useNavigate, useOutletContext, useParams } from "react-router-dom";
+import { useNavigate, useOutletContext, useParams } from "react-router";
 import { ArrowLeft, Check, Copy, LogOut, Pencil, PartyPopper, ScrollText, UserMinus, UserPlus, Users, X } from "lucide-react";
 import Composer, { type ComposerContext } from "../../components/chat/Composer";
 import MessageBubble, { type BubbleMessage } from "../../components/chat/MessageBubble";
