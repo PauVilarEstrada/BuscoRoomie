@@ -424,3 +424,68 @@ export async function getSwipesRemaining(): Promise<number> {
 export async function getSuperlikesRemaining(): Promise<number> {
   return rpc<number>("get_superlikes_remaining").catch(() => 1);
 }
+
+/* ============================================================
+ * «POR QUÉ ENCAJÁIS»: 3 motivos concretos, con datos reales
+ * ============================================================ */
+
+export interface MatchReason { key: CompatHighlight["key"]; text: string }
+
+const REASON_ORDER: CompatHighlight["key"][] = ["budget", "zone", "tidiness", "schedule", "social", "smoke", "pets", "age", "occupation"];
+const MAX_REASONS = 3;
+const SLIDER_MAX = 5;
+
+/** Zona común con su nombre original (p. ej. «Gràcia»). */
+function commonZone(me: Profile, cand: Profile): string | null {
+  const mine = new Set(zonesOf(me).flatMap(zoneTokens));
+  const d = roleData(cand);
+  const theirs = d.seeker?.zones ?? d.group?.zones ?? (d.provider ? [d.provider.flat_location] : []);
+  const hit = theirs.flatMap((z) => z.split(",")).map((z) => z.trim()).find((z) => zoneTokens(z).some((t) => mine.has(t)));
+  return hit ?? null;
+}
+
+/** Los motivos más fuertes por los que dos perfiles encajan, en frases concretas. */
+export function matchReasons(me: Profile, cand: Profile): MatchReason[] {
+  const { highlights } = compatibility(me, cand);
+  const a = habitsOf(me);
+  const b = habitsOf(cand);
+  const myBudget = budgetOf(me);
+  const theirPrice = priceOf(cand);
+  const myPrice = priceOf(me);
+  const theirBudget = budgetOf(cand);
+  const ageGap = Math.abs(ageFrom(me.birth_date) - ageFrom(cand.birth_date));
+
+  const text = (h: CompatHighlight): string => {
+    switch (h.key) {
+      case "budget":
+        if (myBudget != null && theirPrice != null) return `Cuesta ${theirPrice} €, dentro de tu presupuesto de ${myBudget} €`;
+        if (myPrice != null && theirBudget != null) return `Su presupuesto (${theirBudget} €) cubre tu precio de ${myPrice} €`;
+        return h.label;
+      case "zone": {
+        const z = commonZone(me, cand);
+        return z ? `Los dos buscáis en ${z}` : h.label;
+      }
+      case "tidiness":
+        return a && b && a.tidiness === b.tidiness ? `Mismo nivel de orden (${a.tidiness}/${SLIDER_MAX})` : "Nivel de orden muy parecido";
+      case "schedule":
+        return a && b && a.schedule === b.schedule ? "Mismos horarios" : "Horarios compatibles";
+      case "social":
+        return a && b && a.social === b.social ? "Misma idea de vida social en casa" : "Vida social parecida en casa";
+      case "smoke":
+        return h.label === "Ninguno fuma" ? "Ninguno de los dos fuma" : "Los dos fumáis";
+      case "pets":
+        return h.strong ? "Los dos tenéis o queréis mascota" : "Mascotas bienvenidas";
+      case "age":
+        return ageGap === 0 ? "Tenéis la misma edad" : `Os lleváis ${ageGap} ${ageGap === 1 ? "año" : "años"}`;
+      case "occupation":
+        return "Tenéis la misma ocupación";
+      default:
+        return h.label;
+    }
+  };
+
+  return [...highlights]
+    .sort((x, y) => Number(y.strong) - Number(x.strong) || REASON_ORDER.indexOf(x.key) - REASON_ORDER.indexOf(y.key))
+    .slice(0, MAX_REASONS)
+    .map((h) => ({ key: h.key, text: text(h) }));
+}

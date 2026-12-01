@@ -44,7 +44,7 @@ const TEMPLATES: Record<string, Template> = {
   listing_check: { pref: null, email: true, text: () => ({ title: "¿Tu habitación sigue disponible?", body: "Confírmalo con un toque para que tu anuncio siga visible. Si no respondes en 3 días, lo ocultaremos.", url: "/app/settings?tab=perfil#anuncio" }) },
   listing_expired: { pref: null, email: true, text: () => ({ title: "Hemos ocultado tu anuncio", body: "No confirmaste que la habitación sigue disponible. Puedes volver a publicarlo cuando quieras.", url: "/app/settings?tab=perfil#anuncio" }) },
   waitlist_open: { pref: null, email: true, text: (_a, p) => ({ title: `¡Convivo ya está en ${String(p.city ?? "tu ciudad")}!`, body: "Ya puedes encontrar habitación y compañeros de piso en tu ciudad.", url: "/app/match" }) },
-  ambassador_update: { pref: null, email: true, text: (_a, p) => ({ title: "Programa de embajadores", body: p.status === "approved" ? "¡Bienvenido al programa de embajadores! Ya puedes compartir tu enlace." : "Hemos revisado tu solicitud de embajador.", url: "/app/ambassadors" }) },
+  ambassador_update: { pref: null, email: true, text: (_a, p) => ({ title: "Programa de embajadores", body: p.status === "approved" ? "¡Bienvenido al programa de embajadores! Ya puedes compartir tu enlace." : "Hemos revisado tu solicitud de embajador.", url: "/embajadores" }) },
   plan_activated: { pref: null, email: false, text: () => ({ title: "Convivo", body: "Hay novedades en tu cuenta.", url: "/app" }) },
 };
 /* eslint-enable ts-patterns/no-magic-numbers */

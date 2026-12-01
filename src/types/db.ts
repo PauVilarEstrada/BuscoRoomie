@@ -188,6 +188,7 @@ export interface Profile {
   spotify_artists?: string[];
   id_status?: "none" | "pending" | "verified" | "rejected";
   referrals_count?: number;
+  ambassador?: boolean;
   // Joins (PostgREST devuelve objeto en 1-a-1, array en 1-a-N)
   seeker_profiles?: SeekerProfile | SeekerProfile[] | null;
   provider_profiles?: ProviderProfile | ProviderProfile[] | null;

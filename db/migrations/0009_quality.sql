@@ -177,6 +177,13 @@ drop policy if exists ambassadors_own on public.ambassadors;
 create policy ambassadors_own on public.ambassadors for select to app_user using (user_id = app.uid());
 grant select on public.ambassadors to app_user;
 
+-- La insignia es pública aunque la solicitud no lo sea (RLS solo deja ver la propia).
+create or replace function public.is_ambassador(p_id uuid) returns boolean
+language sql stable security definer set search_path = public as $$
+  select exists(select 1 from public.ambassadors a where a.user_id = p_id and a.status = 'approved')
+$$;
+grant execute on function public.is_ambassador(uuid) to app_user;
+
 -- ---------------------------------------------------------------------------
 -- Tarjeta de perfil: oculta a terceros el destino habitual (privacidad), la
 -- pausa y la huella de las fotos.
@@ -198,6 +205,7 @@ returns jsonb language sql stable set search_path = public, extensions as $$
                               from public.provider_profiles v where v.profile_id = p.id),
       'group_profiles',    (select to_jsonb(g) from public.group_profiles g where g.profile_id = p.id),
       'squad', public.profile_squad(p.id),
+      'ambassador', public.is_ambassador(p.id),
       'photos', coalesce((
         select jsonb_agg(to_jsonb(ph) - 'ahash' - 'phash' order by ph.kind, ph.position, ph.created_at)
           from public.photos ph where ph.profile_id = p.id

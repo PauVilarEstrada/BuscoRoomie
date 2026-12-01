@@ -34,7 +34,7 @@ const LINKS: Partial<Record<NotificationType, string>> = {
   listing_expired: "/app/settings?tab=perfil",
   listing_verified: "/app/stats",
   application_update: "/app/applications",
-  ambassador_update: "/app/ambassadors",
+  ambassador_update: "/embajadores",
   like_received: "/app/likes",
   search_alert: "/app/feed",
 };

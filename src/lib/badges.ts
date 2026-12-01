@@ -127,9 +127,9 @@ export function computeBadges(p: Profile): Badge[] {
       color: "bg-emerald-100 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400", priority: 6 });
   }
 
-  // 8) Embajador (referidos)
-  if ((p.referrals_count ?? 0) >= 3) {
-    badges.push({ id: "ambassador", label: `Embajador: ${p.referrals_count} invitados`, emoji: "📣", short: "Embajador",
+  // 8) Embajador universitario (programa oficial, aprobado por el equipo)
+  if (p.ambassador) {
+    badges.push({ id: "ambassador", label: "Embajador/a de Convivo en su universidad", emoji: "📣", short: "Embajador/a",
       color: "bg-brand-50 text-brand-600 dark:bg-brand-500/10 dark:text-brand-400", priority: 7 });
   }
 
@@ -159,7 +159,7 @@ export function badgeCatalog(): { id: string; label: string; emoji: string; how:
     { id: "rated", label: "Bien valorado", emoji: "⭐", how: "Consigue 3+ reseñas con media ≥ 4." },
     { id: "popular", label: "Popular", emoji: "🔥", how: "Recibe 15+ likes." },
     { id: "complete", label: "Perfil completo", emoji: "💯", how: "Completa tu perfil al 100%." },
-    { id: "ambassador", label: "Embajador", emoji: "📣", how: "Invita a 3+ personas con tu enlace." },
+    { id: "ambassador", label: "Embajador/a", emoji: "📣", how: "Únete al programa de embajadores de tu universidad." },
     { id: "couple", label: "En pareja", emoji: "💑", how: "Activa el modo pareja." },
     { id: "music", label: "Melómano", emoji: "🎧", how: "Conecta tus gustos musicales." },
   ];

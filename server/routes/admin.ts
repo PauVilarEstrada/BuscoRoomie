@@ -18,6 +18,7 @@ const AUDIT_LIMIT = 200;
 const MAX_EVENT = 40;
 const ANOMALY_RATIO = 0.6;
 const MIN_ZONE_SAMPLES = 5;
+const AMBASSADOR_BOOSTS = 5;
 
 async function requireAdmin(c: Ctx) {
   const user = requireUser(c);
@@ -163,4 +164,57 @@ export const adminRoutes = new Hono<AppEnv>()
        order by l.price::float / s.avg_price
        limit ${AUDIT_LIMIT}`;
     return c.json({ listings: rows });
+  })
+
+  /** Lista de espera agrupada por ciudad. */
+  .get("/waitlist", async (c) => {
+    await requireAdmin(c);
+    const rows = await sql()`
+      select city_key, mode() within group (order by city) as city,
+             count(*) filter (where notified_at is null)::int as waiting,
+             count(*) filter (where notified_at is not null)::int as notified,
+             max(created_at) as last_signup
+        from app.waitlist group by city_key order by waiting desc, last_signup desc limit ${AUDIT_LIMIT}`;
+    return c.json({ cities: rows });
+  })
+
+  /** Avisa (push + email) a la lista de espera de una ciudad que ya puede usar Convivo. */
+  .post("/waitlist/notify", async (c) => {
+    const admin = await requireAdmin(c);
+    const { city_key } = z.object({ city_key: z.string().min(1).max(MAX_EVENT) }).parse(await c.req.json());
+    const rows = await sql()`
+      with due as (
+        update app.waitlist set notified_at = now() where city_key = ${city_key} and notified_at is null
+        returning user_id, city
+      )
+      insert into public.notifications (user_id, type, payload)
+      select d.user_id, 'waitlist_open', jsonb_build_object('city', d.city)
+        from due d join public.profiles p on p.id = d.user_id
+      returning id`;
+    await audit("admin_action", { userId: admin.id, ip: c.get("ip"), meta: { action: "waitlist_notify", city_key, sent: rows.length } });
+    return c.json({ sent: rows.length });
+  })
+
+  /** Solicitudes del programa de embajadores con sus invitaciones. */
+  .get("/ambassadors", async (c) => {
+    await requireAdmin(c);
+    const rows = await sql()`
+      select a.user_id, a.university, a.motivation, a.instagram, a.status, a.created_at, a.reviewed_at,
+             p.name, p.referrals_count, u.email::text as email
+        from public.ambassadors a join public.profiles p on p.id = a.user_id join app.users u on u.id = a.user_id
+       order by (a.status = 'pending') desc, a.created_at desc limit ${AUDIT_LIMIT}`;
+    return c.json({ ambassadors: rows });
+  })
+
+  .post("/ambassadors/:id", async (c) => {
+    const admin = await requireAdmin(c);
+    const id = uuid.parse(c.req.param("id"));
+    const { approve } = z.object({ approve: z.boolean() }).parse(await c.req.json());
+    const status = approve ? "approved" : "rejected";
+    const [row] = await sql()`update public.ambassadors set status = ${status}, reviewed_at = now() where user_id = ${id} returning user_id`;
+    if (!row) return fail(HTTP.notFound, "not_found", "Solicitud no encontrada.");
+    if (approve) await sql()`update public.profiles set bonus_boosts = bonus_boosts + ${AMBASSADOR_BOOSTS} where id = ${id}`;
+    await sql()`insert into public.notifications (user_id, type, payload) values (${id}, 'ambassador_update', ${sql().json({ status })})`;
+    await audit("admin_action", { userId: admin.id, ip: c.get("ip"), meta: { action: "ambassador", id, status } });
+    return c.json({ ok: true });
   });

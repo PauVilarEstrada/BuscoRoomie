@@ -10,6 +10,7 @@ import { audit } from "../security/audit.js";
 import { verifyPassword } from "../security/crypto.js";
 import { enforce, LIMITS } from "../security/rateLimit.js";
 import { destroySession } from "../security/session.js";
+import { metroOf, slugify } from "../../shared/cities.js";
 import { IMAGE_MAX_DIM, perceptualHash, prepareUpload, putFile, randomPath, removeFiles } from "../storage.js";
 
 const MAX_PHOTO_BYTES = 6_291_456; // 6 MiB (el cliente ya comprime)
@@ -47,6 +48,23 @@ async function flagSimilarPhotos(photoId: string, ownerId: string, phash: string
        and bit_count(ph.phash # ${phash}::bit(64)) <= ${SIMILAR_MAX_BITS}
      limit 20
     on conflict do nothing`;
+}
+
+/**
+ * Lista de espera: quien vive fuera de las ciudades abiertas queda apuntado
+ * para avisarle cuando lleguemos. Si se muda a una ciudad abierta, sale.
+ */
+async function syncWaitlist(userId: string, location: string): Promise<boolean> {
+  if (metroOf(location)) {
+    await sql()`delete from app.waitlist where user_id = ${userId}`;
+    return false;
+  }
+  const city = location.split(",").map((x) => x.trim()).filter(Boolean).pop() ?? location.trim();
+  await sql()`
+    insert into app.waitlist (user_id, city, city_key) values (${userId}, ${city}, ${slugify(city)})
+    on conflict (user_id) do update set city = excluded.city, city_key = excluded.city_key,
+      notified_at = case when app.waitlist.city_key = excluded.city_key then app.waitlist.notified_at end`;
+  return true;
 }
 
 /** Columnas del perfil que el propio usuario puede editar. */
@@ -121,7 +139,8 @@ export const profileRoutes = new Hono<AppEnv>()
         birth_date = excluded.birth_date, location = excluded.location, gender = excluded.gender::public.gender_t,
         occupation = excluded.occupation::public.occupation_t, bio = excluded.bio
     `);
-    return c.json({ ok: true });
+    const waitlisted = await syncWaitlist(user.id, input.location);
+    return c.json({ ok: true, waitlisted });
   })
 
   .put("/profile/role", async (c) => {

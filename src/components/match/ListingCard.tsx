@@ -1,3 +1,5 @@
+import WhyMatch from "./WhyMatch";
+import CommuteInfo from "./CommuteInfo";
 import { useState, useEffect, type ReactNode } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
@@ -201,6 +203,9 @@ export default function ListingCard({ profile, me, footer, onReport, onShare, ex
         {/* Bio */}
         {p.flat_bio && <p className={`mt-2 text-sm text-muted ${open ? "" : "line-clamp-2"}`}>{p.flat_bio}</p>}
 
+        <CommuteInfo me={me} lat={p.lat} lng={p.lng} />
+        {me && compat && <div className="mt-3"><WhyMatch me={me} profile={profile} /></div>}
+
         {/* Ver más: servicios, vídeo, disponibilidad */}
         <button onClick={() => setOpen((v) => !v)} className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-brand-500">
           {open ? "Ver menos" : "Ver más"}
@@ -214,15 +219,6 @@ export default function ListingCard({ profile, me, footer, onReport, onShare, ex
                   {amenities.map((a) => (
                     <span key={a} className="inline-flex items-center gap-1 rounded-full bg-brand-50 px-2.5 py-1 text-[11px] font-medium text-brand-600 dark:bg-brand-500/10 dark:text-brand-400">
                       <Check size={11} /> {a}
-                    </span>
-                  ))}
-                </div>
-              )}
-              {compat && compat.highlights.length > 0 && (
-                <div className="mt-3 flex flex-wrap gap-1.5">
-                  {compat.highlights.slice(0, 4).map((h) => (
-                    <span key={h.key} className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-medium text-emerald-600 dark:bg-emerald-500/10 dark:text-emerald-400">
-                      <Check size={11} /> {h.label}
                     </span>
                   ))}
                 </div>

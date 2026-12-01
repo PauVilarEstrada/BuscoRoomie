@@ -50,6 +50,7 @@ export const router = createBrowserRouter([
       { path: "/join/:token", lazy: page(() => import("./pages/JoinGroup")) },
       { path: "/u/:id", lazy: page(() => import("./pages/PublicProfile")) },
       { path: "/pair/:token", lazy: page(() => import("./pages/PairAccept")) },
+      { path: "/embajadores", lazy: page(() => import("./pages/Ambassadors")) },
       {
         lazy: named(guards, "RequireAuth"),
         children: [
@@ -91,6 +92,7 @@ export const router = createBrowserRouter([
                   { path: "compare", lazy: page(() => import("./pages/app/Compare")) },
                   { path: "applications", lazy: page(() => import("./pages/app/Applications")) },
                   { path: "contract", lazy: page(() => import("./pages/app/Contract")) },
+                  { path: "ficha", lazy: page(() => import("./pages/app/LivingSheet")) },
                   { path: "visits", lazy: page(() => import("./pages/app/Visits")) },
                   { path: "quiz", lazy: page(() => import("./pages/app/RoomieQuiz")) },
                 ],

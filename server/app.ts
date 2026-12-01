@@ -16,6 +16,7 @@ import { adminRoutes } from "./routes/admin.js";
 import { authRoutes } from "./routes/auth.js";
 import { passkeyRoutes } from "./routes/passkeys.js";
 import { chatRoutes } from "./routes/chat.js";
+import { ambassadorRoutes } from "./routes/ambassadors.js";
 import { cronRoutes } from "./routes/cron.js";
 import { dataRoutes } from "./routes/data.js";
 import { fileRoutes } from "./routes/files.js";
@@ -162,6 +163,7 @@ export function createApp() {
   app.route("/files", fileRoutes);
   app.route("/", profileRoutes);
   app.route("/", chatRoutes);
+  app.route("/", ambassadorRoutes);
   app.route("/", dataRoutes);
   app.route("/", verificationRoutes);
   app.route("/seo", seoRoutes);

@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { BarChart } from "../../../components/admin/Charts";
 import { card } from "../../../components/admin/AdminUi";
 import * as admin from "../../../services/adminService";
+import WaitlistCard from "./WaitlistCard";
 
 /** Conexiones por ciudad. */
 export default function ConnectionsSection() {
@@ -33,6 +34,7 @@ export default function ConnectionsSection() {
               </>
             )}
           </div>
+          <WaitlistCard />
         </div>
   );
 }

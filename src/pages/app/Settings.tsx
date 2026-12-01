@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
 import { Link, useSearchParams } from "react-router";
 import {
   BarChart3, Bell, Calculator, CalendarDays, ChevronRight, FileText, Heart, Palette, Share2,
-  ShieldCheck, Sparkles, Star, User, type LucideIcon,
+  ShieldCheck, Sparkles, Star, User, IdCard, GraduationCap, type LucideIcon,
 } from "lucide-react";
 import CompletenessBar from "../../components/profile/CompletenessBar";
 import BadgeShowcase from "../../components/profile/BadgeShowcase";
@@ -13,6 +13,7 @@ import PhotosSettings from "../../components/settings/PhotosSettings";
 import ProfileForm from "../../components/settings/ProfileForm";
 import ListingSettings from "../../components/settings/ListingSettings";
 import PauseSettings from "../../components/settings/PauseSettings";
+import CommuteSettings from "../../components/settings/CommuteSettings";
 import NotificationSettings from "../../components/settings/NotificationSettings";
 import SecuritySettings from "../../components/settings/SecuritySettings";
 import AppearanceSettings from "../../components/settings/AppearanceSettings";
@@ -84,6 +85,7 @@ export default function Settings() {
           <PhotosSettings />
           <ProfileForm />
           <ListingSettings />
+          {!provider && <CommuteSettings />}
           <PauseSettings />
           <BadgeShowcase profile={profile} />
         </>
@@ -101,8 +103,10 @@ export default function Settings() {
             <Shortcut to="/app/quiz" icon={Sparkles} label={t("settings.quiz")} />
             <Shortcut to="/app/calculator" icon={Calculator} label={t("settings.calculator")} desc={t("settings.calc_desc")} />
             <Shortcut to="/app/contract" icon={FileText} label="Contrato y entrada" desc="Modelo de contrato y checklist" />
+            {!provider && <Shortcut to="/app/ficha" icon={IdCard} label="Ficha de convivencia (PDF)" desc="Preséntate al casero con tu perfil y verificaciones" />}
           </div>
           <SocialCards />
+          <div className="card overflow-hidden p-0"><Shortcut to="/embajadores" icon={GraduationCap} label="Embajadores universitarios" desc="Ayuda a tu universidad y gana Boosts" /></div>
           {profile && (
             <button onClick={() => void shareProfile()} className="card flex items-center gap-3 p-4 text-left transition hover:border-brand-300">
               <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-500/10 dark:text-brand-300"><Share2 size={20} /></span>

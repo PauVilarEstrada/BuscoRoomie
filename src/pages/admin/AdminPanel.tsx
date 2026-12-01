@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { Link, useSearchParams } from "react-router";
 import {
   ArrowLeft, ShieldCheck, LayoutDashboard, Users, BadgeCheck, Flag, MousePointerClick,
-  MapPin, UserCog, LifeBuoy, Bug, Fingerprint, ShieldAlert, type LucideIcon,
+  MapPin, UserCog, LifeBuoy, Bug, Fingerprint, ShieldAlert, GraduationCap, type LucideIcon,
 } from "lucide-react";
 import Logo from "../../components/ui/Logo";
 import { card } from "../../components/admin/AdminUi";
@@ -21,10 +21,11 @@ const AdminsSection = lazy(() => import("./sections/AdminsSection"));
 const ErrorsSection = lazy(() => import("./sections/ErrorsSection"));
 const SecuritySection = lazy(() => import("./sections/SecuritySection"));
 const FraudSection = lazy(() => import("./sections/FraudSection"));
+const AmbassadorsSection = lazy(() => import("./sections/AmbassadorsSection"));
 
 type Section =
   | "resumen" | "usuarios" | "verificaciones" | "denuncias" | "soporte"
-  | "actividad" | "mapa" | "errores" | "seguridad" | "fraude" | "admins";
+  | "actividad" | "mapa" | "errores" | "seguridad" | "fraude" | "embajadores" | "admins";
 
 const SECTIONS: { id: Section; label: string; icon: LucideIcon }[] = [
   { id: "resumen", label: "adm.sec_summary", icon: LayoutDashboard },
@@ -37,6 +38,7 @@ const SECTIONS: { id: Section; label: string; icon: LucideIcon }[] = [
   { id: "errores", label: "Errores", icon: Bug },
   { id: "seguridad", label: "Seguridad", icon: Fingerprint },
   { id: "fraude", label: "Antifraude", icon: ShieldAlert },
+  { id: "embajadores", label: "Embajadores", icon: GraduationCap },
   { id: "admins", label: "adm.sec_admins", icon: UserCog },
 ];
 
@@ -82,6 +84,7 @@ export default function AdminPanel() {
     errores: <ErrorsSection />,
     seguridad: <SecuritySection />,
     fraude: <FraudSection />,
+    embajadores: <AmbassadorsSection />,
     admins: <AdminsSection isRoot={isRoot} />,
   };
 

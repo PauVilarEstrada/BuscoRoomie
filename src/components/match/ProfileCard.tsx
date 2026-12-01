@@ -1,8 +1,9 @@
+import WhyMatch from "./WhyMatch";
 import { useState, useEffect, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { AnimatePresence, motion } from "framer-motion";
 import {
-  MapPin, Euro, Cigarette, Sparkles, PartyPopper, ChevronDown, Check,
+  MapPin, Euro, Cigarette, Sparkles, PartyPopper, ChevronDown,
   Calendar, Clock, Bed, Bath, Dog, Briefcase, Home as HomeIcon, Flag, Video, Share2,
 } from "lucide-react";
 import type { Profile } from "../../types/db";
@@ -153,20 +154,7 @@ export default function ProfileCard({
         </div>
 
         {/* Motivos de compatibilidad */}
-        {compat && compat.highlights.length > 0 && (
-          <div className="flex flex-wrap gap-1.5 text-[11px] font-medium">
-            {compat.highlights.slice(0, 4).map((h) => (
-              <span key={h.key}
-                className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 ${
-                  h.strong
-                    ? "bg-emerald-50 text-emerald-600 dark:bg-emerald-500/10 dark:text-emerald-400"
-                    : "bg-surface-2 text-zinc-600 dark:text-zinc-300"
-                }`}>
-                <Check size={11} /> {h.label}
-              </span>
-            ))}
-          </div>
-        )}
+        {me && compat && <WhyMatch me={me} profile={profile} />}
 
         {/* Rasgos básicos (si no hay compat, o como complemento) */}
         {!compat && (

@@ -271,3 +271,24 @@ export interface PriceAnomaly { profile_id: string; name: string; flat_location:
 export async function getPriceAnomalies(): Promise<PriceAnomaly[]> {
   return (await api.get<{ listings: PriceAnomaly[] }>("/admin/price-anomalies")).listings;
 }
+
+// ---------- Lista de espera ----------
+export interface WaitlistCity { city_key: string; city: string; waiting: number; notified: number; last_signup: string }
+export async function getWaitlist(): Promise<WaitlistCity[]> {
+  return (await api.get<{ cities: WaitlistCity[] }>("/admin/waitlist")).cities;
+}
+export async function notifyWaitlist(city_key: string): Promise<number> {
+  return (await api.post<{ sent: number }>("/admin/waitlist/notify", { city_key })).sent;
+}
+
+// ---------- Embajadores ----------
+export interface AmbassadorRow {
+  user_id: string; university: string; motivation: string; instagram: string | null; status: "pending" | "approved" | "rejected";
+  created_at: string; reviewed_at: string | null; name: string; referrals_count: number; email: string;
+}
+export async function getAmbassadors(): Promise<AmbassadorRow[]> {
+  return (await api.get<{ ambassadors: AmbassadorRow[] }>("/admin/ambassadors")).ambassadors;
+}
+export async function reviewAmbassador(id: string, approve: boolean) {
+  await api.post(`/admin/ambassadors/${id}`, { approve });
+}
