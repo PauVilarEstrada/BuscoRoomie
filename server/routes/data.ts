@@ -262,10 +262,10 @@ export const dataRoutes = new Hono<AppEnv>()
     const rows = await asUser(user.id, (tx) => tx<{ listing: unknown }[]>`
       select to_jsonb(v) || jsonb_build_object('profiles', jsonb_build_object(
                'id', p.id, 'name', p.name,
-               'photos', coalesce((select jsonb_agg(to_jsonb(ph) - 'ahash' order by ph.kind, ph.position)
+               'photos', coalesce((select jsonb_agg(to_jsonb(ph) - 'ahash' - 'phash' order by ph.kind, ph.position)
                                      from public.photos ph where ph.profile_id = p.id), '[]'::jsonb))) as listing
         from public.provider_profiles v join public.profiles p on p.id = v.profile_id
-       where v.available is not false and v.lat is not null and v.lng is not null and not p.is_banned
+       where v.available and v.lat is not null and v.lng is not null and not p.is_banned and not public.is_paused(p)
          and v.profile_id not in (select public.get_hidden_profile_ids())
        limit ${MAP_LIMIT}`);
     return c.json({ listings: rows.map((r) => r.listing) });

@@ -26,6 +26,7 @@ export const USER_RPCS = [
   "apply_referral", "accept_couple", "activate_boost", "get_hidden_profile_ids", "update_group_meta",
   "public_profile", "get_invite", "respond_application", "provider_insights",
   "my_squad", "create_squad_invite", "squad_invite_info", "accept_squad", "leave_squad",
+  "confirm_listing", "listing_status", "zone_price_stats",
 ] as const;
 
 export const ADMIN_RPCS = [

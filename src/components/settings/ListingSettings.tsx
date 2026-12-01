@@ -8,6 +8,7 @@ import RoomsManager from "../provider/RoomsManager";
 import { foundRoomie, setListingAvailable } from "../../services/roomsService";
 import { resetRole } from "../../services/profileService";
 import { roleLabel } from "../../lib/labels";
+import { getListingStatus, type ListingStatus } from "../../services/listingService";
 import { useProfileStore } from "../../stores/profileStore";
 import { one } from "../../types/db";
 
@@ -22,6 +23,12 @@ export default function ListingSettings() {
   const [hidden, setHidden] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
   const provider = profile?.role === "room_provider";
+  const [status, setStatus] = useState<ListingStatus | null>(null);
+
+  useEffect(() => {
+    if (!provider) return;
+    void (async () => setStatus(await getListingStatus()))();
+  }, [provider, profile]);
 
   useEffect(() => {
     setHidden(one(profile?.provider_profiles)?.available === false);
@@ -83,8 +90,13 @@ export default function ListingSettings() {
       </section>
 
       {provider && (
-        <section className="card p-5">
+        <section id="anuncio" className="card p-5">
           <h2 className="mb-1 flex items-center gap-2 text-base font-semibold"><DoorOpen size={17} className="text-brand-600" /> {t("settings.rooms_title")}</h2>
+          {status?.available && (
+            <p className="mb-2 text-xs text-subtle">
+              Cada 14 días te preguntaremos si sigue disponible. Próxima comprobación: {new Date(status.next_check_at).toLocaleDateString("es-ES")}.
+            </p>
+          )}
           <RoomsManager />
           <div className="mt-4 border-t border-line pt-4">
             <p className="text-sm font-semibold">{t("settings.found_q")}</p>

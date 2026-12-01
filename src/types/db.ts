@@ -11,7 +11,9 @@ export type StayLength = "menos_3m" | "de_3_a_6m" | "de_6_a_12m" | "larga";
 export type GenderPref = "hombres" | "mujeres" | "indiferente";
 export type GroupStatus = "pisos_fichados" | "desde_cero";
 export type BlockReason = "spam" | "acoso" | "contenido_inapropiado" | "perfil_falso" | "estafa" | "otro";
-export type NotificationType = "like_received" | "new_match" | "new_message" | "direct_request" | "search_alert" | "review_received" | "application_update" | "plan_activated";
+export type NotificationType = "like_received" | "new_match" | "new_message" | "direct_request" | "search_alert" | "review_received" | "application_update" | "plan_activated"
+  | "visit_reminder" | "visit_update" | "listing_verified" | "squad_invite" | "weekly_summary"
+  | "listing_check" | "listing_expired" | "waitlist_open" | "ambassador_update";
 
 export interface Photo {
   id: string;
@@ -157,6 +159,11 @@ export interface Profile {
   phone_verified?: boolean;
   dnd?: boolean;
   dnd_until?: string | null;
+  paused_at?: string | null;
+  paused_until?: string | null;
+  commute_label?: string | null;
+  commute_lat?: number | null;
+  commute_lng?: number | null;
   rating_avg?: number;
   rating_count?: number;
   weekly_email?: boolean;

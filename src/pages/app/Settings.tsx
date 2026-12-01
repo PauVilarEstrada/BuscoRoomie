@@ -12,6 +12,7 @@ import IdVerifyCard from "../../components/verify/IdVerifyCard";
 import PhotosSettings from "../../components/settings/PhotosSettings";
 import ProfileForm from "../../components/settings/ProfileForm";
 import ListingSettings from "../../components/settings/ListingSettings";
+import PauseSettings from "../../components/settings/PauseSettings";
 import NotificationSettings from "../../components/settings/NotificationSettings";
 import SecuritySettings from "../../components/settings/SecuritySettings";
 import AppearanceSettings from "../../components/settings/AppearanceSettings";
@@ -83,6 +84,7 @@ export default function Settings() {
           <PhotosSettings />
           <ProfileForm />
           <ListingSettings />
+          <PauseSettings />
           <BadgeShowcase profile={profile} />
         </>
       )}

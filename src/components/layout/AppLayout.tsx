@@ -8,6 +8,7 @@ import Avatar from "../ui/Avatar";
 import NotificationBell from "../notifications/NotificationBell";
 import AdSlot from "../ui/AdSlot";
 import SupportChat, { openSupport } from "../support/SupportChat";
+import StatusBanners from "./StatusBanners";
 import IncomingCall from "../chat/IncomingCall";
 import { useThemeStore } from "../../stores/themeStore";
 import { touchActive } from "../../lib/presence";
@@ -190,6 +191,7 @@ export default function AppLayout() {
                   exit={{ opacity: 0 }}
                   transition={{ duration: PAGE_FADE_S, ease: "easeOut" }}
                 >
+                  <StatusBanners />
                   {outlet}
                 </motion.div>
               </AnimatePresence>

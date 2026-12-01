@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import {
   MapPin, Maximize2, Users, Building2, Compass, Zap, BedDouble, Bath, ChevronDown, Check,
   Calendar, Flag, Share2,
+  AlertTriangle,
 } from "lucide-react";
 import type { Profile } from "../../types/db";
 import { one } from "../../types/db";
@@ -14,7 +15,7 @@ import PhotoCarousel from "../ui/PhotoCarousel";
 import Stars from "../ui/Stars";
 import ProfileBadges from "./ProfileBadges";
 import AvailabilityCalendar from "./AvailabilityCalendar";
-import { getZoneAvgPrice } from "../../services/extrasService";
+import { getZonePrice, isPriceAnomalous } from "../../services/listingService";
 import { listRooms } from "../../services/roomsService";
 import type { Room } from "../../types/db";
 
@@ -33,6 +34,7 @@ export default function ListingCard({ profile, me, footer, onReport, onShare, ex
 }) {
   const [open, setOpen] = useState(false);
   const [zoneAvg, setZoneAvg] = useState<number | null>(null);
+  const [suspicious, setSuspicious] = useState(false);
   const [rooms, setRooms] = useState<Room[]>([]);
   const p = one(profile.provider_profiles);
   const compat = me ? compatibility(me, profile) : null;
@@ -41,7 +43,14 @@ export default function ListingCard({ profile, me, footer, onReport, onShare, ex
     void import("../../services/extrasService").then((m) => m.registerView(profile.id));
     void import("../../services/visitorsService").then((m) => m.recordProfileView(profile.id));
   }, [profile.id]);
-  useEffect(() => { if (p?.flat_location) getZoneAvgPrice(p.flat_location).then(setZoneAvg); }, [p?.flat_location]);
+  useEffect(() => {
+    if (!p?.flat_location) return;
+    void (async () => {
+      const z = await getZonePrice(p.flat_location);
+      setZoneAvg(z?.avg_price ?? null);
+      setSuspicious(isPriceAnomalous(p.price, z));
+    })();
+  }, [p?.flat_location, p?.price]);
   useEffect(() => { listRooms(profile.id).then(setRooms).catch(() => {}); }, [profile.id]);
 
   if (!p) return null;
@@ -110,7 +119,13 @@ export default function ListingCard({ profile, me, footer, onReport, onShare, ex
               {p.community_fees ? ` · comunidad ${p.community_fees} €` : ""}
               {!p.bills_included && p.community_fees ? ` · total ~${monthly} €` : ""}
             </p>
-            {zoneAvg && (
+            {suspicious && (
+              <p role="note" className="mt-1 flex items-start gap-1.5 rounded-lg bg-amber-50 px-2 py-1.5 text-xs font-medium text-amber-900 dark:bg-amber-500/10 dark:text-amber-200">
+                <AlertTriangle size={14} className="mt-px shrink-0" />
+                Precio muy por debajo de la zona. Visita el piso antes de pagar nada y no envíes dinero por adelantado.
+              </p>
+            )}
+            {zoneAvg && !suspicious && (
               <p className={`text-xs font-medium ${p.price < zoneAvg ? "text-emerald-500" : p.price > zoneAvg * 1.15 ? "text-red-500" : "text-subtle"}`}>
                 {p.price < zoneAvg ? "💚 Por debajo de" : p.price > zoneAvg * 1.15 ? "Por encima de" : "En línea con"} la media de la zona ({zoneAvg} €)
               </p>

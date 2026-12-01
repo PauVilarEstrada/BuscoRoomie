@@ -27,6 +27,7 @@ const MAX_DETAILS = 1000;
 const MEDIA_TTL_S = 600;
 const MEDIA_CACHE_S = 540;
 const MAX_REASON = 40;
+const MAX_QUICK_REPLY = 500;
 
 const page = z.object({
   before: z.string().datetime({ offset: true }).optional(),
@@ -358,4 +359,26 @@ export const chatRoutes = new Hono<AppEnv>()
         (select max(g.created_at) from public.group_messages g where public.is_group_member(g.group_id)) as last_group_message_at,
         (select max(n.created_at) from public.notifications n where n.user_id = ${user.id}) as last_notification_at`);
     return c.json(row);
+  })
+  // ---------------- Respuestas rápidas ----------------
+  .get("/quick-replies", async (c) => {
+    const user = requireUser(c);
+    const rows = await asUser(user.id, (tx) => tx`
+      select id, body from public.quick_replies where user_id = ${user.id} order by created_at`);
+    return c.json({ replies: rows });
+  })
+
+  .post("/quick-replies", async (c) => {
+    const user = requireUser(c);
+    const input = await body(c, z.object({ body: z.string().trim().min(1).max(MAX_QUICK_REPLY) }));
+    const [row] = await asUser(user.id, (tx) => tx`
+      insert into public.quick_replies (user_id, body) values (${user.id}, ${input.body}) returning id, body`);
+    return c.json(row);
+  })
+
+  .delete("/quick-replies/:id", async (c) => {
+    const user = requireUser(c);
+    const id = uuid.parse(c.req.param("id"));
+    await asUser(user.id, (tx) => tx`delete from public.quick_replies where id = ${id} and user_id = ${user.id}`);
+    return c.json({ ok: true });
   });

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
-import { Bell, Heart, Flame, MessageCircle, Mail, Star, Search, ThumbsUp, FileCheck, Sparkles } from "lucide-react";
+import { Bell, Heart, Flame, MessageCircle, Mail, Star, Search, ThumbsUp, FileCheck, Sparkles, CalendarClock, BadgeCheck, Users, Home, MapPin, GraduationCap } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   fetchNotifications, markAllRead, subscribeToNotifications,
@@ -17,6 +17,26 @@ const META: Record<NotificationType, { icon: typeof Bell; text: string }> = {
   review_received: { icon: ThumbsUp, text: "Has recibido una reseña" },
   application_update: { icon: FileCheck, text: "Han respondido a tu solicitud" },
   plan_activated: { icon: Sparkles, text: "Novedades en tu cuenta" },
+  visit_reminder: { icon: CalendarClock, text: "Tienes una visita pronto" },
+  visit_update: { icon: CalendarClock, text: "Hay novedades en una visita" },
+  listing_verified: { icon: BadgeCheck, text: "Tu piso ya está verificado" },
+  squad_invite: { icon: Users, text: "Te han invitado a buscar piso juntos" },
+  weekly_summary: { icon: Sparkles, text: "Tu resumen semanal" },
+  listing_check: { icon: Home, text: "¿Tu habitación sigue disponible? Confírmalo" },
+  listing_expired: { icon: Home, text: "Hemos ocultado tu anuncio" },
+  waitlist_open: { icon: MapPin, text: "¡Convivo ya está en tu ciudad!" },
+  ambassador_update: { icon: GraduationCap, text: "Novedades del programa de embajadores" },
+};
+
+/** Destino de los avisos que no abren un chat. */
+const LINKS: Partial<Record<NotificationType, string>> = {
+  listing_check: "/app/settings?tab=perfil",
+  listing_expired: "/app/settings?tab=perfil",
+  listing_verified: "/app/stats",
+  application_update: "/app/applications",
+  ambassador_update: "/app/ambassadors",
+  like_received: "/app/likes",
+  search_alert: "/app/feed",
 };
 
 /** Texto e icono de una notificación, resaltando los Super Like. */
@@ -24,7 +44,7 @@ function metaOf(n: AppNotification): { icon: typeof Bell; text: string } {
   if (n.type === "like_received" && String((n.payload as Record<string, unknown>).super) === "true") {
     return { icon: Star, text: "⭐ ¡Alguien te ha dado un SUPER like!" };
   }
-  return META[n.type];
+  return META[n.type] ?? { icon: Bell, text: "Tienes un aviso nuevo" };
 }
 
 function timeAgo(iso: string): string {
@@ -119,7 +139,7 @@ export default function NotificationBell() {
               ) : (
                 items.map((n) => {
                   const { icon: Icon, text } = metaOf(n);
-                  const link = n.payload.match_id ? `/app/messages/${n.payload.match_id}` : "/app/match";
+                  const link = n.payload.match_id ? `/app/messages/${n.payload.match_id}` : (LINKS[n.type] ?? "/app/match");
                   return (
                     <Link key={n.id} to={link} onClick={() => setOpen(false)}
                       className="flex items-start gap-3 px-4 py-3 transition hover:bg-surface-2/60">

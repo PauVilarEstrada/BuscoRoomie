@@ -15,6 +15,8 @@ import { isMailConfigured, sendMail } from "../mail.js";
 const MONDAY = 1;
 const REMINDER_WINDOW_H = 36;
 const WEEKLY_BATCH = 500;
+const CONFIRM_EVERY_DAYS = 14;
+const CONFIRM_GRACE_DAYS = 3;
 
 const originOf = (c: Ctx) => env().APP_ORIGIN ?? new URL(c.req.url).origin;
 
@@ -38,6 +40,34 @@ async function visitReminders(): Promise<number> {
       from people
     returning id`;
   return rows.length;
+}
+
+/**
+ * Caducidad de anuncios: pide confirmación a los que llevan 14 días sin
+ * confirmar ni editar, y oculta los que no respondieron en 3 días.
+ */
+async function listingChecks(): Promise<{ asked: number; expired: number }> {
+  const asked = await sql()`
+    with due as (
+      update public.provider_profiles v set confirm_requested_at = now()
+       where v.available and v.confirm_requested_at is null
+         and v.confirmed_at < now() - make_interval(days => ${CONFIRM_EVERY_DAYS})
+      returning v.profile_id
+    )
+    insert into public.notifications (user_id, type, payload)
+    select profile_id, 'listing_check', '{}'::jsonb from due
+    returning id`;
+  const expired = await sql()`
+    with gone as (
+      update public.provider_profiles v set available = false, hidden_reason = 'expired'
+       where v.available and v.confirm_requested_at is not null
+         and v.confirm_requested_at < now() - make_interval(days => ${CONFIRM_GRACE_DAYS})
+      returning v.profile_id
+    )
+    insert into public.notifications (user_id, type, payload)
+    select profile_id, 'listing_expired', '{}'::jsonb from gone
+    returning id`;
+  return { asked: asked.length, expired: expired.length };
 }
 
 async function cleanOrphans(): Promise<number> {
@@ -116,11 +146,12 @@ export const cronRoutes = new Hono<AppEnv>()
     requireCron(c);
     await purgeExpiredSessions();
     const reminders = await visitReminders();
+    const listings = await listingChecks();
     const delivered = await deliverPending(originOf(c));
     const monday = new Date().getUTCDay() === MONDAY;
     const weekly = monday ? await weeklySummary(originOf(c)) : 0;
     const orphans = monday ? await cleanOrphans() : 0;
-    return c.json({ reminders, delivered, weekly, orphans });
+    return c.json({ reminders, listings, delivered, weekly, orphans });
   })
 
   .get("/cleanup", async (c) => {

@@ -220,6 +220,37 @@ export const profileRoutes = new Hono<AppEnv>()
     return c.json({ ok: true });
   })
 
+  /** Perfil en pausa (modo vacaciones): deja de aparecer hasta reactivarlo o hasta la fecha indicada. */
+  .post("/profile/pause", async (c) => {
+    const user = requireUser(c);
+    const input = await body(c, z.object({
+      paused: z.boolean(),
+      until: z.string().date().nullable().default(null),
+    }));
+    const [row] = await asUser(user.id, (tx) => tx<{ paused_at: string | null; paused_until: string | null }[]>`
+      update public.profiles
+         set paused_at = case when ${input.paused} then now() end, paused_until = ${input.paused ? input.until : null}::date
+       where id = ${user.id}
+      returning paused_at, paused_until`);
+    return c.json(row ?? { paused_at: null, paused_until: null });
+  })
+
+  /** Destino habitual (trabajo o universidad) para estimar trayectos. Privado. */
+  .put("/profile/commute", async (c) => {
+    const user = requireUser(c);
+    const input = await body(c, z.object({
+      label: z.string().trim().min(1).max(MAX_SHORT).nullable(),
+      lat: z.number().min(-90).max(90).nullable(),
+      lng: z.number().min(-180).max(180).nullable(),
+    }));
+    const clear = input.label === null || input.lat === null || input.lng === null;
+    await asUser(user.id, (tx) => tx`
+      update public.profiles
+         set commute_label = ${clear ? null : input.label}, commute_lat = ${clear ? null : input.lat}, commute_lng = ${clear ? null : input.lng}
+       where id = ${user.id}`);
+    return c.json({ ok: true });
+  })
+
   // ---------------- Cuenta (RGPD) ----------------
   /** Portabilidad (art. 20 RGPD): todos los datos propios en JSON. Sin hashes, claves ni datos de terceros. */
   .get("/account/export", async (c) => {
@@ -302,6 +333,8 @@ export const profileRoutes = new Hono<AppEnv>()
            and p.role = any(${VISIBLE_ROLES[me.role]}::public.user_role[])
            and not exists (select 1 from public.swipes s where s.swiper_id = ${user.id} and s.swiped_id = p.id)
            and p.id not in (select public.get_hidden_profile_ids())
+           and not public.is_paused(p)
+           and not exists (select 1 from public.provider_profiles v where v.profile_id = p.id and not v.available)
          order by p.last_active_at desc
          limit ${mode === "browse" ? BROWSE_LIMIT : DECK_LIMIT}
       `;

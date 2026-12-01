@@ -449,6 +449,7 @@ export default function Chat() {
       )}
 
       <Composer
+        quickReplies
         onSend={(text) => void sendText(text, context?.kind === "reply" ? context.id : null)}
         onImage={(f) => setImageFile(f)}
         onVoice={(b, s) => void sendVoice(b, s)}

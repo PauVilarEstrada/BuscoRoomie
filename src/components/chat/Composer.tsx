@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
-import { ImagePlus, Mic, Pencil, Send, Square, Trash2, X } from "lucide-react";
+import { ImagePlus, Mic, Pencil, Send, Square, Trash2, X, Zap } from "lucide-react";
+import QuickReplies from "./QuickReplies";
 import { useVoiceRecorder } from "./useVoiceRecorder";
 
 const MAX_LENGTH = 2000;
@@ -26,13 +27,16 @@ interface Props {
   initialText?: string;
   disabled?: boolean;
   placeholder?: string;
+  /** Muestra el botón de respuestas rápidas (plantillas guardadas). */
+  quickReplies?: boolean;
 }
 
 const clock = (s: number) => `${Math.floor(s / SECONDS_PER_MINUTE)}:${String(s % SECONDS_PER_MINUTE).padStart(PAD, "0")}`;
 
 /** Caja de escritura: texto multilínea, adjuntar foto, nota de voz y modo respuesta/edición. */
-export default function Composer({ onSend, onImage, onVoice, onTyping, context, onCancelContext, initialText = "", disabled, placeholder = "Escribe un mensaje" }: Props) {
+export default function Composer({ onSend, onImage, onVoice, onTyping, context, onCancelContext, initialText = "", disabled, placeholder = "Escribe un mensaje", quickReplies = false }: Props) {
   const [text, setText] = useState(initialText);
+  const [showQuick, setShowQuick] = useState(false);
   const area = useRef<HTMLTextAreaElement>(null);
   const file = useRef<HTMLInputElement>(null);
   const lastTyping = useRef(0);
@@ -105,8 +109,18 @@ export default function Composer({ onSend, onImage, onVoice, onTyping, context, 
           </button>
         </div>
       )}
+      {showQuick && (
+        <QuickReplies draft={text} onClose={() => setShowQuick(false)}
+          onPick={(t) => { setText(t); setShowQuick(false); area.current?.focus(); }} />
+      )}
       {voice.error && <p className="px-4 pt-2 text-xs text-red-600">{voice.error}</p>}
       <div className="flex items-end gap-2 px-3 py-2.5">
+        {quickReplies && context?.kind !== "edit" && (
+          <button onClick={() => setShowQuick((v) => !v)} aria-label="Respuestas rápidas" aria-expanded={showQuick}
+            className={`grid h-11 w-11 shrink-0 place-items-center rounded-full transition hover:bg-surface-2 ${showQuick ? "text-brand-600" : "text-muted hover:text-fg"}`}>
+            <Zap size={20} />
+          </button>
+        )}
         {context?.kind !== "edit" && (
           <>
             <button onClick={() => file.current?.click()} disabled={disabled} aria-label="Enviar foto" className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-muted transition hover:bg-surface-2 hover:text-fg">

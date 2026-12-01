@@ -44,7 +44,7 @@ async function listings(term: string): Promise<Listing[]> {
            (select ph.storage_path from public.photos ph where ph.profile_id = v.profile_id and ph.kind = 'flat'
              order by ph.position limit 1) as photo
       from public.provider_profiles v join public.profiles p on p.id = v.profile_id
-     where v.available is not false and not p.is_banned
+     where v.available and not p.is_banned and not public.is_paused(p)
        and extensions.unaccent(lower(v.flat_location)) like '%' || extensions.unaccent(lower(${term})) || '%'
      order by v.verified_at desc nulls last, v.updated_at desc
      limit ${LISTINGS_LIMIT}`);
