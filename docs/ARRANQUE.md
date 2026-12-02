@@ -27,7 +27,8 @@ Tiempo estimado para tenerlo en producción: **1–2 horas** la primera vez (sin
 13. [Anuncios (cuando se activen)](#13-anuncios-cuando-se-activen)
 14. [Lista de comprobación final](#14-lista-de-comprobación-final)
 15. [Costes y límites de los planes gratuitos](#15-costes-y-límites-de-los-planes-gratuitos)
-16. [Solución de problemas](#16-solución-de-problemas)
+16. [Mantenimiento y pruebas](#16-mantenimiento-y-pruebas)
+17. [Solución de problemas](#17-solución-de-problemas)
 
 ---
 
@@ -79,6 +80,7 @@ Variables de entorno del servidor (todas en Vercel → *Settings → Environment
 | `CRON_SECRET` | Sí | Generada por ti | Vercel la envía al cron diario |
 | `SMTP_URL`, `MAIL_FROM` | Recomendada | Tu proveedor de correo | Ver apartado 8 |
 | `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` | Recomendada | Generadas por ti | Ver apartado 9 |
+| `APP_SECRET_PREVIOUS` | No | — | Solo durante una rotación del secreto (ver `docs/SEGURIDAD.md`) |
 | `STUN_URLS` | No | — | Por defecto `stun:stun.l.google.com:19302` |
 | `TURN_URL`, `TURN_USERNAME`, `TURN_CREDENTIAL` | No | Servidor TURN | Ver apartado 10 |
 | `VITE_ADSENSE_*` | No | Google AdSense | Desactivado mientras estén vacías |
@@ -102,7 +104,7 @@ node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"
 
 | Workflow | Cuándo se ejecuta | Qué hace |
 |---|---|---|
-| `ci.yml` | Cada push y PR | Tipos, migraciones, 130 tests de API contra Postgres, build, auditoría de dependencias y E2E con Playwright (escritorio y móvil) |
+| `ci.yml` | Cada push y PR | Tipos, migraciones, tests de API contra Postgres (incluida la comprobación de traducciones), build, auditoría de dependencias, E2E y accesibilidad con Playwright (escritorio, móvil y modo oscuro) y Lighthouse con presupuesto de rendimiento |
 | `dast.yml` | Lunes 04:17 UTC y bajo demanda | Escaneo DAST con HawkScan (si existen los secretos) |
 | `desktop.yml` | Bajo demanda | Instaladores de Windows, macOS y Linux (Tauri) |
 
@@ -403,7 +405,19 @@ Recomendación: pasar a **Supabase Pro** y **Vercel Pro** antes de abrir al púb
 
 ---
 
-## 16. Solución de problemas
+## 16. Mantenimiento y pruebas
+
+| Tarea | Cómo |
+|---|---|
+| Ver rendimiento real por endpoint | *Admin → Rendimiento* (latencia media, p50, p95 y errores por ruta) |
+| Ver errores de la app y de la CSP | *Admin → Errores* |
+| Revisar fotos copiadas y precios sospechosos | *Admin → Antifraude* |
+| Avisar a una ciudad nueva | *Admin → Conexiones → Lista de espera → Avisar apertura* (hazlo cuando la ciudad esté abierta en el código) |
+| Prueba de carga antes de una campaña | `LOAD_URL=https://tu-entorno-de-pruebas LOAD_USERS=40 LOAD_SECONDS=60 npm run load-test` (se niega a ejecutarse contra producción; borra después los usuarios `@load.test`) |
+| Añadir un texto nuevo a la interfaz | Escríbelo en castellano dentro de `tx("…")` y añade su traducción en `src/locales/ui/{ca,en,fr,it}.json`. La CI falla si falta alguna. |
+| Rotar `APP_SECRET` | `docs/SEGURIDAD.md` → «Rotación de APP_SECRET» |
+
+## 17. Solución de problemas
 
 | Síntoma | Causa probable | Solución |
 |---|---|---|
