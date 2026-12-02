@@ -1,3 +1,4 @@
+import { tx } from "../../lib/tx";
 import { useState } from "react";
 import { motion, useMotionValue, useTransform, type PanInfo } from "framer-motion";
 import { ExternalLink, X, Heart } from "lucide-react";
@@ -20,9 +21,9 @@ export interface Ad {
 }
 
 const PLACEHOLDER_ADS: Ad[] = [
-  { title: "Tu anuncio aquí", subtitle: "Llega a miles de personas buscando piso en España", cta: "Más información", url: "mailto:searchroomie@gmail.com", gradient: "from-indigo-500 to-violet-600", emoji: "📣" },
-  { title: "¿Mudanza a la vista?", subtitle: "Compara empresas de mudanzas cerca de ti", cta: "Ver opciones", url: "mailto:searchroomie@gmail.com", gradient: "from-emerald-500 to-teal-600", emoji: "📦" },
-  { title: "Seguro de hogar", subtitle: "Protege tu nueva habitación desde el primer día", cta: "Calcular precio", url: "mailto:searchroomie@gmail.com", gradient: "from-amber-500 to-orange-600", emoji: "🛡️" },
+  { title: tx("Tu anuncio aquí"), subtitle: tx("Llega a miles de personas buscando piso en España"), cta: tx("Más información"), url: "mailto:searchroomie@gmail.com", gradient: "from-indigo-500 to-violet-600", emoji: "📣" },
+  { title: tx("¿Mudanza a la vista?"), subtitle: tx("Compara empresas de mudanzas cerca de ti"), cta: tx("Ver opciones"), url: "mailto:searchroomie@gmail.com", gradient: "from-emerald-500 to-teal-600", emoji: "📦" },
+  { title: tx("Seguro de hogar"), subtitle: tx("Protege tu nueva habitación desde el primer día"), cta: tx("Calcular precio"), url: "mailto:searchroomie@gmail.com", gradient: "from-amber-500 to-orange-600", emoji: "🛡️" },
 ];
 
 export function randomAd(): Ad {
@@ -49,7 +50,7 @@ export default function AdSwipeCard({ ad, onDismiss, onOpen }: {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur">
       <div className="w-full max-w-sm">
-        <p className="mb-2 text-center text-xs font-semibold text-white/70">Publicidad · desliza para continuar</p>
+        <p className="mb-2 text-center text-xs font-semibold text-white/70">{tx("Publicidad · desliza para continuar")}</p>
         <motion.div
           drag="x"
           style={{ x, rotate }}
@@ -60,7 +61,7 @@ export default function AdSwipeCard({ ad, onDismiss, onOpen }: {
           className="relative cursor-grab overflow-hidden rounded-3xl shadow-2xl"
         >
           <div className={`flex h-[26rem] flex-col items-center justify-center bg-gradient-to-br ${ad.gradient} p-8 text-center text-white`}>
-            <span className="rounded-full bg-white/20 px-3 py-1 text-[11px] font-bold uppercase tracking-wide backdrop-blur">Anuncio</span>
+            <span className="rounded-full bg-white/20 px-3 py-1 text-[11px] font-bold uppercase tracking-wide backdrop-blur">{tx("Anuncio")}</span>
             <span className="mt-6 text-6xl">{ad.emoji ?? "📣"}</span>
             <h3 className="mt-6 text-2xl font-extrabold">{ad.title}</h3>
             <p className="mt-2 max-w-xs text-white/90">{ad.subtitle}</p>
@@ -70,18 +71,18 @@ export default function AdSwipeCard({ ad, onDismiss, onOpen }: {
           </div>
           {/* Sellos LIKE / NOPE */}
           <motion.span style={{ opacity: yesOpacity }}
-            className="absolute top-6 left-6 -rotate-12 rounded-lg border-4 border-emerald-300 px-3 py-1 text-2xl font-extrabold text-emerald-300">ABRIR</motion.span>
+            className="absolute top-6 left-6 -rotate-12 rounded-lg border-4 border-emerald-300 px-3 py-1 text-2xl font-extrabold text-emerald-300">"ABRIR"</motion.span>
           <motion.span style={{ opacity: nopeOpacity }}
-            className="absolute top-6 right-6 rotate-12 rounded-lg border-4 border-red-300 px-3 py-1 text-2xl font-extrabold text-red-300">NO</motion.span>
+            className="absolute top-6 right-6 rotate-12 rounded-lg border-4 border-red-300 px-3 py-1 text-2xl font-extrabold text-red-300">"NO"</motion.span>
         </motion.div>
 
         {/* Botones (alternativa al gesto) */}
         <div className="mt-5 flex items-center justify-center gap-6">
-          <button onClick={onDismiss} aria-label="Descartar"
+          <button onClick={onDismiss} aria-label={tx("Descartar")}
             className="grid h-14 w-14 place-items-center rounded-full bg-white text-red-500 shadow-lg transition hover:scale-105">
             <X size={26} />
           </button>
-          <button onClick={() => onOpen(ad)} aria-label="Abrir anuncio"
+          <button onClick={() => onOpen(ad)} aria-label={tx("Abrir anuncio")}
             className="grid h-14 w-14 place-items-center rounded-full bg-white text-emerald-500 shadow-lg transition hover:scale-105">
             <Heart size={24} fill="currentColor" />
           </button>

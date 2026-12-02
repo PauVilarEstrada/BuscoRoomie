@@ -1,3 +1,4 @@
+import { tx } from "../../lib/tx";
 import { useRef } from "react";
 import { ImagePlus, X } from "lucide-react";
 
@@ -34,7 +35,7 @@ export default function ImageUploader({ label, min, max, files, onChange }: Prop
               type="button"
               onClick={() => onChange(files.filter((_, j) => j !== i))}
               className="absolute top-1 right-1 grid h-6 w-6 place-items-center rounded-full bg-black/60 text-white"
-              aria-label="Quitar foto"
+              aria-label={tx("Quitar foto")}
             >
               <X size={14} />
             </button>

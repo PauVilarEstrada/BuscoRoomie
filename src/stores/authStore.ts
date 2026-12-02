@@ -1,3 +1,4 @@
+import { tx } from "../lib/tx";
 import { create } from "zustand";
 import { api, onUnauthenticated, setPhotosBase } from "../lib/api";
 import { startRealtime, stopRealtime } from "../lib/realtime";
@@ -72,6 +73,6 @@ export function pendingAuthStep(user: AuthUser | null): string | null {
 /** Id del usuario con sesión (para servicios). Lanza si no hay sesión. */
 export function currentUserId(): string {
   const id = useAuthStore.getState().user?.id;
-  if (!id) throw new Error("No hay sesión");
+  if (!id) throw new Error(tx("No hay sesión"));
   return id;
 }

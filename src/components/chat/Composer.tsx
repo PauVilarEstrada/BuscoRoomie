@@ -1,3 +1,4 @@
+import { tx } from "../../lib/tx";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { ImagePlus, Mic, Pencil, Send, Square, Trash2, X, Zap } from "lucide-react";
 import QuickReplies from "./QuickReplies";
@@ -34,7 +35,7 @@ interface Props {
 const clock = (s: number) => `${Math.floor(s / SECONDS_PER_MINUTE)}:${String(s % SECONDS_PER_MINUTE).padStart(PAD, "0")}`;
 
 /** Caja de escritura: texto multilínea, adjuntar foto, nota de voz y modo respuesta/edición. */
-export default function Composer({ onSend, onImage, onVoice, onTyping, context, onCancelContext, initialText = "", disabled, placeholder = "Escribe un mensaje", quickReplies = false }: Props) {
+export default function Composer({ onSend, onImage, onVoice, onTyping, context, onCancelContext, initialText = "", disabled, placeholder = tx("Escribe un mensaje"), quickReplies = false }: Props) {
   const [text, setText] = useState(initialText);
   const [showQuick, setShowQuick] = useState(false);
   const area = useRef<HTMLTextAreaElement>(null);
@@ -80,7 +81,7 @@ export default function Composer({ onSend, onImage, onVoice, onTyping, context, 
   if (voice.recording) {
     return (
       <div className="flex items-center gap-3 border-t border-line bg-surface px-3 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
-        <button onClick={voice.cancel} aria-label="Descartar nota de voz" className="grid h-11 w-11 place-items-center rounded-full text-red-600 hover:bg-red-50 dark:hover:bg-red-500/10">
+        <button onClick={voice.cancel} aria-label={tx("Descartar nota de voz")} className="grid h-11 w-11 place-items-center rounded-full text-red-600 hover:bg-red-50 dark:hover:bg-red-500/10">
           <Trash2 size={20} />
         </button>
         <div className="flex flex-1 items-center gap-3 rounded-full bg-surface-2 px-4 py-2.5">
@@ -88,7 +89,7 @@ export default function Composer({ onSend, onImage, onVoice, onTyping, context, 
           <span className="font-mono text-sm tabular-nums">{clock(voice.seconds)}</span>
           <span className="text-xs text-subtle">/ {clock(voice.maxSeconds)}</span>
         </div>
-        <button onClick={voice.stop} aria-label="Enviar nota de voz" className="grid h-11 w-11 place-items-center rounded-full bg-brand-600 text-white shadow-sm hover:bg-brand-700">
+        <button onClick={voice.stop} aria-label={tx("Enviar nota de voz")} className="grid h-11 w-11 place-items-center rounded-full bg-brand-600 text-white shadow-sm hover:bg-brand-700">
           <Square size={16} fill="currentColor" />
         </button>
       </div>
@@ -104,7 +105,7 @@ export default function Composer({ onSend, onImage, onVoice, onTyping, context, 
             <p className="font-semibold text-brand-600 dark:text-brand-300">{context.label}</p>
             <p className="truncate text-muted">{context.preview}</p>
           </div>
-          <button onClick={onCancelContext} aria-label="Cancelar" className="grid h-8 w-8 place-items-center rounded-full text-subtle hover:bg-surface-2">
+          <button onClick={onCancelContext} aria-label={tx("Cancelar")} className="grid h-8 w-8 place-items-center rounded-full text-subtle hover:bg-surface-2">
             <X size={16} />
           </button>
         </div>
@@ -116,14 +117,14 @@ export default function Composer({ onSend, onImage, onVoice, onTyping, context, 
       {voice.error && <p className="px-4 pt-2 text-xs text-red-600">{voice.error}</p>}
       <div className="flex items-end gap-2 px-3 py-2.5">
         {quickReplies && context?.kind !== "edit" && (
-          <button onClick={() => setShowQuick((v) => !v)} aria-label="Respuestas rápidas" aria-expanded={showQuick}
+          <button onClick={() => setShowQuick((v) => !v)} aria-label={tx("Respuestas rápidas")} aria-expanded={showQuick}
             className={`grid h-11 w-11 shrink-0 place-items-center rounded-full transition hover:bg-surface-2 ${showQuick ? "text-brand-600 dark:text-brand-300" : "text-muted hover:text-fg"}`}>
             <Zap size={20} />
           </button>
         )}
         {context?.kind !== "edit" && (
           <>
-            <button onClick={() => file.current?.click()} disabled={disabled} aria-label="Enviar foto" className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-muted transition hover:bg-surface-2 hover:text-fg">
+            <button onClick={() => file.current?.click()} disabled={disabled} aria-label={tx("Enviar foto")} className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-muted transition hover:bg-surface-2 hover:text-fg">
               <ImagePlus size={21} />
             </button>
             <input
@@ -148,15 +149,15 @@ export default function Composer({ onSend, onImage, onVoice, onTyping, context, 
           maxLength={MAX_LENGTH}
           disabled={disabled}
           placeholder={placeholder}
-          aria-label="Mensaje"
+          aria-label={tx("Mensaje")}
           className="max-h-40 min-h-11 flex-1 resize-none rounded-[22px] border border-line bg-surface-2 px-4 py-2.5 text-[15px] leading-6 outline-none transition placeholder:text-subtle focus:border-brand-400 focus:bg-surface"
         />
         {text.trim() || !onVoice || context?.kind === "edit" ? (
-          <button onClick={submit} disabled={!text.trim() || disabled} aria-label="Enviar" className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-brand-600 text-white shadow-sm transition hover:bg-brand-700 disabled:opacity-40">
+          <button onClick={submit} disabled={!text.trim() || disabled} aria-label={tx("Enviar")} className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-brand-600 text-white shadow-sm transition hover:bg-brand-700 disabled:opacity-40">
             <Send size={18} />
           </button>
         ) : (
-          <button onClick={() => void voice.start()} disabled={disabled} aria-label="Grabar nota de voz" className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-muted transition hover:bg-surface-2 hover:text-fg">
+          <button onClick={() => void voice.start()} disabled={disabled} aria-label={tx("Grabar nota de voz")} className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-muted transition hover:bg-surface-2 hover:text-fg">
             <Mic size={21} />
           </button>
         )}

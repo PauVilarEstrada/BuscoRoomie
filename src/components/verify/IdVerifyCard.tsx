@@ -1,3 +1,4 @@
+import { tx } from "../../lib/tx";
 import { useRef, useState } from "react";
 import { ShieldCheck, Upload } from "lucide-react";
 import Button from "../ui/Button";
@@ -27,17 +28,17 @@ export default function IdVerifyCard() {
         <ShieldCheck size={22} />
       </span>
       <div className="flex-1">
-        <h2 className="text-sm font-semibold">Verificación de identidad</h2>
+        <h2 className="text-sm font-semibold">{tx("Verificación de identidad")}</h2>
         <p className="text-sm text-muted">
-          {status === "verified" ? "Identidad verificada ✓ — insignia máxima desbloqueada."
-            : status === "pending" ? "En revisión. Te avisaremos cuando esté lista."
-            : status === "rejected" ? "No se pudo verificar. Vuelve a subir un documento claro."
-            : "Sube tu DNI/pasaporte (privado) para la insignia verde de máxima confianza."}
+          {status === "verified" ? tx("Identidad verificada ✓ — insignia máxima desbloqueada.")
+            : status === "pending" ? tx("En revisión. Te avisaremos cuando esté lista.")
+            : status === "rejected" ? tx("No se pudo verificar. Vuelve a subir un documento claro.")
+            : tx("Sube tu DNI/pasaporte (privado) para la insignia verde de máxima confianza.")}
         </p>
       </div>
       {status !== "verified" && status !== "pending" && (
         <Button variant="secondary" disabled={busy} onClick={() => fileRef.current?.click()}>
-          <Upload size={16} /> Subir
+          <Upload size={16} /> {tx("Subir")}
         </Button>
       )}
       <input ref={fileRef} type="file" accept="image/*,application/pdf" hidden

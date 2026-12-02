@@ -1,3 +1,4 @@
+import { tx } from "../../lib/tx";
 import { useState } from "react";
 import { Download, MonitorSmartphone, PlusSquare, Share } from "lucide-react";
 import Button from "../ui/Button";
@@ -25,7 +26,7 @@ export default function InstallApp({ variant = "card" }: { variant?: "card" | "b
   const trigger =
     variant === "button" ? (
       <Button variant="outline" onClick={() => void install()}>
-        <Download size={17} /> Instalar app
+        <Download size={17} /> {tx("Instalar app")}
       </Button>
     ) : (
       <section className="card flex items-center gap-4 p-5">
@@ -33,36 +34,36 @@ export default function InstallApp({ variant = "card" }: { variant?: "card" | "b
           <MonitorSmartphone size={24} />
         </span>
         <div className="min-w-0 flex-1">
-          <h2 className="font-semibold">Instala Convivo</h2>
-          <p className="text-sm text-muted">Úsala como una app en tu móvil, tablet u ordenador. Sin tiendas, ocupa muy poco.</p>
+          <h2 className="font-semibold">{tx("Instala Convivo")}</h2>
+          <p className="text-sm text-muted">{tx("Úsala como una app en tu móvil, tablet u ordenador. Sin tiendas, ocupa muy poco.")}</p>
         </div>
-        <Button size="sm" onClick={() => void install()}><Download size={16} /> Instalar</Button>
+        <Button size="sm" onClick={() => void install()}><Download size={16} /> {tx("Instalar")}</Button>
       </section>
     );
 
   return (
     <>
       {trigger}
-      <Modal open={help} onClose={() => setHelp(false)} title="Instalar Convivo">
+      <Modal open={help} onClose={() => setHelp(false)} title={tx("Instalar Convivo")}>
         {ios ? (
           <ol className="space-y-4 text-sm">
             <li className="flex items-start gap-3">
               <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-surface-2"><Share size={16} /></span>
-              <span>En Safari, toca <b>Compartir</b> (el cuadrado con la flecha hacia arriba).</span>
+              <span>{tx("En Safari, toca")}{" "}<b>{tx("Compartir")}</b> {tx("(el cuadrado con la flecha hacia arriba).")}</span>
             </li>
             <li className="flex items-start gap-3">
               <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-surface-2"><PlusSquare size={16} /></span>
-              <span>Elige <b>Añadir a pantalla de inicio</b> y confirma con <b>Añadir</b>.</span>
+              <span>{tx("Elige")}{" "}<b>{tx("Añadir a pantalla de inicio")}</b> {tx("y confirma con")}{" "}<b>{tx("Añadir")}</b>.</span>
             </li>
           </ol>
         ) : (
           <div className="space-y-3 text-sm text-muted">
-            <p><b className="text-fg">Chrome o Edge (Windows, Mac, Linux, Android):</b> pulsa el icono de instalar en la barra de direcciones o, en el menú ⋮, «Instalar Convivo».</p>
-            <p><b className="text-fg">Safari en Mac:</b> menú Archivo → «Añadir al Dock».</p>
-            <p><b className="text-fg">Firefox:</b> abre Convivo en Chrome, Edge o Safari para instalarla como app.</p>
+            <p><b className="text-fg">{tx("Chrome o Edge (Windows, Mac, Linux, Android):")}</b> {tx("pulsa el icono de instalar en la barra de direcciones o, en el menú ⋮, «Instalar Convivo».")}</p>
+            <p><b className="text-fg">{tx("Safari en Mac:")}</b> {tx("menú Archivo → «Añadir al Dock».")}</p>
+            <p><b className="text-fg">Firefox:</b> {tx("abre Convivo en Chrome, Edge o Safari para instalarla como app.")}</p>
           </div>
         )}
-        <Button className="mt-6 w-full" onClick={() => setHelp(false)}>Entendido</Button>
+        <Button className="mt-6 w-full" onClick={() => setHelp(false)}>{tx("Entendido")}</Button>
       </Modal>
     </>
   );

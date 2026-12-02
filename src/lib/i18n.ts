@@ -7,13 +7,13 @@ import type { BackendModule, ReadCallback } from "i18next";
  * Cada idioma es un chunk propio que se descarga solo cuando hace falta
  * (el idioma del usuario y, si falta alguna clave, el de respaldo).
  */
-const LOCALES = import.meta.glob<{ default: Record<string, unknown> }>("../locales/*.json");
+const LOCALES = import.meta.glob<{ default: Record<string, unknown> }>(["../locales/*.json", "../locales/ui/*.json"]);
 
 const lazyBackend: BackendModule = {
   type: "backend",
   init: () => undefined,
-  read(language: string, _namespace: string, callback: ReadCallback) {
-    const load = LOCALES[`../locales/${language}.json`];
+  read(language: string, namespace: string, callback: ReadCallback) {
+    const load = LOCALES[namespace === "ui" ? `../locales/ui/${language}.json` : `../locales/${language}.json`];
     if (!load) {
       callback(null, {});
       return;
@@ -30,27 +30,16 @@ const lazyBackend: BackendModule = {
 
 /** Idiomas soportados, en el orden en que se muestran al usuario. */
 export const LANGUAGES = [
-  { code: "en", name: "English", flag: "🇬🇧" },
-  { code: "es", name: "Español", flag: "🇪🇸" },
-  { code: "pt", name: "Português", flag: "🇵🇹" },
-  { code: "fr", name: "Français", flag: "🇫🇷" },
-  { code: "de", name: "Deutsch", flag: "🇩🇪" },
-  { code: "ar", name: "العربية", flag: "🇸🇦" },
+  { code: "es", name: "Castellano", flag: "🇪🇸" },
   { code: "ca", name: "Català", flag: "🏴" },
-  { code: "eu", name: "Euskara", flag: "🏴" },
-  { code: "gl", name: "Galego", flag: "🏴" },
-  { code: "zh", name: "中文", flag: "🇨🇳" },
+  { code: "en", name: "English", flag: "🇬🇧" },
+  { code: "fr", name: "Français", flag: "🇫🇷" },
   { code: "it", name: "Italiano", flag: "🇮🇹" },
 ] as const;
 
-/** Idiomas que se escriben de derecha a izquierda. */
-export const RTL_LANGS = ["ar"];
-
-/** Aplica dirección del texto (RTL para árabe) y el atributo lang del <html>. */
+/** Atributo lang del <html> (lectores de pantalla, corrector, traductores). */
 export function applyDirection(lng: string | undefined) {
   if (!lng) return;
-  const rtl = RTL_LANGS.includes(lng.split("-")[0]);
-  document.documentElement.dir = rtl ? "rtl" : "ltr";
   document.documentElement.lang = lng;
 }
 
@@ -60,9 +49,12 @@ export const i18nReady = i18n
   .use(LanguageDetector)
   .use(initReactI18next)
   .init({
-    fallbackLng: "en", // el idioma principal es el inglés
+    // Catalán → castellano; el resto → inglés (los textos de origen están en castellano)
+    fallbackLng: { ca: ["es"], es: [], default: ["en"] },
+    ns: ["translation", "ui"],
+    defaultNS: "translation",
     supportedLngs: LANGUAGES.map((l) => l.code),
-    nonExplicitSupportedLngs: true, // es-ES → es, zh-CN → zh
+    nonExplicitSupportedLngs: true, // es-ES → es, ca-ES → ca
     interpolation: { escapeValue: false },
     react: { useSuspense: false },
     detection: {

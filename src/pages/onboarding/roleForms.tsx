@@ -1,3 +1,4 @@
+import { tx } from "../../lib/tx";
 import { useTranslation } from "react-i18next";
 import type { StayLength, GenderPref, GroupStatus, Occupation } from "../../types/db";
 import { Field, TextInput, Select, Toggle, Slider, ChipsInput } from "../../components/ui/forms";
@@ -9,7 +10,7 @@ import {
   stayLengthLabel, genderPrefLabel, groupStatusLabel, bedTypeLabel, occupationLabel,
 } from "../../lib/labels";
 
-const ORIENTATIONS = ["Exterior", "Interior", "Norte", "Sur", "Este", "Oeste"];
+const ORIENTATIONS = [tx("Exterior"), tx("Interior"), tx("Norte"), tx("Sur"), tx("Este"), tx("Oeste")];
 const ORIENTATION_I18N: Record<string, string> = {
   Exterior: "rf.orient.exterior", Interior: "rf.orient.interior", Norte: "rf.orient.north",
   Sur: "rf.orient.south", Este: "rf.orient.east", Oeste: "rf.orient.west",
@@ -385,7 +386,7 @@ export const defaultGroup: GroupData = {
   smoker: false,
   tidiness: 3,
   social_life: 3,
-  expense_split: "A partes iguales",
+  expense_split: tx("A partes iguales"),
   db_no_smokers: false,
   db_pet_friendly: false,
   is_erasmus: false,

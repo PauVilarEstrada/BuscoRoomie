@@ -1,3 +1,4 @@
+import { tx } from "./tx";
 /**
  * Carga y control de Google AdSense.
  *
@@ -54,9 +55,9 @@ export function loadAdSense(): Promise<void> {
   if (loading) return loading;
 
   loading = new Promise<void>((resolve, reject) => {
-    if (!AD_CLIENT) return reject(new Error("AdSense no configurado"));
+    if (!AD_CLIENT) return reject(new Error(tx("AdSense no configurado")));
     const consent = readConsent();
-    if (consent === null) return reject(new Error("Sin consentimiento todavía"));
+    if (consent === null) return reject(new Error(tx("Sin consentimiento todavía")));
 
     // Debe fijarse ANTES de que el script procese la cola.
     window.adsbygoogle = window.adsbygoogle || ([] as unknown as AdsByGoogle);
@@ -71,7 +72,7 @@ export function loadAdSense(): Promise<void> {
     s.crossOrigin = "anonymous";
     s.dataset.adsense = "true";
     s.onload = () => resolve();
-    s.onerror = () => reject(new Error("AdSense bloqueado o no disponible"));
+    s.onerror = () => reject(new Error(tx("AdSense bloqueado o no disponible")));
     document.head.appendChild(s);
   });
 

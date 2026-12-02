@@ -1,3 +1,4 @@
+import { tx } from "../../lib/tx";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Mic, MicOff, PhoneOff, Video, VideoOff } from "lucide-react";
 import Avatar from "../ui/Avatar";
@@ -86,7 +87,7 @@ export default function VideoCall({ matchId, signalKey, myId, other, role, onClo
         setPhase("in-call");
       };
       peer.onconnectionstatechange = () => {
-        if (peer.connectionState === "failed") setError("No se ha podido conectar. Puede que vuestra red bloquee las videollamadas.");
+        if (peer.connectionState === "failed") setError(tx("No se ha podido conectar. Puede que vuestra red bloquee las videollamadas."));
       };
       pc.current = peer;
       return peer;
@@ -126,7 +127,7 @@ export default function VideoCall({ matchId, signalKey, myId, other, role, onClo
       try {
         stream.current = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" }, audio: true });
       } catch {
-        setError("Necesitamos permiso para la cámara y el micrófono.");
+        setError(tx("Necesitamos permiso para la cámara y el micrófono."));
         setPhase("ended");
         return;
       }
@@ -140,7 +141,7 @@ export default function VideoCall({ matchId, signalKey, myId, other, role, onClo
         inviteTimer.current = window.setInterval(() => send(EVENT.invite), INVITE_EVERY_MS);
         window.setTimeout(() => {
           if (!pc.current && !disposed) {
-            setError(`${other.name} no ha contestado.`);
+            setError(tx("{{v0}} no ha contestado.", { v0: other.name }));
             hangUp();
           }
         }, RING_TIMEOUT_MS);
@@ -169,29 +170,29 @@ export default function VideoCall({ matchId, signalKey, myId, other, role, onClo
   };
 
   return (
-    <div className="fixed inset-0 z-[60] flex flex-col bg-zinc-950 text-white" role="dialog" aria-label={`Videollamada con ${other.name}`}>
+    <div className="fixed inset-0 z-[60] flex flex-col bg-zinc-950 text-white" role="dialog" aria-label={tx("Videollamada con {{v0}}", { v0: other.name })}>
       <video ref={remoteVideo} autoPlay playsInline className="absolute inset-0 h-full w-full object-cover" />
       {phase !== "in-call" && (
         <div className="relative z-10 m-auto flex flex-col items-center text-center">
           <Avatar name={other.name} photos={other.photos} size="xl" />
           <p className="mt-4 text-xl font-semibold">{other.name}</p>
           <p className="mt-1 text-sm text-white/70">
-            {phase === "unavailable" && "Las videollamadas necesitan conexión en tiempo real, que no está disponible ahora mismo."}
-            {phase === "ringing" && "Llamando…"}
-            {phase === "connecting" && "Conectando…"}
+            {phase === "unavailable" && tx("Las videollamadas necesitan conexión en tiempo real, que no está disponible ahora mismo.")}
+            {phase === "ringing" && tx("Llamando…")}
+            {phase === "connecting" && tx("Conectando…")}
           </p>
           {error && <p className="mt-3 max-w-xs text-sm text-amber-300">{error}</p>}
         </div>
       )}
       <video ref={localVideo} autoPlay playsInline muted className="absolute right-4 top-[calc(1rem+env(safe-area-inset-top))] z-10 h-40 w-28 rounded-2xl bg-zinc-800 object-cover shadow-xl sm:h-48 sm:w-36" />
       <div className="relative z-10 mt-auto flex justify-center gap-4 pb-[calc(2rem+env(safe-area-inset-bottom))]">
-        <button onClick={toggleMute} aria-label={muted ? "Activar micrófono" : "Silenciar"} className="grid h-14 w-14 place-items-center rounded-full bg-white/15 backdrop-blur hover:bg-white/25">
+        <button onClick={toggleMute} aria-label={muted ? tx("Activar micrófono") : tx("Silenciar")} className="grid h-14 w-14 place-items-center rounded-full bg-white/15 backdrop-blur hover:bg-white/25">
           {muted ? <MicOff /> : <Mic />}
         </button>
-        <button onClick={hangUp} aria-label="Colgar" className="grid h-14 w-14 place-items-center rounded-full bg-red-600 hover:bg-red-700">
+        <button onClick={hangUp} aria-label={tx("Colgar")} className="grid h-14 w-14 place-items-center rounded-full bg-red-600 hover:bg-red-700">
           <PhoneOff />
         </button>
-        <button onClick={toggleCamera} aria-label={cameraOff ? "Activar cámara" : "Apagar cámara"} className="grid h-14 w-14 place-items-center rounded-full bg-white/15 backdrop-blur hover:bg-white/25">
+        <button onClick={toggleCamera} aria-label={cameraOff ? tx("Activar cámara") : tx("Apagar cámara")} className="grid h-14 w-14 place-items-center rounded-full bg-white/15 backdrop-blur hover:bg-white/25">
           {cameraOff ? <VideoOff /> : <Video />}
         </button>
       </div>

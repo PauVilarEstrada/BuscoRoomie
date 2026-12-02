@@ -1,3 +1,4 @@
+import { tx } from "../../lib/tx";
 import { useEffect, useId, type ReactNode } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
@@ -57,7 +58,7 @@ export default function Modal({ open, onClose, children, title, size = "md" }: P
           >
             <button
               onClick={onClose}
-              aria-label="Cerrar"
+              aria-label={tx("Cerrar")}
               className="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full text-subtle transition hover:bg-surface-2 hover:text-fg"
             >
               <X size={18} />

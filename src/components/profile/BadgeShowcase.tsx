@@ -1,3 +1,4 @@
+import { tx } from "../../lib/tx";
 import { computeBadges, badgeCatalog } from "../../lib/badges";
 import type { Profile } from "../../types/db";
 
@@ -10,9 +11,9 @@ export default function BadgeShowcase({ profile }: { profile: Profile | null }) 
 
   return (
     <section className="rounded-2xl border border-line bg-surface p-5">
-      <h2 className="mb-1 text-sm font-semibold text-muted">Mis insignias</h2>
+      <h2 className="mb-1 text-sm font-semibold text-muted">{tx("Mis insignias")}</h2>
       <p className="mb-3 text-xs text-subtle">
-        {earned.length} de {catalog.length} conseguidas. Aparecen en tu perfil para el resto de usuarios.
+        {earned.length} de {catalog.length} {tx("conseguidas. Aparecen en tu perfil para el resto de usuarios.")}
       </p>
 
       {/* Ganadas */}

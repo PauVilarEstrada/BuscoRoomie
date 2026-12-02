@@ -1,3 +1,4 @@
+import { tx } from "../../lib/tx";
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router";
 import { CheckSquare, FileSignature, Printer, Square } from "lucide-react";
@@ -27,20 +28,20 @@ interface ContractData {
 
 const EMPTY: ContractData = {
   landlord: "", landlordId: "", tenant: "", tenantId: "", address: "", room: "", rent: "", deposit: "",
-  bills: "Incluidos agua, luz, gas e internet", start: "", months: "12", paymentDay: "5", rules: "",
+  bills: tx("Incluidos agua, luz, gas e internet"), start: "", months: "12", paymentDay: "5", rules: "",
 };
 
 const CHECKLIST = [
-  { id: "keys", text: "Entrega de llaves (portal, piso y habitación) y número de copias" },
-  { id: "meters", text: "Lectura de contadores de luz, agua y gas con foto y fecha" },
-  { id: "inventory", text: "Inventario de muebles y electrodomésticos de la habitación y zonas comunes" },
-  { id: "photos", text: "Fotos fechadas del estado de paredes, suelo, ventanas y colchón" },
-  { id: "deposit", text: "Justificante de pago de la fianza y del primer mes" },
-  { id: "wifi", text: "Clave del wifi y cómo se reparten gastos e internet" },
-  { id: "cleaning", text: "Turnos de limpieza y normas de la casa por escrito" },
-  { id: "registration", text: "Acuerdo sobre empadronamiento" },
-  { id: "contacts", text: "Teléfonos de propietario, administrador y averías" },
-  { id: "insurance", text: "Seguro del hogar: qué cubre y si incluye tus pertenencias" },
+  { id: "keys", text: tx("Entrega de llaves (portal, piso y habitación) y número de copias") },
+  { id: "meters", text: tx("Lectura de contadores de luz, agua y gas con foto y fecha") },
+  { id: "inventory", text: tx("Inventario de muebles y electrodomésticos de la habitación y zonas comunes") },
+  { id: "photos", text: tx("Fotos fechadas del estado de paredes, suelo, ventanas y colchón") },
+  { id: "deposit", text: tx("Justificante de pago de la fianza y del primer mes") },
+  { id: "wifi", text: tx("Clave del wifi y cómo se reparten gastos e internet") },
+  { id: "cleaning", text: tx("Turnos de limpieza y normas de la casa por escrito") },
+  { id: "registration", text: tx("Acuerdo sobre empadronamiento") },
+  { id: "contacts", text: tx("Teléfonos de propietario, administrador y averías") },
+  { id: "insurance", text: tx("Seguro del hogar: qué cubre y si incluye tus pertenencias") },
 ];
 
 const STORAGE_PREFIX = "cv-contract-";
@@ -108,36 +109,36 @@ export default function Contract() {
     <div>
       <div className="print:hidden">
         <PageHeader
-          title="Contrato y entrada al piso"
-          subtitle="Modelo orientativo de contrato de habitación y lista de comprobación para el día de la entrada."
+          title={tx("Contrato y entrada al piso")}
+          subtitle={tx("Modelo orientativo de contrato de habitación y lista de comprobación para el día de la entrada.")}
           back={matchId ? `/app/messages/${matchId}` : "/app/settings?tab=actividad"}
-          backLabel={matchId ? "Volver al chat" : "Perfil"}
-          actions={<Button onClick={() => window.print()}><Printer size={16} /> Imprimir o PDF</Button>}
+          backLabel={matchId ? tx("Volver al chat") : tx("Perfil")}
+          actions={<Button onClick={() => window.print()}><Printer size={16} /> {tx("Imprimir o PDF")}</Button>}
         />
 
         <section className="card grid gap-4 p-5 sm:grid-cols-2">
-          <Field label="Arrendador/a (nombre completo)"><TextInput value={data.landlord} onChange={set("landlord")} /></Field>
-          <Field label="DNI/NIE del arrendador/a"><TextInput value={data.landlordId} onChange={set("landlordId")} /></Field>
-          <Field label="Inquilino/a (nombre completo)"><TextInput value={data.tenant} onChange={set("tenant")} /></Field>
-          <Field label="DNI/NIE/Pasaporte del inquilino/a"><TextInput value={data.tenantId} onChange={set("tenantId")} /></Field>
-          <Field label="Dirección de la vivienda"><TextInput value={data.address} onChange={set("address")} /></Field>
-          <Field label="Habitación (descripción)"><TextInput value={data.room} onChange={set("room")} placeholder="Ej. habitación exterior con baño" /></Field>
-          <Field label="Renta mensual (€)"><TextInput inputMode="numeric" value={data.rent} onChange={set("rent")} /></Field>
-          <Field label="Fianza (€)"><TextInput inputMode="numeric" value={data.deposit} onChange={set("deposit")} /></Field>
-          <Field label="Fecha de inicio"><TextInput type="date" value={data.start} onChange={set("start")} /></Field>
-          <Field label="Duración (meses)"><TextInput inputMode="numeric" value={data.months} onChange={set("months")} /></Field>
-          <Field label="Día de pago de cada mes"><TextInput inputMode="numeric" value={data.paymentDay} onChange={set("paymentDay")} /></Field>
-          <Field label="Gastos"><TextInput value={data.bills} onChange={set("bills")} /></Field>
+          <Field label={tx("Arrendador/a (nombre completo)")}><TextInput value={data.landlord} onChange={set("landlord")} /></Field>
+          <Field label={tx("DNI/NIE del arrendador/a")}><TextInput value={data.landlordId} onChange={set("landlordId")} /></Field>
+          <Field label={tx("Inquilino/a (nombre completo)")}><TextInput value={data.tenant} onChange={set("tenant")} /></Field>
+          <Field label={tx("DNI/NIE/Pasaporte del inquilino/a")}><TextInput value={data.tenantId} onChange={set("tenantId")} /></Field>
+          <Field label={tx("Dirección de la vivienda")}><TextInput value={data.address} onChange={set("address")} /></Field>
+          <Field label={tx("Habitación (descripción)")}><TextInput value={data.room} onChange={set("room")} placeholder={tx("Ej. habitación exterior con baño")} /></Field>
+          <Field label={tx("Renta mensual (€)")}><TextInput inputMode="numeric" value={data.rent} onChange={set("rent")} /></Field>
+          <Field label={tx("Fianza (€)")}><TextInput inputMode="numeric" value={data.deposit} onChange={set("deposit")} /></Field>
+          <Field label={tx("Fecha de inicio")}><TextInput type="date" value={data.start} onChange={set("start")} /></Field>
+          <Field label={tx("Duración (meses)")}><TextInput inputMode="numeric" value={data.months} onChange={set("months")} /></Field>
+          <Field label={tx("Día de pago de cada mes")}><TextInput inputMode="numeric" value={data.paymentDay} onChange={set("paymentDay")} /></Field>
+          <Field label={tx("Gastos")}><TextInput value={data.bills} onChange={set("bills")} /></Field>
           <div className="sm:col-span-2">
-            <Field label="Normas de convivencia acordadas">
-              <textarea value={data.rules} onChange={set("rules")} rows={3} className={`${inputClass} h-auto py-2.5`} placeholder="Limpieza por turnos, visitas, silencio por la noche…" />
+            <Field label={tx("Normas de convivencia acordadas")}>
+              <textarea value={data.rules} onChange={set("rules")} rows={3} className={`${inputClass} h-auto py-2.5`} placeholder={tx("Limpieza por turnos, visitas, silencio por la noche…")} />
             </Field>
           </div>
         </section>
 
         <section className="card mt-4 p-5">
-          <h2 className="mb-1 flex items-center gap-2 font-semibold"><CheckSquare size={18} className="text-brand-600 dark:text-brand-300" /> Checklist de entrada ({done}/{CHECKLIST.length})</h2>
-          <p className="mb-3 text-sm text-muted">Repasadlo juntos el día de la entrada. Se guarda en este dispositivo.</p>
+          <h2 className="mb-1 flex items-center gap-2 font-semibold"><CheckSquare size={18} className="text-brand-600 dark:text-brand-300" /> {tx("Checklist de entrada (")}{done}/{CHECKLIST.length})</h2>
+          <p className="mb-3 text-sm text-muted">{tx("Repasadlo juntos el día de la entrada. Se guarda en este dispositivo.")}</p>
           <ul className="space-y-1">
             {CHECKLIST.map((c) => (
               <li key={c.id}>
@@ -151,36 +152,36 @@ export default function Contract() {
         </section>
 
         <p className="mt-4 text-xs text-subtle">
-          Este documento es un modelo orientativo y no constituye asesoramiento jurídico. Revisad las condiciones antes de firmar y, si tenéis dudas, consultad con un profesional o con la oficina de vivienda de vuestro ayuntamiento.
+          {tx("Este documento es un modelo orientativo y no constituye asesoramiento jurídico. Revisad las condiciones antes de firmar y, si tenéis dudas, consultad con un profesional o con la oficina de vivienda de vuestro ayuntamiento.")}
         </p>
       </div>
 
       {/* Versión imprimible */}
       <article className="hidden font-serif text-[12pt] leading-relaxed text-black print:block">
-        <h1 className="mb-6 text-center text-xl font-bold"><FileSignature className="mr-2 inline" size={20} />Contrato de alquiler de habitación</h1>
-        <p>En {blank(data.address.split(",").pop()?.trim() ?? "")}, a {new Date().toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" })}.</p>
-        <h2 className="mt-4 font-bold">Reunidos</h2>
-        <p>De una parte, {blank(data.landlord)}, con documento {blank(data.landlordId)}, en adelante <b>el/la arrendador/a</b>.</p>
-        <p>De otra parte, {blank(data.tenant)}, con documento {blank(data.tenantId)}, en adelante <b>el/la inquilino/a</b>.</p>
-        <h2 className="mt-4 font-bold">Acuerdan</h2>
+        <h1 className="mb-6 text-center text-xl font-bold"><FileSignature className="mr-2 inline" size={20} />{tx("Contrato de alquiler de habitación")}</h1>
+        <p>{tx("En")}{" "}{blank(data.address.split(",").pop()?.trim() ?? "")}, a {new Date().toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" })}.</p>
+        <h2 className="mt-4 font-bold">{tx("Reunidos")}</h2>
+        <p>{tx("De una parte,")}{" "}{blank(data.landlord)}{tx(", con documento")}{" "}{blank(data.landlordId)}{tx(", en adelante")}{" "}<b>el/la arrendador/a</b>.</p>
+        <p>{tx("De otra parte,")}{" "}{blank(data.tenant)}{tx(", con documento")}{" "}{blank(data.tenantId)}{tx(", en adelante")}{" "}<b>el/la inquilino/a</b>.</p>
+        <h2 className="mt-4 font-bold">{tx("Acuerdan")}</h2>
         <ol className="list-decimal space-y-2 pl-6">
-          <li><b>Objeto.</b> El arrendamiento de la habitación {blank(data.room)} de la vivienda situada en {blank(data.address)}, con uso compartido de las zonas comunes.</li>
-          <li><b>Duración.</b> {blank(data.months)} meses desde el {data.start ? new Date(data.start).toLocaleDateString("es-ES") : "____________"}.</li>
-          <li><b>Renta.</b> {blank(data.rent)} € al mes, pagaderos antes del día {blank(data.paymentDay)} de cada mes.</li>
-          <li><b>Gastos.</b> {blank(data.bills)}.</li>
-          <li><b>Fianza.</b> {blank(data.deposit)} €, que se devolverá al finalizar el contrato una vez comprobado el estado de la habitación.</li>
-          <li><b>Convivencia.</b> {data.rules || "Las partes se comprometen a respetar el descanso y el orden de las zonas comunes."}</li>
-          <li><b>Estado.</b> Se adjunta como anexo el inventario y las fotos del estado de la habitación a la entrada.</li>
+          <li><b>{tx("Objeto.")}</b> {tx("El arrendamiento de la habitación")}{" "}{blank(data.room)} {tx("de la vivienda situada en")}{" "}{blank(data.address)}{tx(", con uso compartido de las zonas comunes.")}</li>
+          <li><b>{tx("Duración.")}</b> {blank(data.months)} {tx("meses desde el")}{" "}{data.start ? new Date(data.start).toLocaleDateString("es-ES") : "____________"}.</li>
+          <li><b>{tx("Renta.")}</b> {blank(data.rent)} {tx("€ al mes, pagaderos antes del día")}{" "}{blank(data.paymentDay)} {tx("de cada mes.")}</li>
+          <li><b>{tx("Gastos.")}</b> {blank(data.bills)}.</li>
+          <li><b>{tx("Fianza.")}</b> {blank(data.deposit)} {tx("€, que se devolverá al finalizar el contrato una vez comprobado el estado de la habitación.")}</li>
+          <li><b>{tx("Convivencia.")}</b> {data.rules || tx("Las partes se comprometen a respetar el descanso y el orden de las zonas comunes.")}</li>
+          <li><b>{tx("Estado.")}</b> {tx("Se adjunta como anexo el inventario y las fotos del estado de la habitación a la entrada.")}</li>
         </ol>
         <div className="mt-16 grid grid-cols-2 gap-12 text-center">
           <p className="border-t border-black pt-2">El/La arrendador/a</p>
           <p className="border-t border-black pt-2">El/La inquilino/a</p>
         </div>
-        <h2 className="mt-10 font-bold">Anexo · Checklist de entrada</h2>
+        <h2 className="mt-10 font-bold">{tx("Anexo · Checklist de entrada")}</h2>
         <ul className="mt-2 space-y-1">
           {CHECKLIST.map((c) => <li key={c.id}>{checked[c.id] ? "☑" : "☐"} {c.text}</li>)}
         </ul>
-        <p className="mt-8 text-[9pt]">Modelo orientativo generado con Convivo. No constituye asesoramiento jurídico.</p>
+        <p className="mt-8 text-[9pt]">{tx("Modelo orientativo generado con Convivo. No constituye asesoramiento jurídico.")}</p>
       </article>
     </div>
   );

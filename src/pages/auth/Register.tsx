@@ -1,3 +1,4 @@
+import { tx } from "../../lib/tx";
 import { useState, type FormEvent } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { Link, useNavigate } from "react-router";
@@ -67,7 +68,7 @@ export default function Register() {
           <span>
             <Trans
               i18nKey="auth.accept_terms"
-              defaults="Acepto las <0>condiciones de uso</0> y la <1>política de privacidad</1>, y confirmo que tengo 16 años o más."
+              defaults={tx("Acepto las <0>condiciones de uso</0> y la <1>política de privacidad</1>, y confirmo que tengo 16 años o más.")}
               components={[
                 <Link key="t" to="/legal/terminos" className="font-medium text-fg underline underline-offset-2" />,
                 <Link key="p" to="/legal/privacidad" className="font-medium text-fg underline underline-offset-2" />,

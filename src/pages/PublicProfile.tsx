@@ -1,3 +1,4 @@
+import { tx } from "../lib/tx";
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router";
 import { MapPin, BadgeCheck } from "lucide-react";
@@ -43,8 +44,8 @@ export default function PublicProfilePage() {
   if (loading) return <div className="grid min-h-dvh place-items-center"><div className="h-8 w-8 animate-spin rounded-full border-2 border-brand-500 border-t-transparent" /></div>;
   if (!p) return (
     <div className="grid min-h-dvh place-items-center px-4 text-center">
-      <div><h1 className="text-2xl font-bold">Perfil no disponible</h1>
-      <Link to="/" className="mt-4 inline-block text-brand-500 dark:text-brand-300 hover:underline">Ir a Convivo</Link></div>
+      <div><h1 className="text-2xl font-bold">{tx("Perfil no disponible")}</h1>
+      <Link to="/" className="mt-4 inline-block text-brand-500 dark:text-brand-300 hover:underline">{tx("Ir a Convivo")}</Link></div>
     </div>
   );
 
@@ -54,7 +55,7 @@ export default function PublicProfilePage() {
     <div className="mx-auto min-h-dvh max-w-lg px-4 py-6">
       <div className="mb-6 flex items-center justify-between">
         <Logo />
-        <ButtonLink to={session ? "/app" : "/auth/register"} variant="secondary">{session ? "Abrir app" : "Únete gratis"}</ButtonLink>
+        <ButtonLink to={session ? "/app" : "/auth/register"} variant="secondary">{session ? tx("Abrir app") : tx("Únete gratis")}</ButtonLink>
       </div>
 
       <div className="overflow-hidden rounded-3xl border border-line bg-surface">
@@ -80,35 +81,35 @@ export default function PublicProfilePage() {
       </div>
 
       {/* Reseñas */}
-      <h2 className="mt-8 mb-3 text-lg font-bold">Reseñas</h2>
+      <h2 className="mt-8 mb-3 text-lg font-bold">{tx("Reseñas")}</h2>
       {session && !allowed && (
         <p className="rounded-xl bg-surface-2 p-4 text-sm text-muted">
-          Las reseñas de Convivo son verificadas: podrás dejar una cuando hayáis conversado de verdad (al menos 3 mensajes cada uno y un día desde el match).
+          {tx("Las reseñas de Convivo son verificadas: podrás dejar una cuando hayáis conversado de verdad (al menos 3 mensajes cada uno y un día desde el match).")}
         </p>
       )}
       {session && allowed ? (
         sent ? (
-          <p className="rounded-xl bg-emerald-50 p-4 text-sm text-emerald-600 dark:bg-emerald-500/10">¡Gracias por tu reseña!</p>
+          <p className="rounded-xl bg-emerald-50 p-4 text-sm text-emerald-600 dark:bg-emerald-500/10">{tx("¡Gracias por tu reseña!")}</p>
         ) : (
           <div className="rounded-2xl border border-line bg-surface p-4">
-            <p className="mb-2 text-sm font-medium">Deja tu reseña verificada</p>
+            <p className="mb-2 text-sm font-medium">{tx("Deja tu reseña verificada")}</p>
             <Stars value={rating} size={24} onChange={setRating} />
             <textarea rows={2} maxLength={150} value={comment} onChange={(e) => setComment(e.target.value)}
-              placeholder="Cuenta cómo fue convivir (máx. 150 caracteres)" className={`${inputClass} mt-3`} />
+              placeholder={tx("Cuenta cómo fue convivir (máx. 150 caracteres)")} className={`${inputClass} mt-3`} />
             <div className="mt-1 flex items-center justify-between">
               <span className="text-xs text-subtle">{comment.length}/150</span>
-              <Button onClick={send}>Publicar</Button>
+              <Button onClick={send}>{tx("Publicar")}</Button>
             </div>
           </div>
         )
       ) : !session ? (
         <p className="text-sm text-muted">
-          <Link to="/auth/login" className="font-semibold text-brand-500 dark:text-brand-300 hover:underline">Inicia sesión</Link> para dejar una reseña.
+          <Link to="/auth/login" className="font-semibold text-brand-500 dark:text-brand-300 hover:underline">{tx("Inicia sesión")}</Link> {tx("para dejar una reseña.")}
         </p>
       ) : null}
 
       <div className="mt-4 flex flex-col gap-3">
-        {reviews.length === 0 && <p className="text-sm text-subtle">Todavía no hay reseñas.</p>}
+        {reviews.length === 0 && <p className="text-sm text-subtle">{tx("Todavía no hay reseñas.")}</p>}
         {reviews.map((r) => (
           <div key={r.id} className="rounded-2xl border border-line bg-surface p-4">
             <div className="flex items-center justify-between">

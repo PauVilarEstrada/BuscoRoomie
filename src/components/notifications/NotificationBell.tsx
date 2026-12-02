@@ -1,3 +1,4 @@
+import { tx } from "../../lib/tx";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import { Bell, Heart, Flame, MessageCircle, Mail, Star, Search, ThumbsUp, FileCheck, Sparkles, CalendarClock, BadgeCheck, Users, Home, MapPin, GraduationCap } from "lucide-react";
@@ -9,23 +10,23 @@ import { useProfileStore } from "../../stores/profileStore";
 import type { AppNotification, NotificationType } from "../../types/db";
 
 const META: Record<NotificationType, { icon: typeof Bell; text: string }> = {
-  like_received: { icon: Heart, text: "Has recibido un like" },
-  new_match: { icon: Flame, text: "¡Nuevo match! Ya podéis hablar" },
-  new_message: { icon: MessageCircle, text: "Te han escrito un mensaje" },
-  direct_request: { icon: Mail, text: "Alguien ha abierto un chat contigo" },
-  search_alert: { icon: Search, text: "Nueva habitación que encaja con tu búsqueda" },
-  review_received: { icon: ThumbsUp, text: "Has recibido una reseña" },
-  application_update: { icon: FileCheck, text: "Han respondido a tu solicitud" },
-  plan_activated: { icon: Sparkles, text: "Novedades en tu cuenta" },
-  visit_reminder: { icon: CalendarClock, text: "Tienes una visita pronto" },
-  visit_update: { icon: CalendarClock, text: "Hay novedades en una visita" },
-  listing_verified: { icon: BadgeCheck, text: "Tu piso ya está verificado" },
-  squad_invite: { icon: Users, text: "Te han invitado a buscar piso juntos" },
-  weekly_summary: { icon: Sparkles, text: "Tu resumen semanal" },
-  listing_check: { icon: Home, text: "¿Tu habitación sigue disponible? Confírmalo" },
-  listing_expired: { icon: Home, text: "Hemos ocultado tu anuncio" },
-  waitlist_open: { icon: MapPin, text: "¡Convivo ya está en tu ciudad!" },
-  ambassador_update: { icon: GraduationCap, text: "Novedades del programa de embajadores" },
+  like_received: { icon: Heart, text: tx("Has recibido un like") },
+  new_match: { icon: Flame, text: tx("¡Nuevo match! Ya podéis hablar") },
+  new_message: { icon: MessageCircle, text: tx("Te han escrito un mensaje") },
+  direct_request: { icon: Mail, text: tx("Alguien ha abierto un chat contigo") },
+  search_alert: { icon: Search, text: tx("Nueva habitación que encaja con tu búsqueda") },
+  review_received: { icon: ThumbsUp, text: tx("Has recibido una reseña") },
+  application_update: { icon: FileCheck, text: tx("Han respondido a tu solicitud") },
+  plan_activated: { icon: Sparkles, text: tx("Novedades en tu cuenta") },
+  visit_reminder: { icon: CalendarClock, text: tx("Tienes una visita pronto") },
+  visit_update: { icon: CalendarClock, text: tx("Hay novedades en una visita") },
+  listing_verified: { icon: BadgeCheck, text: tx("Tu piso ya está verificado") },
+  squad_invite: { icon: Users, text: tx("Te han invitado a buscar piso juntos") },
+  weekly_summary: { icon: Sparkles, text: tx("Tu resumen semanal") },
+  listing_check: { icon: Home, text: tx("¿Tu habitación sigue disponible? Confírmalo") },
+  listing_expired: { icon: Home, text: tx("Hemos ocultado tu anuncio") },
+  waitlist_open: { icon: MapPin, text: tx("¡Convivo ya está en tu ciudad!") },
+  ambassador_update: { icon: GraduationCap, text: tx("Novedades del programa de embajadores") },
 };
 
 /** Destino de los avisos que no abren un chat. */
@@ -42,18 +43,18 @@ const LINKS: Partial<Record<NotificationType, string>> = {
 /** Texto e icono de una notificación, resaltando los Super Like. */
 function metaOf(n: AppNotification): { icon: typeof Bell; text: string } {
   if (n.type === "like_received" && String((n.payload as Record<string, unknown>).super) === "true") {
-    return { icon: Star, text: "⭐ ¡Alguien te ha dado un SUPER like!" };
+    return { icon: Star, text: tx("⭐ ¡Alguien te ha dado un SUPER like!") };
   }
-  return META[n.type] ?? { icon: Bell, text: "Tienes un aviso nuevo" };
+  return META[n.type] ?? { icon: Bell, text: tx("Tienes un aviso nuevo") };
 }
 
 function timeAgo(iso: string): string {
   const mins = Math.floor((Date.now() - new Date(iso).getTime()) / 60000);
   if (mins < 1) return "ahora";
-  if (mins < 60) return `hace ${mins} min`;
+  if (mins < 60) return tx("hace {{v0}} min", { v0: mins });
   const hours = Math.floor(mins / 60);
-  if (hours < 24) return `hace ${hours} h`;
-  return `hace ${Math.floor(hours / 24)} d`;
+  if (hours < 24) return tx("hace {{v0}} h", { v0: hours });
+  return tx("hace {{v0}} d", { v0: Math.floor(hours / 24) });
 }
 
 export default function NotificationBell() {
@@ -109,7 +110,7 @@ export default function NotificationBell() {
 
   return (
     <div className="relative" ref={panelRef}>
-      <button onClick={toggle} aria-label="Notificaciones"
+      <button onClick={toggle} aria-label={tx("Notificaciones")}
         className="relative grid h-10 w-10 place-items-center rounded-full text-muted transition hover:bg-surface-2 hover:text-fg">
         <Bell size={19} />
         {unread > 0 && (
@@ -129,12 +130,12 @@ export default function NotificationBell() {
             className="absolute right-0 z-40 mt-2 w-[min(22rem,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-line bg-surface shadow-[var(--shadow-pop)]"
           >
             <div className="border-b border-line px-4 py-3 text-sm font-bold">
-              Notificaciones
+              {tx("Notificaciones")}
             </div>
             <div className="max-h-96 overflow-y-auto">
               {items.length === 0 ? (
                 <p className="px-4 py-8 text-center text-sm text-subtle">
-                  Nada por aquí todavía
+                  {tx("Nada por aquí todavía")}
                 </p>
               ) : (
                 items.map((n) => {

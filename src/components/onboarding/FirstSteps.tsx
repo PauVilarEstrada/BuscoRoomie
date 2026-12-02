@@ -1,3 +1,4 @@
+import { tx } from "../../lib/tx";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router";
 import { CheckCircle2, ChevronRight, Circle, Sparkles, X } from "lucide-react";
@@ -49,17 +50,17 @@ export default function FirstSteps() {
     const flatPhotos = profile.photos?.filter((p) => p.kind === "flat").length ?? 0;
     const provider = profile.role === "room_provider";
     const list: Step[] = [
-      { id: "photo", label: "Sube una foto tuya", done: personPhotos > 0, to: "/app/settings" },
-      { id: "bio", label: "Escribe una bio de 2–3 frases", done: (profile.bio ?? "").trim().length >= MIN_BIO, to: "/app/settings" },
+      { id: "photo", label: tx("Sube una foto tuya"), done: personPhotos > 0, to: "/app/settings" },
+      { id: "bio", label: tx("Escribe una bio de 2–3 frases"), done: (profile.bio ?? "").trim().length >= MIN_BIO, to: "/app/settings" },
       ...(provider
         ? [
-            { id: "flat", label: "Añade 3 fotos del piso", done: flatPhotos >= MIN_FLAT_PHOTOS, to: "/app/settings" },
-            { id: "verify", label: "Verifica tu piso", done: Boolean(one(profile.provider_profiles)?.verified_at), to: "/app/stats" },
+            { id: "flat", label: tx("Añade 3 fotos del piso"), done: flatPhotos >= MIN_FLAT_PHOTOS, to: "/app/settings" },
+            { id: "verify", label: tx("Verifica tu piso"), done: Boolean(one(profile.provider_profiles)?.verified_at), to: "/app/stats" },
           ]
-        : [{ id: "swipe", label: "Haz tu primer match en RoomMatch", done: Boolean(hasChat), to: "/app/match" }]),
-      { id: "email", label: "Confirma tu email", done: Boolean(user?.emailConfirmed), to: "/app/settings?tab=cuenta" },
-      { id: "chat", label: "Envía tu primer mensaje", done: Boolean(hasChat), to: "/app/messages" },
-      { id: "install", label: "Instala la app en tu móvil", done: installed, to: "/app/settings?tab=app" },
+        : [{ id: "swipe", label: tx("Haz tu primer match en RoomMatch"), done: Boolean(hasChat), to: "/app/match" }]),
+      { id: "email", label: tx("Confirma tu email"), done: Boolean(user?.emailConfirmed), to: "/app/settings?tab=cuenta" },
+      { id: "chat", label: tx("Envía tu primer mensaje"), done: Boolean(hasChat), to: "/app/messages" },
+      { id: "install", label: tx("Instala la app en tu móvil"), done: installed, to: "/app/settings?tab=app" },
     ];
     return list;
   }, [profile, user, hasChat, installed]);
@@ -79,16 +80,16 @@ export default function FirstSteps() {
   };
 
   return (
-    <section className="card mb-4 p-4" aria-label="Primeros pasos">
+    <section className="card mb-4 p-4" aria-label={tx("Primeros pasos")}>
       <div className="flex items-start gap-3">
         <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-500/10 dark:text-brand-300"><Sparkles size={20} /></span>
         <div className="min-w-0 flex-1">
-          <p className="font-semibold">Completa tu perfil ({done}/{steps.length})</p>
+          <p className="font-semibold">{tx("Completa tu perfil (")}{done}/{steps.length})</p>
           <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-surface-2">
             <div className="h-full rounded-full bg-brand-600 transition-all" style={{ width: `${(done / steps.length) * PERCENT}%` }} />
           </div>
         </div>
-        <button onClick={dismiss} aria-label="Ocultar" className="grid h-8 w-8 place-items-center rounded-full text-subtle hover:bg-surface-2"><X size={16} /></button>
+        <button onClick={dismiss} aria-label={tx("Ocultar")} className="grid h-8 w-8 place-items-center rounded-full text-subtle hover:bg-surface-2"><X size={16} /></button>
       </div>
       <ul className="mt-3 grid gap-1 sm:grid-cols-2">
         {shown.map((s) => (
@@ -102,7 +103,7 @@ export default function FirstSteps() {
         ))}
       </ul>
       <button onClick={() => setExpanded((v) => !v)} className="mt-1 px-2 text-xs font-semibold text-brand-600 dark:text-brand-300">
-        {expanded ? "Ver menos" : `Ver todos los pasos (${steps.length})`}
+        {expanded ? tx("Ver menos") : tx("Ver todos los pasos ({{v0}})", { v0: steps.length })}
       </button>
     </section>
   );

@@ -1,3 +1,4 @@
+import { tx } from "../../lib/tx";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
@@ -5,9 +6,9 @@ import { HeartHandshake, Lock, MessageCircle, ShieldCheck } from "lucide-react";
 import Logo, { LogoMark } from "../ui/Logo";
 
 const POINTS = [
-  { icon: HeartHandshake, key: "auth.shell.p1", text: "Compatibilidad real: hábitos, horarios y presupuesto." },
-  { icon: MessageCircle, key: "auth.shell.p2", text: "Chat privado solo cuando los dos queréis hablar." },
-  { icon: ShieldCheck, key: "auth.shell.p3", text: "Perfiles verificados y moderación activa." },
+  { icon: HeartHandshake, key: "auth.shell.p1", text: tx("Compatibilidad real: hábitos, horarios y presupuesto.") },
+  { icon: MessageCircle, key: "auth.shell.p2", text: tx("Chat privado solo cuando los dos queréis hablar.") },
+  { icon: ShieldCheck, key: "auth.shell.p3", text: tx("Perfiles verificados y moderación activa.") },
 ];
 
 /** Marco común de las pantallas de acceso: panel de marca en escritorio + formulario. */
@@ -23,7 +24,7 @@ export default function AuthShell({ title, subtitle, children, footer }: {
       <aside className="relative hidden overflow-hidden bg-brand-950 p-12 text-white lg:flex lg:flex-col">
         <div className="absolute -left-32 -top-32 h-96 w-96 rounded-full bg-brand-500/40 blur-3xl" aria-hidden />
         <div className="absolute -bottom-40 right-0 h-[28rem] w-[28rem] rounded-full bg-accent-500/25 blur-3xl" aria-hidden />
-        <Link to="/" className="relative flex items-center gap-2.5" aria-label="Convivo">
+        <Link to="/" className="relative flex items-center gap-2.5" aria-label={tx("Convivo")}>
           <LogoMark className="h-9 w-9" />
           <span className="text-xl font-bold tracking-tight">convivo</span>
         </Link>

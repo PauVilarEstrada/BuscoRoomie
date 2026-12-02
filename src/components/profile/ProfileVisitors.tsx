@@ -1,3 +1,4 @@
+import { tx } from "../../lib/tx";
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { Eye, MapPin } from "lucide-react";
@@ -20,11 +21,11 @@ export default function ProfileVisitors() {
   const list = all ? visitors ?? [] : (visitors ?? []).slice(0, SHOWN);
   return (
     <section className="card p-5">
-      <h2 className="flex items-center gap-2 text-base font-semibold"><Eye size={17} className="text-brand-600 dark:text-brand-300" /> Quién ha visitado tu perfil</h2>
+      <h2 className="flex items-center gap-2 text-base font-semibold"><Eye size={17} className="text-brand-600 dark:text-brand-300" /> {tx("Quién ha visitado tu perfil")}</h2>
       <p className="mt-1 text-sm text-muted">
-        {visitors === null && "Cargando…"}
-        {visitors?.length === 0 && "Aún no tienes visitas en los últimos 30 días. Completa tu perfil para aparecer más."}
-        {visitors && visitors.length > 0 && `${visitors.length} ${visitors.length === 1 ? "persona" : "personas"} en los últimos 30 días.`}
+        {visitors === null && tx("Cargando…")}
+        {visitors?.length === 0 && tx("Aún no tienes visitas en los últimos 30 días. Completa tu perfil para aparecer más.")}
+        {visitors && visitors.length > 0 && (visitors.length === 1 ? tx("1 persona en los últimos 30 días.") : tx("{{v0}} personas en los últimos 30 días.", { v0: visitors.length }))}
       </p>
       {list.length > 0 && (
         <ul className="mt-3 space-y-1.5">
@@ -45,7 +46,7 @@ export default function ProfileVisitors() {
         </ul>
       )}
       {visitors && visitors.length > SHOWN && !all && (
-        <button onClick={() => setAll(true)} className="mt-2 text-sm font-semibold text-brand-600 dark:text-brand-300">Ver todas ({visitors.length})</button>
+        <button onClick={() => setAll(true)} className="mt-2 text-sm font-semibold text-brand-600 dark:text-brand-300">{tx("Ver todas (")}{visitors.length})</button>
       )}
     </section>
   );

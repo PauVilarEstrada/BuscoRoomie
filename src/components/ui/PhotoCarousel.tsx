@@ -1,3 +1,4 @@
+import { tx } from "../../lib/tx";
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 
@@ -49,12 +50,12 @@ export default function PhotoCarousel({ urls, alt }: { urls: string[]; alt: stri
           </div>
           {/* Zonas de toque */}
           <button
-            aria-label="Foto anterior"
+            aria-label={tx("Foto anterior")}
             onClick={(e) => { e.stopPropagation(); go(-1); }}
             className="absolute inset-y-0 left-0 z-10 w-1/3 cursor-pointer"
           />
           <button
-            aria-label="Foto siguiente"
+            aria-label={tx("Foto siguiente")}
             onClick={(e) => { e.stopPropagation(); go(1); }}
             className="absolute inset-y-0 right-0 z-10 w-1/3 cursor-pointer"
           />

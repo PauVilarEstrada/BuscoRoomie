@@ -1,3 +1,4 @@
+import { tx } from "../../lib/tx";
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { ArrowLeft, BellRing, BellOff, Trash2, Search } from "lucide-react";
@@ -21,20 +22,20 @@ export default function SavedSearches() {
   const describe = (f: Record<string, unknown>) => {
     const parts: string[] = [];
     if (f.zone) parts.push(`zona: ${f.zone}`);
-    if (f.maxPrice) parts.push(`hasta ${f.maxPrice} €`);
-    if (f.priceMax) parts.push(`hasta ${f.priceMax} €`);
-    return parts.join(" · ") || "todos los perfiles";
+    if (f.maxPrice) parts.push(tx("hasta {{v0}} €", { v0: f.maxPrice }));
+    if (f.priceMax) parts.push(tx("hasta {{v0}} €", { v0: f.priceMax }));
+    return parts.join(" · ") || tx("todos los perfiles");
   };
 
   return (
     <div className="flex flex-col gap-4">
       <Link to="/app/settings?tab=avisos" className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-fg">
-        <ArrowLeft size={16} /> Configuración
+        <ArrowLeft size={16} /> {tx("Configuración")}
       </Link>
       <div>
-        <h1 className="text-2xl font-bold">Búsquedas guardadas</h1>
+        <h1 className="text-2xl font-bold">{tx("Búsquedas guardadas")}</h1>
         <p className="text-sm text-muted">
-          Te avisamos con una notificación cuando se publica una habitación que encaja con tu búsqueda.
+          {tx("Te avisamos con una notificación cuando se publica una habitación que encaja con tu búsqueda.")}
         </p>
       </div>
 
@@ -44,7 +45,7 @@ export default function SavedSearches() {
         <div className="flex min-h-[40vh] flex-col items-center justify-center gap-3 text-center">
           <Search size={40} className="text-subtle" />
           <p className="max-w-xs text-sm text-muted">
-            Guarda una búsqueda desde Explorar o el Mapa (botón "Guardar búsqueda") y recibe alertas de nuevos anuncios.
+            {tx("Guarda una búsqueda desde Explorar o el Mapa (botón \"Guardar búsqueda\") y recibe alertas de nuevos anuncios.")}
           </p>
         </div>
       ) : (
@@ -55,11 +56,11 @@ export default function SavedSearches() {
                 <p className="font-semibold">{s.name}</p>
                 <p className="truncate text-sm text-muted">{describe(s.filters)}</p>
               </div>
-              <button onClick={() => flip(s)} aria-label="Alertas"
+              <button onClick={() => flip(s)} aria-label={tx("Alertas")}
                 className={`grid h-9 w-9 place-items-center rounded-full ${s.alerts ? "text-brand-500 dark:text-brand-300" : "text-subtle"}`}>
                 {s.alerts ? <BellRing size={18} /> : <BellOff size={18} />}
               </button>
-              <button onClick={() => remove(s.id)} aria-label="Borrar"
+              <button onClick={() => remove(s.id)} aria-label={tx("Borrar")}
                 className="grid h-9 w-9 place-items-center rounded-full text-subtle hover:text-red-500">
                 <Trash2 size={18} />
               </button>

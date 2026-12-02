@@ -1,3 +1,4 @@
+import { tx } from "../../lib/tx";
 import { useState } from "react";
 import { Link } from "react-router";
 import { motion } from "framer-motion";
@@ -8,17 +9,17 @@ import { useProfileStore } from "../../stores/profileStore";
 
 /** Quiz "¿qué tipo de roomie eres?" — resultado divertido y compartible. */
 const QUESTIONS = [
-  { q: "Un sábado por la noche en casa…", a: [["fiesta", "Monto plan o invito a gente"], ["chill", "Peli y manta"], ["fuera", "Casi nunca estoy en casa"]] },
-  { q: "Los platos sucios…", a: [["orden", "Se friegan al momento"], ["chill", "Antes de dormir"], ["caos", "Cuando se acumulan"]] },
-  { q: "Tu superpoder conviviendo…", a: [["orden", "Mantener todo impecable"], ["fiesta", "Buen rollo y planes"], ["chill", "Cero dramas, todo fluye"]] },
-  { q: "El baño compartido…", a: [["orden", "Con sus normas claras"], ["chill", "Nos organizamos sobre la marcha"], ["caos", "Es lo que hay"]] },
+  { q: tx("Un sábado por la noche en casa…"), a: [["fiesta", tx("Monto plan o invito a gente")], ["chill", tx("Peli y manta")], ["fuera", tx("Casi nunca estoy en casa")]] },
+  { q: tx("Los platos sucios…"), a: [["orden", tx("Se friegan al momento")], ["chill", tx("Antes de dormir")], ["caos", tx("Cuando se acumulan")]] },
+  { q: tx("Tu superpoder conviviendo…"), a: [["orden", tx("Mantener todo impecable")], ["fiesta", tx("Buen rollo y planes")], ["chill", tx("Cero dramas, todo fluye")]] },
+  { q: tx("El baño compartido…"), a: [["orden", tx("Con sus normas claras")], ["chill", tx("Nos organizamos sobre la marcha")], ["caos", tx("Es lo que hay")]] },
 ];
 
 const TYPES: Record<string, { title: string; desc: string; emoji: string }> = {
-  orden: { title: "El/la Organizado/a", desc: "Tu piso siempre está para recibir visitas. Convives genial con gente ordenada.", emoji: "🧼" },
-  fiesta: { title: "El/la Alma de la casa", desc: "Contigo nunca falta plan ni buen ambiente. Ideal para pisos sociables.", emoji: "🎉" },
-  chill: { title: "El/la Relajado/a", desc: "Cero dramas, todo fluye. El roomie que todos quieren tener.", emoji: "🧘" },
-  caos: { title: "El/la Espontáneo/a", desc: "Vives el momento. Encajas con gente flexible y sin manías.", emoji: "🌀" },
+  orden: { title: "El/la Organizado/a", desc: tx("Tu piso siempre está para recibir visitas. Convives genial con gente ordenada."), emoji: "🧼" },
+  fiesta: { title: tx("El/la Alma de la casa"), desc: tx("Contigo nunca falta plan ni buen ambiente. Ideal para pisos sociables."), emoji: "🎉" },
+  chill: { title: "El/la Relajado/a", desc: tx("Cero dramas, todo fluye. El roomie que todos quieren tener."), emoji: "🧘" },
+  caos: { title: "El/la Espontáneo/a", desc: tx("Vives el momento. Encajas con gente flexible y sin manías."), emoji: "🌀" },
 };
 
 export default function RoomieQuiz() {
@@ -36,8 +37,8 @@ export default function RoomieQuiz() {
 
   async function share() {
     const url = profile ? `${window.location.origin}/s/${profile.id}` : window.location.origin;
-    const text = result ? `Soy "${TYPES[result].title}" ${TYPES[result].emoji} en Convivo. ¿Y tú?` : "Descubre tu tipo de roomie en Convivo";
-    if (navigator.share) void navigator.share({ title: "Mi tipo de roomie", text, url });
+    const text = result ? tx("Soy \"{{v0}}\" {{v1}} en Convivo. ¿Y tú?", { v0: TYPES[result].title, v1: TYPES[result].emoji }) : tx("Descubre tu tipo de roomie en Convivo");
+    if (navigator.share) void navigator.share({ title: tx("Mi tipo de roomie"), text, url });
     else await navigator.clipboard.writeText(`${text} ${url}`).catch(() => {});
   }
 
@@ -46,9 +47,9 @@ export default function RoomieQuiz() {
   return (
     <div className="flex flex-col gap-4">
       <Link to="/app/settings?tab=actividad" className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-fg">
-        <ArrowLeft size={16} /> Configuración
+        <ArrowLeft size={16} /> {tx("Configuración")}
       </Link>
-      <h1 className="flex items-center gap-2 text-2xl font-bold"><Sparkles size={22} className="text-brand-500 dark:text-brand-300" /> ¿Qué tipo de roomie eres?</h1>
+      <h1 className="flex items-center gap-2 text-2xl font-bold"><Sparkles size={22} className="text-brand-500 dark:text-brand-300" /> {tx("¿Qué tipo de roomie eres?")}</h1>
 
       {result ? (
         <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}
@@ -57,10 +58,10 @@ export default function RoomieQuiz() {
           <h2 className="mt-3 text-2xl font-extrabold">{TYPES[result].title}</h2>
           <p className="mt-2 text-white/90">{TYPES[result].desc}</p>
           <div className="mt-5 flex justify-center gap-3">
-            <Button className="!bg-surface !text-brand-600 dark:text-brand-300 hover:!bg-white/90" onClick={share}><Share2 size={16} /> Compartir</Button>
-            <Button variant="secondary" className="!bg-white/15 !text-white" onClick={() => { setResult(null); setAnswers({}); }}>Repetir</Button>
+            <Button className="!bg-surface !text-brand-600 dark:text-brand-300 hover:!bg-white/90" onClick={share}><Share2 size={16} /> {tx("Compartir")}</Button>
+            <Button variant="secondary" className="!bg-white/15 !text-white" onClick={() => { setResult(null); setAnswers({}); }}>{tx("Repetir")}</Button>
           </div>
-          <p className="mt-3 text-xs text-white/70">Se ha añadido a tu perfil para que otros vean tu rollo.</p>
+          <p className="mt-3 text-xs text-white/70">{tx("Se ha añadido a tu perfil para que otros vean tu rollo.")}</p>
         </motion.div>
       ) : (
         <>
@@ -79,7 +80,7 @@ export default function RoomieQuiz() {
               </div>
             </div>
           ))}
-          <Button disabled={!done} onClick={finish}>Ver mi resultado</Button>
+          <Button disabled={!done} onClick={finish}>{tx("Ver mi resultado")}</Button>
         </>
       )}
     </div>

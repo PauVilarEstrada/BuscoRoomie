@@ -1,3 +1,4 @@
+import { tx } from "../lib/tx";
 import { useEffect, useState } from "react";
 import { useParams, useNavigate, Link } from "react-router";
 import { Users } from "lucide-react";
@@ -35,7 +36,7 @@ export default function JoinGroup() {
       const gid = await joinGroup(token);
       navigate(`/app/groups/${gid}`);
     } catch (e) {
-      setError(e instanceof Error ? e.message : "No se pudo unir al grupo");
+      setError(e instanceof Error ? e.message : tx("No se pudo unir al grupo"));
     } finally {
       setJoining(false);
     }
@@ -49,27 +50,27 @@ export default function JoinGroup() {
           <div className="h-8 w-8 animate-spin rounded-full border-2 border-brand-500 border-t-transparent mx-auto" />
         ) : !info ? (
           <>
-            <h1 className="text-2xl font-bold">Invitación no válida</h1>
-            <p className="mt-2 text-sm text-muted">Este enlace no existe.</p>
-            <Link to="/" className="mt-6 inline-block text-sm font-semibold text-brand-500 dark:text-brand-300 hover:underline">Ir al inicio</Link>
+            <h1 className="text-2xl font-bold">{tx("Invitación no válida")}</h1>
+            <p className="mt-2 text-sm text-muted">{tx("Este enlace no existe.")}</p>
+            <Link to="/" className="mt-6 inline-block text-sm font-semibold text-brand-500 dark:text-brand-300 hover:underline">{tx("Ir al inicio")}</Link>
           </>
         ) : info.expired ? (
           <>
-            <h1 className="text-2xl font-bold">Invitación caducada</h1>
-            <p className="mt-2 text-sm text-muted">Pide a tus roomies un enlace nuevo.</p>
+            <h1 className="text-2xl font-bold">{tx("Invitación caducada")}</h1>
+            <p className="mt-2 text-sm text-muted">{tx("Pide a tus roomies un enlace nuevo.")}</p>
           </>
         ) : (
           <>
             <span className="mx-auto mb-4 grid h-16 w-16 place-items-center rounded-2xl bg-brand-50 text-brand-500 dark:bg-brand-500/10 dark:text-brand-400">
               <Users size={30} />
             </span>
-            <h1 className="text-2xl font-bold">Te han invitado a un grupo</h1>
+            <h1 className="text-2xl font-bold">{tx("Te han invitado a un grupo")}</h1>
             <p className="mt-2 text-sm text-muted">
-              <strong>{info.name}</strong> · {info.members} miembro{info.members !== 1 ? "s" : ""}. Únete para buscar piso juntos.
+              <strong>{info.name}</strong> · {info.members} miembro{info.members !== 1 ? "s" : ""}{tx(". Únete para buscar piso juntos.")}
             </p>
             {error && <p className="mt-3 text-sm text-red-500">{error}</p>}
             <Button className="mt-6 w-full" disabled={joining} onClick={join}>
-              {joining ? "Uniéndote…" : session ? "Unirme al grupo" : "Crear cuenta y unirme"}
+              {joining ? tx("Uniéndote…") : session ? tx("Unirme al grupo") : tx("Crear cuenta y unirme")}
             </Button>
           </>
         )}

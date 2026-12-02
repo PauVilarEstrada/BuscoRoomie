@@ -1,3 +1,4 @@
+import { tx } from "../../lib/tx";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 import { motion } from "framer-motion";
@@ -31,10 +32,10 @@ export default function WhoLikedYou() {
     <div className="flex flex-col gap-4">
       <div>
         <h1 className="flex items-center gap-2 text-2xl font-bold">
-          <Heart size={22} className="text-brand-500 dark:text-brand-300" fill="currentColor" /> Te han dado like
+          <Heart size={22} className="text-brand-500 dark:text-brand-300" fill="currentColor" /> {tx("Te han dado like")}
         </h1>
         <p className="text-sm text-muted">
-          {count === 0 ? "Todavía nadie, ¡sigue swipeando!" : `${count} persona${count !== 1 ? "s" : ""} quiere${count === 1 ? "" : "n"} conocerte`}
+          {count === 0 ? tx("Todavía nadie, ¡sigue swipeando!") : (count === 1 ? tx("1 persona quiere conocerte") : tx("{{v0}} personas quieren conocerte", { v0: count }))}
         </p>
       </div>
 
@@ -45,12 +46,12 @@ export default function WhoLikedYou() {
           className="relative overflow-hidden rounded-3xl border border-brand-200 bg-gradient-to-br from-brand-500 to-brand-700 p-8 text-center text-white dark:border-brand-500/30"
         >
           <Lock size={32} className="mx-auto" />
-          <p className="mt-3 text-2xl font-extrabold">{count} me gusta esperándote</p>
+          <p className="mt-3 text-2xl font-extrabold">{count} {tx("me gusta esperándote")}</p>
           <p className="mt-1 text-white/90">
-            Descubre quién te ha dado like y devuélveselo al instante con Plus o Pro.
+            {tx("Descubre quién te ha dado like y devuélveselo al instante. Gratis para todos.")}
           </p>
           <Button className="mt-5 !bg-surface !text-brand-600 dark:text-brand-300 hover:!bg-white/90" onClick={() => navigate("/pricing")}>
-            <Crown size={16} /> Ver quién ha sido
+            <Crown size={16} /> {tx("Ver quién ha sido")}
           </Button>
         </motion.div>
       )}

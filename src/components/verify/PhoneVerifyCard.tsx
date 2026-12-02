@@ -1,3 +1,4 @@
+import { tx } from "../../lib/tx";
 import { useState } from "react";
 import { BadgeCheck, Phone } from "lucide-react";
 import Button from "../ui/Button";
@@ -24,8 +25,8 @@ export default function PhoneVerifyCard() {
           <BadgeCheck size={22} fill="currentColor" fillOpacity={0.2} />
         </span>
         <div>
-          <h2 className="text-sm font-semibold">Teléfono verificado ✓</h2>
-          <p className="text-sm text-muted">Tu perfil muestra la insignia de verificado.</p>
+          <h2 className="text-sm font-semibold">{tx("Teléfono verificado ✓")}</h2>
+          <p className="text-sm text-muted">{tx("Tu perfil muestra la insignia de verificado.")}</p>
         </div>
       </section>
     );
@@ -36,19 +37,19 @@ export default function PhoneVerifyCard() {
     try {
       await requestPhoneCode();
       setStep("sent");
-      setMsg("Te hemos enviado un código por SMS. Caduca en 15 minutos.");
+      setMsg(tx("Te hemos enviado un código por SMS. Caduca en 15 minutos."));
     } catch {
-      setMsg("No se pudo enviar. ¿Has añadido tu teléfono y configurado el envío de SMS?");
+      setMsg(tx("No se pudo enviar. ¿Has añadido tu teléfono y configurado el envío de SMS?"));
     } finally { setBusy(false); }
   }
 
   async function verify() {
-    if (!isValidFormat(code)) { setMsg("El código son 6 caracteres: 5 números y 1 letra."); return; }
+    if (!isValidFormat(code)) { setMsg(tx("El código son 6 caracteres: 5 números y 1 letra.")); return; }
     setBusy(true); setMsg(null);
     try {
       const ok = await verifyPhoneCode(code);
       if (ok) { await refresh(); }
-      else setMsg("Código incorrecto o caducado.");
+      else setMsg(tx("Código incorrecto o caducado."));
     } finally { setBusy(false); }
   }
 
@@ -59,9 +60,9 @@ export default function PhoneVerifyCard() {
           <Phone size={22} />
         </span>
         <div>
-          <h2 className="text-sm font-semibold">Verifica tu teléfono</h2>
+          <h2 className="text-sm font-semibold">{tx("Verifica tu teléfono")}</h2>
           <p className="text-sm text-muted">
-            Consigue la insignia de perfil verificado y genera más confianza.
+            {tx("Consigue la insignia de perfil verificado y genera más confianza.")}
           </p>
         </div>
       </div>
@@ -72,19 +73,19 @@ export default function PhoneVerifyCard() {
             value={code}
             onChange={(e) => setCode(e.target.value.toUpperCase())}
             maxLength={6}
-            placeholder="Código (ej. 4K7 2 9 1)"
+            placeholder={tx("Código (ej. 4K7 2 9 1)")}
             className="tracking-[0.3em] uppercase"
           />
         )}
         {msg && <p className="text-xs text-muted">{msg}</p>}
         {step === "idle" ? (
           <Button variant="secondary" disabled={busy} onClick={send}>
-            {busy ? "Enviando…" : "Enviarme un código por SMS"}
+            {busy ? tx("Enviando…") : tx("Enviarme un código por SMS")}
           </Button>
         ) : (
           <div className="flex gap-2">
-            <Button className="flex-1" disabled={busy} onClick={verify}>Verificar</Button>
-            <Button variant="ghost" disabled={busy} onClick={send}>Reenviar</Button>
+            <Button className="flex-1" disabled={busy} onClick={verify}>{tx("Verificar")}</Button>
+            <Button variant="ghost" disabled={busy} onClick={send}>{tx("Reenviar")}</Button>
           </div>
         )}
       </div>

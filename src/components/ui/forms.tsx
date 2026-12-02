@@ -1,3 +1,4 @@
+import { tx } from "../../lib/tx";
 import { useId, useState } from "react";
 import type { InputHTMLAttributes, SelectHTMLAttributes, ReactNode } from "react";
 import { X } from "lucide-react";
@@ -120,7 +121,7 @@ export function ChipsInput({ label, values, onChange, placeholder, suggest }: {
               className="inline-flex items-center gap-1 rounded-full bg-brand-50 px-3 py-1 text-xs font-medium text-brand-600 dark:bg-brand-500/10 dark:text-brand-400"
             >
               {v}
-              <button type="button" onClick={() => onChange(values.filter((x) => x !== v))} aria-label={`Quitar ${v}`}>
+              <button type="button" onClick={() => onChange(values.filter((x) => x !== v))} aria-label={tx("Quitar {{v0}}", { v0: v })}>
                 <X size={12} />
               </button>
             </span>

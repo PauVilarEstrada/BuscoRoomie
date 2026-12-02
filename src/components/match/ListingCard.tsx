@@ -1,3 +1,4 @@
+import { tx } from "../../lib/tx";
 import WhyMatch from "./WhyMatch";
 import CommuteInfo from "./CommuteInfo";
 import { useState, useEffect, type ReactNode } from "react";
@@ -68,14 +69,14 @@ export default function ListingCard({ profile, me, footer, onReport, onShare, ex
     { icon: Users, label: `${p.total_people} pers.` },
     p.floor ? { icon: Building2, label: p.floor } : null,
     p.orientation ? { icon: Compass, label: p.orientation } : null,
-    p.energy_cert ? { icon: Zap, label: `Cert. ${p.energy_cert}` } : null,
-    { icon: BedDouble, label: p.room_furnished ? "Amueblada" : "Sin amueblar" },
-    p.room_has_bathroom ? { icon: Bath, label: "Baño propio" } : null,
+    p.energy_cert ? { icon: Zap, label: tx("Cert. {{v0}}", { v0: p.energy_cert }) } : null,
+    { icon: BedDouble, label: p.room_furnished ? tx("Amueblada") : tx("Sin amueblar") },
+    p.room_has_bathroom ? { icon: Bath, label: tx("Baño propio") } : null,
   ].filter(Boolean) as { icon: typeof Users; label: string }[];
 
   const amenities = ([
-    ["Ascensor", p.has_elevator], ["Terraza", p.has_terrace], ["A/C", p.has_ac],
-    ["Calefacción", p.has_heating], ["Lavavajillas", p.has_dishwasher], ["Escritorio", p.room_has_desk],
+    [tx("Ascensor"), p.has_elevator], [tx("Terraza"), p.has_terrace], ["A/C", p.has_ac],
+    [tx("Calefacción"), p.has_heating], [tx("Lavavajillas"), p.has_dishwasher], [tx("Escritorio"), p.room_has_desk],
   ] as [string, boolean][]).filter(([, v]) => v).map(([l]) => l);
 
   return (
@@ -90,13 +91,13 @@ export default function ListingCard({ profile, me, footer, onReport, onShare, ex
         )}
         <div className="absolute left-3 top-3 z-10 flex gap-1.5">
           {onReport && (
-            <button onClick={onReport} aria-label="Denunciar" title="Denunciar"
+            <button onClick={onReport} aria-label={tx("Denunciar")} title={tx("Denunciar")}
               className="grid h-8 w-8 place-items-center rounded-full bg-black/35 text-white/90 backdrop-blur hover:bg-red-500">
               <Flag size={14} />
             </button>
           )}
           {onShare && (
-            <button onClick={onShare} aria-label="Compartir en un chat" title="Compartir en un chat"
+            <button onClick={onShare} aria-label={tx("Compartir en un chat")} title={tx("Compartir en un chat")}
               className="grid h-8 w-8 place-items-center rounded-full bg-black/35 text-white/90 backdrop-blur hover:bg-brand-600">
               <Share2 size={14} />
             </button>
@@ -112,30 +113,30 @@ export default function ListingCard({ profile, me, footer, onReport, onShare, ex
               {p.price} <span className="text-base font-semibold">€/mes</span>
               {p.prev_price && p.prev_price > p.price && (
                 <span className="rounded-md bg-emerald-100 px-1.5 py-0.5 text-[11px] font-bold text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400">
-                  ↓ antes {p.prev_price} €
+                  {tx("↓ antes")}{" "}{p.prev_price} €
                 </span>
               )}
             </p>
             <p className="text-xs text-subtle">
-              {p.bills_included ? "Gastos incluidos" : "Gastos aparte"}
-              {p.community_fees ? ` · comunidad ${p.community_fees} €` : ""}
-              {!p.bills_included && p.community_fees ? ` · total ~${monthly} €` : ""}
+              {p.bills_included ? tx("Gastos incluidos") : tx("Gastos aparte")}
+              {p.community_fees ? tx(" · comunidad {{v0}} €", { v0: p.community_fees }) : ""}
+              {!p.bills_included && p.community_fees ? tx(" · total ~{{v0}} €", { v0: monthly }) : ""}
             </p>
             {suspicious && (
               <p role="note" className="mt-1 flex items-start gap-1.5 rounded-lg bg-amber-50 px-2 py-1.5 text-xs font-medium text-amber-900 dark:bg-amber-500/10 dark:text-amber-200">
                 <AlertTriangle size={14} className="mt-px shrink-0" />
-                Precio muy por debajo de la zona. Visita el piso antes de pagar nada y no envíes dinero por adelantado.
+                {tx("Precio muy por debajo de la zona. Visita el piso antes de pagar nada y no envíes dinero por adelantado.")}
               </p>
             )}
             {zoneAvg && !suspicious && (
               <p className={`text-xs font-medium ${p.price < zoneAvg ? "text-emerald-500" : p.price > zoneAvg * 1.15 ? "text-red-500" : "text-subtle"}`}>
-                {p.price < zoneAvg ? "💚 Por debajo de" : p.price > zoneAvg * 1.15 ? "Por encima de" : "En línea con"} la media de la zona ({zoneAvg} €)
+                {p.price < zoneAvg ? tx("💚 Por debajo de") : p.price > zoneAvg * 1.15 ? tx("Por encima de") : tx("En línea con")} {tx("la media de la zona (")}{zoneAvg} €)
               </p>
             )}
           </div>
           {p.deposit_months > 0 && (
             <span className="rounded-lg bg-surface-2 px-2 py-1 text-[11px] font-semibold text-muted">
-              Fianza {p.deposit_months} {p.deposit_months === 1 ? "mes" : "meses"}
+              {tx("Fianza")}{" "}{p.deposit_months} {p.deposit_months === 1 ? "mes" : "meses"}
             </span>
           )}
         </div>
@@ -160,9 +161,9 @@ export default function ListingCard({ profile, me, footer, onReport, onShare, ex
         {/* Etiquetas destacadas */}
         {(p.lgbt_friendly || p.has_couple || p.short_term || p.home_language) && (
           <div className="mt-2 flex flex-wrap gap-1.5">
-            {p.lgbt_friendly && <span className="rounded-full bg-fuchsia-50 px-2.5 py-1 text-[11px] font-medium text-fuchsia-600 dark:bg-fuchsia-500/10 dark:text-fuchsia-400">🏳️‍🌈 LGTBI-friendly</span>}
-            {p.has_couple && <span className="rounded-full bg-surface-2 px-2.5 py-1 text-[11px] font-medium">👫 Ya vive una pareja</span>}
-            {p.short_term && <span className="rounded-full bg-surface-2 px-2.5 py-1 text-[11px] font-medium">📅 Temporada</span>}
+            {p.lgbt_friendly && <span className="rounded-full bg-fuchsia-50 px-2.5 py-1 text-[11px] font-medium text-fuchsia-600 dark:bg-fuchsia-500/10 dark:text-fuchsia-400">{tx("🏳️‍🌈 LGTBI-friendly")}</span>}
+            {p.has_couple && <span className="rounded-full bg-surface-2 px-2.5 py-1 text-[11px] font-medium">{tx("👫 Ya vive una pareja")}</span>}
+            {p.short_term && <span className="rounded-full bg-surface-2 px-2.5 py-1 text-[11px] font-medium">{tx("📅 Temporada")}</span>}
             {p.home_language && <span className="rounded-full bg-surface-2 px-2.5 py-1 text-[11px] font-medium">🗣️ {p.home_language}</span>}
           </div>
         )}
@@ -170,14 +171,14 @@ export default function ListingCard({ profile, me, footer, onReport, onShare, ex
         {/* Disponibilidad */}
         {p.available_from && (
           <p className="mt-2 inline-flex items-center gap-1 text-xs text-muted">
-            <Calendar size={12} /> Disponible desde {new Date(p.available_from).toLocaleDateString("es-ES")}
+            <Calendar size={12} /> {tx("Disponible desde")}{" "}{new Date(p.available_from).toLocaleDateString("es-ES")}
           </p>
         )}
 
         {/* Habitaciones del piso (si hay más de una) */}
         {rooms.length > 0 && (
           <div className="mt-3 space-y-1.5">
-            <p className="text-[11px] font-semibold text-subtle">Habitaciones</p>
+            <p className="text-[11px] font-semibold text-subtle">{tx("Habitaciones")}</p>
             {rooms.map((r) => (
               <div key={r.id} className={`flex items-center justify-between rounded-xl border px-3 py-2 text-sm ${
                 r.status === "alquilada"
@@ -190,9 +191,9 @@ export default function ListingCard({ profile, me, footer, onReport, onShare, ex
                 <span className="flex shrink-0 items-center gap-2">
                   <span className="font-bold text-brand-500 dark:text-brand-300">{r.price} €</span>
                   {r.status === "alquilada" ? (
-                    <span className="rounded-full bg-zinc-200 px-2 py-0.5 text-[10px] font-bold text-muted dark:bg-zinc-700 dark:text-zinc-300">Alquilada</span>
+                    <span className="rounded-full bg-zinc-200 px-2 py-0.5 text-[10px] font-bold text-muted dark:bg-zinc-700 dark:text-zinc-300">{tx("Alquilada")}</span>
                   ) : (
-                    <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400">Disponible</span>
+                    <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400">{tx("Disponible")}</span>
                   )}
                 </span>
               </div>
@@ -208,7 +209,7 @@ export default function ListingCard({ profile, me, footer, onReport, onShare, ex
 
         {/* Ver más: servicios, vídeo, disponibilidad */}
         <button onClick={() => setOpen((v) => !v)} className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-brand-500 dark:text-brand-300">
-          {open ? "Ver menos" : "Ver más"}
+          {open ? tx("Ver menos") : tx("Ver más")}
           <motion.span animate={{ rotate: open ? 180 : 0 }}><ChevronDown size={16} /></motion.span>
         </button>
         <AnimatePresence initial={false}>
@@ -225,12 +226,12 @@ export default function ListingCard({ profile, me, footer, onReport, onShare, ex
               )}
               {p.video_url && embedUrl(p.video_url) && (
                 <div className="mt-3 overflow-hidden rounded-xl">
-                  <iframe src={embedUrl(p.video_url)!} title="Tour" allowFullScreen className="aspect-video w-full" loading="lazy" />
+                  <iframe src={embedUrl(p.video_url)!} title={tx("Tour")} allowFullScreen className="aspect-video w-full" loading="lazy" />
                 </div>
               )}
               {((p.unavailable && p.unavailable.length > 0) || p.available_from) && (
                 <div className="mt-3">
-                  <p className="mb-1 text-[11px] font-semibold text-subtle">Disponibilidad</p>
+                  <p className="mb-1 text-[11px] font-semibold text-subtle">{tx("Disponibilidad")}</p>
                   <AvailabilityCalendar availableFrom={p.available_from} unavailable={p.unavailable ?? []} />
                 </div>
               )}

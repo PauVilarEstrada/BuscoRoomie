@@ -1,6 +1,6 @@
+import { tx } from "../lib/tx";
 import { api, ApiError, rpc } from "../lib/api";
 import { one, ageFrom } from "../types/db";
-import { isPaidUser } from "../lib/badges";
 import type { Profile, GenderPref, Match } from "../types/db";
 
 /* ============================================================
@@ -274,12 +274,10 @@ export function scoreCandidate(me: Profile, cand: Profile): number {
 
   // Boost: los perfiles con boost vigente aparecen primero
   const boosted = cand.boost_until && new Date(cand.boost_until) > new Date() ? 0.5 : 0;
-  // Visibilidad premium: los miembros de pago aparecen antes (ventaja de plan)
-  const premium = isPaidUser(cand) ? 0.18 : 0;
   // LGTBI-friendly: si lo prefieres, esos pisos suman
   const lgbt = (roleData(me).seeker?.lgbt_pref && roleData(cand).provider?.lgbt_friendly) ? 0.12 : 0;
 
-  return base + boosted + premium + lgbt + (Math.random() - 0.5) * 0.04; // jitter
+  return base + boosted + lgbt + (Math.random() - 0.5) * 0.04; // jitter
 }
 
 /* ============================================================
@@ -322,35 +320,35 @@ export function compatibility(me: Profile, cand: Profile): CompatReport {
   const budget = budgetOf(me) ?? budgetOf(cand);
   const price = priceOf(cand) ?? priceOf(me);
   if (budget != null && price != null && price <= budget) {
-    highlights.push({ key: "budget", label: "Encaja en tu presupuesto", strong: price <= budget * 0.85 });
+    highlights.push({ key: "budget", label: tx("Encaja en tu presupuesto"), strong: price <= budget * 0.85 });
   }
 
   // Zona en común
   const zA = zonesOf(me), zB = zonesOf(cand);
   if (zA.length && zB.length && zonesOverlap(zA, zB)) {
-    highlights.push({ key: "zone", label: "Buscáis en la misma zona", strong: true });
+    highlights.push({ key: "zone", label: tx("Buscáis en la misma zona"), strong: true });
   }
 
   if (a && b) {
     if (Math.abs(a.tidiness - b.tidiness) <= 1)
-      highlights.push({ key: "tidiness", label: "Mismo nivel de orden", strong: a.tidiness === b.tidiness });
+      highlights.push({ key: "tidiness", label: tx("Mismo nivel de orden"), strong: a.tidiness === b.tidiness });
     if (Math.abs(a.social - b.social) <= 1)
-      highlights.push({ key: "social", label: "Vida social parecida", strong: a.social === b.social });
+      highlights.push({ key: "social", label: tx("Vida social parecida"), strong: a.social === b.social });
     if (a.schedule != null && b.schedule != null && Math.abs(a.schedule - b.schedule) <= 1)
-      highlights.push({ key: "schedule", label: "Horarios compatibles", strong: a.schedule === b.schedule });
+      highlights.push({ key: "schedule", label: tx("Horarios compatibles"), strong: a.schedule === b.schedule });
     if (a.smoker === b.smoker)
-      highlights.push({ key: "smoke", label: a.smoker ? "Ambos fumáis" : "Ninguno fuma", strong: true });
+      highlights.push({ key: "smoke", label: a.smoker ? tx("Ambos fumáis") : tx("Ninguno fuma"), strong: true });
     if (a.hasOrNeedsPet && b.hasOrNeedsPet)
-      highlights.push({ key: "pets", label: "Los dos con mascota", strong: true });
+      highlights.push({ key: "pets", label: tx("Los dos con mascota"), strong: true });
     else if (a.hasOrNeedsPet || b.hasOrNeedsPet)
       highlights.push({ key: "pets", label: "Pet-friendly", strong: false });
   }
 
   // Ocupación y edad
   if (me.occupation === cand.occupation)
-    highlights.push({ key: "occupation", label: "Misma ocupación", strong: false });
+    highlights.push({ key: "occupation", label: tx("Misma ocupación"), strong: false });
   if (Math.abs(ageFrom(me.birth_date) - ageFrom(cand.birth_date)) <= 4)
-    highlights.push({ key: "age", label: "Edad similar", strong: false });
+    highlights.push({ key: "age", label: tx("Edad similar"), strong: false });
 
   return { percent, highlights };
 }
@@ -458,27 +456,27 @@ export function matchReasons(me: Profile, cand: Profile): MatchReason[] {
   const text = (h: CompatHighlight): string => {
     switch (h.key) {
       case "budget":
-        if (myBudget != null && theirPrice != null) return `Cuesta ${theirPrice} €, dentro de tu presupuesto de ${myBudget} €`;
-        if (myPrice != null && theirBudget != null) return `Su presupuesto (${theirBudget} €) cubre tu precio de ${myPrice} €`;
+        if (myBudget != null && theirPrice != null) return tx("Cuesta {{v0}} €, dentro de tu presupuesto de {{v1}} €", { v0: theirPrice, v1: myBudget });
+        if (myPrice != null && theirBudget != null) return tx("Su presupuesto ({{v0}} €) cubre tu precio de {{v1}} €", { v0: theirBudget, v1: myPrice });
         return h.label;
       case "zone": {
         const z = commonZone(me, cand);
-        return z ? `Los dos buscáis en ${z}` : h.label;
+        return z ? tx("Los dos buscáis en {{v0}}", { v0: z }) : h.label;
       }
       case "tidiness":
-        return a && b && a.tidiness === b.tidiness ? `Mismo nivel de orden (${a.tidiness}/${SLIDER_MAX})` : "Nivel de orden muy parecido";
+        return a && b && a.tidiness === b.tidiness ? tx("Mismo nivel de orden ({{v0}}/{{v1}})", { v0: a.tidiness, v1: SLIDER_MAX }) : tx("Nivel de orden muy parecido");
       case "schedule":
-        return a && b && a.schedule === b.schedule ? "Mismos horarios" : "Horarios compatibles";
+        return a && b && a.schedule === b.schedule ? tx("Mismos horarios") : tx("Horarios compatibles");
       case "social":
-        return a && b && a.social === b.social ? "Misma idea de vida social en casa" : "Vida social parecida en casa";
+        return a && b && a.social === b.social ? tx("Misma idea de vida social en casa") : tx("Vida social parecida en casa");
       case "smoke":
-        return h.label === "Ninguno fuma" ? "Ninguno de los dos fuma" : "Los dos fumáis";
+        return a && !a.smoker ? tx("Ninguno de los dos fuma") : tx("Los dos fumáis");
       case "pets":
-        return h.strong ? "Los dos tenéis o queréis mascota" : "Mascotas bienvenidas";
+        return h.strong ? tx("Los dos tenéis o queréis mascota") : tx("Mascotas bienvenidas");
       case "age":
-        return ageGap === 0 ? "Tenéis la misma edad" : `Os lleváis ${ageGap} ${ageGap === 1 ? "año" : "años"}`;
+        return ageGap === 0 ? tx("Tenéis la misma edad") : (ageGap === 1 ? tx("Os lleváis 1 año") : tx("Os lleváis {{v0}} años", { v0: ageGap }));
       case "occupation":
-        return "Tenéis la misma ocupación";
+        return tx("Tenéis la misma ocupación");
       default:
         return h.label;
     }

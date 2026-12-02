@@ -1,3 +1,4 @@
+import { tx } from "../../lib/tx";
 import { useEffect, useMemo, useRef, useState } from "react";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
@@ -76,30 +77,30 @@ function pinIcon() {
 
 // Ciudades grandes de España para saltar rápido
 const CITIES: { name: string; c: [number, number] }[] = [
-  { name: "Madrid", c: [40.4168, -3.7038] },
-  { name: "Barcelona", c: [41.3874, 2.1686] },
-  { name: "Valencia", c: [39.4699, -0.3763] },
-  { name: "Sevilla", c: [37.3891, -5.9845] },
-  { name: "Bilbao", c: [43.263, -2.935] },
-  { name: "Málaga", c: [36.7213, -4.4214] },
-  { name: "Granada", c: [37.1773, -3.5986] },
-  { name: "Pamplona", c: [42.8125, -1.6458] },
-  { name: "Zaragoza", c: [41.6488, -0.8891] },
+  { name: tx("Madrid"), c: [40.4168, -3.7038] },
+  { name: tx("Barcelona"), c: [41.3874, 2.1686] },
+  { name: tx("Valencia"), c: [39.4699, -0.3763] },
+  { name: tx("Sevilla"), c: [37.3891, -5.9845] },
+  { name: tx("Bilbao"), c: [43.263, -2.935] },
+  { name: tx("Málaga"), c: [36.7213, -4.4214] },
+  { name: tx("Granada"), c: [37.1773, -3.5986] },
+  { name: tx("Pamplona"), c: [42.8125, -1.6458] },
+  { name: tx("Zaragoza"), c: [41.6488, -0.8891] },
 ];
 
 // Universidades principales (capa opcional del mapa)
 const UNIVERSITIES: { name: string; c: [number, number] }[] = [
-  { name: "UCM (Madrid)", c: [40.4459, -3.7286] },
-  { name: "UAM (Madrid)", c: [40.5445, -3.6969] },
-  { name: "UB (Barcelona)", c: [41.3868, 2.1641] },
-  { name: "UAB (Barcelona)", c: [41.5009, 2.1005] },
-  { name: "UV (Valencia)", c: [39.4788, -0.3428] },
-  { name: "US (Sevilla)", c: [37.3772, -5.9869] },
-  { name: "EHU (Bilbao)", c: [43.3327, -2.9700] },
-  { name: "UMA (Málaga)", c: [36.7167, -4.4776] },
-  { name: "UGR (Granada)", c: [37.1841, -3.6069] },
-  { name: "UNAV (Pamplona)", c: [42.7975, -1.6631] },
-  { name: "Unizar (Zaragoza)", c: [41.6835, -0.8886] },
+  { name: tx("UCM (Madrid)"), c: [40.4459, -3.7286] },
+  { name: tx("UAM (Madrid)"), c: [40.5445, -3.6969] },
+  { name: tx("UB (Barcelona)"), c: [41.3868, 2.1641] },
+  { name: tx("UAB (Barcelona)"), c: [41.5009, 2.1005] },
+  { name: tx("UV (Valencia)"), c: [39.4788, -0.3428] },
+  { name: tx("US (Sevilla)"), c: [37.3772, -5.9869] },
+  { name: tx("EHU (Bilbao)"), c: [43.3327, -2.9700] },
+  { name: tx("UMA (Málaga)"), c: [36.7167, -4.4776] },
+  { name: tx("UGR (Granada)"), c: [37.1841, -3.6069] },
+  { name: tx("UNAV (Pamplona)"), c: [42.7975, -1.6631] },
+  { name: tx("Unizar (Zaragoza)"), c: [41.6835, -0.8886] },
 ];
 
 // ¿El punto está dentro del polígono? (ray casting)
@@ -262,12 +263,12 @@ export default function MapView() {
       const pid = r.profiles?.id ?? r.profile_id;
       marker.bindPopup(
         `<div style="min-width:190px">${img}
-          <strong>${r.profiles?.name ?? "Habitación"}</strong><br/>
+          <strong>${r.profiles?.name ?? tx("Habitación")}</strong><br/>
           <span style="color:#71717a;font-size:12px">${r.flat_location}</span><br/>
           <strong style="color:#ec4899">${r.price} €/mes</strong>
           ${r.bills_included ? ' <span style="color:#71717a;font-size:12px">· gastos incluidos</span>' : ""}
           <button data-listing="${pid}" style="margin-top:8px;width:100%;background:#ec4899;color:#fff;border:none;
-            border-radius:10px;padding:8px;font-weight:700;font-size:13px;cursor:pointer">Ver ficha completa</button>
+            border-radius:10px;padding:8px;font-weight:700;font-size:13px;cursor:pointer">${tx("Ver ficha completa")}</button>
         </div>`
       );
       // Puente Leaflet → React: al abrir el popup, escuchamos el botón
@@ -336,7 +337,7 @@ export default function MapView() {
             value={filters.q}
             onChange={(e) => setF("q", e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && search()}
-            placeholder="Buscar ciudad o barrio (ej. Malasaña, Madrid)"
+            placeholder={tx("Buscar ciudad o barrio (ej. Malasaña, Madrid)")}
             className="w-full rounded-xl border border-line bg-surface py-2.5 pr-3 pl-9 text-sm outline-none focus:border-brand-500"
           />
         </div>
@@ -344,7 +345,7 @@ export default function MapView() {
           className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-500 text-white transition hover:bg-brand-600 disabled:opacity-50">
           {searching ? <span className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" /> : <Search size={18} />}
         </button>
-        <button onClick={useMyLocation} aria-label="Mi ubicación"
+        <button onClick={useMyLocation} aria-label={tx("Mi ubicación")}
           className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-line text-muted transition hover:bg-zinc-100 dark:hover:bg-zinc-800">
           <Crosshair size={18} />
         </button>
@@ -374,53 +375,53 @@ export default function MapView() {
           className={`shrink-0 rounded-full border px-3 py-1.5 text-xs font-semibold transition ${
             showUnis ? "border-indigo-400 bg-indigo-50 text-indigo-600 dark:bg-indigo-500/10 dark:text-indigo-400" : "border-line text-muted"
           }`}>
-          🎓 Universidades
+          {tx("🎓 Universidades")}
         </button>
         {!drawing && zone.length === 0 && (
           <button onClick={() => { setDrawing(true); setZone([]); }}
             className="shrink-0 rounded-full border border-brand-300 px-3 py-1.5 text-xs font-semibold text-brand-500 dark:text-brand-300">
-            ✏️ Dibujar mi zona
+            {tx("✏️ Dibujar mi zona")}
           </button>
         )}
         {drawing && (
           <>
             <button onClick={() => setDrawing(false)}
               className="shrink-0 rounded-full bg-brand-500 px-3 py-1.5 text-xs font-bold text-white">
-              ✓ Listo ({zone.length} puntos)
+              {tx("✓ Listo (")}{zone.length} puntos)
             </button>
             <button onClick={() => setZone((z) => z.slice(0, -1))}
               className="shrink-0 rounded-full border border-line px-3 py-1.5 text-xs font-medium text-muted">
-              Deshacer punto
+              {tx("Deshacer punto")}
             </button>
           </>
         )}
         {!drawing && zone.length > 0 && (
           <button onClick={() => setZone([])}
             className="shrink-0 rounded-full border border-line px-3 py-1.5 text-xs font-medium text-muted">
-            Borrar zona
+            {tx("Borrar zona")}
           </button>
         )}
       </div>
       {drawing && (
-        <p className="text-xs text-brand-500 dark:text-brand-300">Toca el mapa para marcar los vértices de tu zona de búsqueda.</p>
+        <p className="text-xs text-brand-500 dark:text-brand-300">{tx("Toca el mapa para marcar los vértices de tu zona de búsqueda.")}</p>
       )}
 
       {/* Panel de filtros avanzados */}
       {showFilters && (
         <div className="max-h-[45vh] overflow-y-auto rounded-2xl border border-line bg-surface p-4">
           <div className="mb-3 flex items-center justify-between">
-            <h2 className="text-sm font-bold">Filtros</h2>
+            <h2 className="text-sm font-bold">{tx("Filtros")}</h2>
             <button onClick={() => { setFilters(DEFAULTS); setCenter(null); setNearUni(""); setZone([]); }}
               className="inline-flex items-center gap-1 text-xs text-subtle hover:text-red-500">
-              <X size={13} /> Limpiar todo
+              <X size={13} /> {tx("Limpiar todo")}
             </button>
           </div>
 
           <div className="mb-3 grid grid-cols-2 gap-2">
-            <input type="number" placeholder="Precio mín. €" value={filters.priceMin}
+            <input type="number" placeholder={tx("Precio mín. €")} value={filters.priceMin}
               onChange={(e) => setF("priceMin", e.target.value === "" ? "" : Number(e.target.value))}
               className="rounded-xl border border-line bg-surface px-3 py-2 text-sm outline-none focus:border-brand-500" />
-            <input type="number" placeholder="Precio máx. €" value={filters.priceMax}
+            <input type="number" placeholder={tx("Precio máx. €")} value={filters.priceMax}
               onChange={(e) => setF("priceMax", e.target.value === "" ? "" : Number(e.target.value))}
               className="rounded-xl border border-line bg-surface px-3 py-2 text-sm outline-none focus:border-brand-500" />
           </div>
@@ -428,47 +429,47 @@ export default function MapView() {
           {/* Radio de zona */}
           <div className="mb-3">
             <div className="mb-1 flex items-center justify-between text-sm">
-              <span className="font-medium">Radio de búsqueda</span>
+              <span className="font-medium">{tx("Radio de búsqueda")}</span>
               <span className="font-bold text-brand-500 dark:text-brand-300">
-                {filters.radiusKm === 0 ? "Toda España" : `${filters.radiusKm} km`}
+                {filters.radiusKm === 0 ? tx("Toda España") : `${filters.radiusKm} km`}
               </span>
             </div>
             <input type="range" min={0} max={50} step={1} value={filters.radiusKm}
               onChange={(e) => setF("radiusKm", Number(e.target.value))}
               className="w-full accent-brand-500" />
             {filters.radiusKm > 0 && !center && (
-              <p className="mt-1 text-xs text-amber-500">Busca una zona o usa tu ubicación para fijar el centro.</p>
+              <p className="mt-1 text-xs text-amber-500">{tx("Busca una zona o usa tu ubicación para fijar el centro.")}</p>
             )}
           </div>
 
           {/* Cerca de universidad */}
           <div className="mb-3">
-            <span className="mb-1.5 block text-sm font-medium">🎓 Cerca de una universidad (3 km)</span>
+            <span className="mb-1.5 block text-sm font-medium">{tx("🎓 Cerca de una universidad (3 km)")}</span>
             <select value={nearUni} onChange={(e) => { setNearUni(e.target.value); const u = UNIVERSITIES.find((x) => x.name === e.target.value); if (u) mapRef.current?.flyTo(u.c, 13, { duration: 0.8 }); }}
               className="w-full rounded-xl border border-line bg-surface px-3 py-2 text-sm outline-none focus:border-brand-500">
-              <option value="">Cualquiera</option>
+              <option value="">{tx("Cualquiera")}</option>
               {UNIVERSITIES.map((u) => <option key={u.name} value={u.name}>{u.name}</option>)}
             </select>
           </div>
 
           {/* Fianza */}
           <div className="mb-3">
-            <span className="mb-1.5 block text-sm font-medium">Fianza</span>
+            <span className="mb-1.5 block text-sm font-medium">{tx("Fianza")}</span>
             <div className="flex gap-1.5">
-              {([["", "Cualquiera"], ["0", "Sin fianza"], ["1", "1 mes"], ["2", "2 meses"]] as const).map(([v, l]) => (
+              {([["", tx("Cualquiera")], ["0", tx("Sin fianza")], ["1", tx("1 mes")], ["2", tx("2 meses")]] as const).map(([v, l]) => (
                 <button key={v} onClick={() => setF("deposit", v)} className={chip(filters.deposit === v)}>{l}</button>
               ))}
             </div>
           </div>
 
           {/* Características */}
-          <span className="mb-1.5 block text-sm font-medium">Características</span>
+          <span className="mb-1.5 block text-sm font-medium">{tx("Características")}</span>
           <div className="flex flex-wrap gap-1.5">
             {([
-              ["billsIncluded", "💡 Gastos incl."], ["furnished", "🛋️ Amueblada"],
-              ["privateBath", "🚿 Baño propio"], ["elevator", "🛗 Ascensor"],
-              ["ac", "❄️ A/C"], ["heating", "🔥 Calefacción"],
-              ["terrace", "🌿 Terraza"], ["dishwasher", "🍽️ Lavavajillas"],
+              ["billsIncluded", tx("💡 Gastos incl.")], ["furnished", tx("🛋️ Amueblada")],
+              ["privateBath", tx("🚿 Baño propio")], ["elevator", tx("🛗 Ascensor")],
+              ["ac", tx("❄️ A/C")], ["heating", tx("🔥 Calefacción")],
+              ["terrace", tx("🌿 Terraza")], ["dishwasher", tx("🍽️ Lavavajillas")],
             ] as const).map(([k, l]) => (
               <button key={k} onClick={() => setF(k, !filters[k])} className={chip(filters[k] as boolean)}>{l}</button>
             ))}

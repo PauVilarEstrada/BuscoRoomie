@@ -1,3 +1,4 @@
+import { tx } from "../../lib/tx";
 import { useId } from "react";
 import { Link } from "react-router";
 
@@ -23,7 +24,7 @@ export function LogoMark({ className = "h-9 w-9" }: { className?: string }) {
 
 export default function Logo({ to = "/", compact = false }: { to?: string; compact?: boolean }) {
   return (
-    <Link to={to} className="flex items-center gap-2.5" aria-label="Convivo, inicio">
+    <Link to={to} className="flex items-center gap-2.5" aria-label={tx("Convivo, inicio")}>
       <LogoMark className={compact ? "h-9 w-9" : "h-8 w-8"} />
       {!compact && <span className="text-[19px] font-bold tracking-tight text-fg">convivo</span>}
     </Link>

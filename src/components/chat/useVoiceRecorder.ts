@@ -1,3 +1,4 @@
+import { tx } from "../../lib/tx";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 const MAX_SECONDS = 120;
@@ -59,7 +60,7 @@ export function useVoiceRecorder(onRecorded: (blob: Blob, secs: number) => void)
         if (secsRef.current >= MAX_SECONDS) stop();
       }, TICK_MS);
     } catch {
-      setError("No se pudo acceder al micrófono. Revisa los permisos del navegador.");
+      setError(tx("No se pudo acceder al micrófono. Revisa los permisos del navegador."));
     }
   }, [recording, stop]);
 

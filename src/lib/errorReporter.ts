@@ -1,3 +1,4 @@
+import { tx } from "./tx";
 /**
  * Envía a nuestra API los errores del navegador (sin servicios externos).
  * Se deduplican en el cliente para no inundar la base de datos.
@@ -23,5 +24,5 @@ export function reportError(error: unknown, context?: string) {
 
 export function initErrorReporting() {
   window.addEventListener("error", (e) => reportError(e.error ?? e.message, "window.onerror"));
-  window.addEventListener("unhandledrejection", (e) => reportError(e.reason, "promesa sin capturar"));
+  window.addEventListener("unhandledrejection", (e) => reportError(e.reason, tx("promesa sin capturar")));
 }

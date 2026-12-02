@@ -1,3 +1,4 @@
+import { tx } from "./tx";
 import { rpc } from "./api";
 
 export type Presence = "now" | "recent" | "today" | "offline";
@@ -14,9 +15,9 @@ export function presenceOf(lastActiveAt?: string | null): Presence {
 
 export function presenceLabel(p: Presence): string | null {
   switch (p) {
-    case "now": return "Activo ahora";
-    case "recent": return "Activo hace un rato";
-    case "today": return "Activo hoy";
+    case "now": return tx("Activo ahora");
+    case "recent": return tx("Activo hace un rato");
+    case "today": return tx("Activo hoy");
     default: return null;
   }
 }

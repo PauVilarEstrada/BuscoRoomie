@@ -1,3 +1,4 @@
+import { tx } from "../lib/tx";
 import { useState } from "react";
 import { Link } from "react-router";
 import { Trans, useTranslation } from "react-i18next";
@@ -67,8 +68,8 @@ function PhoneMockup() {
                 <span className="rounded-full bg-white/20 px-2 py-0.5 text-[10px] font-bold text-white backdrop-blur">
                   {t("home.phone.badge")}
                 </span>
-                <p className="mt-1 font-bold text-white">Laura, 24</p>
-                <p className="text-xs text-white/80">Gràcia · {t("home.phone.price")}</p>
+                <p className="mt-1 font-bold text-white">{tx("Laura, 24")}</p>
+                <p className="text-xs text-white/80">{tx("Gràcia ·")}{" "}{t("home.phone.price")}</p>
               </div>
             </div>
             <motion.span
@@ -76,7 +77,7 @@ function PhoneMockup() {
               transition={{ duration: 4.5, times: [0, 0.5, 0.65, 0.76], repeat: Infinity, repeatDelay: 1 }}
               className="absolute top-4 left-3 -rotate-12 rounded-md border-4 border-emerald-300 px-2 py-0.5 text-lg font-extrabold text-emerald-300"
             >
-              LIKE
+              "LIKE"
             </motion.span>
           </motion.div>
           {/* Botones */}

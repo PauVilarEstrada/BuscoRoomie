@@ -1,3 +1,4 @@
+import { tx } from "../../lib/tx";
 import { useEffect, useState } from "react";
 import { useNavigate, Link } from "react-router";
 import { ArrowLeft, Users, MapPin, Euro } from "lucide-react";
@@ -24,17 +25,17 @@ export default function DiscoverGroups() {
   return (
     <div className="flex flex-col gap-4">
       <Link to="/app/messages" className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-fg">
-        <ArrowLeft size={16} /> Mensajes
+        <ArrowLeft size={16} /> {tx("Mensajes")}
       </Link>
       <div>
-        <h1 className="flex items-center gap-2 text-2xl font-bold"><Users size={22} className="text-brand-500 dark:text-brand-300" /> Grupos abiertos</h1>
-        <p className="text-sm text-muted">Grupos que buscan gente para alquilar juntos. Únete al que encaje contigo.</p>
+        <h1 className="flex items-center gap-2 text-2xl font-bold"><Users size={22} className="text-brand-500 dark:text-brand-300" /> {tx("Grupos abiertos")}</h1>
+        <p className="text-sm text-muted">{tx("Grupos que buscan gente para alquilar juntos. Únete al que encaje contigo.")}</p>
       </div>
 
       {loading ? (
         <div className="grid min-h-[30vh] place-items-center"><div className="h-8 w-8 animate-spin rounded-full border-2 border-brand-500 border-t-transparent" /></div>
       ) : groups.length === 0 ? (
-        <p className="py-16 text-center text-sm text-muted">No hay grupos abiertos ahora mismo. ¡Crea el tuyo!</p>
+        <p className="py-16 text-center text-sm text-muted">{tx("No hay grupos abiertos ahora mismo. ¡Crea el tuyo!")}</p>
       ) : (
         groups.map((g) => (
           <div key={g.id} className="rounded-2xl border border-line bg-surface p-4">
@@ -47,7 +48,7 @@ export default function DiscoverGroups() {
                   {g.budget_pp && <span className="inline-flex items-center gap-1"><Euro size={12} /> {g.budget_pp}/persona</span>}
                 </div>
               </div>
-              <Button disabled={joining === g.id} onClick={() => join(g)}>{joining === g.id ? "Entrando…" : "Unirme"}</Button>
+              <Button disabled={joining === g.id} onClick={() => join(g)}>{joining === g.id ? tx("Entrando…") : tx("Unirme")}</Button>
             </div>
             {g.member_previews.length > 0 && (
               <div className="mt-3 flex -space-x-2">

@@ -1,3 +1,4 @@
+import { tx } from "../../lib/tx";
 import { useEffect, useState, useCallback, useRef } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -102,15 +103,15 @@ function SwipeCard({
           <>
             <motion.span style={{ opacity: likeOpacity }}
               className="pointer-events-none absolute top-6 left-5 z-20 -rotate-12 rounded-lg border-4 border-emerald-400 px-3 py-1 text-2xl font-extrabold text-emerald-400">
-              LIKE
+              "LIKE"
             </motion.span>
             <motion.span style={{ opacity: nopeOpacity }}
               className="pointer-events-none absolute top-6 right-5 z-20 rotate-12 rounded-lg border-4 border-red-400 px-3 py-1 text-2xl font-extrabold text-red-400">
-              NOPE
+              "NOPE"
             </motion.span>
             <motion.span style={{ opacity: superOpacity }}
               className="pointer-events-none absolute bottom-24 left-1/2 z-20 -translate-x-1/2 rounded-lg border-4 border-sky-400 px-3 py-1 text-xl font-extrabold text-sky-400">
-              SUPER LIKE
+              {tx("SUPER LIKE")}
             </motion.span>
             {/* Botón de detalle estilo Badi */}
             <button onClick={(e) => { e.stopPropagation(); onInfo(); }} aria-label={t("rm.view_full")}
@@ -363,8 +364,8 @@ export default function RoomMatch() {
                 </p>
               </div>
               <div className="flex flex-wrap justify-center gap-2">
-                <ButtonLink to="/app/feed" size="sm">Ver todos en Explorar</ButtonLink>
-                <ButtonLink to="/app/settings/preferences" size="sm" variant="outline">Ampliar zonas o presupuesto</ButtonLink>
+                <ButtonLink to="/app/feed" size="sm">{tx("Ver todos en Explorar")}</ButtonLink>
+                <ButtonLink to="/app/settings/preferences" size="sm" variant="outline">{tx("Ampliar zonas o presupuesto")}</ButtonLink>
               </div>
               {history.length > 0 && (
                 <Button variant="ghost" size="sm" onClick={rewind}>

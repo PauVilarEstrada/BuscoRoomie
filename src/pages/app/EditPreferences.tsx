@@ -1,3 +1,4 @@
+import { tx } from "../../lib/tx";
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { ArrowLeft } from "lucide-react";
@@ -87,10 +88,10 @@ export default function EditPreferences() {
         });
       }
       await refresh();
-      setMsg("Preferencias guardadas ✓");
+      setMsg(tx("Preferencias guardadas ✓"));
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (e) {
-      setMsg(e instanceof Error ? e.message : "Error al guardar");
+      setMsg(e instanceof Error ? e.message : tx("Error al guardar"));
     } finally {
       setSaving(false);
     }
@@ -101,10 +102,10 @@ export default function EditPreferences() {
   return (
     <div className="flex flex-col gap-4">
       <Link to="/app/settings" className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-fg">
-        <ArrowLeft size={16} /> Configuración
+        <ArrowLeft size={16} /> {tx("Configuración")}
       </Link>
       <div>
-        <h1 className="text-2xl font-bold">Mis preferencias</h1>
+        <h1 className="text-2xl font-bold">{tx("Mis preferencias")}</h1>
         <p className="text-sm text-muted">{roleLabel(profile.role)}</p>
       </div>
 
@@ -120,7 +121,7 @@ export default function EditPreferences() {
         {profile.role === "group_seeker" && <GroupForm data={group} onChange={setGroup} />}
       </div>
 
-      <Button disabled={saving} onClick={save}>{saving ? "Guardando…" : "Guardar preferencias"}</Button>
+      <Button disabled={saving} onClick={save}>{saving ? tx("Guardando…") : tx("Guardar preferencias")}</Button>
     </div>
   );
 }

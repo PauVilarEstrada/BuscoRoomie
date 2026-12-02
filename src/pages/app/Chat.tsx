@@ -1,3 +1,4 @@
+import { tx } from "../../lib/tx";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useOutletContext, useParams, useSearchParams } from "react-router";
 import { ApiError } from "../../lib/api";
@@ -246,18 +247,18 @@ export default function Chat() {
   }, [myId, refresh]);
 
   const otherName = conv?.other.name ?? "";
-  const nameOf = useCallback((id: string) => (id === myId ? "Tú" : otherName), [myId, otherName]);
+  const nameOf = useCallback((id: string) => (id === myId ? tx("Tú") : otherName), [myId, otherName]);
 
   const reply = useCallback((m: BubbleMessage) => {
-    setContext({ kind: "reply", id: m.id, label: `Respondiendo a ${nameOf(m.sender_id)}`, preview: m.content.slice(0, PREVIEW_CHARS) || "📷 Foto" });
+    setContext({ kind: "reply", id: m.id, label: tx("Respondiendo a {{v0}}", { v0: nameOf(m.sender_id) }), preview: m.content.slice(0, PREVIEW_CHARS) || tx("📷 Foto") });
   }, [nameOf]);
 
   const edit = useCallback((m: BubbleMessage) => {
-    setContext({ kind: "edit", id: m.id, label: "Editando mensaje", preview: m.content.slice(0, PREVIEW_CHARS) });
+    setContext({ kind: "edit", id: m.id, label: tx("Editando mensaje"), preview: m.content.slice(0, PREVIEW_CHARS) });
   }, []);
 
   const remove = useCallback((m: BubbleMessage) => {
-    if (!window.confirm("¿Eliminar este mensaje para todos?")) return;
+    if (!window.confirm(tx("¿Eliminar este mensaje para todos?"))) return;
     setMessages((cur) => cur.map((x) => (x.id === m.id ? { ...x, deleted_at: new Date().toISOString(), content: "" } : x)));
     void (async () => {
       try {
@@ -315,8 +316,8 @@ export default function Chat() {
   if (notFound) {
     return (
       <div className="m-auto p-8 text-center">
-        <p className="font-semibold">No hemos encontrado esta conversación</p>
-        <ButtonLink to="/app/messages" variant="secondary" className="mt-4">Volver a mensajes</ButtonLink>
+        <p className="font-semibold">{tx("No hemos encontrado esta conversación")}</p>
+        <ButtonLink to="/app/messages" variant="secondary" className="mt-4">{tx("Volver a mensajes")}</ButtonLink>
       </div>
     );
   }
@@ -327,7 +328,7 @@ export default function Chat() {
     <div className="relative flex h-full min-h-0 flex-1 flex-col">
       {/* Cabecera */}
       <header className="z-10 flex items-center gap-3 border-b border-line bg-surface/90 px-2 py-2 backdrop-blur-xl sm:px-4">
-        <button onClick={() => navigate("/app/messages")} aria-label="Volver" className="grid h-10 w-10 place-items-center rounded-full text-muted hover:bg-surface-2 md:hidden">
+        <button onClick={() => navigate("/app/messages")} aria-label={tx("Volver")} className="grid h-10 w-10 place-items-center rounded-full text-muted hover:bg-surface-2 md:hidden">
           <ArrowLeft size={20} />
         </button>
         {conv ? (
@@ -336,21 +337,21 @@ export default function Chat() {
             <span className="min-w-0">
               <span className="block truncate font-semibold leading-tight">{conv.other.name}</span>
               <span className="block truncate text-xs text-muted">
-                {typing ? <span className="font-medium text-brand-600 dark:text-brand-300">escribiendo…</span> : presence ?? (conv.source === "swipe" ? "Match de RoomMatch" : "Chat directo")}
+                {typing ? <span className="font-medium text-brand-600 dark:text-brand-300">escribiendo…</span> : presence ?? (conv.source === "swipe" ? tx("Match de RoomMatch") : tx("Chat directo"))}
               </span>
             </span>
           </Link>
         ) : (
           <span className="flex flex-1 animate-pulse items-center gap-3"><span className="h-11 w-11 rounded-full bg-surface-2" /><span className="h-3 w-32 rounded bg-surface-2" /></span>
         )}
-        <button onClick={() => setCallRole("caller")} disabled={!conv} aria-label="Videollamada" title="Videollamada (visita virtual)" className="grid h-10 w-10 place-items-center rounded-full text-muted hover:bg-surface-2 hover:text-fg">
+        <button onClick={() => setCallRole("caller")} disabled={!conv} aria-label={tx("Videollamada")} title={tx("Videollamada (visita virtual)")} className="grid h-10 w-10 place-items-center rounded-full text-muted hover:bg-surface-2 hover:text-fg">
           <Video size={20} />
         </button>
-        <button onClick={() => setVisitOpen(true)} aria-label="Proponer visita" title="Proponer visita" className="grid h-10 w-10 place-items-center rounded-full text-muted hover:bg-surface-2 hover:text-fg">
+        <button onClick={() => setVisitOpen(true)} aria-label={tx("Proponer visita")} title={tx("Proponer visita")} className="grid h-10 w-10 place-items-center rounded-full text-muted hover:bg-surface-2 hover:text-fg">
           <CalendarPlus size={20} />
         </button>
         <div className="relative">
-          <button onClick={() => setMenuOpen((v) => !v)} aria-label="Más opciones" aria-expanded={menuOpen} className="grid h-10 w-10 place-items-center rounded-full text-muted hover:bg-surface-2 hover:text-fg">
+          <button onClick={() => setMenuOpen((v) => !v)} aria-label={tx("Más opciones")} aria-expanded={menuOpen} className="grid h-10 w-10 place-items-center rounded-full text-muted hover:bg-surface-2 hover:text-fg">
             <MoreVertical size={20} />
           </button>
           {menuOpen && (
@@ -358,17 +359,17 @@ export default function Chat() {
               <div className="fixed inset-0 z-20" onClick={() => setMenuOpen(false)} />
               <div className="absolute right-0 top-full z-30 mt-1 w-56 overflow-hidden rounded-2xl border border-line bg-surface py-1 shadow-[var(--shadow-pop)]">
                 {conv && (
-                  <Link to={`/u/${conv.other.id}`} className="flex items-center gap-3 px-4 py-2.5 text-sm hover:bg-surface-2"><UserRound size={16} /> Ver perfil</Link>
+                  <Link to={`/u/${conv.other.id}`} className="flex items-center gap-3 px-4 py-2.5 text-sm hover:bg-surface-2"><UserRound size={16} /> {tx("Ver perfil")}</Link>
                 )}
-                <Link to="/app/visits" className="flex items-center gap-3 px-4 py-2.5 text-sm hover:bg-surface-2"><CalendarDays size={16} /> Mis visitas</Link>
-                <Link to={`/app/contract?match=${matchId}`} className="flex items-center gap-3 px-4 py-2.5 text-sm hover:bg-surface-2"><FileSignature size={16} /> Contrato y entrada</Link>
+                <Link to="/app/visits" className="flex items-center gap-3 px-4 py-2.5 text-sm hover:bg-surface-2"><CalendarDays size={16} /> {tx("Mis visitas")}</Link>
+                <Link to={`/app/contract?match=${matchId}`} className="flex items-center gap-3 px-4 py-2.5 text-sm hover:bg-surface-2"><FileSignature size={16} /> {tx("Contrato y entrada")}</Link>
                 {conv && (
                   <button onClick={() => { setMenuOpen(false); setReportOpen(true); }} className="flex w-full items-center gap-3 px-4 py-2.5 text-sm hover:bg-surface-2">
-                    <Flag size={16} /> Denunciar
+                    <Flag size={16} /> {tx("Denunciar")}
                   </button>
                 )}
                 <button onClick={() => { setMenuOpen(false); setBlockOpen(true); }} className="flex w-full items-center gap-3 px-4 py-2.5 text-sm text-red-600 hover:bg-surface-2">
-                  <ShieldBan size={16} /> Bloquear y denunciar
+                  <ShieldBan size={16} /> {tx("Bloquear y denunciar")}
                 </button>
               </div>
             </>
@@ -380,27 +381,27 @@ export default function Chat() {
         <div className="flex items-center gap-3 border-b border-line bg-brand-50 px-4 py-2.5 text-sm dark:bg-brand-500/10">
           <CalendarCheck size={18} className="shrink-0 text-brand-600 dark:text-brand-300" />
           <span className="flex-1">
-            Visita {pendingVisit.status === "accepted" ? "confirmada" : "propuesta"} el{" "}
+            {tx("Visita")}{" "}{pendingVisit.status === "accepted" ? "confirmada" : "propuesta"} el{" "}
             <b>{new Date(pendingVisit.scheduled_at).toLocaleString(undefined, { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</b>
           </span>
           {pendingVisit.status === "pending" && pendingVisit.proposer_id !== myId && (
             <span className="flex gap-1.5">
-              <Button size="sm" onClick={() => void answerVisit(pendingVisit, "accepted")}>Aceptar</Button>
-              <Button size="sm" variant="ghost" onClick={() => void answerVisit(pendingVisit, "declined")}>Rechazar</Button>
+              <Button size="sm" onClick={() => void answerVisit(pendingVisit, "accepted")}>{tx("Aceptar")}</Button>
+              <Button size="sm" variant="ghost" onClick={() => void answerVisit(pendingVisit, "declined")}>{tx("Rechazar")}</Button>
             </span>
           )}
         </div>
       )}
 
       {/* Mensajes */}
-      <div ref={scroller} onScroll={onScroll} className="flex-1 overflow-y-auto px-3 py-4 sm:px-6" role="log" aria-live="polite" aria-label="Mensajes">
-        {loadingOlder && <p className="py-2 text-center text-xs text-subtle">Cargando mensajes anteriores…</p>}
+      <div ref={scroller} onScroll={onScroll} className="flex-1 overflow-y-auto px-3 py-4 sm:px-6" role="log" aria-live="polite" aria-label={tx("Mensajes")}>
+        {loadingOlder && <p className="py-2 text-center text-xs text-subtle">{tx("Cargando mensajes anteriores…")}</p>}
         {!hasMore && conv && (
           <div className="mx-auto mb-6 mt-2 max-w-xs text-center">
             <Avatar name={conv.other.name} photos={conv.other.photos} size="xl" className="mx-auto" />
             <p className="mt-3 font-semibold">{conv.other.name}</p>
             <p className="mt-1 text-xs text-muted">
-              {conv.source === "swipe" ? "Os habéis dado like mutuamente." : "Conversación iniciada desde Explorar."} Sé amable y no compartas datos bancarios.
+              {conv.source === "swipe" ? tx("Os habéis dado like mutuamente.") : tx("Conversación iniciada desde Explorar.")} {tx("Sé amable y no compartas datos bancarios.")}
             </p>
           </div>
         )}
@@ -447,7 +448,7 @@ export default function Chat() {
       </div>
 
       {showJump && (
-        <button onClick={scrollToBottom} aria-label="Ir al último mensaje" className="absolute bottom-24 right-5 grid h-11 w-11 place-items-center rounded-full border border-line bg-surface shadow-[var(--shadow-pop)]">
+        <button onClick={scrollToBottom} aria-label={tx("Ir al último mensaje")} className="absolute bottom-24 right-5 grid h-11 w-11 place-items-center rounded-full border border-line bg-surface shadow-[var(--shadow-pop)]">
           <ArrowDown size={18} />
         </button>
       )}
@@ -455,8 +456,8 @@ export default function Chat() {
       {notice && (
         <div role="alert" className="flex items-center gap-2 border-t border-amber-200 bg-amber-50 px-4 py-2 text-sm text-amber-900 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200">
           <span className="flex-1">{notice}</span>
-          <Link to="/app/settings?tab=cuenta" className="font-semibold underline">Confirmar email</Link>
-          <button onClick={() => setNotice(null)} aria-label="Cerrar aviso" className="px-1">×</button>
+          <Link to="/app/settings?tab=cuenta" className="font-semibold underline">{tx("Confirmar email")}</Link>
+          <button onClick={() => setNotice(null)} aria-label={tx("Cerrar aviso")} className="px-1">×</button>
         </div>
       )}
       <Composer
@@ -480,7 +481,7 @@ export default function Chat() {
             total={1}
             caption={caption}
             setCaption={setCaption}
-            sendLabel="Enviar"
+            sendLabel={tx("Enviar")}
             onCancel={() => setImageFile(null)}
             onSend={(edited, text) => void sendImage(edited, text)}
           />
@@ -495,36 +496,36 @@ export default function Chat() {
 
       {/* Visor de imagen */}
       {lightbox && (
-        <div className="fixed inset-0 z-50 grid place-items-center bg-black/90 p-4" onClick={() => setLightbox(null)} role="dialog" aria-label="Imagen">
-          <button className="absolute right-4 top-4 grid h-10 w-10 place-items-center rounded-full bg-white/10 text-white" aria-label="Cerrar"><X size={20} /></button>
+        <div className="fixed inset-0 z-50 grid place-items-center bg-black/90 p-4" onClick={() => setLightbox(null)} role="dialog" aria-label={tx("Imagen")}>
+          <button className="absolute right-4 top-4 grid h-10 w-10 place-items-center rounded-full bg-white/10 text-white" aria-label={tx("Cerrar")}><X size={20} /></button>
           <img src={lightbox} alt="" className="max-h-full max-w-full rounded-lg object-contain" />
         </div>
       )}
 
-      <Modal open={visitOpen} onClose={() => setVisitOpen(false)} title="Proponer una visita">
+      <Modal open={visitOpen} onClose={() => setVisitOpen(false)} title={tx("Proponer una visita")}>
         <div className="space-y-4">
-          <Field label="Fecha y hora">
+          <Field label={tx("Fecha y hora")}>
             <input type="datetime-local" value={visitWhen} onChange={(e) => setVisitWhen(e.target.value)} className={inputClass} />
           </Field>
-          <Field label="Nota (opcional)">
-            <TextInput value={visitNote} onChange={(e) => setVisitNote(e.target.value)} placeholder="Ej. Llámame al llegar al portal" maxLength={200} />
+          <Field label={tx("Nota (opcional)")}>
+            <TextInput value={visitNote} onChange={(e) => setVisitNote(e.target.value)} placeholder={tx("Ej. Llámame al llegar al portal")} maxLength={200} />
           </Field>
-          <Button className="w-full" onClick={() => void scheduleVisit()} loading={busy} disabled={!visitWhen}>Enviar propuesta</Button>
+          <Button className="w-full" onClick={() => void scheduleVisit()} loading={busy} disabled={!visitWhen}>{tx("Enviar propuesta")}</Button>
         </div>
       </Modal>
 
-      <Modal open={blockOpen} onClose={() => setBlockOpen(false)} title={`Bloquear a ${otherName}`}>
-        <p className="mb-4 text-sm text-muted">Dejaréis de veros en toda la app y no podrá escribirte. El motivo nos ayuda a moderar.</p>
+      <Modal open={blockOpen} onClose={() => setBlockOpen(false)} title={tx("Bloquear a {{v0}}", { v0: otherName })}>
+        <p className="mb-4 text-sm text-muted">{tx("Dejaréis de veros en toda la app y no podrá escribirte. El motivo nos ayuda a moderar.")}</p>
         <div className="space-y-4">
-          <Field label="Motivo">
+          <Field label={tx("Motivo")}>
             <Select value={blockReason} onChange={(e) => setBlockReason(e.target.value as BlockReason)}>
               {BLOCK_REASON_KEYS.map((v) => <option key={v} value={v}>{blockReasonLabel(v)}</option>)}
             </Select>
           </Field>
-          <Field label="Detalles (opcional)">
+          <Field label={tx("Detalles (opcional)")}>
             <textarea value={blockDetails} onChange={(e) => setBlockDetails(e.target.value)} rows={3} maxLength={1000} className={`${inputClass} h-auto py-2.5`} />
           </Field>
-          <Button variant="danger" className="w-full" onClick={() => void confirmBlock()} loading={busy}>Bloquear</Button>
+          <Button variant="danger" className="w-full" onClick={() => void confirmBlock()} loading={busy}>{tx("Bloquear")}</Button>
         </div>
       </Modal>
     </div>

@@ -1,3 +1,4 @@
+import { tx } from "../../lib/tx";
 import { useEffect, useState } from "react";
 
 import { BadgeCheck, Eye, FileText, Flame, Heart, MessageCircle, Star, TrendingUp, Trophy } from "lucide-react";
@@ -30,9 +31,9 @@ const CHART_HEIGHT = 96;
 const MIN_BAR_PX = 2;
 
 function priceVerdict(diff: number): string {
-  if (diff > 0) return `Estás un ${diff} % por encima.`;
-  if (diff < 0) return `Estás un ${-diff} % por debajo.`;
-  return "Estás en la media.";
+  if (diff > 0) return tx("Estás un {{v0}} % por encima.", { v0: diff });
+  if (diff < 0) return tx("Estás un {{v0}} % por debajo.", { v0: -diff });
+  return tx("Estás en la media.");
 }
 
 function Kpi({ icon, label, value, hint }: { icon: React.ReactNode; label: string; value: number | string; hint?: string }) {
@@ -58,8 +59,8 @@ export default function ProviderStatsPage() {
   if (data === null) {
     return (
       <>
-        <PageHeader title="Estadísticas" back="/app/settings?tab=actividad" backLabel="Perfil" />
-        <EmptyState icon={<TrendingUp size={26} />} title="Solo para anuncios" body="Publica una habitación para ver cuántas personas la visitan y cómo se posiciona." />
+        <PageHeader title={tx("Estadísticas")} back="/app/settings?tab=actividad" backLabel={tx("Perfil")} />
+        <EmptyState icon={<TrendingUp size={26} />} title={tx("Solo para anuncios")} body={tx("Publica una habitación para ver cuántas personas la visitan y cómo se posiciona.")} />
       </>
     );
   }
@@ -69,18 +70,18 @@ export default function ProviderStatsPage() {
 
   return (
     <div>
-      <PageHeader title="Estadísticas de tu anuncio" subtitle={`Cómo está funcionando tu habitación en ${data.city || "tu ciudad"}.`} back="/app/settings?tab=actividad" backLabel="Perfil" />
+      <PageHeader title={tx("Estadísticas de tu anuncio")} subtitle={tx("Cómo está funcionando tu habitación en {{v0}}.", { v0: data.city || "tu ciudad" })} back="/app/settings?tab=actividad" backLabel={tx("Perfil")} />
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <Kpi icon={<Eye size={18} />} label="Visitas (30 días)" value={data.views_30d} hint={data.views_7d ? `+${data.views_7d} esta semana` : undefined} />
-        <Kpi icon={<Heart size={18} />} label="Likes recibidos" value={data.likes_total} hint={data.likes_7d ? `+${data.likes_7d} esta semana` : undefined} />
-        <Kpi icon={<Flame size={18} />} label="Matches" value={data.matches} />
-        <Kpi icon={<MessageCircle size={18} />} label="Conversaciones" value={data.conversations} />
+        <Kpi icon={<Eye size={18} />} label={tx("Visitas (30 días)")} value={data.views_30d} hint={data.views_7d ? tx("+{{v0}} esta semana", { v0: data.views_7d }) : undefined} />
+        <Kpi icon={<Heart size={18} />} label={tx("Likes recibidos")} value={data.likes_total} hint={data.likes_7d ? tx("+{{v0}} esta semana", { v0: data.likes_7d }) : undefined} />
+        <Kpi icon={<Flame size={18} />} label={tx("Matches")} value={data.matches} />
+        <Kpi icon={<MessageCircle size={18} />} label={tx("Conversaciones")} value={data.conversations} />
       </div>
 
       <section className="card mt-4 p-5">
-        <h2 className="mb-4 font-semibold">Visitas de los últimos 14 días</h2>
-        <div className="flex h-28 items-end gap-1.5" role="img" aria-label="Gráfico de visitas diarias">
+        <h2 className="mb-4 font-semibold">{tx("Visitas de los últimos 14 días")}</h2>
+        <div className="flex h-28 items-end gap-1.5" role="img" aria-label={tx("Gráfico de visitas diarias")}>
           {data.daily_views.map((d) => (
             <div key={d.day} className="group flex flex-1 flex-col items-center gap-1">
               <div className="w-full rounded-t-md bg-brand-500/80 transition group-hover:bg-brand-600" style={{ height: `${Math.max(MIN_BAR_PX, (d.views / max) * CHART_HEIGHT)}px` }} title={`${d.views} visitas`} />
@@ -92,22 +93,22 @@ export default function ProviderStatsPage() {
 
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
         <section className="card p-5">
-          <h2 className="mb-1 flex items-center gap-2 font-semibold"><Trophy size={18} className="text-amber-500" /> Posición en {data.city || "tu ciudad"}</h2>
+          <h2 className="mb-1 flex items-center gap-2 font-semibold"><Trophy size={18} className="text-amber-500" /> {tx("Posición en")}{" "}{data.city || tx("tu ciudad")}</h2>
           {data.rank && data.rank_total ? (
-            <p className="text-sm text-muted">Tu anuncio es el <b className="text-fg">nº {data.rank}</b> de {data.rank_total} por interés en los últimos 30 días.</p>
+            <p className="text-sm text-muted">{tx("Tu anuncio es el")}{" "}<b className="text-fg">nº {data.rank}</b> de {data.rank_total} {tx("por interés en los últimos 30 días.")}</p>
           ) : (
-            <p className="text-sm text-muted">Aún no hay datos suficientes.</p>
+            <p className="text-sm text-muted">{tx("Aún no hay datos suficientes.")}</p>
           )}
         </section>
         <section className="card p-5">
-          <h2 className="mb-1 flex items-center gap-2 font-semibold"><Star size={18} className="text-brand-500 dark:text-brand-300" /> Precio frente a la zona</h2>
+          <h2 className="mb-1 flex items-center gap-2 font-semibold"><Star size={18} className="text-brand-500 dark:text-brand-300" /> {tx("Precio frente a la zona")}</h2>
           {priceDiff !== null ? (
             <p className="text-sm text-muted">
-              Pides <b className="text-fg">{data.price} €</b>; la media es {data.zone_avg_price} €.{" "}
+              {tx("Pides")}{" "}<b className="text-fg">{data.price} €</b>{tx("; la media es")}{" "}{data.zone_avg_price} €.{" "}
               {priceVerdict(priceDiff)}
             </p>
           ) : (
-            <p className="text-sm text-muted">No hay suficientes anuncios en tu zona para comparar.</p>
+            <p className="text-sm text-muted">{tx("No hay suficientes anuncios en tu zona para comparar.")}</p>
           )}
         </section>
       </div>
@@ -115,15 +116,15 @@ export default function ProviderStatsPage() {
       <section className="card mt-4 flex items-center gap-4 p-5">
         <FileText size={22} className="text-brand-600 dark:text-brand-300" />
         <div className="flex-1 text-sm">
-          <p className="font-semibold">Solicitudes</p>
-          <p className="text-muted">{data.applications.pending} pendientes · {data.applications.accepted} aceptadas · {data.applications.rejected} rechazadas</p>
+          <p className="font-semibold">{tx("Solicitudes")}</p>
+          <p className="text-muted">{data.applications.pending} {tx("pendientes ·")}{" "}{data.applications.accepted} {tx("aceptadas ·")}{" "}{data.applications.rejected} rechazadas</p>
         </div>
-        <ButtonLink to="/app/applications" size="sm" variant="outline">Ver</ButtonLink>
+        <ButtonLink to="/app/applications" size="sm" variant="outline">{tx("Ver")}</ButtonLink>
       </section>
 
       <div className="mt-4">
         {data.verified ? (
-          <p className="card flex items-center gap-3 p-5 text-sm"><BadgeCheck className="text-emerald-500" /> Tu piso está verificado y muestra la insignia en tu anuncio.</p>
+          <p className="card flex items-center gap-3 p-5 text-sm"><BadgeCheck className="text-emerald-500" /> {tx("Tu piso está verificado y muestra la insignia en tu anuncio.")}</p>
         ) : (
           <ListingVerification />
         )}

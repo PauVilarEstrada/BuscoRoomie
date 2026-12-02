@@ -1,3 +1,4 @@
+import { tx } from "../../lib/tx";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 import { Heart, MessageCircle, GitCompare } from "lucide-react";
@@ -45,15 +46,15 @@ export default function FavoritesPage() {
     <div className="flex flex-col gap-4">
       <div className="flex items-center justify-between">
         <h1 className="flex items-center gap-2 text-2xl font-bold">
-          <Heart size={22} className="text-brand-500 dark:text-brand-300" fill="currentColor" /> Mis likes
+          <Heart size={22} className="text-brand-500 dark:text-brand-300" fill="currentColor" /> {tx("Mis likes")}
         </h1>
         {items.length >= 2 && (
-          <ButtonLink to="/app/compare" variant="secondary"><GitCompare size={16} /> Comparar</ButtonLink>
+          <ButtonLink to="/app/compare" variant="secondary"><GitCompare size={16} /> {tx("Comparar")}</ButtonLink>
         )}
       </div>
       {items.length > 0 && (
         <p className="-mt-2 text-sm text-muted">
-          Todos los anuncios y perfiles a los que has dado like. Escribe a quien quieras con calma.
+          {tx("Todos los anuncios y perfiles a los que has dado like. Escribe a quien quieras con calma.")}
         </p>
       )}
 
@@ -61,7 +62,7 @@ export default function FavoritesPage() {
         <div className="flex min-h-[50vh] flex-col items-center justify-center gap-3 text-center">
           <Heart size={40} className="text-subtle" />
           <p className="text-sm text-muted">
-            Da like con el corazón desde Explorar o el mapa y aquí tendrás todo lo que te gusta.
+            {tx("Da like con el corazón desde Explorar o el mapa y aquí tendrás todo lo que te gusta.")}
           </p>
         </div>
       ) : (
@@ -69,9 +70,9 @@ export default function FavoritesPage() {
           const footer = (
             <div className="flex gap-2">
               <Button className="flex-1" onClick={() => message(p.id)}>
-                <MessageCircle size={16} /> Mensaje
+                <MessageCircle size={16} /> {tx("Mensaje")}
               </Button>
-              <Button variant="secondary" onClick={() => unfav(p.id)}>Quitar</Button>
+              <Button variant="secondary" onClick={() => unfav(p.id)}>{tx("Quitar")}</Button>
             </div>
           );
           // Los anuncios (ofrezco habitación) se ven como ficha de anuncio;

@@ -1,3 +1,4 @@
+import { tx } from "../../lib/tx";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 import { AnimatePresence, motion } from "framer-motion";
@@ -56,8 +57,8 @@ export default function ListingDetailModal({
       navigate(`/app/messages/${convId}`);
     } catch (e) {
       setMsg(e instanceof ChatLimitError
-        ? "Has alcanzado tu límite de chats de hoy. Mejora tu plan o vuelve mañana."
-        : "No se pudo abrir el chat. Inténtalo de nuevo.");
+        ? tx("Has alcanzado el límite de chats nuevos de hoy. Vuelve mañana a las 11:00 o responde a tus conversaciones abiertas.")
+        : tx("No se pudo abrir el chat. Inténtalo de nuevo."));
     } finally {
       setSending(false);
     }
@@ -97,14 +98,14 @@ export default function ListingDetailModal({
             {/* Guardar (like) + Cerrar */}
             <div className="absolute top-3 right-3 z-20 flex gap-2">
               {!isSelf && profile && (
-                <button onClick={toggleSave} aria-label={saved ? "Quitar de guardados" : "Guardar"}
+                <button onClick={toggleSave} aria-label={saved ? tx("Quitar de guardados") : tx("Guardar")}
                   className={`grid h-9 w-9 place-items-center rounded-full backdrop-blur transition ${
                     saved ? "bg-brand-500 text-white" : "bg-black/40 text-white hover:bg-black/60"
                   }`}>
                   <Heart size={17} fill={saved ? "currentColor" : "none"} />
                 </button>
               )}
-              <button onClick={onClose} aria-label="Cerrar"
+              <button onClick={onClose} aria-label={tx("Cerrar")}
                 className="grid h-9 w-9 place-items-center rounded-full bg-black/40 text-white backdrop-blur hover:bg-black/60">
                 <X size={18} />
               </button>
@@ -123,12 +124,12 @@ export default function ListingDetailModal({
                 onReport={isSelf ? undefined : () => setReporting(true)}
                 footer={
                   isSelf ? (
-                    <p className="text-center text-sm text-subtle">Este es tu anuncio</p>
+                    <p className="text-center text-sm text-subtle">{tx("Este es tu anuncio")}</p>
                   ) : (
                     <div>
                       <Button className="w-full" disabled={sending} onClick={message}>
                         <span className="inline-flex items-center gap-2">
-                          <MessageCircle size={16} /> {sending ? "Abriendo…" : "Enviar mensaje"}
+                          <MessageCircle size={16} /> {sending ? tx("Abriendo…") : tx("Enviar mensaje")}
                         </span>
                       </Button>
                       {msg && <p className="mt-2 text-center text-sm text-red-500">{msg}</p>}
@@ -140,7 +141,7 @@ export default function ListingDetailModal({
 
             {!loading && !profile && (
               <div className="grid h-48 place-items-center rounded-3xl bg-surface p-6 text-center text-sm text-subtle">
-                No se pudo cargar el anuncio.
+                {tx("No se pudo cargar el anuncio.")}
               </div>
             )}
           </motion.div>

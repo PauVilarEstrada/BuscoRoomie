@@ -1,9 +1,10 @@
+import { tx } from "../../lib/tx";
 import type { ReactNode } from "react";
 import { Link } from "react-router";
 import { ArrowLeft } from "lucide-react";
 
 /** Cabecera estándar de las páginas interiores: volver, título, subtítulo y acciones. */
-export default function PageHeader({ title, subtitle, back, backLabel = "Volver", actions }: {
+export default function PageHeader({ title, subtitle, back, backLabel = tx("Volver"), actions }: {
   title: string;
   subtitle?: ReactNode;
   back?: string;

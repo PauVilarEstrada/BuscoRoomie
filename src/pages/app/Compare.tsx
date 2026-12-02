@@ -1,3 +1,4 @@
+import { tx } from "../../lib/tx";
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { ArrowLeft, GitCompare } from "lucide-react";
@@ -19,31 +20,31 @@ export default function Compare() {
   }, []);
 
   const rowsDef: { label: string; get: (p: Profile) => string }[] = [
-    { label: "Precio", get: (p) => { const v = one(p.provider_profiles); return v ? `${v.price} €/mes` : "—"; } },
-    { label: "Gastos", get: (p) => { const v = one(p.provider_profiles); return v?.bills_included ? "Incluidos" : "Aparte"; } },
-    { label: "Fianza", get: (p) => { const v = one(p.provider_profiles); return v ? (v.deposit_months === 0 ? "Sin" : `${v.deposit_months} mes(es)`) : "—"; } },
+    { label: tx("Precio"), get: (p) => { const v = one(p.provider_profiles); return v ? `${v.price} €/mes` : "—"; } },
+    { label: tx("Gastos"), get: (p) => { const v = one(p.provider_profiles); return v?.bills_included ? tx("Incluidos") : tx("Aparte"); } },
+    { label: tx("Fianza"), get: (p) => { const v = one(p.provider_profiles); return v ? (v.deposit_months === 0 ? tx("Sin") : `${v.deposit_months} mes(es)`) : "—"; } },
     { label: "m²", get: (p) => { const v = one(p.provider_profiles); return v?.area_m2 ? `${v.area_m2} m²` : "—"; } },
-    { label: "Planta", get: (p) => one(p.provider_profiles)?.floor || "—" },
-    { label: "Orientación", get: (p) => one(p.provider_profiles)?.orientation || "—" },
-    { label: "Cert. energético", get: (p) => one(p.provider_profiles)?.energy_cert || "—" },
-    { label: "Comunidad", get: (p) => { const v = one(p.provider_profiles); return v?.community_fees != null ? `${v.community_fees} €` : "—"; } },
-    { label: "Ubicación", get: (p) => one(p.provider_profiles)?.flat_location || "—" },
-    { label: "Baño propio", get: (p) => one(p.provider_profiles)?.room_has_bathroom ? "Sí" : "No" },
-    { label: "Ascensor", get: (p) => one(p.provider_profiles)?.has_elevator ? "Sí" : "No" },
+    { label: tx("Planta"), get: (p) => one(p.provider_profiles)?.floor || "—" },
+    { label: tx("Orientación"), get: (p) => one(p.provider_profiles)?.orientation || "—" },
+    { label: tx("Cert. energético"), get: (p) => one(p.provider_profiles)?.energy_cert || "—" },
+    { label: tx("Comunidad"), get: (p) => { const v = one(p.provider_profiles); return v?.community_fees != null ? `${v.community_fees} €` : "—"; } },
+    { label: tx("Ubicación"), get: (p) => one(p.provider_profiles)?.flat_location || "—" },
+    { label: tx("Baño propio"), get: (p) => one(p.provider_profiles)?.room_has_bathroom ? tx("Sí") : tx("No") },
+    { label: tx("Ascensor"), get: (p) => one(p.provider_profiles)?.has_elevator ? tx("Sí") : tx("No") },
   ];
 
   return (
     <div className="flex flex-col gap-4">
       <Link to="/app/favorites" className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-fg">
-        <ArrowLeft size={16} /> Favoritos
+        <ArrowLeft size={16} /> {tx("Favoritos")}
       </Link>
-      <h1 className="flex items-center gap-2 text-2xl font-bold"><GitCompare size={22} className="text-brand-500 dark:text-brand-300" /> Comparar habitaciones</h1>
+      <h1 className="flex items-center gap-2 text-2xl font-bold"><GitCompare size={22} className="text-brand-500 dark:text-brand-300" /> {tx("Comparar habitaciones")}</h1>
 
       {loading ? (
         <div className="grid min-h-[30vh] place-items-center"><div className="h-8 w-8 animate-spin rounded-full border-2 border-brand-500 border-t-transparent" /></div>
       ) : rooms.length < 2 ? (
         <p className="py-16 text-center text-sm text-muted">
-          Guarda al menos 2 habitaciones en favoritos para compararlas.
+          {tx("Guarda al menos 2 habitaciones en favoritos para compararlas.")}
         </p>
       ) : (
         <div className="overflow-x-auto">

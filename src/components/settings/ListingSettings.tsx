@@ -1,3 +1,4 @@
+import { tx } from "../../lib/tx";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate } from "react-router";
@@ -94,7 +95,7 @@ export default function ListingSettings() {
           <h2 className="mb-1 flex items-center gap-2 text-base font-semibold"><DoorOpen size={17} className="text-brand-600 dark:text-brand-300" /> {t("settings.rooms_title")}</h2>
           {status?.available && (
             <p className="mb-2 text-xs text-subtle">
-              Cada 14 días te preguntaremos si sigue disponible. Próxima comprobación: {new Date(status.next_check_at).toLocaleDateString("es-ES")}.
+              {tx("Cada 14 días te preguntaremos si sigue disponible. Próxima comprobación:")}{" "}{new Date(status.next_check_at).toLocaleDateString("es-ES")}.
             </p>
           )}
           <RoomsManager />

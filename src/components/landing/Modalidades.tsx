@@ -1,3 +1,4 @@
+import { tx } from "../../lib/tx";
 import { useState } from "react";
 
 import { AnimatePresence, motion } from "framer-motion";
@@ -22,62 +23,62 @@ const MODALIDADES: Modalidad[] = [
   {
     id: "seeker",
     icon: Search,
-    title: "Busco habitación",
-    tagline: "Encuentra tu sitio en un piso que ya existe",
+    title: tx("Busco habitación"),
+    tagline: tx("Encuentra tu sitio en un piso que ya existe"),
     color: "from-brand-400 to-brand-600",
     fill: [
-      "Presupuesto máximo y zonas donde buscas",
-      "Fecha de entrada y duración de la estancia",
-      "Requisitos: baño privado, amueblada, mascotas…",
-      "Cómo eres conviviendo: orden, vida social, horarios y tabaco",
+      tx("Presupuesto máximo y zonas donde buscas"),
+      tx("Fecha de entrada y duración de la estancia"),
+      tx("Requisitos: baño privado, amueblada, mascotas…"),
+      tx("Cómo eres conviviendo: orden, vida social, horarios y tabaco"),
     ],
-    match: "Con quien ofrece habitación y con grupos que buscan gente.",
+    match: tx("Con quien ofrece habitación y con grupos que buscan gente."),
     perks: [
-      "Swipeas habitaciones reales ordenadas por afinidad",
-      "Solo ves lo que entra en tu presupuesto y zona",
-      "Tu perfil llega directo a quien ofrece la habitación",
+      tx("Swipeas habitaciones reales ordenadas por afinidad"),
+      tx("Solo ves lo que entra en tu presupuesto y zona"),
+      tx("Tu perfil llega directo a quien ofrece la habitación"),
     ],
-    example: { name: "Laura, 24", line1: "Busca en Gràcia · hasta 450 €", line2: "Ordenada · no fuma · teletrabajo", badge: "92% compatible" },
+    example: { name: tx("Laura, 24"), line1: tx("Busca en Gràcia · hasta 450 €"), line2: tx("Ordenada · no fuma · teletrabajo"), badge: tx("92% compatible") },
   },
   {
     id: "provider",
     icon: DoorOpen,
-    title: "Ofrezco habitación",
-    tagline: "Publica tu habitación y elige a quién quieres",
+    title: tx("Ofrezco habitación"),
+    tagline: tx("Publica tu habitación y elige a quién quieres"),
     color: "from-emerald-400 to-emerald-600",
     fill: [
-      "Ubicación, precio, fianza y gastos",
-      "Fotos del piso y de la habitación",
-      "Características: ascensor, terraza, A/C, baño propio…",
-      "Filtros de tu roomie ideal: edad, ocupación, parejas, mascotas, tabaco",
+      tx("Ubicación, precio, fianza y gastos"),
+      tx("Fotos del piso y de la habitación"),
+      tx("Características: ascensor, terraza, A/C, baño propio…"),
+      tx("Filtros de tu roomie ideal: edad, ocupación, parejas, mascotas, tabaco"),
     ],
-    match: "Con las personas que buscan habitación y encajan con tus filtros.",
+    match: tx("Con las personas que buscan habitación y encajan con tus filtros."),
     perks: [
-      "Apareces en el mapa con tu precio y fotos",
-      "Solo hablas con gente que cumple tus requisitos",
-      "Defines el ambiente del piso con sliders de convivencia",
+      tx("Apareces en el mapa con tu precio y fotos"),
+      tx("Solo hablas con gente que cumple tus requisitos"),
+      tx("Defines el ambiente del piso con sliders de convivencia"),
     ],
-    example: { name: "Piso en Sants", line1: "420 €/mes · gastos incluidos", line2: "Ascensor · terraza · amueblada", badge: "Nuevo" },
+    example: { name: tx("Piso en Sants"), line1: tx("420 €/mes · gastos incluidos"), line2: tx("Ascensor · terraza · amueblada"), badge: tx("Nuevo") },
   },
   {
     id: "group",
     icon: Users,
-    title: "Busco grupo para alquilar",
-    tagline: "Sin piso y sin roomies: formad equipo desde cero",
+    title: tx("Busco grupo para alquilar"),
+    tagline: tx("Sin piso y sin roomies: formad equipo desde cero"),
     color: "from-violet-400 to-violet-600",
     fill: [
-      "Presupuesto por persona y zonas objetivo",
-      "Tamaño del grupo que quieres formar (2, 3, 4+)",
-      "Si ya tenéis pisos fichados o empezáis de cero",
-      "Compatibilidad: limpieza, vida social, mascotas y reparto de gastos",
+      tx("Presupuesto por persona y zonas objetivo"),
+      tx("Tamaño del grupo que quieres formar (2, 3, 4+)"),
+      tx("Si ya tenéis pisos fichados o empezáis de cero"),
+      tx("Compatibilidad: limpieza, vida social, mascotas y reparto de gastos"),
     ],
-    match: "Con otros grupos y con personas que buscan habitación.",
+    match: tx("Con otros grupos y con personas que buscan habitación."),
     perks: [
-      "Formáis el grupo antes de buscar piso juntos",
-      "Match entre gente con el mismo presupuesto y zona",
-      "Acordáis convivencia y gastos desde el minuto uno",
+      tx("Formáis el grupo antes de buscar piso juntos"),
+      tx("Match entre gente con el mismo presupuesto y zona"),
+      tx("Acordáis convivencia y gastos desde el minuto uno"),
     ],
-    example: { name: "Grupo de 3", line1: "Valencia · 350 €/persona", line2: "Desde cero · sociables · pet-friendly", badge: "88% compatible" },
+    example: { name: tx("Grupo de 3"), line1: tx("Valencia · 350 €/persona"), line2: tx("Desde cero · sociables · pet-friendly"), badge: tx("88% compatible") },
   },
 ];
 
@@ -129,7 +130,7 @@ export default function Modalidades() {
             </span>
             <h3 className="mt-3 text-2xl font-bold">{m.tagline}</h3>
 
-            <p className="mt-5 text-xs font-bold uppercase tracking-wider text-subtle">Qué rellenas</p>
+            <p className="mt-5 text-xs font-bold uppercase tracking-wider text-subtle">{tx("Qué rellenas")}</p>
             <ul className="mt-2 flex flex-col gap-1.5">
               {m.fill.map((f) => (
                 <li key={f} className="flex items-start gap-2 text-sm text-muted">
@@ -139,7 +140,7 @@ export default function Modalidades() {
             </ul>
 
             <div className="mt-5 rounded-xl bg-surface-2 p-3 text-sm">
-              <span className="font-semibold">Haces match: </span>
+              <span className="font-semibold">{tx("Haces match:")}{" "}</span>
               <span className="text-muted">{m.match}</span>
             </div>
 
@@ -152,7 +153,7 @@ export default function Modalidades() {
             </div>
 
             <ButtonLink to="/auth/register" className="mt-6 gap-2">
-                Empezar con esta modalidad <ArrowRight size={16} />
+                {tx("Empezar con esta modalidad")}{" "}<ArrowRight size={16} />
               </ButtonLink>
           </div>
 

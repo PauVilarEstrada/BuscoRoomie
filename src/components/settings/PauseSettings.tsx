@@ -1,3 +1,4 @@
+import { tx } from "../../lib/tx";
 import { useState } from "react";
 import { CirclePause } from "lucide-react";
 import Button from "../ui/Button";
@@ -30,20 +31,20 @@ export default function PauseSettings() {
       <div className="flex items-start gap-3">
         <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-surface-2 text-muted"><CirclePause size={22} /></span>
         <div className="flex-1">
-          <h2 className="text-base font-semibold">Pausar mi perfil</h2>
+          <h2 className="text-base font-semibold">{tx("Pausar mi perfil")}</h2>
           <p className="text-sm text-muted">
-            Desapareces de RoomMatch, Explorar y el mapa, pero conservas tus chats y matches. Ideal si ya has encontrado algo o te vas de vacaciones.
+            {tx("Desapareces de RoomMatch, Explorar y el mapa, pero conservas tus chats y matches. Ideal si ya has encontrado algo o te vas de vacaciones.")}
           </p>
         </div>
       </div>
       {paused ? (
-        <Button className="mt-4 w-full sm:w-auto" loading={busy} onClick={() => void toggle(false)}>Reactivar mi perfil</Button>
+        <Button className="mt-4 w-full sm:w-auto" loading={busy} onClick={() => void toggle(false)}>{tx("Reactivar mi perfil")}</Button>
       ) : (
         <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-end">
-          <Field label="Reactivar automáticamente el (opcional)">
+          <Field label={tx("Reactivar automáticamente el (opcional)")}>
             <TextInput type="date" min={isoDay(new Date(Date.now() + DAY_MS))} value={until} onChange={(e) => setUntil(e.target.value)} />
           </Field>
-          <Button variant="outline" loading={busy} onClick={() => void toggle(true)}>Pausar</Button>
+          <Button variant="outline" loading={busy} onClick={() => void toggle(true)}>{tx("Pausar")}</Button>
         </div>
       )}
     </section>
