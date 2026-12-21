@@ -112,7 +112,7 @@ Orígenes de JavaScript autorizados:
   http://localhost:5173
 
 URIs de redireccionamiento autorizados:
-  https://hbfqsugghfadxhmarybs.supabase.co/auth/v1/callback   ← NO cambia nunca
+  https://TU-PROYECTO.supabase.co/auth/v1/callback   ← NO cambia nunca
 ```
 
 > El redirect apunta siempre al callback de **Supabase**, nunca al dominio propio.
@@ -127,7 +127,7 @@ URIs de redireccionamiento autorizados:
 Vercel → Settings → Environment Variables (marcar **Production**):
 
 ```
-VITE_SUPABASE_URL=https://hbfqsugghfadxhmarybs.supabase.co
+VITE_SUPABASE_URL=https://TU-PROYECTO.supabase.co
 VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_...
 VITE_VAPID_PUBLIC_KEY=...                (opcional, notificaciones push)
 

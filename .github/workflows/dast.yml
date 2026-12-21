@@ -35,9 +35,9 @@ jobs:
       - name: Comprobar configuración
         if: env.HAWK_API_KEY == ''
         run: echo "::notice::Añade los secretos HAWK_API_KEY y HAWK_APP_ID para activar el escaneo DAST."
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         if: env.HAWK_API_KEY != ''
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         if: env.HAWK_API_KEY != ''
         with:
           node-version: 22
@@ -53,7 +53,7 @@ jobs:
           npx wait-on -t 60000 http://localhost:8787/api/health http://localhost:5173
       - name: HawkScan
         if: env.HAWK_API_KEY != ''
-        uses: stackhawk/hawkscan-action@v2
+        uses: stackhawk/hawkscan-action@f7ffbb7de5fc4d9af16ca226fa2ce46a4dda2a0c # v2
         with:
           apiKey: ${{ secrets.HAWK_API_KEY }}
         env:

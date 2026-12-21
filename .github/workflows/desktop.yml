@@ -25,12 +25,13 @@ jobs:
         working-directory: native
     env:
       APP_ORIGIN: ${{ vars.APP_ORIGIN }}
+      TAURI_ARGS: ${{ matrix.args }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
         with:
           targets: ${{ matrix.platform == 'macos-latest' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
       - name: Dependencias de sistema (Linux)
@@ -44,8 +45,8 @@ jobs:
         run: |
           test -n "$APP_ORIGIN" || { echo "::error::Define la variable de repositorio APP_ORIGIN"; exit 1; }
           export TAURI_CONFIG="{\"build\":{\"frontendDist\":\"$APP_ORIGIN\"}}"
-          npx tauri build ${{ matrix.args }}
-      - uses: actions/upload-artifact@v4
+          npx tauri build $TAURI_ARGS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: convivo-${{ matrix.platform }}
           path: |
