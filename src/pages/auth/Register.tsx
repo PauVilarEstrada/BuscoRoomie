@@ -1,4 +1,5 @@
 import { tx } from "../../lib/tx";
+import { useSeo } from "../../lib/useSeo";
 import { useState, type FormEvent } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { Link, useNavigate } from "react-router";
@@ -13,7 +14,8 @@ import { useAuthStore } from "../../stores/authStore";
 import { useProfileStore } from "../../stores/profileStore";
 
 export default function Register() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  useSeo({ title: tx("Crear cuenta"), description: tx("Crea tu cuenta gratis en Convivo y encuentra habitación y compañeros de piso compatibles."), path: "/auth/register" });
   const navigate = useNavigate();
   const refresh = useAuthStore((s) => s.refresh);
   const clearProfile = useProfileStore((s) => s.clear);
@@ -34,7 +36,7 @@ export default function Register() {
       setStep("checking");
       const pow = await proofOfWork();
       setStep("creating");
-      await api.post("/auth/register", { email, password, acceptTerms: true, pow });
+      await api.post("/auth/register", { email, password, acceptTerms: true, pow, lang: i18n.resolvedLanguage?.split("-")[0] });
       clearProfile();
       await refresh();
       navigate("/onboarding", { replace: true });
@@ -70,8 +72,8 @@ export default function Register() {
               i18nKey="auth.accept_terms"
               defaults={tx("Acepto las <0>condiciones de uso</0> y la <1>política de privacidad</1>, y confirmo que tengo 16 años o más.")}
               components={[
-                <Link key="t" to="/legal/terminos" className="font-medium text-fg underline underline-offset-2" />,
-                <Link key="p" to="/legal/privacidad" className="font-medium text-fg underline underline-offset-2" />,
+                <Link key="t" to="/legal/terms" className="font-medium text-fg underline underline-offset-2" />,
+                <Link key="p" to="/legal/privacy" className="font-medium text-fg underline underline-offset-2" />,
               ]}
             />
           </span>

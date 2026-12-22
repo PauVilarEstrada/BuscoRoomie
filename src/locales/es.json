@@ -239,10 +239,10 @@
     "block": "Bloquear usuario"
   },
   "cookies": {
-    "title": "🍪 Un momento: cookies",
-    "text": "Usamos cookies esenciales para que la app funcione y, si nos dejas, cookies publicitarias para mantener Convivo gratis. Nada de vender tus datos.",
+    "title": "🍪 Tu privacidad",
+    "text": "Convivo solo usa lo imprescindible para funcionar (tu sesión, el idioma y el tema) y estadísticas anónimas sin cookies. Si algún día mostramos anuncios para mantener Convivo gratis, te lo preguntaremos antes. Nunca vendemos tus datos.",
     "more": "Más info",
-    "essential": "Solo esenciales",
+    "essential": "Solo necesarias",
     "accept_all": "Aceptar todas"
   },
   "legal": {
@@ -251,7 +251,10 @@
     "change_consent": "Cambiar mis preferencias de cookies",
     "privacy": "Privacidad",
     "cookies": "Cookies",
-    "terms": "Términos de uso"
+    "terms": "Términos de uso",
+    "notice": "Aviso legal",
+    "nav": "Información legal y contacto",
+    "contact": "Contacto"
   },
   "support": {
     "title": "Ayuda",
@@ -260,7 +263,7 @@
     "placeholder": "Pregúntame lo que quieras sobre Convivo…",
     "send": "Enviar",
     "greeting": "¡Hola! Soy el asistente de Convivo. Puedo ayudarte con los planes, las modalidades, tu perfil, la seguridad o la privacidad. ¿Qué necesitas saber?",
-    "fallback": "Lo siento, no tengo esa información. Solo puedo responder sobre el funcionamiento de Convivo. Para cualquier otra cosa, escribe a searchroomie@gmail.com — de lunes a domingo, las 24 horas, y el equipo se pondrá en contacto contigo.",
+    "fallback": "Lo siento, no tengo esa información. Solo puedo responder sobre el funcionamiento de Convivo. Para cualquier otra cosa, escribe a {{email}} — de lunes a domingo, las 24 horas, y el equipo se pondrá en contacto contigo.",
     "related": "También puedes preguntarme:",
     "email_cta": "Escribir al equipo",
     "clear": "Nueva conversación",
@@ -635,7 +638,7 @@
         },
         {
           "q": "¿Cómo os contacto?",
-          "a": "Escribe a searchroomie@gmail.com. Puedes hacerlo de lunes a domingo, las 24 horas, y el equipo se pondrá en contacto contigo."
+          "a": "Escribe a {{email}}. Puedes hacerlo de lunes a domingo, las 24 horas, y el equipo se pondrá en contacto contigo."
         }
       ]
     },

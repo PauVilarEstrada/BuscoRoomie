@@ -16,7 +16,7 @@ import ts from "typescript";
 const ROOT = join(process.cwd(), "src");
 /** Carpetas y ficheros que no son interfaz para el usuario final o se traducen aparte. */
 const SKIP = [
-  "locales", "pages/admin", "components/admin", "pages/legal/content.ts", "lib/tx.ts", "lib/i18n.ts", ".test.",
+  "locales", "pages/admin", "components/admin", "pages/legal/docs", "lib/site.ts", "lib/useSeo.ts", "lib/tx.ts", "lib/i18n.ts", ".test.",
   "lib/faqBot.ts", "lib/cities.ts", "lib/universities.ts", "vite-env.d.ts",
 ];
 /** Atributos JSX cuyo valor nunca es texto visible. */

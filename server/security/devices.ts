@@ -7,6 +7,7 @@
  * varias cuentas creadas desde el mismo dispositivo, sin almacenar huellas
  * reutilizables fuera de Convivo.
  */
+import { isLang, MAIL, render } from "../messages.js";
 import { sql } from "../db.js";
 import { env, verifySecrets } from "../env.js";
 import type { Ctx } from "../http.js";
@@ -53,12 +54,14 @@ export async function rememberDevice(c: Ctx, userId: string): Promise<void> {
   if (!known || known.seen || known.n === 0) return;
 
   await audit("login", { userId, ip: c.get("ip"), userAgent: c.get("userAgent"), meta: { newDevice: true, label } });
-  const [user] = await sql()<{ email: string }[]>`select email::text as email from app.users where id = ${userId}`;
+  const [user] = await sql()<{ email: string; lang: string }[]>`select email::text as email, lang from app.users where id = ${userId}`;
   if (!user || !isMailConfigured()) return;
   const origin = env().APP_ORIGIN ?? new URL(c.req.url).origin;
+  const lang = isLang(user.lang) ? user.lang : "es";
+  const date = new Date().toLocaleString(lang, { timeZone: "Europe/Madrid" });
   await sendMail({
     to: user.email,
-    subject: "Nuevo inicio de sesión en tu cuenta de Convivo",
-    text: `Hemos detectado un inicio de sesión desde un dispositivo nuevo:\n\n${label}\nIP aproximada: ${c.get("ip")}\nFecha: ${new Date().toLocaleString("es-ES", { timeZone: "Europe/Madrid" })}\n\nSi has sido tú, no tienes que hacer nada.\nSi no has sido tú, cambia tu contraseña y cierra las demás sesiones desde Ajustes → Seguridad:\n${origin}/app/settings`,
+    subject: render(MAIL.newDeviceSubject, lang),
+    text: render(MAIL.newDeviceBody, lang, { label, ip: c.get("ip"), date, url: `${origin}/app/settings` }),
   }).catch(() => undefined);
 }

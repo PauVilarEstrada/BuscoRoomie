@@ -25,6 +25,8 @@ export const LIMITS = {
   message: { max: 60, windowSecs: MINUTE },
   upload: { max: 40, windowSecs: 10 * MINUTE },
   report: { max: 20, windowSecs: HOUR },
+  contact: { max: 5, windowSecs: HOUR },
+  hit: { max: 120, windowSecs: HOUR },
   write: { max: 120, windowSecs: MINUTE },
   /** Cuentas sin email verificado: frena el spam masivo sin molestar al usuario real. */
   messageUnverified: { max: 30, windowSecs: 24 * HOUR },

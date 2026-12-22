@@ -239,10 +239,10 @@
     "block": "Bloquer l'utilisateur"
   },
   "cookies": {
-    "title": "🍪 Un instant : cookies",
-    "text": "Nous utilisons des cookies essentiels au fonctionnement de l'app et, avec ton accord, des cookies publicitaires pour garder Convivo gratuit. Nous ne vendons jamais tes données.",
+    "title": "🍪 Ta vie privée",
+    "text": "Convivo n'utilise que le strict nécessaire pour fonctionner (ta session, la langue et le thème) et des statistiques anonymes sans cookies. Si un jour nous affichons des publicités pour garder Convivo gratuit, nous te le demanderons avant. Nous ne vendons jamais tes données.",
     "more": "En savoir plus",
-    "essential": "Essentiels uniquement",
+    "essential": "Nécessaires uniquement",
     "accept_all": "Tout accepter"
   },
   "legal": {
@@ -251,7 +251,10 @@
     "change_consent": "Modifier mes préférences de cookies",
     "privacy": "Confidentialité",
     "cookies": "Cookies",
-    "terms": "Conditions d'utilisation"
+    "terms": "Conditions d'utilisation",
+    "notice": "Mentions légales",
+    "nav": "Informations légales et contact",
+    "contact": "Contact"
   },
   "support": {
     "title": "Aide",
@@ -260,7 +263,7 @@
     "placeholder": "Posez-moi une question sur Convivo…",
     "send": "Envoyer",
     "greeting": "Bonjour ! Je suis l'assistant de Convivo. Je peux vous aider sur les forfaits, les modes, votre profil, la sécurité ou la confidentialité. Que voulez-vous savoir ?",
-    "fallback": "Désolé, je n'ai pas cette information. Je ne peux répondre qu'aux questions sur le fonctionnement de Convivo. Pour tout le reste, écrivez à searchroomie@gmail.com — du lundi au dimanche, 24 h/24, et l'équipe vous recontactera.",
+    "fallback": "Désolé, je n'ai pas cette information. Je ne peux répondre qu'aux questions sur le fonctionnement de Convivo. Pour tout le reste, écrivez à {{email}} — du lundi au dimanche, 24 h/24, et l'équipe vous recontactera.",
     "related": "Vous pouvez aussi demander :",
     "email_cta": "Écrire à l'équipe",
     "clear": "Nouvelle conversation",
@@ -635,7 +638,7 @@
         },
         {
           "q": "Comment vous contacter ?",
-          "a": "Écris à searchroomie@gmail.com. Tu peux le faire du lundi au dimanche, 24h/24, et l'équipe te recontactera."
+          "a": "Écris à {{email}}. Tu peux le faire du lundi au dimanche, 24h/24, et l'équipe te recontactera."
         }
       ]
     },

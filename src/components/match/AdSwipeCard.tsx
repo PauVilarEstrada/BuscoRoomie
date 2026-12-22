@@ -1,3 +1,4 @@
+import { SITE } from "../../lib/site";
 import { tx } from "../../lib/tx";
 import { useState } from "react";
 import { motion, useMotionValue, useTransform, type PanInfo } from "framer-motion";
@@ -21,9 +22,9 @@ export interface Ad {
 }
 
 const PLACEHOLDER_ADS: Ad[] = [
-  { title: tx("Tu anuncio aquí"), subtitle: tx("Llega a miles de personas buscando piso en España"), cta: tx("Más información"), url: "mailto:searchroomie@gmail.com", gradient: "from-indigo-500 to-violet-600", emoji: "📣" },
-  { title: tx("¿Mudanza a la vista?"), subtitle: tx("Compara empresas de mudanzas cerca de ti"), cta: tx("Ver opciones"), url: "mailto:searchroomie@gmail.com", gradient: "from-emerald-500 to-teal-600", emoji: "📦" },
-  { title: tx("Seguro de hogar"), subtitle: tx("Protege tu nueva habitación desde el primer día"), cta: tx("Calcular precio"), url: "mailto:searchroomie@gmail.com", gradient: "from-amber-500 to-orange-600", emoji: "🛡️" },
+  { title: tx("Tu anuncio aquí"), subtitle: tx("Llega a miles de personas buscando piso en España"), cta: tx("Más información"), url: `mailto:${SITE.email}`, gradient: "from-indigo-500 to-violet-600", emoji: "📣" },
+  { title: tx("¿Mudanza a la vista?"), subtitle: tx("Compara empresas de mudanzas cerca de ti"), cta: tx("Ver opciones"), url: `mailto:${SITE.email}`, gradient: "from-emerald-500 to-teal-600", emoji: "📦" },
+  { title: tx("Seguro de hogar"), subtitle: tx("Protege tu nueva habitación desde el primer día"), cta: tx("Calcular precio"), url: `mailto:${SITE.email}`, gradient: "from-amber-500 to-orange-600", emoji: "🛡️" },
 ];
 
 export function randomAd(): Ad {

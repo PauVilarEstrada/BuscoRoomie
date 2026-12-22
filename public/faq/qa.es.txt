@@ -199,13 +199,13 @@ R: Puedes cancelar cuando quieras, sin permanencia ni penalización, desde Confi
 P: ¿Hacéis devoluciones?
 P: Quiero que me devolváis el dinero
 K: devolucion, reembolso, dinero
-R: Si has pagado por error o has tenido un problema con el servicio, escríbenos a searchroomie@gmail.com explicando el caso y lo revisamos. Como consumidor en España tienes 14 días de derecho de desistimiento desde la contratación, salvo que ya hayas empezado a disfrutar del servicio y lo hayas aceptado expresamente.
+R: Si has pagado por error o has tenido un problema con el servicio, escríbenos a {{email}} explicando el caso y lo revisamos. Como consumidor en España tienes 14 días de derecho de desistimiento desde la contratación, salvo que ya hayas empezado a disfrutar del servicio y lo hayas aceptado expresamente.
 
 [cobro-no-reconocido]
 P: Me habéis cobrado y no sé por qué
 P: Hay un cargo que no reconozco
 K: cobro, cargo, no reconozco, factura
-R: Sentimos el susto. Escríbenos a searchroomie@gmail.com desde el correo de tu cuenta, indicando la fecha y el importe del cargo, y lo revisamos lo antes posible. Si el cobro no corresponde, lo devolvemos.
+R: Sentimos el susto. Escríbenos a {{email}} desde el correo de tu cuenta, indicando la fecha y el importe del cargo, y lo revisamos lo antes posible. Si el cobro no corresponde, lo devolvemos.
 
 [cambiar-plan]
 P: ¿Puedo cambiar de plan?
@@ -390,13 +390,13 @@ R: En la pantalla de inicio de sesión pulsa en "he olvidado mi contraseña" y t
 P: No me llega el correo de verificación
 P: No recibo vuestros emails
 K: no llega, correo, verificacion, spam
-R: Revisa primero la carpeta de spam o promociones y comprueba que la dirección esté bien escrita. Puedes pedir que te reenviemos el correo desde la propia pantalla de verificación. Si sigue sin llegar, escríbenos a searchroomie@gmail.com y lo resolvemos.
+R: Revisa primero la carpeta de spam o promociones y comprueba que la dirección esté bien escrita. Puedes pedir que te reenviemos el correo desde la propia pantalla de verificación. Si sigue sin llegar, escríbenos a {{email}} y lo resolvemos.
 
 [no-puedo-entrar]
 P: No puedo iniciar sesión
 P: No me deja entrar en mi cuenta
 K: no puedo entrar, login, iniciar sesion, error
-R: Comprueba que el correo esté bien escrito y prueba a restablecer la contraseña desde "he olvidado mi contraseña". Si te dice que la cuenta está bloqueada o suspendida, escríbenos a searchroomie@gmail.com y te explicamos el motivo.
+R: Comprueba que el correo esté bien escrito y prueba a restablecer la contraseña desde "he olvidado mi contraseña". Si te dice que la cuenta está bloqueada o suspendida, escríbenos a {{email}} y te explicamos el motivo.
 
 # =====================================================================
 # 6. VERIFICACIÓN Y SEGURIDAD
@@ -484,7 +484,7 @@ R: Consejos básicos: queda de día, avisa a alguien de confianza de dónde vas 
 P: Me han bloqueado, ¿por qué?
 P: Mi cuenta está suspendida
 K: bloqueado, suspendida, expulsado, baneado
-R: Las suspensiones se deben a denuncias acumuladas o a un incumplimiento grave de las normas. Si crees que ha sido un error, escribe a searchroomie@gmail.com desde el correo de tu cuenta y el equipo revisará el caso.
+R: Las suspensiones se deben a denuncias acumuladas o a un incumplimiento grave de las normas. Si crees que ha sido un error, escribe a {{email}} desde el correo de tu cuenta y el equipo revisará el caso.
 
 # =====================================================================
 # 7. CHAT Y COMUNICACIÓN
@@ -541,7 +541,7 @@ R: Sí. Cada grupo tiene su chat en tiempo real donde organizar la búsqueda, co
 P: ¿Puedo borrar una conversación?
 P: ¿Cómo elimino un chat?
 K: borrar chat, eliminar conversacion
-R: Puedes bloquear a la persona para que la conversación deje de estar activa y no pueda volver a escribirte. Si necesitas que se eliminen mensajes concretos por un motivo justificado, escríbenos a searchroomie@gmail.com.
+R: Puedes bloquear a la persona para que la conversación deje de estar activa y no pueda volver a escribirte. Si necesitas que se eliminen mensajes concretos por un motivo justificado, escríbenos a {{email}}.
 
 # =====================================================================
 # 8. MAPA, BÚSQUEDA Y ANUNCIOS
@@ -673,7 +673,7 @@ R: Tienes un número generoso de generaciones al día, más que suficiente para 
 P: ¿Con quién estoy hablando?
 P: ¿Eres una persona o un robot?
 K: robot, bot, persona, humano
-R: Soy el asistente automático de Convivo. Busco tu pregunta en nuestra base de preguntas frecuentes y te doy la respuesta que mejor encaja. No soy una persona, así que si tu caso es particular o no encuentro nada, lo mejor es escribir a searchroomie@gmail.com y te contesta el equipo.
+R: Soy el asistente automático de Convivo. Busco tu pregunta en nuestra base de preguntas frecuentes y te doy la respuesta que mejor encaja. No soy una persona, así que si tu caso es particular o no encuentro nada, lo mejor es escribir a {{email}} y te contesta el equipo.
 
 # =====================================================================
 # 10. DATOS PERSONALES Y PRIVACIDAD
@@ -711,7 +711,7 @@ R: No. En el mapa la ubicación de los pisos se muestra de forma aproximada. La 
 P: ¿Puedo pedir mis datos?
 P: ¿Cuáles son mis derechos sobre mis datos?
 K: rgpd, derechos, acceso, portabilidad
-R: Sí. Tienes derecho a acceder a tus datos, corregirlos, borrarlos, limitar su tratamiento, oponerte y llevártelos a otro servicio. Puedes borrar tu cuenta directamente desde Configuración, y para cualquier otra solicitud escríbenos a searchroomie@gmail.com desde el correo de tu cuenta.
+R: Sí. Tienes derecho a acceder a tus datos, corregirlos, borrarlos, limitar su tratamiento, oponerte y llevártelos a otro servicio. Puedes borrar tu cuenta directamente desde Configuración, y para cualquier otra solicitud escríbenos a {{email}} desde el correo de tu cuenta.
 
 [cuanto-guardais]
 P: ¿Cuánto tiempo guardáis mis datos?
@@ -802,7 +802,7 @@ R: Puedes dejar una reseña de 1 a 5 estrellas y hasta 150 caracteres, pero solo
 P: Me han dejado una reseña injusta
 P: ¿Puedo eliminar una reseña?
 K: reseña injusta, eliminar reseña, falsa
-R: Si una reseña incumple las normas (insultos, datos personales, mentiras evidentes), denúnciala o escríbenos a searchroomie@gmail.com con el detalle y la revisamos. No eliminamos reseñas solo por ser negativas si son legítimas.
+R: Si una reseña incumple las normas (insultos, datos personales, mentiras evidentes), denúnciala o escríbenos a {{email}} con el detalle y la revisamos. No eliminamos reseñas solo por ser negativas si son legítimas.
 
 [referidos]
 P: ¿Qué gano invitando a amigos?
@@ -860,7 +860,7 @@ P: ¿A qué dirección os escribo?
 P: Quiero hablar con una persona
 P: ¿Dónde escribo si tengo un problema?
 K: contacto, contactar, vuestro correo, direccion, email, hablar equipo, soporte, atencion
-R: Escríbenos a searchroomie@gmail.com. Puedes hacerlo de lunes a domingo, las 24 horas del día, y el equipo se pondrá en contacto contigo. Es la vía directa para incidencias, dudas de cuenta, pagos, privacidad o sugerencias.
+R: Escríbenos a {{email}}. Puedes hacerlo de lunes a domingo, las 24 horas del día, y el equipo se pondrá en contacto contigo. Es la vía directa para incidencias, dudas de cuenta, pagos, privacidad o sugerencias.
 
 [horario-atencion]
 P: ¿Qué horario tenéis?
@@ -869,7 +869,7 @@ P: ¿Cuándo cierra el soporte?
 P: ¿Atendéis los fines de semana?
 P: ¿Trabajáis en festivos?
 K: horario, atencion, cuando, disponibilidad
-R: Puedes escribirnos a searchroomie@gmail.com a cualquier hora, de lunes a domingo, los 365 días del año. Leemos todos los correos y el equipo se pondrá en contacto contigo.
+R: Puedes escribirnos a {{email}} a cualquier hora, de lunes a domingo, los 365 días del año. Leemos todos los correos y el equipo se pondrá en contacto contigo.
 
 [telefono-contacto]
 P: ¿Tenéis teléfono de atención al cliente?
@@ -877,43 +877,43 @@ P: ¿Tenéis WhatsApp?
 P: ¿Estáis en redes sociales?
 P: ¿Hay chat con una persona?
 K: telefono, llamar, numero atencion
-R: De momento la atención es por correo electrónico, en searchroomie@gmail.com. Así queda todo por escrito y podemos revisar tu caso con calma y con la información delante.
+R: De momento la atención es por correo electrónico, en {{email}}. Así queda todo por escrito y podemos revisar tu caso con calma y con la información delante.
 
 [reportar-error]
 P: He encontrado un error, ¿dónde lo digo?
 P: La app no funciona bien
 K: error, fallo, bug, no funciona
-R: Escríbenos a searchroomie@gmail.com contándonos qué ha pasado, en qué pantalla y con qué dispositivo y navegador. Si puedes adjuntar una captura, mucho mejor: nos ahorra un montón de tiempo para arreglarlo.
+R: Escríbenos a {{email}} contándonos qué ha pasado, en qué pantalla y con qué dispositivo y navegador. Si puedes adjuntar una captura, mucho mejor: nos ahorra un montón de tiempo para arreglarlo.
 
 [sugerencias]
 P: ¿Puedo proponer una mejora?
 P: Tengo una idea para la app
 K: sugerencia, idea, mejora, propuesta
-R: Sí, y nos encanta recibirlas. Escríbenos a searchroomie@gmail.com con tu idea. Buena parte de lo que hay en la app ha salido de propuestas de usuarios.
+R: Sí, y nos encanta recibirlas. Escríbenos a {{email}} con tu idea. Buena parte de lo que hay en la app ha salido de propuestas de usuarios.
 
 [prensa]
 P: Soy periodista, ¿con quién hablo?
 P: ¿Tenéis contacto de prensa?
 K: prensa, medios, periodista, colaboracion
-R: Escribe a searchroomie@gmail.com indicando el medio y qué necesitas, y te respondemos.
+R: Escribe a {{email}} indicando el medio y qué necesitas, y te respondemos.
 
 [app-no-carga]
 P: La web va lenta o no carga
 K: lenta, no carga, va mal, error carga
-R: Prueba a recargar la página, cerrar y abrir de nuevo la app y comprobar tu conexión. Si sigue igual, prueba en otro navegador y escríbenos a searchroomie@gmail.com contándonos el dispositivo y el navegador que usas.
+R: Prueba a recargar la página, cerrar y abrir de nuevo la app y comprobar tu conexión. Si sigue igual, prueba en otro navegador y escríbenos a {{email}} contándonos el dispositivo y el navegador que usas.
 
 [no-resuelto]
 P: No has resuelto mi duda
 P: Esto no me sirve
 P: Quiero hablar con el equipo
 K: no resuelto, no sirve, otra cosa, humano
-R: Siento no haberte ayudado. Escribe a searchroomie@gmail.com contándome tu caso con detalle: puedes hacerlo de lunes a domingo, las 24 horas, y el equipo se pondrá en contacto contigo.
+R: Siento no haberte ayudado. Escribe a {{email}} contándome tu caso con detalle: puedes hacerlo de lunes a domingo, las 24 horas, y el equipo se pondrá en contacto contigo.
 
 [gracias]
 P: Gracias
 P: Perfecto, muchas gracias
 K: gracias, genial, perfecto, ok
-R: A ti. Si te surge cualquier otra duda, aquí estoy. Y si necesitas hablar con una persona del equipo, escribe a searchroomie@gmail.com.
+R: A ti. Si te surge cualquier otra duda, aquí estoy. Y si necesitas hablar con una persona del equipo, escribe a {{email}}.
 
 [hola]
 P: Hola

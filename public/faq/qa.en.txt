@@ -188,13 +188,13 @@ R: You can cancel any time, with no minimum term and no penalty, from Settings. 
 P: Do you give refunds?
 P: I want my money back
 K: refund, money back
-R: If you paid by mistake or had a problem with the service, write to searchroomie@gmail.com explaining the case and we'll look into it. As a consumer in Spain you have a 14-day right of withdrawal from purchase, unless you've already started using the service and expressly agreed to it.
+R: If you paid by mistake or had a problem with the service, write to {{email}} explaining the case and we'll look into it. As a consumer in Spain you have a 14-day right of withdrawal from purchase, unless you've already started using the service and expressly agreed to it.
 
 [cobro-no-reconocido]
 P: I've been charged and I don't know why
 P: There's a charge I don't recognise
 K: charge, billing, unknown charge
-R: Sorry for the scare. Write to searchroomie@gmail.com from your account email with the date and amount of the charge, and we'll review it as soon as possible. If the charge shouldn't have happened, we refund it.
+R: Sorry for the scare. Write to {{email}} from your account email with the date and amount of the charge, and we'll review it as soon as possible. If the charge shouldn't have happened, we refund it.
 
 [cambiar-plan]
 P: Can I change plan?
@@ -366,13 +366,13 @@ R: On the login screen tap "I forgot my password" and we'll email you a link to 
 [no-llega-correo]
 P: I'm not receiving the verification email
 K: no email, verification, spam
-R: First check your spam or promotions folder and make sure the address is spelled correctly. You can request a new email from the verification screen itself. If it still doesn't arrive, write to searchroomie@gmail.com and we'll sort it out.
+R: First check your spam or promotions folder and make sure the address is spelled correctly. You can request a new email from the verification screen itself. If it still doesn't arrive, write to {{email}} and we'll sort it out.
 
 [no-puedo-entrar]
 P: I can't log in
 P: It won't let me into my account
 K: cannot login, sign in, error
-R: Check the email is spelled correctly and try resetting your password from "I forgot my password". If it says your account is blocked or suspended, write to searchroomie@gmail.com and we'll explain why.
+R: Check the email is spelled correctly and try resetting your password from "I forgot my password". If it says your account is blocked or suspended, write to {{email}} and we'll explain why.
 
 # =====================================================================
 # 6. VERIFICATION AND SAFETY
@@ -456,7 +456,7 @@ R: The basics: meet during the day, tell someone you trust where you're going an
 P: I've been blocked, why?
 P: My account is suspended
 K: blocked, suspended, banned
-R: Suspensions come from accumulated reports or a serious breach of the rules. If you think it's a mistake, write to searchroomie@gmail.com from your account email and the team will review the case.
+R: Suspensions come from accumulated reports or a serious breach of the rules. If you think it's a mistake, write to {{email}} from your account email and the team will review the case.
 
 # =====================================================================
 # 7. CHAT AND COMMUNICATION
@@ -508,7 +508,7 @@ R: Yes. Every group has its own real-time chat to organise the search, with hous
 [borrar-conversacion]
 P: Can I delete a conversation?
 K: delete chat, remove conversation
-R: You can block the person so the conversation is no longer active and they can't write to you again. If you need specific messages removed for a justified reason, write to searchroomie@gmail.com.
+R: You can block the person so the conversation is no longer active and they can't write to you again. If you need specific messages removed for a justified reason, write to {{email}}.
 
 # =====================================================================
 # 8. MAP, SEARCH AND LISTINGS
@@ -631,7 +631,7 @@ R: You get a generous number of generations per day, more than enough to get you
 P: Who am I talking to?
 P: Are you a human or a bot?
 K: bot, robot, human, person
-R: I'm Convivo's automated assistant. I look your question up in our FAQ knowledge base and give you the closest matching answer. I'm not a person, so if your case is unusual or I can't find anything, the best move is to email searchroomie@gmail.com and the team will reply.
+R: I'm Convivo's automated assistant. I look your question up in our FAQ knowledge base and give you the closest matching answer. I'm not a person, so if your case is unusual or I can't find anything, the best move is to email {{email}} and the team will reply.
 
 # =====================================================================
 # 10. PERSONAL DATA AND PRIVACY
@@ -668,7 +668,7 @@ R: No. Flat locations on the map are shown approximately. You share the exact ad
 P: Can I request my data?
 P: What are my data rights?
 K: gdpr, rights, access, portability
-R: Yes. You have the right to access, correct, delete, restrict processing of, object to and port your data. You can delete your account directly from Settings, and for anything else write to searchroomie@gmail.com from your account email.
+R: Yes. You have the right to access, correct, delete, restrict processing of, object to and port your data. You can delete your account directly from Settings, and for anything else write to {{email}} from your account email.
 
 [cuanto-guardais]
 P: How long do you keep my data?
@@ -757,7 +757,7 @@ R: You can leave a review of 1 to 5 stars and up to 150 characters, but only for
 P: Someone left me an unfair review
 P: Can a review be removed?
 K: unfair review, remove review, fake
-R: If a review breaks the rules (insults, personal data, obvious lies), report it or write to searchroomie@gmail.com with the details and we'll review it. We don't remove reviews just for being negative if they're legitimate.
+R: If a review breaks the rules (insults, personal data, obvious lies), report it or write to {{email}} with the details and we'll review it. We don't remove reviews just for being negative if they're legitimate.
 
 [referidos]
 P: What do I get for inviting friends?
@@ -812,7 +812,7 @@ P: How can I contact you?
 P: Do you have a contact email?
 P: I want to talk to a human
 K: contact, email, support, team
-R: Write to searchroomie@gmail.com. You can do so Monday to Sunday, 24 hours a day, and the team will get back to you. It's the direct line for incidents, account questions, payments, privacy or suggestions.
+R: Write to {{email}}. You can do so Monday to Sunday, 24 hours a day, and the team will get back to you. It's the direct line for incidents, account questions, payments, privacy or suggestions.
 
 [horario-atencion]
 P: What are your opening hours?
@@ -821,7 +821,7 @@ P: When does support close?
 P: Do you answer at weekends?
 P: Are you open on holidays?
 K: hours, availability, when, opening
-R: You can write to searchroomie@gmail.com at any time, Monday to Sunday, 365 days a year. We read every email and the team will get back to you.
+R: You can write to {{email}} at any time, Monday to Sunday, 365 days a year. We read every email and the team will get back to you.
 
 [telefono-contacto]
 P: Do you have a customer service phone number?
@@ -829,43 +829,43 @@ P: Do you have WhatsApp?
 P: Are you on social media?
 P: Is there a live chat with a person?
 K: phone, call, number
-R: For now support is by email, at searchroomie@gmail.com. That way everything is in writing and we can review your case properly with the information in front of us.
+R: For now support is by email, at {{email}}. That way everything is in writing and we can review your case properly with the information in front of us.
 
 [reportar-error]
 P: I found a bug, where do I report it?
 P: The app isn't working properly
 K: bug, error, broken, not working
-R: Write to searchroomie@gmail.com telling us what happened, on which screen, and with which device and browser. A screenshot helps enormously and saves us a lot of time fixing it.
+R: Write to {{email}} telling us what happened, on which screen, and with which device and browser. A screenshot helps enormously and saves us a lot of time fixing it.
 
 [sugerencias]
 P: Can I suggest an improvement?
 P: I have an idea for the app
 K: suggestion, idea, feature request
-R: Yes, and we love getting them. Write to searchroomie@gmail.com with your idea. A good part of what's in the app came from user suggestions.
+R: Yes, and we love getting them. Write to {{email}} with your idea. A good part of what's in the app came from user suggestions.
 
 [prensa]
 P: I'm a journalist, who do I talk to?
 P: Do you have a press contact?
 K: press, media, journalist, partnership
-R: Email searchroomie@gmail.com stating the outlet and what you need, and we'll get back to you.
+R: Email {{email}} stating the outlet and what you need, and we'll get back to you.
 
 [app-no-carga]
 P: The site is slow or won't load
 K: slow, won't load, loading error
-R: Try reloading the page, closing and reopening the app, and checking your connection. If it persists, try another browser and write to searchroomie@gmail.com telling us your device and browser.
+R: Try reloading the page, closing and reopening the app, and checking your connection. If it persists, try another browser and write to {{email}} telling us your device and browser.
 
 [no-resuelto]
 P: You haven't answered my question
 P: This doesn't help
 P: I want to talk to the team
 K: not resolved, doesn't help, human, something else
-R: Sorry I couldn't help. Write to searchroomie@gmail.com with the details of your case: you can do it Monday to Sunday, 24 hours a day, and the team will get back to you.
+R: Sorry I couldn't help. Write to {{email}} with the details of your case: you can do it Monday to Sunday, 24 hours a day, and the team will get back to you.
 
 [gracias]
 P: Thanks
 P: Perfect, thank you very much
 K: thanks, thank you, great, ok
-R: You're welcome. If anything else comes up, I'm here. And if you need to speak to a person from the team, write to searchroomie@gmail.com.
+R: You're welcome. If anything else comes up, I'm here. And if you need to speak to a person from the team, write to {{email}}.
 
 [hola]
 P: Hello

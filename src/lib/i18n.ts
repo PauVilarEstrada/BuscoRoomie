@@ -2,6 +2,7 @@ import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
 import LanguageDetector from "i18next-browser-languagedetector";
 import type { BackendModule, ReadCallback } from "i18next";
+import { SITE } from "./site";
 
 /**
  * Cada idioma es un chunk propio que se descarga solo cuando hace falta
@@ -55,7 +56,7 @@ export const i18nReady = i18n
     defaultNS: "translation",
     supportedLngs: LANGUAGES.map((l) => l.code),
     nonExplicitSupportedLngs: true, // es-ES → es, ca-ES → ca
-    interpolation: { escapeValue: false },
+    interpolation: { escapeValue: false, defaultVariables: { email: SITE.email } },
     react: { useSuspense: false },
     detection: {
       order: ["localStorage", "navigator"],

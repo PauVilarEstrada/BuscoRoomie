@@ -24,6 +24,7 @@ import { fileRoutes } from "./routes/files.js";
 import { profileRoutes } from "./routes/profile.js";
 import { rpcRoutes } from "./routes/rpc.js";
 import { verificationRoutes } from "./routes/verification.js";
+import { publicRoutes } from "./routes/public.js";
 import { seoRoutes } from "./routes/seo.js";
 
 const MAX_BODY_BYTES = 8_388_608; // 8 MiB
@@ -171,6 +172,7 @@ export function createApp() {
   app.route("/", dataRoutes);
   app.route("/", verificationRoutes);
   app.route("/seo", seoRoutes);
+  app.route("/", publicRoutes);
 
   app.notFound((c) => c.json({ error: "not_found", message: "No encontrado." }, HTTP.notFound));
 

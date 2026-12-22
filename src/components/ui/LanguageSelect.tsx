@@ -1,4 +1,5 @@
 import { tx } from "../../lib/tx";
+import { api } from "../../lib/api";
 import { useTranslation } from "react-i18next";
 import { LANGUAGES } from "../../lib/i18n";
 
@@ -13,6 +14,8 @@ export default function LanguageSelect({ compact = false }: { compact?: boolean 
   async function change(code: string) {
     if (code === current.code) return;
     await i18n.changeLanguage(code);
+    // Si hay sesión, guarda el idioma para que los correos y avisos lleguen en él.
+    await api.put("/profile/lang", { lang: code }).catch(() => undefined);
     window.location.reload();
   }
 

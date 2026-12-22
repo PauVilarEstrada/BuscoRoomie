@@ -7,6 +7,7 @@
  *  · Tiempo constante cuando el email no existe (sin enumeración por timing).
  *  · Todos los tokens son de un solo uso y se guardan hasheados.
  */
+import { isLang, MAIL, negotiate, render, type Lang } from "../messages.js";
 import { Hono } from "hono";
 import { z } from "zod";
 import { sql } from "../db.js";
@@ -47,6 +48,7 @@ const MAX_EMAIL = 254;
 const ISSUER = "Convivo";
 
 const email = z.string().trim().toLowerCase().email().max(MAX_EMAIL);
+const LANG_MAX = 8;
 const password = z.string().min(1).max(PASSWORD_MAX);
 const pow = z.object({
   challenge: z.object({ salt: z.string(), bits: z.number().int(), exp: z.number(), sig: z.string() }),
@@ -87,12 +89,19 @@ async function consumeToken(token: string, purpose: string): Promise<string | nu
   return row?.user_id ?? null;
 }
 
+/** Idioma del usuario: el guardado en su cuenta o, si no hay, el del navegador. */
+async function userLang(c: Ctx, userId: string): Promise<Lang> {
+  const [row] = await sql()<{ lang: string }[]>`select lang from app.users where id = ${userId}`;
+  return isLang(row?.lang) ? row.lang : negotiate(c.req.header("accept-language"));
+}
+
 async function sendVerification(c: Ctx, userId: string, to: string) {
   const token = await issueToken(userId, "verify_email", VERIFY_TTL_HOURS * HOUR_MS);
+  const lang = await userLang(c, userId);
   await sendMail({
     to,
-    subject: "Confirma tu email en Convivo",
-    text: `¡Hola!\n\nConfirma tu dirección de email abriendo este enlace:\n${origin(c)}/auth/verify?token=${token}\n\nSi no has creado una cuenta en Convivo, ignora este mensaje.`,
+    subject: render(MAIL.verifySubject, lang),
+    text: render(MAIL.verifyBody, lang, { url: `${origin(c)}/auth/verify?token=${token}` }),
   });
 }
 
@@ -106,7 +115,7 @@ export const authRoutes = new Hono<AppEnv>()
   })
 
   .post("/register", async (c) => {
-    const input = await body(c, z.object({ email, password, acceptTerms: z.literal(true), pow }));
+    const input = await body(c, z.object({ email, password, acceptTerms: z.literal(true), pow, lang: z.string().max(LANG_MAX).optional() }));
     await enforce(`register:${c.get("ip")}`, LIMITS.register);
     checkPow(input.pow);
     const problem = passwordProblem(input.password, input.email);
@@ -114,7 +123,7 @@ export const authRoutes = new Hono<AppEnv>()
 
     const hash = await hashPassword(input.password);
     const [user] = await sql()<{ id: string }[]>`
-      insert into app.users (email, password_hash) values (${input.email}, ${hash})
+      insert into app.users (email, password_hash, lang) values (${input.email}, ${hash}, ${isLang(input.lang) ? input.lang : negotiate(c.req.header("accept-language"))})
       on conflict (email) do nothing
       returning id
     `;
@@ -238,10 +247,11 @@ export const authRoutes = new Hono<AppEnv>()
     const [user] = await sql()<{ id: string }[]>`select id from app.users where email = ${input.email}`;
     if (user) {
       const token = await issueToken(user.id, "reset_password", RESET_TTL_MIN * MINUTE_MS);
+      const lang = await userLang(c, user.id);
       await sendMail({
         to: input.email,
-        subject: "Restablece tu contraseña de Convivo",
-        text: `Hemos recibido una solicitud para restablecer tu contraseña.\n\nÁbrelo en los próximos ${RESET_TTL_MIN} minutos:\n${origin(c)}/auth/reset?token=${token}\n\nSi no has sido tú, ignora este correo: tu contraseña no cambiará.`,
+        subject: render(MAIL.resetSubject, lang),
+        text: render(MAIL.resetBody, lang, { min: RESET_TTL_MIN, url: `${origin(c)}/auth/reset?token=${token}` }),
       });
       await audit("password_reset_requested", { userId: user.id, ...meta(c) });
     }

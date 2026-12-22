@@ -239,10 +239,10 @@
     "block": "Blocca utente"
   },
   "cookies": {
-    "title": "🍪 Un attimo: cookie",
-    "text": "Usiamo cookie essenziali per far funzionare l'app e, con il tuo consenso, cookie pubblicitari per mantenere Convivo gratuito. Non vendiamo mai i tuoi dati.",
-    "more": "Maggiori informazioni",
-    "essential": "Solo essenziali",
+    "title": "🍪 La tua privacy",
+    "text": "Convivo usa solo lo stretto necessario per funzionare (sessione, lingua e tema) e statistiche anonime senza cookie. Se un giorno mostreremo annunci per mantenere Convivo gratuito, te lo chiederemo prima. Non vendiamo mai i tuoi dati.",
+    "more": "Per saperne di più",
+    "essential": "Solo necessari",
     "accept_all": "Accetta tutti"
   },
   "legal": {
@@ -251,7 +251,10 @@
     "change_consent": "Modifica le preferenze sui cookie",
     "privacy": "Privacy",
     "cookies": "Cookie",
-    "terms": "Termini d'uso"
+    "terms": "Termini d'uso",
+    "notice": "Note legali",
+    "nav": "Informazioni legali e contatti",
+    "contact": "Contatti"
   },
   "support": {
     "title": "Aiuto",
@@ -260,7 +263,7 @@
     "placeholder": "Chiedimi qualsiasi cosa su Convivo…",
     "send": "Invia",
     "greeting": "Ciao! Sono l'assistente di Convivo. Posso aiutarti con i piani, le modalità, il tuo profilo, la sicurezza o la privacy. Cosa vuoi sapere?",
-    "fallback": "Mi dispiace, non ho questa informazione. Posso rispondere solo su come funziona Convivo. Per tutto il resto scrivi a searchroomie@gmail.com — dal lunedì alla domenica, 24 ore su 24, e il team ti risponderà.",
+    "fallback": "Mi dispiace, non ho questa informazione. Posso rispondere solo su come funziona Convivo. Per tutto il resto scrivi a {{email}} — dal lunedì alla domenica, 24 ore su 24, e il team ti risponderà.",
     "related": "Puoi anche chiedermi:",
     "email_cta": "Scrivi al team",
     "clear": "Nuova conversazione",
@@ -635,7 +638,7 @@
         },
         {
           "q": "Come vi contatto?",
-          "a": "Scrivi a searchroomie@gmail.com. Puoi farlo da lunedì a domenica, 24 ore su 24, e il team ti ricontatterà."
+          "a": "Scrivi a {{email}}. Puoi farlo da lunedì a domenica, 24 ore su 24, e il team ti ricontatterà."
         }
       ]
     },

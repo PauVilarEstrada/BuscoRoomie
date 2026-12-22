@@ -1,4 +1,6 @@
 import { useState, type FormEvent } from "react";
+import { tx } from "../../lib/tx";
+import { useSeo } from "../../lib/useSeo";
 import { useTranslation } from "react-i18next";
 import { Link, useLocation, useNavigate } from "react-router";
 import { Fingerprint, KeyRound } from "lucide-react";
@@ -16,6 +18,7 @@ const TOTP_LENGTH = 6;
 /** Inicio de sesión con email y contraseña, y segundo paso si la cuenta tiene verificación en dos pasos. */
 export default function Login() {
   const { t } = useTranslation();
+  useSeo({ title: tx("Entrar"), description: tx("Accede a tu cuenta de Convivo para ver tus matches, mensajes y visitas."), path: "/auth/login" });
   const navigate = useNavigate();
   const location = useLocation();
   const refresh = useAuthStore((s) => s.refresh);

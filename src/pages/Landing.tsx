@@ -1,6 +1,6 @@
 import { tx } from "../lib/tx";
+import { useSeo } from "../lib/useSeo";
 import { useState } from "react";
-import { Link } from "react-router";
 import { Trans, useTranslation } from "react-i18next";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -18,6 +18,7 @@ import { ButtonLink } from "../components/ui/Button";
 import AdSlot from "../components/ui/AdSlot";
 import LanguageSelect from "../components/ui/LanguageSelect";
 import Modalidades from "../components/landing/Modalidades";
+import LegalLinks from "../components/legal/LegalLinks";
 import SupportChat from "../components/support/SupportChat";
 import Counter from "../components/landing/Counter";
 import { useThemeStore } from "../stores/themeStore";
@@ -154,6 +155,7 @@ function Faq() {
 /* ================= LANDING ================= */
 export default function Landing() {
   const { t } = useTranslation();
+  useSeo({ title: tx("Encuentra tu roomie ideal"), description: tx("Encuentra habitación, roomie o grupo con quien alquilar en Barcelona, Madrid y Valencia. Compatibilidad real, chat y mapa. 100 % gratis."), path: "/" });
   const { theme, toggleTheme } = useThemeStore();
 
   const steps = t("home.steps.items", { returnObjects: true }) as { title: string; desc: string }[];
@@ -211,21 +213,18 @@ export default function Landing() {
             >
               <Euro size={13} /> {t("home.hero.badge")}
             </motion.span>
-            <motion.h1
-              initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 }}
+            {/* Sin animación de entrada: es el elemento más grande (LCP) y debe pintarse en cuanto hay HTML. */}
+            <h1
               className="mt-5 text-[40px] font-bold leading-[1.05] tracking-tight sm:text-5xl lg:text-[60px]"
             >
               {t("home.hero.title")}{" "}
               <span className="bg-gradient-to-r from-brand-600 via-brand-500 to-accent-500 bg-clip-text text-transparent">
                 {t("home.hero.title_accent")}
               </span>
-            </motion.h1>
-            <motion.p
-              initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.12 }}
-              className="mt-5 max-w-lg text-lg text-muted"
-            >
+            </h1>
+            <p className="mt-5 max-w-lg text-lg text-muted">
               {t("home.hero.subtitle")}
-            </motion.p>
+            </p>
             <motion.div
               initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}
               className="mt-8 flex flex-col gap-3 sm:flex-row"
@@ -491,12 +490,7 @@ export default function Landing() {
       {/* Footer */}
       <footer className="border-t border-line py-8 text-center text-sm text-muted">
         <p>{t("landing.footer")}</p>
-        <div className="mt-3 flex flex-wrap justify-center gap-4">
-          <a href="/legal/privacidad.html" className="hover:text-fg hover:underline">{t("legal.privacy")}</a>
-          <a href="/legal/cookies.html" className="hover:text-fg hover:underline">{t("legal.cookies")}</a>
-          <Link to="/legal/terms" className="hover:text-fg hover:underline">{t("legal.terms")}</Link>
-          <a href="mailto:searchroomie@gmail.com" className="hover:text-fg hover:underline">searchroomie@gmail.com</a>
-        </div>
+        <LegalLinks className="mt-3 justify-center" />
         <p className="mx-auto mt-4 max-w-2xl px-4 text-xs text-subtle">
           {t("home.footer_disclaimer")}
         </p>

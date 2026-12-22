@@ -239,11 +239,11 @@
     "block": "Bloqueja l'usuari"
   },
   "cookies": {
-    "title": "🍪 Un moment: galetes",
-    "text": "Fem servir galetes essencials perquè l'app funcioni i, si ens deixes, galetes publicitàries per mantenir Convivo gratuït. Mai venem les teves dades.",
+    "title": "🍪 La teva privacitat",
+    "text": "Convivo només fa servir el que és imprescindible per funcionar (la sessió, l'idioma i el tema) i estadístiques anònimes sense galetes. Si algun dia mostrem anuncis per mantenir Convivo gratuït, t'ho preguntarem abans. Mai no venem les teves dades.",
     "more": "Més informació",
-    "essential": "Només essencials",
-    "accept_all": "Accepta-les totes"
+    "essential": "Només necessàries",
+    "accept_all": "Acceptar totes"
   },
   "legal": {
     "back": "Torna a l'inici",
@@ -251,7 +251,10 @@
     "change_consent": "Canvia les meves preferències de galetes",
     "privacy": "Privacitat",
     "cookies": "Galetes",
-    "terms": "Condicions d'ús"
+    "terms": "Condicions d'ús",
+    "notice": "Avís legal",
+    "nav": "Informació legal i contacte",
+    "contact": "Contacte"
   },
   "support": {
     "title": "Ajuda",
@@ -260,7 +263,7 @@
     "placeholder": "Pregunta'm el que vulguis sobre Convivo…",
     "send": "Envia",
     "greeting": "Hola! Sóc l'assistent de Convivo. Et puc ajudar amb els plans, les modalitats, el teu perfil, la seguretat o la privacitat. Què vols saber?",
-    "fallback": "Ho sento, no tinc aquesta informació. Només puc respondre sobre el funcionament de Convivo. Per a qualsevol altra cosa, escriu a searchroomie@gmail.com — de dilluns a diumenge, les 24 hores, i l'equip es posarà en contacte amb tu.",
+    "fallback": "Ho sento, no tinc aquesta informació. Només puc respondre sobre el funcionament de Convivo. Per a qualsevol altra cosa, escriu a {{email}} — de dilluns a diumenge, les 24 hores, i l'equip es posarà en contacte amb tu.",
     "related": "També em pots preguntar:",
     "email_cta": "Escriure a l'equip",
     "clear": "Nova conversa",
@@ -635,7 +638,7 @@
         },
         {
           "q": "Com us contacto?",
-          "a": "Escriu a searchroomie@gmail.com. Ho pots fer de dilluns a diumenge, les 24 hores, i l'equip es posarà en contacte amb tu."
+          "a": "Escriu a {{email}}. Ho pots fer de dilluns a diumenge, les 24 hores, i l'equip es posarà en contacte amb tu."
         }
       ]
     },

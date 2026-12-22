@@ -1,3 +1,4 @@
+import { SITE } from "./site";
 /**
  * Motor del chatbot de soporte.
  *
@@ -220,7 +221,7 @@ export async function loadQa(lang: string): Promise<QaEntry[]> {
   try {
     const res = await fetch(`/faq/qa.${file}.txt`, { cache: "force-cache" });
     if (!res.ok) throw new Error(String(res.status));
-    const entries = parseQaFile(await res.text());
+    const entries = parseQaFile((await res.text()).split("{{email}}").join(SITE.email));
     cache.set(file, entries);
     return entries;
   } catch {

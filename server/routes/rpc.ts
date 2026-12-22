@@ -30,7 +30,7 @@ export const USER_RPCS = [
 ] as const;
 
 export const ADMIN_RPCS = [
-  "admin_user_stats", "admin_unban_identity", "admin_timeseries", "admin_tickets", "admin_support_tickets",
+  "admin_user_stats", "admin_unban_identity", "admin_timeseries", "admin_tickets", "admin_support_tickets", "admin_web_stats",
   "admin_set_ticket", "admin_set_plan", "admin_set_ban", "admin_set_admin", "admin_search_users",
   "admin_review_id", "admin_revenue", "admin_pending_ids", "admin_overview", "admin_list_admins",
   "admin_geo", "admin_faq_gaps", "admin_events", "admin_distribution", "admin_block_stats",

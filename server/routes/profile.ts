@@ -2,6 +2,7 @@
  * Perfil propio, fotos, verificación de identidad, cuenta, candidatos y swipes.
  * Todas las consultas corren como app_user (RLS + triggers de la BD activos).
  */
+import { LANGS } from "../messages.js";
 import { Hono } from "hono";
 import { z } from "zod";
 import { asUser, sql, type Tx } from "../db.js";
@@ -128,6 +129,14 @@ export const profileRoutes = new Hono<AppEnv>()
     const user = requireUser(c);
     const id = uuid.parse(c.req.param("id"));
     return c.json({ profile: await asUser(user.id, (tx) => myCard(tx, id)) });
+  })
+
+  /** Idioma preferido: se usa para correos y avisos push. */
+  .put("/profile/lang", async (c) => {
+    const user = requireUser(c);
+    const input = await body(c, z.object({ lang: z.enum(LANGS) }));
+    await sql()`update app.users set lang = ${input.lang} where id = ${user.id}`;
+    return c.json({ ok: true });
   })
 
   .put("/profile/base", async (c) => {

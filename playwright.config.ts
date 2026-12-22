@@ -24,6 +24,9 @@ export default defineConfig({
   projects: [
     { name: "desktop", use: { ...devices["Desktop Chrome"] } },
     { name: "mobile", use: { ...devices["Pixel 7"] } },
+    // iPad y tablets Android: Chromium con la pantalla y el agente táctil de cada uno.
+    { name: "ipad", use: { ...devices["iPad Pro 11"], browserName: "chromium" }, testMatch: /launch\.spec\.ts/ },
+    { name: "tablet", use: { ...devices["Galaxy Tab S4"], browserName: "chromium" }, testMatch: /launch\.spec\.ts/ },
   ],
   webServer: [
     {

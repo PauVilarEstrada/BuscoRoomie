@@ -1,3 +1,4 @@
+import { SITE } from "../../lib/site";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { AnimatePresence, motion } from "framer-motion";
@@ -9,7 +10,7 @@ import {
 import { trackEvent } from "../../services/analyticsService";
 import { logFaqMiss } from "../../services/supportService";
 
-const SUPPORT_EMAIL = "searchroomie@gmail.com";
+const SUPPORT_EMAIL = SITE.email;
 
 /** Preguntas que se ofrecen al abrir el chat. */
 const STARTERS = ["es-gratis", "modalidades", "plan-plus", "verificacion-obligatoria", "contacto"];

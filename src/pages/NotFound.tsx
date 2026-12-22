@@ -6,7 +6,7 @@ import { ButtonLink } from "../components/ui/Button";
 
 export default function NotFound() {
   return (
-    <div className="flex min-h-dvh flex-col items-center justify-center px-4 text-center">
+    <div data-testid="not-found" className="flex min-h-dvh flex-col items-center justify-center px-4 text-center">
       <Logo />
       <p className="mt-10 text-7xl font-extrabold text-brand-500 dark:text-brand-300">404</p>
       <h1 className="mt-2 text-2xl font-bold">{tx("Esta página se ha mudado")}</h1>
