@@ -23,7 +23,7 @@ jobs:
           fetch-depth: 0
       - name: Buscar secretos
         run: |
-          docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.9.0 detect \
+          docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.30.1 detect \
             --source /repo --config /repo/.gitleaks.toml --redact --no-banner --verbose
 
   semgrep:
