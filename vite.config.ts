@@ -19,6 +19,7 @@ function siteUrl(): string {
  * main.tsx espera al idioma antes de importar la app (los textos se calculan al
  * importar), así que el navegador no la descarga hasta entonces. Se precarga en
  * el HTML (sin ejecutarla) para quitar un viaje de red de la ruta crítica.
+ * La fuente también se precarga para que esté lista en el primer pintado.
  */
 function preloadApp(): Plugin {
   return {
@@ -28,15 +29,34 @@ function preloadApp(): Plugin {
       order: "post",
       handler(html, ctx) {
         const app = Object.values(ctx.bundle ?? {}).find((o) => o.type === "chunk" && o.isDynamicEntry && o.name === "App");
-        if (!app) return html;
-        return html.replace("</head>", `    <link rel="modulepreload" crossorigin href="/${app.fileName}" />\n  </head>`);
+        const font = Object.keys(ctx.bundle ?? {}).find((f) => f.includes("inter-latin-wght-normal"));
+        const links = [
+          "",
+          app ? `<link rel="modulepreload" crossorigin href="/${app.fileName}" />` : "",
+        ].filter(Boolean);
+        return html.replace("</head>", `    ${links.join("\n    ")}\n  </head>`);
       },
     },
   };
 }
 
+/** Paquete de node_modules → chunk propio. */
+const VENDOR_CHUNKS: Record<string, string> = {
+  react: "react-vendor",
+  "react-dom": "react-vendor",
+  "react-router": "react-vendor",
+  scheduler: "react-vendor",
+  "framer-motion": "motion",
+  "motion-dom": "motion",
+  "motion-utils": "motion",
+  "lucide-react": "icons",
+  leaflet: "leaflet",
+  "leaflet.markercluster": "leaflet",
+};
+
 /** Páginas de entrada habituales (buscadores, enlaces compartidos) y el fichero que las define. */
 const ENTRY_ROUTES: Record<string, string> = {
+  "/": "/src/pages/Landing.tsx",
   "/auth/login": "/src/pages/auth/Login.tsx",
   "/auth/register": "/src/pages/auth/Register.tsx",
   "/contacto": "/src/pages/Contact.tsx",
@@ -119,10 +139,14 @@ export default defineConfig(({ command }) => {
       // y no cargarlas hasta que hagan falta (Leaflet solo en el mapa).
       rollupOptions: {
         output: {
-          manualChunks: {
-            leaflet: ["leaflet", "leaflet.markercluster"],
-            motion: ["framer-motion"],
-            "react-vendor": ["react", "react-dom", "react-dom/client", "scheduler", "react-router"],
+          // En forma de función para que el runtime de JSX y los helpers de CommonJS queden con React:
+          // si no, caen en "motion" y todas las páginas descargan la librería de animación.
+          // Los iconos van juntos para no pedir decenas de ficheros diminutos.
+          manualChunks(id: string) {
+            if (id.includes("commonjsHelpers") || id.includes("preload-helper")) return "react-vendor";
+            const pkg = id.split("node_modules/").pop()?.split("/")[0];
+            if (!id.includes("node_modules/") || !pkg) return undefined;
+            return VENDOR_CHUNKS[pkg];
           },
         },
       },

@@ -218,3 +218,19 @@ test.describe("SEO y vista previa", () => {
     expect((await request.get("/sitemap.xml")).status()).toBe(OK);
   });
 });
+
+test.describe("pantallas de acceso", () => {
+  test("una visita ve el registro aunque la API aún no haya respondido", async ({ page }) => {
+    await page.route("**/api/auth/me", () => undefined); // no responde nunca
+    await page.goto("/auth/register");
+    await expect(page.locator('input[type="email"]')).toBeVisible();
+  });
+
+  test("con sesión previa se espera a la API antes de enseñar el formulario", async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem("br-session", "1"));
+    await page.route("**/api/auth/me", () => undefined);
+    await page.goto("/auth/login");
+    await expect(page.locator(".animate-pulse")).toBeVisible(); // pantalla de espera
+    await expect(page.locator('input[type="email"]')).toHaveCount(0);
+  });
+});

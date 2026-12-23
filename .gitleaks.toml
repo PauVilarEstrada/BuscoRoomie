@@ -15,3 +15,9 @@ regexes = [
   '''convivir-es-genial-42''',
   '''carga-de-prueba-2026''',
 ]
+
+[[allowlists]]
+description = "Clave PUBLICABLE (publica por diseno) de un proyecto de Supabase ya abandonado, en un documento antiguo del historial (INFRA_HOSTING.md); no se puede reescribir el historial"
+condition = "AND"
+commits = ["9278c70240ba817c697da93b1e663f92d4a18679"]
+paths = ['''^INFRA_HOSTING\.md$''']

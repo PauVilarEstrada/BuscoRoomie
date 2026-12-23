@@ -27,6 +27,29 @@ interface AuthState {
 
 let initialized: Promise<void> | null = null;
 
+/**
+ * Marca local de "aquí había sesión" (la cookie es HttpOnly y no se puede leer).
+ * Solo decide si las pantallas de acceso esperan a la API antes de pintar.
+ */
+const SESSION_HINT = "br-session";
+
+export function hadSession(): boolean {
+  try {
+    return localStorage.getItem(SESSION_HINT) === "1";
+  } catch {
+    return false;
+  }
+}
+
+function rememberSession(active: boolean): void {
+  try {
+    if (active) localStorage.setItem(SESSION_HINT, "1");
+    else localStorage.removeItem(SESSION_HINT);
+  } catch {
+    /* almacenamiento bloqueado: las pantallas de acceso se pintan sin esperar */
+  }
+}
+
 export const useAuthStore = create<AuthState>((set, get) => ({
   user: null,
   loading: true,
@@ -51,6 +74,8 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     const res = await api.get<{ user: AuthUser | null; mailEnabled: boolean }>("/auth/me").catch(() => null);
     const user = res?.user ?? null;
     set({ user, loading: false, mailEnabled: res?.mailEnabled ?? false });
+    // Sin respuesta (res null) no se sabe nada: se conserva la marca.
+    if (res) rememberSession(Boolean(user));
     if (user && !user.mustChangePassword && !user.mfaSetupRequired) void startRealtime(user.signalKey);
     return user;
   },
@@ -58,6 +83,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
   signOut: async () => {
     await api.post("/auth/logout").catch(() => undefined);
     stopRealtime();
+    rememberSession(false);
     set({ user: null });
   },
 }));

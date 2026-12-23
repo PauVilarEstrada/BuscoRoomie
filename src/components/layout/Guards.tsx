@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { Navigate, Outlet, useLocation } from "react-router";
 import { LogoMark } from "../ui/Logo";
-import { pendingAuthStep, useAuthStore } from "../../stores/authStore";
+import { hadSession, pendingAuthStep, useAuthStore } from "../../stores/authStore";
 import { useProfileStore } from "../../stores/profileStore";
 
 export function Splash() {
@@ -53,13 +53,16 @@ export function RequireProfile() {
   return <Outlet />;
 }
 
-/** Pantallas de acceso: si ya hay sesión, a la app. */
+/**
+ * Pantallas de acceso: si ya hay sesión, a la app. A una visita sin sesión
+ * previa se le pintan al momento, sin esperar a la API.
+ */
 export function GuestOnly() {
   const { user, loading, init } = useAuthStore();
   useEffect(() => {
     void init();
   }, [init]);
-  if (loading) return <Splash />;
+  if (loading && hadSession()) return <Splash />;
   if (user) return <Navigate to={pendingAuthStep(user) ?? "/app"} replace />;
   return <Outlet />;
 }
