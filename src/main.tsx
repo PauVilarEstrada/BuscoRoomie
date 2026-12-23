@@ -4,7 +4,6 @@ import { RouterProvider } from "react-router";
 import { initPwa } from "./lib/pwa";
 import { initErrorReporting } from "./lib/errorReporter";
 import { i18nReady } from "./lib/i18n";
-import "@fontsource-variable/inter";
 import "./index.css";
 
 void (async () => {

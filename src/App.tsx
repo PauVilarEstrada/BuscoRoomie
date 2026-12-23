@@ -1,15 +1,14 @@
 import type { ComponentType } from "react";
 import { createBrowserRouter, Navigate, Outlet } from "react-router";
-import Landing from "./pages/Landing";
 import CookieBanner from "./components/legal/CookieBanner";
 import PageViews from "./components/legal/PageViews";
 import ErrorPage from "./components/layout/ErrorPage";
 
 /**
  * Code-splitting: cada vista se carga en su propio chunk bajo demanda.
- * Solo la landing (y las librerías base) entran en el bundle inicial.
- * Todo lo que necesita sesión (guards, app) se difiere hasta que se navega,
- * para que la portada cargue lo más ligera posible.
+ * En el bundle inicial solo entran las librerías base: la portada también es un
+ * chunk propio (precargado en "/", ver vite.config.ts) para que las demás
+ * páginas de entrada no la descarguen.
  * `page` adapta un `export default`; `named` un export con nombre.
  */
 const page = (loader: () => Promise<{ default: ComponentType }>) => async () => {
@@ -33,7 +32,7 @@ export const router = createBrowserRouter([
       </>
     ),
     children: [
-      { path: "/", element: <Landing /> },
+      { path: "/", lazy: page(() => import("./pages/Landing")) },
       {
         lazy: named(guards, "GuestOnly"),
         children: [
