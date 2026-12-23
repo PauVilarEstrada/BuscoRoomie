@@ -22,6 +22,7 @@ import LegalLinks from "../components/legal/LegalLinks";
 import SupportChat from "../components/support/SupportChat";
 import Counter from "../components/landing/Counter";
 import { useThemeStore } from "../stores/themeStore";
+import { SITE } from "../lib/site";
 
 /* ---------- animación de entrada reutilizable ---------- */
 const fadeUp = {
@@ -430,7 +431,7 @@ export default function Landing() {
           <div className="grid gap-4 md:grid-cols-3">
             <motion.a
               {...fadeUp}
-              href="mailto:searchroomie@gmail.com"
+              href={`mailto:${SITE.email}`}
               className="group flex flex-col justify-between rounded-3xl bg-gradient-to-br from-brand-500 to-brand-700 p-8 text-white md:col-span-2"
             >
               <div>
@@ -443,7 +444,7 @@ export default function Landing() {
                 </p>
               </div>
               <p className="mt-6 text-2xl font-extrabold break-all group-hover:underline sm:text-3xl">
-                searchroomie@gmail.com
+                {SITE.email}
               </p>
             </motion.a>
 
