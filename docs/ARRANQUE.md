@@ -83,6 +83,9 @@ Variables de entorno del servidor (todas en Vercel → *Settings → Environment
 | `APP_SECRET_PREVIOUS` | No | — | Solo durante una rotación del secreto (ver `docs/SEGURIDAD.md`) |
 | `STUN_URLS` | No | — | Por defecto `stun:stun.l.google.com:19302` |
 | `TURN_URL`, `TURN_USERNAME`, `TURN_CREDENTIAL` | No | Servidor TURN | Ver apartado 10 |
+| `VITE_SITE_URL` | Sí (para compartir) | Tu dominio | `https://tu-dominio` sin barra final. Hace absolutas las URL de la imagen de vista previa, el *canonical* y los datos estructurados. Sin ella, WhatsApp/X/LinkedIn no muestran la imagen |
+| `VITE_LEGAL_NAME`, `VITE_LEGAL_ID`, `VITE_LEGAL_ADDRESS` | Sí antes de lanzar | Tus datos | Titular, NIF/CIF y domicilio del Aviso legal (obligatorio por la LSSI). Mientras falten, la página muestra «pendiente de completar» |
+| `VITE_CONTACT_EMAIL` | Recomendada | Tu buzón | Correo de contacto y de derechos RGPD que ven los usuarios. Por defecto, el del administrador |
 | `VITE_ADSENSE_*` | No | Google AdSense | Desactivado mientras estén vacías |
 
 Para generar secretos aleatorios:
@@ -201,6 +204,21 @@ Al terminar, **borra el `.env` de producción** de tu ordenador o cámbialo por 
 5. Comprueba los datos estructurados con *Inspección de URLs* o con la Prueba de resultados enriquecidos de Google sobre `https://tu-dominio/habitaciones/barcelona`.
 6. Repite el alta en **Bing Webmaster Tools** (permite importar la propiedad desde Search Console).
 
+### 7.2 Textos legales y datos del titular
+
+Los cuatro textos (Aviso legal, Privacidad, Cookies y Términos) están en castellano, catalán, inglés, francés e italiano en `src/pages/legal/docs/`. Antes de lanzar:
+
+1. Define en Vercel `VITE_LEGAL_NAME`, `VITE_LEGAL_ID`, `VITE_LEGAL_ADDRESS` y `VITE_CONTACT_EMAIL` (ver §2) y vuelve a desplegar. No hay datos inventados: sin ellos aparece «pendiente de completar por el titular».
+2. Pide a un profesional que revise los textos: están redactados según lo que la app hace de verdad (cookie de sesión, almacenamiento local, analítica propia, Vercel y Supabase como encargados, plazos de conservación) pero **no son asesoramiento jurídico**. Revisa en especial la base legal, los plazos y, si cambias de proveedor de correo, la lista de encargados.
+3. Si cambias algo, actualiza `LEGAL_UPDATED` en `src/pages/legal/docs/types.ts`.
+4. Las traducciones al catalán, francés e italiano conviene que las repase una persona nativa.
+
+El banner de cookies aparece a todos los visitantes en su primera visita. La elección se guarda en `localStorage` (`br-consent`) y controla la analítica propia y, si algún día se activan, los anuncios personalizados. La política de retención que promete el texto (registros de seguridad 12 meses, errores resueltos 6 meses) la aplica el cron diario.
+
+### 7.3 Ficha de Google (Google Business Profile)
+
+La ficha con tu nombre, logo y contacto no se puede crear desde el código: es una cuenta tuya. Pasos: [business.google.com](https://business.google.com) → crear perfil de empresa → tipo «empresa sin local» (servicio en línea) → categoría «Servicio de alquiler de habitaciones» o similar → web `https://tu-dominio` → verificación (correo o llamada). Después, en *Search Console*, la propiedad ya enviada (§7.1) ayuda a que Google asocie web y ficha. Los datos estructurados `Organization` y `WebSite` ya están en `index.html`.
+
 > Las páginas para compartir (`/s/:id`) llevan `noindex`: sirven para la vista previa en WhatsApp, Instagram o Telegram y redirigen al perfil, pero no compiten en buscadores con las páginas de ciudad.
 
 ---
@@ -284,6 +302,15 @@ El workflow `dast.yml` levanta la app completa en GitHub Actions y la ataca con 
 3. *Applications → Add application* (tipo web, entorno `CI`) → copia el **Application ID** → secreto de GitHub `HAWK_APP_ID`.
 4. GitHub → *Actions → DAST (HawkScan) → Run workflow* para la primera ejecución. Después corre cada lunes.
 5. Revisa los hallazgos en el panel de StackHawk. El workflow falla si encuentra algo de severidad **alta**.
+
+### 11.1 Otras herramientas de seguridad
+
+| Herramienta | Qué hace | Estado |
+|---|---|---|
+| **Gitleaks** | Busca secretos (claves, tokens, contraseñas) en el código y el historial. Configuración en `.gitleaks.toml` | En la CI (`security.yml`): push, PR y lunes. Último resultado: sin hallazgos |
+| **Semgrep** | Análisis estático (SAST): inyección SQL, XSS, comandos, JWT, GitHub Actions… | En la CI (`security.yml`). Último resultado: 0 hallazgos; se fijaron por SHA todas las acciones de GitHub |
+| **Strix** | Agente de pentest con IA que ataca la app | Preparado en `pentest-ia.yml`, **manual**. Necesita los secretos `STRIX_LLM` (modelo) y `LLM_API_KEY` (clave de un proveedor de LLM). No se ha ejecutado: no hay clave |
+| **Shannon** | Pentest autónomo con IA (white-box) | **Sin configurar**: exige repositorio privado, una URL de *staging* y clave de un LLM. Ejecútalo contra staging, nunca contra producción |
 
 > El escaneo corre contra un servidor de prueba con base de datos efímera, nunca contra producción. Antes de crecer, conviene complementarlo con un **pentest externo** (ver `docs/SEGURIDAD.md`).
 
@@ -382,8 +409,10 @@ Infraestructura preparada y **apagada**. Para activarla:
 | 11 | Página `/habitaciones/barcelona` y `sitemap.xml` accesibles; dominio verificado y sitemap enviado a Google Search Console (§7.1) | ☐ |
 | 12 | Cron diario visible en Vercel | ☐ |
 | 13 | Copia de seguridad de la base de datos programada | ☐ |
-| 14 | Textos legales revisados con el nombre y dominio definitivos | ☐ |
+| 14 | Textos legales revisados (§7.2) con titular, NIF, domicilio y dominio definitivos; `VITE_SITE_URL` definida | ☐ |
 | 15 | Primer escaneo HawkScan sin hallazgos altos | ☐ |
+| 16 | Formulario de `/contacto` probado: llega a *Admin → Soporte* y el remitente recibe el acuse | ☐ |
+| 17 | Ficha de Google Business Profile creada (§7.3) | ☐ |
 
 ---
 
@@ -415,6 +444,10 @@ Recomendación: pasar a **Supabase Pro** y **Vercel Pro** antes de abrir al púb
 | Avisar a una ciudad nueva | *Admin → Conexiones → Lista de espera → Avisar apertura* (hazlo cuando la ciudad esté abierta en el código) |
 | Prueba de carga antes de una campaña | `LOAD_URL=https://tu-entorno-de-pruebas LOAD_USERS=40 LOAD_SECONDS=60 npm run load-test` (se niega a ejecutarse contra producción; borra después los usuarios `@load.test`) |
 | Añadir un texto nuevo a la interfaz | Escríbelo en castellano dentro de `tx("…")` y añade su traducción en `src/locales/ui/{ca,en,fr,it}.json`. La CI falla si falta alguna. |
+| Ver visitas a la web | *Admin → Visitas web* (páginas, procedencia, dispositivo e idioma; sin cookies ni IP) |
+| Responder mensajes del formulario de contacto | *Admin → Soporte* (los del formulario público aparecen sin cuenta) |
+| Regenerar imagen para compartir, `favicon.ico` y WebP | `npx tsx scripts/build-assets.ts` |
+| Medir rendimiento móvil (4G lento, CPU ×4) | `npx vite build && npx lhci autorun --config=lighthouserc.mobile.json` (presupuesto: LCP < 3 s) |
 | Rotar `APP_SECRET` | `docs/SEGURIDAD.md` → «Rotación de APP_SECRET» |
 
 ## 17. Solución de problemas

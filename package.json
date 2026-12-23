@@ -14,6 +14,7 @@
     "db:seed-admin": "tsx --env-file=.env scripts/seed-admin.ts",
     "e2e": "playwright test",
     "lighthouse": "vite build && lhci autorun",
+    "lighthouse:mobile": "lhci autorun --config=lighthouserc.mobile.json",
     "load-test": "tsx --env-file=.env scripts/load-test.ts"
   },
   "dependencies": {

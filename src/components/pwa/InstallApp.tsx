@@ -55,10 +55,12 @@ export default function InstallApp({ variant = "card" }: { variant?: "card" | "b
               <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-surface-2"><PlusSquare size={16} /></span>
               <span>{tx("Elige")}{" "}<b>{tx("Añadir a pantalla de inicio")}</b> {tx("y confirma con")}{" "}<b>{tx("Añadir")}</b>.</span>
             </li>
+            <li className="text-muted">{tx("Funciona igual en iPhone y en iPad. Hazlo desde Safari: Chrome y otros navegadores en iOS no pueden instalar apps.")}</li>
           </ol>
         ) : (
           <div className="space-y-3 text-sm text-muted">
             <p><b className="text-fg">{tx("Chrome o Edge (Windows, Mac, Linux, Android):")}</b> {tx("pulsa el icono de instalar en la barra de direcciones o, en el menú ⋮, «Instalar Convivo».")}</p>
+            <p><b className="text-fg">{tx("Android (Chrome, Samsung Internet):")}</b> {tx("menú ⋮ → «Instalar aplicación» o «Añadir a pantalla de inicio».")}</p>
             <p><b className="text-fg">{tx("Safari en Mac:")}</b> {tx("menú Archivo → «Añadir al Dock».")}</p>
             <p><b className="text-fg">Firefox:</b> {tx("abre Convivo en Chrome, Edge o Safari para instalarla como app.")}</p>
           </div>

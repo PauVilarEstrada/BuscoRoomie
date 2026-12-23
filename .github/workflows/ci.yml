@@ -123,10 +123,14 @@ jobs:
         run: |
           nohup npx tsx server/dev.ts > api.log 2>&1 &
           npx lhci autorun
+      - name: "Lighthouse móvil (4G lento, CPU x4, LCP < 3 s)"
+        run: npx lhci autorun --config=lighthouserc.mobile.json
       - name: Informe de Lighthouse
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: lighthouse-report
-          path: lighthouse-report/
+          path: |
+            lighthouse-report/
+            lighthouse-report-mobile/
           retention-days: 7

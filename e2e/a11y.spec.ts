@@ -11,7 +11,12 @@ const WCAG_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 const BLOCKING = new Set(["serious", "critical"]);
 
 async function audit(page: Page, name: string) {
-  const result = await new AxeBuilder({ page }).withTags(WCAG_TAGS).analyze();
+  // Si la página navega justo durante el análisis (p. ej. recarga de Vite en frío), se repite una vez.
+  const run = () => new AxeBuilder({ page }).withTags(WCAG_TAGS).analyze();
+  const result = await run().catch(async () => {
+    await page.waitForLoadState("networkidle");
+    return run();
+  });
   const blocking = result.violations.filter((v) => BLOCKING.has(v.impact ?? ""));
   const summary = blocking.map((v) => `${v.id} (${v.impact}): ${v.help} → ${v.nodes.slice(0, 3).map((n) => n.target.join(" ")).join(" | ")}`);
   expect.soft(summary, `Incidencias de accesibilidad en ${name}`).toEqual([]);
