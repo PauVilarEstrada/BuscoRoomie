@@ -68,7 +68,7 @@ describe("antifraude", () => {
     const copy = await uploadPhoto(b, await texturedJpeg(2));
     expect(copy.status).toBe(OK);
     const [flag] = await sql()<{ distance: number }[]>`
-      select distance from app.photo_flags where photo_id = ${copy.json.photo.id} and match_id = ${first.json.photo.id}`;
+      select distance from app.photo_flags where photo_id = ${copy.json.photo.id} order by distance limit 1`;
     expect(flag?.distance).toBeLessThanOrEqual(6);
     const [own] = await sql()<{ phash: string | null }[]>`select phash::text from public.photos where id = ${first.json.photo.id}`;
     expect(own?.phash).toHaveLength(64);

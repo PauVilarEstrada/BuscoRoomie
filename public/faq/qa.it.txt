@@ -1,0 +1,1904 @@
+# Convivo — Base di conoscenza del chatbot di assistenza (italiano)
+#
+# FORMATO (non modificarlo, il chatbot lo analizza):
+#   [id]           identificatore unico (identico in tutte le lingue)
+#   P: ...         domanda principale e varianti (più modi di chiedere, meglio è)
+#   K: a, b, c     (opzionale) parole chiave isolate che rafforzano la corrispondenza
+#   R: ...         risposta (può occupare più righe fino alla voce successiva)
+# Le righe che iniziano con # sono commenti. {{email}} viene sostituito con l'e-mail di contatto.
+# La CI verifica che le 5 lingue abbiano gli stessi id e almeno 1.000 domande ciascuna.
+
+# ===== 1. COS'È CONVIVO =====
+
+[que-es]
+P: Cos'è Convivo?
+P: Di cosa parla questo sito?
+P: A cosa serve questa app?
+P: Che cosa fate esattamente?
+P: Spiegami cos'è Convivo
+P: Cos'è questa cosa?
+P: Come funziona questa app?
+P: È un'app per cercare coinquilini?
+P: Cosa offre Convivo?
+K: cos'è, serve, app, sito, applicazione
+R: Convivo è un'app per trovare una stanza, un coinquilino o persone con cui affittare un appartamento intero. Ti mostriamo profili compatibili con te (RoomMatch), scorri, e quando l'interesse è reciproco si apre la chat. Non mostriamo solo stanze: ti presentiamo persone con cui vai d'accordo per convivere.
+
+[como-empiezo]
+P: Come comincio a usarla?
+P: Cosa devo fare per iniziare?
+P: Sono appena arrivato, da dove parto?
+P: Primi passi
+P: Come funziona Convivo passo per passo?
+P: Come uso Convivo?
+P: Da dove comincio?
+P: Sono nuovo, cosa faccio?
+P: Non so come funziona
+K: iniziare, cominciare, primi passi, tutorial
+R: 1) Crea il tuo account e conferma l'e-mail. 2) Completa il profilo: scegli se cerchi una stanza, se ne offri una o se cerchi un gruppo, e aggiungi delle foto. 3) Vai su RoomMatch e scorri i profili. 4) Se c'è un match, scrivetevi in chat e proponete una visita. La guida ai primi passi nella schermata iniziale ti dice cosa manca.
+
+[somos-inmobiliaria]
+P: Siete un'agenzia immobiliare?
+P: Gestite voi gli affitti?
+P: Prendete una commissione per affittare una stanza?
+P: Fate voi i contratti?
+P: Convivo è un'agenzia?
+P: Ci sono commissioni o tasse per affittare?
+P: Chi chiude l'accordo, voi o gli utenti?
+K: agenzia, commissione, immobiliare, intermediario
+R: No. Convivo è un punto d'incontro tra persone: non siamo un'agenzia, non interveniamo nell'affitto, non prendiamo commissioni e non tocchiamo mai i soldi di nessuno. Prezzo, caparra e contratto li concordate direttamente tra voi.
+
+[que-diferencia]
+P: In cosa vi differenziate da Idealista o Immobiliare.it?
+P: Cosa ha Convivo che i portali non hanno?
+P: Perché usare Convivo invece di un portale immobiliare?
+P: Cosa vi rende diversi?
+P: In cosa vi differenziate da Badi?
+P: Perché non usare Idealista?
+K: idealista, fotocasa, badi, portali, differenza
+R: I portali mostrano annunci; Convivo mostra persone e misura la compatibilità (budget, zona, abitudini, orari). Verifichiamo inoltre profili e appartamenti, rileviamo segnali di truffa e la chat è dentro l'app: non devi dare il tuo numero a sconosciuti.
+
+[para-quien]
+P: Per chi è Convivo?
+P: È solo per studenti?
+P: Posso usarla se lavoro?
+P: È per coppie o gruppi di amici?
+P: Può usarla chiunque?
+P: È solo per giovani?
+P: Ci sono persone della mia età?
+P: È per studenti universitari?
+K: studenti, lavoratori, coppie, amici, erasmus
+R: Per chiunque condivida casa: studenti, Erasmus, lavoratori, coppie e gruppi di amici. Nel profilo indichi la tua situazione e le tue preferenze così ti proponiamo solo persone con cui vai d'accordo.
+
+[donde-funciona]
+P: In quali città funziona?
+P: È disponibile nella mia città?
+P: Funziona in tutta la Spagna?
+P: Convivo c'è a Barcellona, Madrid e Valencia?
+P: Abito in un'altra città, posso registrarmi?
+P: Funziona a Barcellona?
+P: Funziona a Madrid?
+P: Funziona a Valencia?
+P: Funziona a Siviglia, Bilbao o Malaga?
+P: Quali città sono aperte?
+K: città, barcellona, madrid, valencia, spagna, zona
+R: Per ora apriamo Barcellona, Madrid e Valencia con le rispettive aree metropolitane, in modo che ci sia abbastanza gente dal primo giorno. Se ti registri da un'altra città, ti inseriamo nella lista d'attesa e ti avvisiamo via e-mail e notifica quando la apriamo.
+
+[lista-espera]
+P: Come funziona la lista d'attesa?
+P: La mia città non è disponibile, che faccio?
+P: Mi avviserete quando aprirete la mia città?
+P: Posso mettermi in lista d'attesa per un'altra città?
+P: Quando aprirete la mia città?
+P: Posso usare l'app se la mia città non è aperta?
+P: Mi compare un avviso di lista d'attesa
+K: lista d'attesa, città chiusa, avvisare, apertura
+R: Se la tua zona non è ancora aperta, la tua registrazione vale come lista d'attesa: salviamo la tua città e, quando la apriamo, ti avvisiamo via e-mail e notifica se le hai attivate. Nel frattempo puoi completare il profilo.
+
+[edad-minima]
+P: Qual è l'età minima per usare Convivo?
+P: Ho 16 anni, posso registrarmi?
+P: I minorenni possono usarla?
+P: Posso usare l'app a 15 anni?
+P: C'è un limite massimo di età?
+P: Posso usarla a 40 anni?
+P: Posso registrarmi se sono minorenne?
+K: età, minorenne, 16, maggiorenne
+R: Convivo è riservata a chi ha 16 anni o più; se rileviamo un account di un minore, lo eliminiamo. Tieni presente che per firmare un contratto d'affitto di solito serve la maggiore età.
+
+[es-gratis]
+P: È gratis?
+P: Quanto costa Convivo?
+P: Devo pagare per usarla?
+P: Serve inserire una carta?
+P: Ci sono piani a pagamento o abbonamenti?
+P: Fate pagare per pubblicare o chattare?
+P: Convivo è gratuita?
+P: Bisogna pagare qualcosa?
+P: Esiste una versione premium?
+P: Avete un piano Plus o Pro?
+P: Esistono piani a pagamento?
+P: Quanto costa usare l'app?
+K: gratis, prezzo, pagare, costo, abbonamento, premium, carta
+R: Sì, Convivo è gratuita e non chiede la carta. Per ora non esistono piani a pagamento: tutte le funzioni sono aperte a tutti (i limiti giornalieri servono solo a frenare lo spam). In futuro potrebbero esserci annunci discreti, mai pagamenti per l'essenziale.
+
+[gratis-siempre]
+P: Sarà gratis per sempre?
+P: Mi farete pagare più avanti?
+P: Cosa succede se un giorno farete pagare qualcosa?
+P: Resterà gratuita?
+P: In futuro farete pagare?
+K: gratis sempre, futuro, pagare dopo
+R: Creare un profilo, cercare, fare match e chattare non saranno a pagamento. Se un giorno aggiungessimo qualcosa a pagamento, sarebbe facoltativo e annunciato in anticipo; non perderai quello che hai già.
+
+[anuncios]
+P: Ci sono pubblicità nell'app?
+P: Perché vedo degli annunci pubblicitari?
+P: Posso eliminare la pubblicità?
+P: Vendete i miei dati agli inserzionisti?
+P: C'è pubblicità nell'app?
+P: Mi compariranno annunci?
+P: Vi finanziate con la pubblicità?
+K: pubblicità, annunci, ads, adsense
+R: Oggi non c'è pubblicità. Se la attiveremo, sarà discreta e rispetterà la tua scelta nel banner dei cookie: senza il tuo consenso non si carica alcuna pubblicità personalizzata. Non vendiamo mai i tuoi dati personali.
+
+[modalidades]
+P: Quali modalità esistono?
+P: Che differenza c'è tra cercare una stanza, offrire una stanza e cercare un gruppo?
+P: Quale opzione scelgo nella registrazione?
+P: Voglio affittare un appartamento intero con amici, cosa scelgo?
+P: Che tipi di ricerca ci sono?
+P: Che differenza c'è tra i profili?
+P: Cosa vuol dire «cerco un gruppo»?
+K: modalità, cerco stanza, offro stanza, gruppo, appartamento intero
+R: Sono tre: «Cerco una stanza» (vuoi entrare in una casa), «Offro una stanza» (hai una stanza libera e cerchi un coinquilino) e «Cerco un gruppo» (vuoi formare un appartamento con altri). Ne scegli una all'inizio e puoi cambiarla dopo dalle impostazioni.
+
+[modalidad-busco]
+P: Cos'è «Cerco una stanza»?
+P: Voglio trovare una stanza, come faccio?
+P: Come cerco una stanza in un appartamento condiviso?
+P: Cerco una stanza
+P: Voglio entrare in una casa condivisa
+P: Come trovo coinquilini?
+R: Con «Cerco una stanza» indichi budget, zona, date e abitudini. RoomMatch ti propone stanze e coinquilini compatibili, e in Esplora e sulla mappa puoi vedere gli annunci e filtrarli. Quando qualcosa ti piace, metti un like o richiedi la stanza.
+
+[modalidad-ofrezco]
+P: Cos'è «Offro una stanza»?
+P: Ho una stanza libera, come la offro?
+P: Sono proprietario e voglio condividere casa
+P: Posso pubblicare una stanza se sono in affitto?
+P: Voglio affittare una stanza della mia casa
+P: Come cerco un coinquilino per la mia casa?
+P: Posso offrire la mia stanza essendo inquilino?
+R: Con «Offro una stanza» pubblichi il tuo annuncio (foto, prezzo, spese, regole) e ricevi persone compatibili con te. Puoi offrirla sia da proprietario sia da inquilino, purché tu abbia il diritto di subaffittare.
+
+[modalidad-grupo]
+P: Cos'è «Cerco un gruppo»?
+P: Siamo in tanti e vogliamo affittare insieme
+P: Come formo un gruppo per affittare?
+P: Voglio formare un appartamento con amici
+P: Come cerco casa per più persone?
+K: gruppo, appartamento intero, più persone, amici
+R: Con «Cerco un gruppo» crei o entri in un gruppo di persone che vogliono affittare una casa insieme. Puoi invitare amici con un link o scoprire gruppi aperti che hanno ancora posti.
+
+[cambiar-modalidad]
+P: Posso cambiare modalità?
+P: Ho trovato una stanza ma ora voglio offrirne una
+P: Come passo da cercare a offrire una stanza?
+P: Posso cambiare ciò che cerco?
+P: Ho sbagliato a scegliere la modalità
+R: Sì. In Profilo → Preferenze puoi cambiare ciò che cerchi quando vuoi. Cronologia, match e chat restano.
+
+[varias-modalidades]
+P: Posso cercare una stanza e offrirne un'altra contemporaneamente?
+P: Posso avere più annunci?
+R: Sì. Puoi cercare una stanza e avere allo stesso tempo una stanza libera pubblicata. Ogni annuncio ha le sue foto, il suo prezzo e le sue statistiche.
+
+# ===== 2. ACCOUNT, ACCESSO E SICUREZZA DELL'ACCOUNT =====
+
+[registro]
+P: Come mi registro?
+P: Come creo un account?
+P: Non so come registrarmi
+P: Voglio iscrivermi
+P: Voglio creare un account
+P: Come mi iscrivo?
+P: Cosa mi serve per registrarmi?
+P: Posso registrarmi con Google?
+P: Posso registrarmi con il telefono?
+K: registrazione, creare account, iscriversi, sign up
+R: Tocca «Crea account», inserisci la tua e-mail, una password sicura e accetta le condizioni e l'informativa sulla privacy. Ti mandiamo un'e-mail per confermare l'indirizzo e poi completi il profilo.
+
+[requisitos-contrasena]
+P: Quali requisiti ha la password?
+P: Quanti caratteri deve avere la mia password?
+P: Dice che la password è debole
+P: Che password posso usare?
+P: Quanti caratteri serve per la password?
+P: Perché non accetta la mia password?
+P: La password deve avere numeri o simboli?
+K: password, requisiti, debole, caratteri
+R: Deve avere almeno 10 caratteri e non essere una password molto comune. Più è lunga e imprevedibile, meglio è: una frase di più parole funziona benissimo. Ti consigliamo di usare un gestore di password.
+
+[mostrar-contrasena]
+P: Come vedo la password che sto scrivendo?
+P: C'è l'occhio per mostrare la password?
+R: Nel campo della password c'è un'icona a forma di occhio a destra: toccala per mostrarla o nasconderla mentre scrivi.
+
+[confirmar-email]
+P: Come confermo la mia e-mail?
+P: Non mi arriva l'e-mail di conferma
+P: Il link di conferma non funziona
+P: Posso rinviare l'e-mail di verifica?
+P: Dice «e-mail non confermata»
+P: Dove confermo la mia e-mail?
+P: Non trovo l'e-mail di verifica
+P: Il link di verifica è scaduto
+P: Quanto ci mette l'e-mail di conferma?
+K: confermare, verificare e-mail, link, rinviare
+R: Apri l'e-mail che ti abbiamo mandato e tocca il link. Se non arriva, controlla spam o promozioni e aspetta qualche minuto; da Impostazioni → Il tuo account puoi rinviarla. Il link scade per sicurezza: se è scaduto, chiedine uno nuovo. Finché non confermi c'è un limite di 30 messaggi al giorno.
+
+[no-llega-correo]
+P: Non ricevo le e-mail di Convivo
+P: Non mi arriva nessuna e-mail
+P: Le e-mail finiscono nello spam
+P: Da quale indirizzo mi scrivete?
+P: L'e-mail non arriva
+P: Non mi arriva l'e-mail di recupero
+P: Perché non ricevo e-mail?
+P: Le e-mail vanno nella cartella spam
+K: e-mail, posta, spam, non arriva, non ricevuta
+R: Controlla spam e promozioni e verifica che l'e-mail del tuo account sia scritta bene. Aggiungi il nostro mittente ai contatti così non finisce nello spam. Se dopo un'ora non arriva ancora, scrivici a {{email}} dal modulo di contatto.
+
+[recuperar-contrasena]
+P: Ho dimenticato la password
+P: Come recupero la mia password?
+P: Non ricordo la mia chiave, cosa faccio?
+P: Voglio reimpostare la password
+P: Ho dimenticato la chiave
+P: Non mi ricordo la password
+P: Come reimposto la mia password?
+P: Il link per cambiare la password non funziona
+K: dimenticata, recuperare, reimpostare, reset, chiave
+R: Nella schermata di accesso tocca «Hai dimenticato la password?», inserisci la tua e-mail e ti mandiamo un link per crearne una nuova. Il link scade in fretta; se è scaduto, ripeti il processo. Per sicurezza, quando la cambi chiudiamo le altre sessioni.
+
+[cambiar-contrasena]
+P: Come cambio la mia password?
+P: Voglio mettere un'altra password
+P: Dove si cambia la password?
+P: Come modifico la mia password?
+P: Voglio aggiornare la mia chiave
+R: In Impostazioni → Sicurezza → Cambia password: inserisci quella attuale e la nuova. Quando la cambi, chiudiamo la sessione su tutti gli altri dispositivi per proteggere il tuo account.
+
+[no-puedo-entrar]
+P: Non riesco ad accedere
+P: Dice che la password non è corretta
+P: Il mio account è bloccato
+P: Troppi tentativi, cosa faccio?
+P: Non mi lascia entrare
+P: Non riesco ad accedere
+P: Dice che e-mail o password sono errate
+P: L'accesso è bloccato
+P: Non mi lascia entrare nel mio account
+K: accesso, entrare, login, bloccato, errore, tentativi
+R: Controlla e-mail e password (maiuscole comprese). Dopo vari errori l'accesso viene bloccato per qualche minuto per protezione: aspetta 15 minuti. Se non ricordi la password, usa «Hai dimenticato la password?». Se continua a fallire, scrivici da Contatti.
+
+[cuenta-bloqueada-baneada]
+P: Il mio account è stato sospeso
+P: Il mio account è stato bannato, perché?
+P: Come contesto una sospensione?
+P: Dice che il mio account è stato bloccato da un amministratore
+K: ban, sospeso, bloccato, espulso, moderazione
+R: Sospendiamo gli account che violano le regole (truffa, molestie, dati falsi, furto d'identità). Se pensi sia un errore, scrivici a {{email}} dall'e-mail dell'account con la tua spiegazione e lo esamineremo manualmente.
+
+[sesion-cerrada]
+P: L'app mi disconnette da sola
+P: Perché devo accedere di nuovo?
+P: Quanto dura la mia sessione?
+P: Perché si chiude la mia sessione?
+P: Devo accedere ogni volta
+R: Una sessione dura 30 giorni. Può chiudersi se cambi la password, se la chiudi da un altro dispositivo, se cancelli i dati del browser o se blocchi i cookie necessari.
+
+[sesiones-abiertas]
+P: Come vedo su quali dispositivi ho effettuato l'accesso?
+P: Voglio uscire da tutti i dispositivi
+P: Posso chiudere la sessione del telefono dal computer?
+P: Penso che qualcuno sia entrato nel mio account
+P: Come chiudo la sessione su un altro dispositivo?
+P: Dove vedo i dispositivi collegati?
+P: Qualcuno sta usando il mio account
+K: sessioni, dispositivi, disconnettere, hackerato, accesso non autorizzato
+R: In Impostazioni → Sicurezza → Sessioni aperte vedi i dispositivi collegati e puoi chiuderne una o tutte le altre. Se sospetti che qualcuno sia entrato nel tuo account, cambia la password (chiude tutte le sessioni) e attiva la verifica in due passaggi.
+
+[aviso-dispositivo-nuevo]
+P: Ho ricevuto un avviso di accesso da un nuovo dispositivo
+P: Cosa significa l'e-mail «nuovo dispositivo»?
+P: Non ero io, cosa faccio?
+P: Perché mi avvisate di un nuovo accesso?
+P: Mi arriva un'e-mail di accesso sconosciuto
+R: Ti mandiamo un'e-mail a ogni accesso da un dispositivo nuovo. Se eri tu, ignorala. Se non eri tu, cambia subito la password, chiudi le altre sessioni e attiva la verifica in due passaggi.
+
+[mfa-que-es]
+P: Cos'è la verifica in due passaggi?
+P: Come attivo l'autenticazione a due fattori?
+P: Come attivo il 2FA?
+P: Posso usare Google Authenticator?
+P: Come attivo l'autenticazione a due fattori?
+P: Che app di autenticazione mi serve?
+P: Il doppio fattore è obbligatorio?
+P: Dove attivo il codice di sicurezza?
+K: 2fa, mfa, due passaggi, autenticatore, doppio fattore, totp
+R: È un livello in più: oltre alla password inserisci un codice a 6 cifre di un'app di autenticazione (Google Authenticator, Authy, 1Password…). Attivala in Impostazioni → Sicurezza → Verifica in due passaggi scansionando il codice QR. È obbligatoria per gli amministratori.
+
+[mfa-perdido]
+P: Ho perso il telefono con il mio autenticatore
+P: Non riesco a entrare perché non ho il codice a due passaggi
+P: Come disattivo la verifica in due passaggi?
+P: Ho perso il cellulare, come entro?
+P: Non ho più accesso al mio autenticatore
+P: Ho cambiato telefono e non riesco a entrare
+R: Se hai ancora la sessione aperta, disattivala in Impostazioni → Sicurezza con la tua password e un codice. Se non riesci a entrare e non hai più il telefono, scrivici dall'e-mail dell'account a {{email}} e verificheremo la tua identità prima di disattivarla.
+
+[passkeys]
+P: Cos'è una passkey?
+P: Posso accedere con l'impronta o Face ID?
+P: Come aggiungo una passkey?
+P: Voglio accedere senza scrivere la password
+P: Windows Hello
+P: Posso entrare con l'impronta digitale?
+P: Come uso Face ID per accedere?
+P: Cosa sono le chiavi d'accesso?
+P: Come tolgo una passkey?
+K: passkey, impronta, face id, biometria, senza password
+R: Una passkey ti permette di accedere con impronta, Face ID o Windows Hello, senza scrivere la password. Aggiungila in Impostazioni → Sicurezza → Passkey. Puoi averne più di una e rimuoverle quando vuoi; la password continua a funzionare.
+
+[cambiar-email]
+P: Come cambio la mia e-mail?
+P: Voglio usare un'altra e-mail nel mio account
+P: Non uso più l'e-mail con cui mi sono registrato
+P: Voglio cambiare il mio indirizzo e-mail
+P: Posso usare un'altra e-mail?
+P: Ho sbagliato a scrivere la mia e-mail
+R: Scrivici dal modulo di contatto indicando la tua e-mail attuale e la nuova; per sicurezza la cambiamo dopo aver verificato che sei il titolare dell'account.
+
+[cuentas-duplicadas]
+P: Posso avere due account?
+P: Posso creare un altro account se mi bloccano?
+P: Ho un account duplicato
+P: Posso avere più account?
+P: Mi sono fatto un altro account senza volerlo
+R: Ogni persona deve avere un solo account. Rileviamo gli account duplicati e l'aggiramento dei blocchi (per esempio più account dallo stesso dispositivo) e li chiudiamo. Se ne hai creato uno per sbaglio, elimina quello che non usi dalle Impostazioni.
+
+[borrar-cuenta]
+P: Come elimino il mio account?
+P: Voglio cancellare definitivamente il mio account
+P: Voglio disiscrivermi
+P: I miei dati vengono eliminati se cancello l'account?
+P: Come elimino il mio account?
+P: Voglio cancellare i miei dati e il mio account
+P: Come esco da Convivo?
+P: Si può recuperare un account eliminato?
+K: eliminare, cancellare, disiscriversi, account, definitivo
+R: In Impostazioni → Sicurezza → Elimina account (ti chiediamo la password). Profilo, foto, messaggi, match e annunci vengono eliminati in modo definitivo, senza possibilità di recupero. Conserviamo solo ciò che la legge ci obbliga a conservare, per il tempo strettamente necessario.
+
+[pausar-cuenta]
+P: Posso mettere in pausa il mio profilo senza eliminarlo?
+P: Vado in vacanza, come faccio a non comparire?
+P: Voglio smettere di ricevere like per un po'
+P: Come riattivo il mio profilo?
+P: Come metto in pausa il mio profilo?
+P: Posso nascondermi temporaneamente?
+P: Voglio sparire per qualche giorno
+P: Si può riattivare un account in pausa?
+K: pausa, vacanze, nascondere profilo, scomparire
+R: Sì. In Impostazioni → Profilo → «Metti in pausa il mio profilo» non compari più in RoomMatch, Esplora, mappa e pagine pubbliche, senza perdere nulla. Puoi scegliere una data di riattivazione automatica o riattivarlo tu quando vuoi.
+
+[encontre-piso]
+P: Ho già trovato casa, cosa faccio?
+P: Come indico che ho trovato un coinquilino?
+P: Voglio non comparire più perché ho trovato una stanza
+P: Ho già casa
+P: Ho già trovato coinquilini
+P: Come smetto di comparire nelle ricerche?
+K: trovato casa, trovato, ho già
+R: Segna «ho già trovato il mio coinquilino» sul tuo profilo o annuncio: non compari più nelle ricerche e il tuo annuncio passa a «affittata». Puoi riattivarlo se non va a buon fine.
+
+[nombre-cambiar]
+P: Posso cambiare il mio nome?
+P: Ho sbagliato a scrivere il mio nome
+P: Ogni quanto posso cambiare nome?
+P: Voglio mettere un altro nome
+P: Posso usare un soprannome?
+P: Posso mettere solo il nome senza cognome?
+R: Sì, dal tuo profilo. È consentito un solo cambio ogni 14 giorni per evitare sostituzioni di identità. Usa il tuo nome reale o quello con cui ti conoscono gli amici.
+
+
+# ===== 3. PROFILO, FOTO E VERIFICA =====
+
+[perfil-completo]
+P: Come completo il mio profilo?
+P: Quali dati devo compilare?
+P: Perché mi chiedete così tanti dati?
+P: È obbligatorio compilare tutto il profilo?
+P: Cosa succede se lascio il profilo a metà?
+P: Cosa devo mettere nel mio profilo?
+P: Come miglioro il mio profilo?
+P: Bisogna compilare tutte le domande?
+P: Posso saltare l'onboarding?
+K: profilo, completare, dati, onboarding, progresso
+R: Più è completo, migliori sono i match: budget, zona, date, abitudini (ordine, orari, fumo, animali) e foto. Il percorso salva i tuoi progressi e puoi saltare i passaggi facoltativi (foto, domande) e finirli dopo da Impostazioni → Profilo.
+
+[subir-fotos]
+P: Come carico le foto?
+P: Quante foto posso caricare?
+P: Quali foto funzionano meglio?
+P: Non riesco a caricare la foto
+P: Che formato di immagine posso usare?
+P: Come cambio la mia foto del profilo?
+P: Come aggiungo altre foto?
+P: Come cancello una foto?
+P: La mia foto non si carica
+P: Posso cambiare l'ordine delle mie foto?
+K: foto, caricare, immagine, avatar, galleria
+R: In Impostazioni → Profilo → Foto. Caricane 3 o 4 con buona luce dove si veda il tuo viso; la prima è la tua foto principale e puoi riordinarle. Va bene qualsiasi immagine comune del telefono o della fotocamera (JPG, PNG, WebP…); la convertiamo in WebP e togliamo i dati di posizione. Se fallisce, prova con una foto più leggera.
+
+[foto-rechazada]
+P: Mi hanno rifiutato una foto
+P: Quali foto non sono permesse?
+P: Perché è stata eliminata la mia foto?
+P: Perché non si vede la mia foto?
+P: Che tipo di foto è vietato?
+R: Non permettiamo nudità, contenuti violenti o offensivi, foto di terzi senza permesso né immagini con dati sensibili (documenti, targhe). Se è stato un errore, caricane un'altra o scrivici da Contatti.
+
+[bio-que-escribo]
+P: Cosa scrivo nella bio?
+P: Aiutami con la mia descrizione
+P: Come faccio un buon profilo?
+P: Cosa devo raccontare di me?
+P: Come scrivo una buona bio?
+P: Esempio di descrizione per il mio profilo
+P: Cosa metto in «su di me»?
+R: Sii concreto e onesto: cosa fai, i tuoi orari, come sei in casa (ordine, rumore, ospiti), cosa cerchi in un coinquilino e un hobby. Bastano tre o quattro frasi; evita dati personali come telefono o indirizzo.
+
+[prompts-preguntas]
+P: Cosa sono le domande del profilo?
+P: A cosa servono le risposte brevi?
+P: Posso rispondere a domande per mostrare la mia personalità?
+P: Cosa sono le domande rapide del profilo?
+P: È obbligatorio rispondere alle domande?
+R: Sono frasi brevi (per esempio «la mia domenica perfetta») che arricchiscono il profilo e servono per rompere il ghiaccio. Sono facoltative e le modifichi dal tuo profilo.
+
+[quiz-roomie]
+P: Cos'è il test «che tipo di coinquilino sei»?
+P: Dov'è il quiz?
+P: Posso condividere il mio risultato?
+P: Che tipo di roomie sono?
+P: C'è un test della personalità?
+R: È un test divertente di poche domande che ti dice che tipo di coinquilino sei. Puoi condividere il risultato con gli amici; non influisce sulla compatibilità.
+
+[verificacion-niveles]
+P: Quali livelli di verifica esistono?
+P: Cosa significano i badge di verifica?
+P: Come ottengo il badge verde?
+P: Che differenza c'è tra e-mail, telefono e identità verificati?
+P: Cos'è il badge di verificato?
+P: Quanti tipi di verifica ci sono?
+P: A cosa serve verificare?
+P: Cos'è la spunta verde?
+K: verifica, badge, livelli, verificato, spunta
+R: Ci sono tre livelli: 1) e-mail confermata, 2) telefono verificato con codice SMS e 3) identità verificata con documento d'identità o passaporto (massima fiducia). Ogni livello aggiunge un badge visibile sul tuo profilo e ti dà più credibilità.
+
+[verificacion-obligatoria]
+P: La verifica è obbligatoria?
+P: Perché dovrei verificare il mio profilo?
+P: Cosa guadagno verificando il profilo?
+P: Devo verificare il mio account?
+P: Cosa succede se non mi verifico?
+P: Bisogna caricare il documento?
+R: Non è obbligatoria, ma i profili verificati ricevono più risposte perché ispirano più fiducia. Confermare l'e-mail invece è necessario per scrivere senza limiti.
+
+[verificar-telefono]
+P: Come verifico il mio telefono?
+P: Non mi arriva il codice SMS
+P: Il codice di verifica non è corretto
+P: Quanti caratteri ha il codice?
+P: Il codice scade?
+P: Come verifico il mio numero?
+P: L'SMS non arriva
+P: Quanto ci mette l'SMS?
+P: Ho scritto male il telefono, cosa faccio?
+K: telefono, sms, codice, cellulare
+R: Aggiungi il tuo numero e richiedi il codice: ha 6 caratteri (5 numeri e 1 lettera) e scade dopo 15 minuti. Se non arriva, controlla il prefisso e la copertura e aspetta un minuto prima di rinviarlo. Se continua a non arrivare, scrivici da Contatti.
+
+[verificar-dni]
+P: Come verifico la mia identità con il documento?
+P: Perché chiedete il documento d'identità?
+P: È sicuro caricare il mio documento?
+P: Chi vede il mio documento?
+P: Cosa fate con la foto del mio documento?
+P: Come verifico il mio documento d'identità?
+P: È sicuro inviare il mio documento?
+P: Posso verificarmi con il passaporto?
+P: Cosa fate con il mio documento?
+K: documento, carta d'identità, passaporto, identità
+R: Carichi una foto nitida del documento d'identità o del passaporto e un amministratore la controlla per assegnarti il badge d'identità. Il documento è conservato in uno spazio privato, lo vede solo il team di verifica, non compare sul tuo profilo e viene eliminato se cancelli l'account. Non lo chiediamo mai in chat.
+
+[verificacion-rechazada]
+P: Mi hanno rifiutato la verifica d'identità
+P: Perché non accettano il mio documento?
+P: Posso ritentare la verifica?
+P: Perché rifiutano il mio documento?
+P: La mia verifica è fallita
+R: Di solito dipende da una foto sfocata, con riflessi o tagliata. Ricarica un documento completo, leggibile e in corso di validità. Se viene rifiutato di nuovo, ti indicheremo il motivo e puoi scriverci da Contatti.
+
+[insignias]
+P: Che badge ci sono su Convivo?
+P: Cosa significa il badge di ambasciatore?
+P: Cos'è «Risponde in fretta»?
+P: Cosa significano le icone del profilo?
+P: Cos'è il badge di ambasciatore?
+P: Cosa significa il badge blu?
+P: Quanti badge esistono?
+R: I badge riflettono fiducia e attività: verifiche (e-mail, telefono, identità), «Casa verificata» negli annunci, «Ambasciatore/trice» per il programma universitario e avvisi come «Di solito risponde in meno di 1 h».
+
+[ver-mi-perfil-publico]
+P: Come vedono il mio profilo gli altri?
+P: Posso vedere il mio profilo come lo vedono gli altri?
+P: Quali informazioni sono pubbliche?
+P: Come mi vedono gli altri?
+P: Che informazioni vedono di me?
+R: Gli altri vedono il tuo nome, l'età approssimativa, le foto, la bio, le preferenze e le verifiche. La tua e-mail, il telefono, l'indirizzo esatto e il documento non sono visibili.
+
+[quien-ha-visitado]
+P: Posso vedere chi ha visitato il mio profilo?
+P: Dove vedo le visite al mio profilo?
+P: Chi ha visto il mio profilo?
+P: Come so chi mi ha visitato?
+R: Sì, gratis per tutti, in Profilo → Attività. Vedrai chi ha guardato il tuo profilo di recente, così come gli altri vedono che hai guardato il loro.
+
+[tu-ubicacion]
+P: Mostrate la mia posizione esatta?
+P: Possono sapere dove abito?
+P: Perché mi chiedete la posizione?
+P: Sanno dove abito?
+P: Il mio indirizzo viene condiviso?
+P: Cosa fate con la mia posizione?
+R: No. Mostriamo solo la zona o il quartiere, mai il tuo indirizzo né la tua posizione esatta. La posizione del dispositivo si usa solo se la chiedi tu (per esempio per centrare la mappa o calcolare un tragitto) e non viene pubblicata.
+
+[idiomas]
+P: In quali lingue è Convivo?
+P: Come cambio lingua?
+P: Convivo c'è in catalano, inglese, francese o italiano?
+P: Voglio usare l'app in inglese
+P: Come cambio la lingua dell'app?
+P: Convivo c'è in inglese?
+P: È in catalano?
+P: È in francese o in italiano?
+P: In che lingua ricevo le e-mail?
+K: lingua, catalano, inglese, francese, italiano, language
+R: Convivo è disponibile in spagnolo, catalano, inglese, francese e italiano. Cambia lingua dal selettore dell'intestazione o in Impostazioni → App; viene salvata nel tuo account e stabilisce anche la lingua delle e-mail e degli avvisi che ti mandiamo.
+
+# ===== 4. ROOMMATCH, LIKE E COMPATIBILITÀ =====
+
+[que-es-roommatch]
+P: Cos'è RoomMatch?
+P: Come funziona scorrere?
+P: Cosa significano i pulsanti di RoomMatch?
+P: Come si fa un match?
+P: Spiegami RoomMatch
+P: Cos'è il match?
+P: Come funziona lo swipe?
+P: Cosa faccio in RoomMatch?
+P: Cosa vuol dire scorrere a destra?
+P: Cos'è fare match?
+K: roommatch, match, scorrere, swipe, like
+R: RoomMatch ti mostra uno alla volta profili e annunci compatibili con te. Scorri a destra (o tocca il cuore) se ti interessa e a sinistra se no. Se l'interesse è reciproco si crea un match e si apre la chat.
+
+[como-funciona-compatibilidad]
+P: Come si calcola la percentuale di compatibilità?
+P: Qual è l'algoritmo di compatibilità?
+P: Quali dati usa l'algoritmo?
+P: Perché ho una percentuale bassa con qualcuno?
+P: Cosa significa la percentuale?
+P: Come sapete se siamo compatibili?
+P: Come si calcola la compatibilità?
+P: La percentuale è affidabile?
+K: compatibilità, percentuale, algoritmo, calcolo
+R: Confrontiamo ciò che hai indicato: budget rispetto al prezzo, zona, date, abitudini (ordine, orari, fumo, animali, ospiti) e ciò che cerca ciascuno. Più il profilo è completo, più è affidabile. Non usa le foto né dati di terzi e tutti i profili partecipano alla pari.
+
+[por-que-encajais]
+P: Cos'è «Perché andate d'accordo»?
+P: Perché mi consigli questa persona?
+P: Dove vedo i motivi della compatibilità?
+P: Perché saremo buoni coinquilini?
+P: Quali sono i motivi della compatibilità?
+R: Sotto la percentuale ti mostriamo 3 motivi concreti con dati reali, per esempio: «Costa 520 €, dentro il tuo budget di 600 €», «Cercate entrambi a Gràcia» o «Stesso livello di ordine».
+
+[no-salen-perfiles]
+P: Non escono più profili
+P: Ho finito i profili su RoomMatch
+P: Perché non compare nessuno?
+P: RoomMatch è vuoto
+P: Perché non ci sono più persone in RoomMatch?
+P: Quando escono profili nuovi?
+P: Vedo sempre gli stessi profili
+K: niente profili, non escono, vuoto, nessuno
+R: Succede quando hai visto tutti quelli compatibili con i tuoi filtri. Amplia la zona o il budget, controlla che la tua città sia aperta e torna più tardi: ogni giorno si aggiungono profili nuovi. Puoi anche esplorare gli annunci direttamente in Esplora o sulla mappa.
+
+[limite-likes]
+P: Quanti like posso dare al giorno?
+P: Dice che ho raggiunto il limite di like
+P: A che ora si azzerano i like?
+P: Perché c'è un limite giornaliero?
+P: C'è un limite di like?
+P: Non mi lascia dare altri like
+P: Quando recupero i like?
+P: Quanti like ho al giorno?
+K: limite, like, giornaliero, azzera, quanti
+R: Puoi dare fino a 100 like, 5 Super Like e iniziare 30 chat dirette al giorno. Il contatore si azzera ogni giorno alle 11:00 (ora di Madrid). I limiti servono solo a frenare lo spam e gli account automatici.
+
+[super-like]
+P: Cos'è un Super Like?
+P: Quanti Super Like posso dare?
+P: A cosa serve il Super Like?
+P: Cosa vede l'altra persona se le do un Super Like?
+P: Come do un Super Like?
+P: Cosa fa il Super Like?
+P: Quanti Super Like ho?
+R: È un modo per distinguerti con qualcuno che ti interessa davvero: quella persona vede che le hai dato un Super Like. Ne hai 5 al giorno (si rinnovano alle 11:00, ora di Madrid).
+
+[deshacer-swipe]
+P: Posso annullare uno swipe?
+P: Ho scorso a sinistra senza volerlo
+P: Ho sbagliato e ho scartato qualcuno
+P: Posso tornare indietro in RoomMatch?
+P: Ho scartato qualcuno per errore
+K: annullare, indietro, errore, scartare
+R: Sì, subito dopo aver scorso compare il pulsante «Annulla» per recuperare l'ultimo profilo. Passato quel momento non si può recuperare, anche se potrebbe ricomparire più avanti.
+
+[quien-me-dio-like]
+P: Come vedo chi mi ha dato un like?
+P: Posso vedere i like ricevuti?
+P: È gratis vedere chi mi ha messo like?
+P: Dove vedo a chi piaccio?
+P: Posso vedere chi mi ha messo like senza pagare?
+P: Come ricambio un like?
+K: like ricevuti, chi mi ha messo like, ammiratori
+R: In «Ti hanno messo like» vedi chi ha mostrato interesse per te e puoi ricambiare subito per fare match. È gratis per tutti.
+
+[como-hago-match]
+P: Come ottengo più match?
+P: Non faccio match, cosa posso migliorare?
+P: Consigli per avere più match
+P: Perché non ricevo like?
+P: Come ottengo più like?
+P: Perché nessuno fa match con me?
+P: Come metto in evidenza il mio profilo?
+R: Carica 3 o 4 foto nitide dove si veda il tuo viso, scrivi una bio concreta, completa il profilo e verifica telefono o identità. Rispondi in fretta, tieni realistici zona e budget e usa il Boost nelle ore di maggiore attività.
+
+[boost]
+P: Cos'è il Boost?
+P: Come uso il Boost?
+P: Quanto dura il Boost?
+P: Come ottengo Boost extra?
+P: A cosa serve il Boost?
+P: Quando posso usare il Boost?
+P: Quanti Boost ho?
+K: boost, mettere in evidenza, visibilità, spinta
+R: Il Boost porta il tuo profilo in cima alla coda delle persone della tua zona per 30 minuti e puoi usarlo una volta al giorno. Con gli inviti o come ambasciatore/trice ottieni Boost extra, che durano 24 ore.
+
+[passport]
+P: Cos'è il Passport?
+P: Posso cercare in un'altra città?
+P: Mi trasferisco, posso vedere profili di lì?
+P: Come cambio città nella ricerca?
+P: A cosa serve il Passport?
+K: passport, cambiare città, altra città, trasloco
+R: Il Passport ti permette di fissare un'altra città per vedere i suoi profili e iniziare a conoscere gente prima di trasferirti. Per ora funziona solo tra le città aperte: Barcellona, Madrid e Valencia.
+
+[top-picks]
+P: Cosa sono le Top Picks?
+P: Cosa sono i consigli del giorno?
+P: Cosa sono i consigli?
+P: Cos'è «Top Picks»?
+R: Sono i profili più compatibili con te secondo l'algoritmo, messi in evidenza all'inizio e rinnovati ogni giorno.
+
+[deal-breakers]
+P: Posso segnare le cose che non sopporto?
+P: Voglio filtrare fumatori o animali
+P: Come evito profili incompatibili?
+P: Posso escludere i fumatori?
+P: Posso scartare chi ha animali?
+K: filtri rigidi, fumatore, animali, non negoziabile
+R: Sì. In Preferenze segni quali abitudini non fanno per te (per esempio fumare o gli animali) e l'algoritmo penalizza o esclude quei profili. Più sei chiaro, meno tempo perdi.
+
+[editar-preferencias]
+P: Come cambio le mie preferenze di ricerca?
+P: Voglio cambiare budget o zona
+P: Dove modifico ciò che cerco?
+P: Dove cambio le mie preferenze?
+P: Voglio cambiare il mio budget
+P: Voglio cambiare la zona in cui cerco
+R: In Impostazioni → Profilo → Preferenze puoi cambiare budget, zona, date, abitudini e ciò che cerchi. Le modifiche si applicano subito a RoomMatch ed Esplora.
+
+[match-desaparece]
+P: Un match è sparito
+P: Perché non vedo più una persona con cui ho fatto match?
+P: Il mio match non compare nei messaggi
+R: Può essere perché quella persona ha messo in pausa o eliminato l'account, ti ha bloccato o il suo account è stato sospeso. Se pensi sia un errore, scrivici da Contatti.
+
+[modo-pareja]
+P: Posso cercare casa in coppia?
+P: Cos'è la modalità coppia?
+P: Come collego il mio profilo a quello del mio partner?
+P: Cerco casa con il mio partner
+P: Come cerco una stanza in coppia?
+K: coppia, fidanzato, fidanzata, partner
+R: Sì. In Profilo → Attività crei un gruppo «coppia» e inviti il tuo partner con un link; i vostri profili vengono mostrati insieme e si tiene conto di entrambi nella ricerca.
+
+[modo-amigos]
+P: Posso cercare casa con degli amici?
+P: Cos'è la modalità amici?
+P: Quante persone può avere il gruppo?
+P: Cerco casa con i miei amici
+P: Quanti amici posso aggiungere?
+R: Sì. Crea un gruppo «amici» (fino a 3 persone) e invita gli altri con un link d'invito che scade dopo 7 giorni. Cercherete insieme e i vostri profili verranno mostrati come gruppo.
+
+[salir-grupo-pareja]
+P: Come esco dal gruppo coppia o amici?
+P: Non voglio più cercare con questa persona
+P: Voglio lasciare il gruppo
+R: Vai in Profilo → Attività e tocca «Esci dal gruppo». Se resta una sola persona, il gruppo viene eliminato automaticamente.
+
+[modo-erasmus]
+P: C'è una modalità Erasmus?
+P: Andrò a studiare un semestre, come lo indico?
+P: Posso indicare le date del mio soggiorno?
+P: Sono uno studente Erasmus
+P: Ci sono opzioni per soggiorni brevi?
+P: Starò qui solo qualche mese
+K: erasmus, semestre, scambio, soggiorno temporaneo
+R: Sì. Indica nel profilo che sei studente in scambio e le date del soggiorno: così ti proponiamo solo case e coinquilini disponibili per quel periodo.
+
+[cerca-universidad]
+P: Posso cercare stanze vicino alla mia università?
+P: Ci sono pagine per università?
+P: Voglio abitare vicino alla UPF/UB/UAM
+P: Cerco una stanza vicino all'università
+P: Ci sono annunci vicino al mio campus?
+K: università, campus, vicino a, upf, ub, uam
+R: Sì. Le pagine di stanze per università (24 campus a Barcellona, Madrid e Valencia) mostrano annunci entro 3,5 km con distanza e tragitto approssimativo. Puoi anche fissare il tuo campus nelle Impostazioni per vedere il tragitto su ogni annuncio.
+
+
+# ===== 5. ESPLORA, MAPPA, FILTRI E STRUMENTI =====
+
+[explorar]
+P: Cos'è Esplora?
+P: Dove vedo tutti gli annunci?
+P: Come cerco stanze senza scorrere?
+P: Voglio vedere un elenco di stanze
+P: Dove vedo l'elenco degli annunci?
+P: Voglio vedere tutte le stanze
+P: Che differenza c'è tra Esplora e RoomMatch?
+K: esplora, elenco, annunci, feed, cercare
+R: Esplora è l'elenco degli annunci con filtri (prezzo, zona, spese incluse, arredata, date…). È l'alternativa a RoomMatch se preferisci vedere tutto e scegliere tu, e da lì puoi scrivere a chi pubblica o richiedere la stanza.
+
+[mapa]
+P: Come uso la mappa?
+P: Posso vedere gli annunci su una mappa?
+P: Come cerco per zona sulla mappa?
+P: C'è una mappa degli annunci?
+P: Come vedo le stanze sulla mappa?
+K: mappa, zona, posizione, quartiere
+R: Nella scheda Mappa vedi gli annunci sulla piantina della città. Cerca una città o un quartiere, oppure usa la tua posizione, e sposta o ingrandisci la mappa; ogni segnaposto apre l'annuncio.
+
+[dibujar-zona]
+P: Posso disegnare la mia zona di ricerca sulla mappa?
+P: Come delimito l'area dove voglio abitare?
+P: Come cancello la zona disegnata?
+P: Come disegno una zona sulla mappa?
+P: Posso cercare dentro un'area specifica?
+R: Sì. Sulla mappa attiva il disegno e tocca i vertici della zona che ti interessa; vedrai solo gli annunci al suo interno. Puoi annullare l'ultimo punto o cancellare l'intera zona.
+
+[filtros]
+P: Che filtri ci sono?
+P: Come filtro per prezzo?
+P: Posso cercare solo stanze con bagno privato?
+P: Voglio solo case arredate
+P: Come uso i filtri?
+P: Posso filtrare per prezzo?
+P: Posso filtrare per spese incluse?
+K: filtri, prezzo, arredata, bagno privato, spese
+R: Puoi filtrare per prezzo minimo e massimo, raggio, spese incluse, arredata, bagno privato, ascensore, riscaldamento, date e altro. Usa «Cancella tutto» per ripartire da zero.
+
+[guardar-busqueda]
+P: Posso salvare una ricerca?
+P: Come ricevo avvisi di nuovi annunci?
+P: Come creo un avviso di ricerca?
+P: Voglio essere avvisato quando c'è qualcosa nella mia zona
+P: Come salvo i miei filtri?
+P: Voglio avvisi di nuovi annunci
+P: Come ricevo avvisi di stanze nuove?
+K: avviso, ricerca salvata, notifica, allerta
+R: Salva i tuoi filtri da Esplora e in Profilo → Avvisi → Ricerche salvate attiva l'avviso: ti scriviamo via e-mail e notifica push quando compare un annuncio che corrisponde.
+
+[favoritos]
+P: Come salvo un annuncio tra i preferiti?
+P: Dove vedo i miei preferiti?
+P: Come tolgo un preferito?
+P: Dove sono i miei annunci salvati?
+P: Come salvo un annuncio?
+R: Tocca l'icona di salvataggio sull'annuncio. I salvati sono in Preferiti e puoi toglierli con «Rimuovi dai salvati».
+
+[comparador]
+P: Posso confrontare stanze?
+P: Come confronto più annunci?
+P: Dov'è il confronto?
+P: Come confronto le stanze?
+P: Posso vedere due annunci affiancati?
+R: Salva almeno 2 stanze tra i preferiti e apri «Confronta stanze»: vedi prezzo, spese, caparra, piano, esposizione, servizi e tragitto uno accanto all'altro.
+
+[calculadora-gastos]
+P: A cosa serve il calcolatore delle spese?
+P: Come divido le spese della casa?
+P: Come calcolo quanto pagherò in totale?
+P: Quanto mi costerà la stanza al mese?
+P: Calcolatore di spese condivise
+K: calcolatore, spese, ripartizione, luce, acqua, internet
+R: Inserisci affitto, luce, acqua, internet e altre spese e il numero di persone: il calcolatore ti dice quanto paga ciascuno al mese. Serve per confrontare il costo reale di due stanze.
+
+[precio-medio]
+P: Come so se il prezzo è giusto?
+P: Qual è il prezzo medio della zona?
+P: Cos'è l'avviso di prezzo sospetto?
+P: Questo prezzo è alto?
+P: Come so se una stanza è economica?
+P: Perché mi avvisa che il prezzo è sospetto?
+K: prezzo giusto, media, economico, sospetto, affare
+R: In ogni annuncio ti confrontiamo con la media della zona. Se costa meno del 60 % della media (con abbastanza annunci per confrontare), ti avvisiamo: può essere un vero affare, ma anche un segnale di truffa. Non pagare mai nulla prima di aver visto la casa.
+
+[trayecto]
+P: Posso vedere quanto ci metto fino al lavoro o all'università?
+P: Come imposto la mia destinazione quotidiana?
+P: Quanto è preciso il tempo di tragitto?
+P: Quanto ci metto da casa al lavoro?
+P: Posso vedere il tempo fino all'università?
+P: Come calcolate il tragitto?
+K: tragitto, spostamento, tempo, distanza, trasporto
+R: Sì. In Impostazioni → App → «Dove vai ogni giorno?» scegli il tuo campus o la tua posizione e su ogni annuncio vedrai il tragitto a piedi, in bici e con i mezzi. È una stima approssimativa: calcola la distanza reale e applica velocità medie, senza conoscere linee né orari.
+
+[ficha-convivencia]
+P: Cos'è la scheda di convivenza?
+P: Come mi presento al proprietario?
+P: Posso scaricare il mio profilo in PDF?
+P: Cos'è la scheda in PDF?
+P: Come mi presento al proprietario?
+K: scheda, pdf, proprietario, presentare
+R: In Profilo → Attività → «Scheda di convivenza» generi una pagina con la tua foto, i dati, ciò che cerchi, le abitudini, le verifiche, le recensioni e un QR al tuo profilo. Tocca Stampa per salvarla in PDF e mandarla al proprietario.
+
+[contrato-checklist]
+P: Avete un modello di contratto?
+P: Cos'è la checklist d'ingresso?
+P: Posso stampare un contratto di stanza?
+P: Dove scarico un contratto di stanza?
+P: Cos'è la checklist?
+K: contratto, checklist, ingresso, modello, caparra
+R: Sì: dalla chat → menu → «Contratto e ingresso» hai un modello di contratto per stanza e una lista di controllo d'ingresso (stato della stanza, inventario, letture delle utenze) da stampare. Sono modelli indicativi, non consulenza legale.
+
+[visitas]
+P: Come propongo una visita?
+P: Come programmo la visita di una stanza?
+P: Dove vedo le mie visite?
+P: Mi avvisano prima della visita?
+P: Come concordo una visita a una stanza?
+P: Dove vedo le mie visite programmate?
+P: Posso aggiungere la visita al mio calendario?
+K: visita, calendario, appuntamento, vedere casa, promemoria
+R: Da qualsiasi chat tocca il pulsante del calendario → «Proponi visita» con data e ora. Se l'altra persona accetta, compare in Le mie visite con un promemoria il giorno prima e puoi aggiungerla al tuo calendario (.ics).
+
+[compartir-fuera]
+P: Posso condividere un annuncio su WhatsApp?
+P: Come condivido un profilo o un annuncio con un amico?
+P: Posso inviare un annuncio in chat?
+P: Come condivido un annuncio?
+P: Posso inviare un annuncio su WhatsApp?
+R: Sì. Su qualsiasi scheda tocca «Condividi fuori da Convivo» (WhatsApp, Instagram, Telegram…) o «Condividi in una chat» per inviarlo a una conversazione. Chi lo riceve vedrà un'anteprima con titolo, foto e prezzo.
+
+[paginas-ciudad]
+P: Cosa sono le pagine di città e quartiere?
+P: Posso vedere annunci senza registrarmi?
+P: Gli annunci compaiono su Google?
+R: Le pagine pubbliche di città, quartiere e università (per esempio /habitaciones/barcelona) mostrano annunci senza bisogno di un account. Per scrivere, fare match o vedere più dettagli bisogna registrarsi.
+
+# ===== 6. PUBBLICARE UN ANNUNCIO E GESTIRLO =====
+
+[publicar-anuncio]
+P: Come pubblico una stanza?
+P: Come creo un annuncio?
+P: Ho una stanza libera, cosa faccio?
+P: Cosa mi serve per pubblicare?
+P: Come annuncio la mia stanza?
+P: Voglio caricare un annuncio
+P: Quali dati chiede l'annuncio?
+P: Come pubblico la mia casa?
+K: pubblicare, annuncio, creare, stanza libera, offrire
+R: Scegli «Offro una stanza» e compila l'annuncio: foto, prezzo, spese, caparra, date, servizi e regole della casa. Più foto buone e dati chiari, più richieste. Pubblicare è gratis e senza commissioni.
+
+[cuesta-publicar]
+P: Pubblicare un annuncio costa?
+P: Fate pagare per mettere in evidenza la mia stanza?
+P: Quanti annunci posso avere?
+P: È gratis pubblicare una stanza?
+P: Prendete una commissione per pubblicare?
+R: No, pubblicare è gratis e senza commissioni. Non c'è nemmeno un pagamento per mettersi in evidenza: il Boost gratuito giornaliero ti dà visibilità extra.
+
+[editar-anuncio]
+P: Come modifico il mio annuncio?
+P: Voglio cambiare il prezzo della mia stanza
+P: Come aggiungo o tolgo foto dall'annuncio?
+P: Come modifico il mio annuncio?
+P: Posso cambiare il prezzo dell'annuncio?
+R: Apri il tuo annuncio e tocca «Modifica»: puoi cambiare prezzo, date, descrizione e foto quando vuoi. Modificarlo conta anche come conferma che è ancora disponibile.
+
+[caducidad-anuncio]
+P: Perché mi chiedete se la mia stanza è ancora disponibile?
+P: Perché è sparito il mio annuncio?
+P: Il mio annuncio si è nascosto da solo
+P: Ogni quanto devo confermare che è libera?
+P: Come ripubblico il mio annuncio?
+P: Perché non compare più il mio annuncio?
+P: Mi chiede se la mia stanza è ancora disponibile
+P: Il mio annuncio è nascosto, come lo riattivo?
+P: Perché si nasconde il mio annuncio?
+K: scadenza, ancora disponibile, nascosto, sparito, confermare
+R: Ogni 14 giorni ti chiediamo se la stanza è ancora libera (avviso nell'app, push ed e-mail). Se non rispondi entro 3 giorni, l'annuncio viene nascosto per non mostrare case già occupate. Con un tocco lo ripubblichi e modificarlo conta come conferma.
+
+[anuncio-alquilado]
+P: Come segno la mia stanza come affittata?
+P: Ho già affittato la stanza, cosa faccio con l'annuncio?
+P: Ho già affittato la stanza
+P: Come tolgo il mio annuncio?
+R: Segna «ho già trovato il coinquilino» sul tuo annuncio: passa a «Affittata» e non compare più nelle ricerche. Se non va a buon fine, puoi riattivarlo.
+
+[estadisticas-anuncio]
+P: Come vedo quante persone hanno visto il mio annuncio?
+P: Cosa sono le statistiche dell'annuncio?
+P: Come so se il mio prezzo è competitivo?
+P: Quante persone vedono il mio annuncio?
+P: Dove vedo le visite dell'annuncio?
+R: In Profilo → Attività → Statistiche vedi visite, like, richieste e come sta il tuo prezzo rispetto alla media della zona. Usale per aggiustare foto o prezzo se c'è poco interesse.
+
+[solicitudes-recibidas]
+P: Cos'è una richiesta di stanza?
+P: Come accetto o rifiuto una richiesta?
+P: Mi hanno mandato una richiesta, cosa faccio?
+P: Come richiedo formalmente una stanza?
+P: Come gestisco le richieste?
+P: Cos'è «richiedere una stanza»?
+P: Come chiedo una stanza?
+K: richiesta, prenotare, domanda, accettare, rifiutare
+R: Una richiesta è una domanda formale per avere la stanza, con messaggio, data di ingresso e, se vuoi, documentazione (privata). Chi pubblica la riceve in Richieste, può accettarla o rifiutarla (con motivo facoltativo) e tu vedi lo stato: in attesa, accettata, rifiutata o ritirata.
+
+[retirar-solicitud]
+P: Posso ritirare una richiesta inviata?
+P: Non voglio più la stanza, come annullo la richiesta?
+P: Come annullo la mia richiesta?
+P: Voglio ritirare la mia richiesta
+R: Sì, in Richieste → Inviate tocca «Ritira» sulla richiesta in attesa. Avvisiamo chi ha pubblicato.
+
+[documentacion-privada]
+P: Posso allegare la busta paga a una richiesta?
+P: Chi vede la documentazione che allego?
+P: È obbligatorio allegare documenti?
+P: Quali documenti posso allegare?
+P: La documentazione che carico è privata?
+R: È facoltativo e privato: lo vede solo chi riceve la tua richiesta. Allega il minimo necessario (per esempio un giustificativo di reddito) e oscura i dati superflui.
+
+[piso-verificado]
+P: Cos'è «Casa verificata»?
+P: Come verifico la mia casa?
+P: Perché dovrei verificare il mio annuncio?
+P: Come si verifica un indirizzo?
+P: Come ottengo il badge casa verificata?
+P: Cosa significa casa verificata?
+P: Come verifico l'indirizzo del mio annuncio?
+K: casa verificata, verificare annuncio, indirizzo, geolocalizzazione
+R: Il badge conferma che la casa esiste ed è dove dice l'annuncio. Verifichi da Statistiche con una foto scattata in casa (se ne confronta la posizione con l'indirizzo e viene usata una sola volta) o con una videochiamata con il team. Gli annunci verificati ispirano più fiducia.
+
+[fotos-anuncio]
+P: Che foto devo caricare nel mio annuncio?
+P: Quante foto servono per un buon annuncio?
+P: Posso caricare foto da internet?
+P: Che foto metto nel mio annuncio?
+P: Quante foto posso aggiungere all'annuncio?
+R: Foto tue, nitide e con buona luce: stanza, zone comuni, bagno e cucina. Non caricare immagini di altri posti: confrontiamo le foto tra annunci e controlliamo quelle copiate, e possiamo sospendere l'account.
+
+[video-piso]
+P: Posso fare una videochiamata per mostrare la casa?
+P: Posso vedere la casa in video prima di andarci?
+P: Posso mostrare la casa in videochiamata?
+R: Sì, c'è la videochiamata in chat: ideale per mostrare la stanza a distanza o perché il team verifichi la casa. Si attiva con l'icona della videocamera e chiede il permesso per fotocamera e microfono.
+
+[precio-anuncio]
+P: Che prezzo metto alla mia stanza?
+P: Quanto costa una stanza nella mia zona?
+P: Quanto chiedo per la mia stanza?
+P: Che prezzo è ragionevole?
+R: Guarda la media della tua zona nelle statistiche dell'annuncio. Un prezzo molto sotto la media genera diffidenza (e fa scattare l'avviso di prezzo sospetto) e uno molto sopra riduce le richieste.
+
+[gastos-incluidos]
+P: Come indico se le spese sono incluse?
+P: Cos'è la caparra?
+P: Come indico che le spese sono incluse?
+P: A quanto ammonta la caparra?
+R: Nell'annuncio segni se il prezzo include acqua, luce e internet o se sono a parte, e la caparra (di solito uno o due mesi). Chiarirlo evita malintesi con chi fa richiesta.
+
+[varias-habitaciones]
+P: Posso pubblicare più stanze della stessa casa?
+P: Ho più appartamenti, posso annunciarli tutti?
+R: Sì, ogni stanza è un annuncio indipendente con le sue foto, il suo prezzo e le sue statistiche.
+
+[calendario-disponibilidad]
+P: Come indico quando è disponibile la mia stanza?
+P: Posso mettere una data di disponibilità?
+R: Nell'annuncio indichi «Disponibile dal» e, se vuoi, fino a quando. Chi cerca con date diverse non vedrà il tuo annuncio tra i compatibili.
+
+# ===== 7. CHAT E MESSAGGI =====
+
+[como-chat]
+P: Come funziona la chat?
+P: Come parlo con qualcuno?
+P: Quando posso scrivere a una persona?
+P: Posso scrivere a qualcuno senza match?
+P: Come invio un messaggio?
+P: Come parlo con un altro utente?
+P: Posso chattare senza match?
+P: Dove sono i miei messaggi?
+K: chat, messaggi, scrivere, parlare, conversazione
+R: Quando c'è un match si apre una chat. Puoi anche iniziare una chat diretta con chi pubblica un annuncio da Esplora (fino a 30 nuove chat dirette al giorno). I messaggi arrivano in tempo reale e vedi quando sono stati inviati e letti.
+
+[no-contestan]
+P: Non mi rispondono, cosa faccio?
+P: Sono giorni che non ho risposta
+P: Quanto ci mette la gente a rispondere?
+P: Perché non mi risponde chi ha pubblicato?
+P: Perché non mi rispondono?
+P: Quanto ci mettono a rispondermi?
+P: Nessuno mi risponde
+R: Può darsi che non abbia visto il messaggio o che la stanza sia già affittata. Scrivi un messaggio concreto (chi sei, quando entri, budget), aspetta un paio di giorni e, se non c'è risposta, passa ad altre opzioni. Se la persona pubblica annunci, di solito vedi in quanto tempo risponde.
+
+[enviar-fotos-chat]
+P: Posso inviare foto in chat?
+P: Come invio un'immagine?
+P: Come invio foto della casa?
+P: Come invio una foto in chat?
+P: Posso inviare immagini?
+R: Sì. Tocca l'icona dell'immagine nella chat, scegli la foto e inviala. Le immagini vengono compresse e private dei dati di posizione prima dell'invio.
+
+[notas-de-voz]
+P: Posso inviare messaggi vocali?
+P: Come registro una nota vocale?
+P: Come annullo una nota vocale?
+P: Come invio un audio?
+P: Posso inviare note vocali?
+R: Sì. Tocca il microfono della chat per registrare e poi «Invia nota vocale», oppure scartala prima di inviarla. Serve consentire il microfono nel browser.
+
+[editar-borrar-mensaje]
+P: Posso modificare un messaggio inviato?
+P: Come cancello un messaggio?
+P: Ho sbagliato a scrivere, posso correggere?
+P: Posso cancellare un messaggio che ho inviato?
+P: Come modifico un messaggio?
+R: Sì. Nel menu del messaggio trovi «Modifica» ed «Elimina». Un messaggio eliminato lascia l'avviso «Messaggio eliminato» nella conversazione.
+
+[responder-reaccionar]
+P: Posso rispondere a un messaggio specifico?
+P: Posso reagire con un'emoji?
+R: Sì. Nel menu del messaggio trovi «Rispondi» per citarlo e «Reagisci» per aggiungere un'emoji.
+
+[respuestas-rapidas]
+P: Cosa sono le risposte rapide?
+P: Come creo modelli di messaggi?
+P: Rispondo sempre la stessa cosa, posso salvarla?
+P: Quante risposte rapide posso avere?
+P: Come uso i modelli di risposta?
+P: Dov'è il pulsante del fulmine?
+K: modelli, risposte rapide, salvare messaggio
+R: È il pulsante ⚡ della chat: salvi fino a 10 modelli personali per le domande che ripeti (prezzo, date, regole della casa) e li invii con un tocco. Ce ne sono 4 suggeriti per iniziare e puoi salvare ciò che stai scrivendo come risposta rapida.
+
+[ultima-conexion]
+P: Si vede quando sono online?
+P: Posso nascondere il mio ultimo accesso?
+P: Cosa significa «visto» o «letto»?
+R: Si mostra se sei online o la tua attività recente. L'indicatore «Letto» avvisa che il messaggio è stato visto. Se non vuoi che si veda, puoi mettere il profilo in pausa.
+
+[buscar-conversacion]
+P: Come cerco una conversazione?
+P: Come trovo un messaggio vecchio?
+R: In alto nell'elenco dei messaggi c'è un campo di ricerca delle conversazioni per nome. Aprendo una chat, i messaggi precedenti si caricano scorrendo verso l'alto.
+
+[silenciar-chat]
+P: Come silenzio una chat?
+P: Voglio smettere di ricevere avvisi di una conversazione
+P: Posso disattivare gli avvisi di una chat specifica?
+R: Gli avvisi si gestiscono in modo globale in Impostazioni → Avvisi (messaggi, match, visite…). Se una persona ti infastidisce, bloccala: non potrà più scriverti né comparire nell'app.
+
+[borrar-conversacion]
+P: Come cancello una conversazione?
+P: Posso eliminare una chat?
+P: Si cancella anche per l'altra persona?
+P: Voglio cancellare tutti i miei messaggi
+R: Puoi eliminare messaggi specifici che hai inviato dal loro menu. Un'intera conversazione sparisce quando blocchi l'altra persona, quando uno dei due account viene eliminato o quando elimini il tuo account (tutti i tuoi messaggi vengono cancellati).
+
+[chat-grupal]
+P: Come funziona la chat di gruppo?
+P: Come parlo con il mio gruppo?
+P: Come creo una chat per più persone?
+R: Ogni gruppo ha la sua chat condivisa. Ci entri da Messaggi → Gruppi; tutti i membri vedono gli stessi messaggi e puoi inviare foto e note vocali come in una chat normale.
+
+[videollamada]
+P: Come faccio una videochiamata?
+P: La videochiamata non funziona
+P: Non vedo la mia fotocamera
+P: La videochiamata è sicura?
+P: Dice «Impossibile connettersi»
+P: Posso fare videochiamate?
+P: Come chiamo in video?
+P: La videochiamata non si connette
+P: Non si sente nella videochiamata
+K: videochiamata, chiamata, fotocamera, microfono, webrtc
+R: Tocca l'icona della videocamera nella chat; l'altra persona riceve un avviso di chiamata in arrivo. La chiamata va diretta tra browser. Se fallisce, consenti fotocamera e microfono, prova con un'altra rete (alcune reti aziendali o universitarie bloccano le videochiamate) e verifica che entrambi abbiate l'app aperta.
+
+[tarjeta-compartida]
+P: Cos'è una scheda di profilo o annuncio in chat?
+P: Come condivido un annuncio con qualcuno in chat?
+R: Puoi inviare una scheda con un profilo o un annuncio dentro una conversazione; chi la riceve può aprirla direttamente. Serve per consigliare una casa a un amico o presentare un possibile coinquilino.
+
+[mensaje-con-enlace]
+P: Perché compare un avviso in un messaggio con un link?
+P: Mi dicono di non cliccare il link
+P: Perché segnala il mio messaggio come sospetto?
+P: Perché c'è un avviso nel messaggio?
+P: Cosa significa «questo messaggio contiene un link esterno»?
+K: link, avviso, sospetto, truffa, rilevatore
+R: Rileviamo messaggi che chiedono pagamenti anticipati, portano la conversazione fuori da Convivo o contengono link esterni, e avvisiamo chi li riceve. Non è un'accusa: è una protezione. Non inserire dati di pagamento né password in link ricevuti.
+
+[limite-mensajes]
+P: Dice che ho raggiunto il limite di messaggi
+P: Perché non riesco a inviare altri messaggi?
+P: Quanti messaggi posso inviare?
+P: C'è un limite di messaggi al giorno?
+P: Non riesco a inviare altri messaggi
+R: C'è un limite di 60 messaggi al minuto contro i bot. Se non hai confermato l'e-mail, c'è inoltre un massimo di 30 messaggi al giorno finché non lo fai: conferma l'e-mail e sparisce.
+
+[mensaje-no-enviado]
+P: Il mio messaggio dice «Non inviato»
+P: Il messaggio resta in invio
+P: I miei messaggi non partono
+P: Perché non parte il mio messaggio?
+P: Il mio messaggio non arriva
+R: Controlla la connessione e tocca «Riprova» sul messaggio. Se continua a fallire, aggiorna la pagina; se hai raggiunto il limite giornaliero di messaggi, conferma l'e-mail.
+
+[notificacion-mensaje]
+P: Perché non mi avvisano dei nuovi messaggi?
+P: Non mi arrivano le notifiche della chat
+R: Attiva le notifiche in Impostazioni → Avvisi e consenti quelle del browser o dell'app. Su mobile, controlla che non sia attivo «Non disturbare» e che l'app installata abbia il permesso.
+
+
+# ===== 8. GRUPPI, INVITI E AMBASCIATORI =====
+
+[grupos-invitar]
+P: Come creo un gruppo?
+P: Come invito i miei amici nel mio gruppo?
+P: Come funziona il link d'invito?
+P: Quanto dura il link d'invito?
+P: Come invito qualcuno nel mio gruppo?
+P: Come creo un gruppo di ricerca?
+K: gruppo, invitare, link, amici, unirsi
+R: In «Cerco un gruppo» crea il gruppo e condividi il link d'invito (per esempio su WhatsApp). Chi lo apre entra nel gruppo dopo aver effettuato l'accesso. Gli inviti di coppia o amici scadono dopo 7 giorni.
+
+[grupos-abiertos]
+P: Come trovo un gruppo a cui unirmi?
+P: Cosa sono i gruppi aperti?
+P: Voglio unirmi a un gruppo che cerca casa
+P: Dove vedo i gruppi con posti liberi?
+P: Voglio unirmi a un gruppo
+R: I gruppi aperti sono quelli che hanno ancora posti. Entra in «Scopri gruppi aperti», guarda i loro membri e chiedi di unirti; chi l'ha creato accetta o rifiuta.
+
+[referidos]
+P: Come invito amici su Convivo?
+P: Cosa guadagno se invito qualcuno?
+P: Dov'è il mio link d'invito?
+P: Quanti Boost ricevo per gli inviti?
+P: Come invito un amico?
+P: Che ricompensa c'è per gli inviti?
+K: inviti, codice, boost, ricompensa
+R: In Profilo → Attività hai il tuo link d'invito. Ogni persona che si registra con quello ti dà un Boost extra (e uno anche a lei) e vedi quante ne hai portate.
+
+[embajadores]
+P: Cos'è il programma ambasciatori?
+P: Come divento ambasciatore della mia università?
+P: Cosa guadagno essendo ambasciatore?
+P: Come divento ambasciatore?
+P: Cos'è un ambasciatore universitario?
+K: ambasciatore, università, programma, campus
+R: È per studenti che vogliono aiutare la propria università a conoscere Convivo. Fai richiesta nella pagina /embajadores (università, motivazione, Instagram); se la approviamo ricevi il badge «Ambasciatore/trice», 5 Boost e il tuo link con il conteggio delle registrazioni.
+
+[reseñas]
+P: Come funzionano le recensioni?
+P: Posso lasciare una recensione a qualcuno?
+P: Perché non posso recensire questa persona?
+P: Come lascio una recensione?
+P: Dove vedo le mie recensioni?
+R: Puoi recensire solo qualcuno con cui hai avuto una conversazione reale: così evitiamo recensioni false. Le recensioni compaiono sul profilo e nella scheda di convivenza.
+
+[quitar-resena]
+P: Mi hanno messo una recensione ingiusta
+P: Posso cancellare una recensione su di me?
+R: Se una recensione viola le regole (insulti, dati personali o falsità), segnalala e la esaminiamo. Le recensioni negative ma legittime non vengono eliminate.
+
+# ===== 9. SICUREZZA E TRUFFE =====
+
+[seguridad-quedadas]
+P: È sicuro incontrare qualcuno di Convivo?
+P: Consigli di sicurezza per vedere una casa
+P: Come evito le truffe?
+P: Quali precauzioni devo prendere?
+P: Vado a vedere una stanza, cosa devo sapere?
+P: È sicuro incontrare sconosciuti?
+P: Cosa devo fare prima di vedere una casa?
+P: Consigli per affittare in sicurezza
+K: sicurezza, incontrare, visita, precauzione, consigli
+R: Parlatevi prima in chat o videochiamata, vai a vedere la casa di giorno e, se puoi, accompagnato, avvisa qualcuno di dove vai e non firmare né pagare nulla prima di aver visitato la casa. Diffida se non possono mostrartela di persona o in videochiamata.
+
+[estafas-comunes]
+P: Che truffe ci sono con gli affitti di stanze?
+P: Come riconosco una truffa?
+P: Mi chiedono un acconto prima di vedere la casa, è sicuro?
+P: È normale che mi chiedano soldi in anticipo?
+P: Come individuo una truffa?
+P: Che segnali ha un annuncio falso?
+P: Mi chiedono di fare un bonifico prima di vedere la casa
+P: Cos'è la truffa della prenotazione?
+P: Posso pagare con Bizum?
+K: truffa, frode, acconto, anticipo, bonifico, bizum
+R: Segnali di truffa: ti chiedono una «prenotazione» prima di vedere la casa, prezzi molto sotto il mercato, fretta, scuse per non mostrare la stanza (sono «all'estero»), pagamenti con bonifico a sconosciuti e spostare la conversazione fuori dall'app. Non pagare mai senza aver visto la casa e firmato un contratto.
+
+[pedis-dinero]
+P: Mi chiederete soldi o dati bancari?
+P: Mi hanno detto di essere del team di Convivo e mi chiedono di pagare
+P: Convivo mi chiede mai la password?
+P: Convivo mi chiederà soldi?
+P: Qualcuno del team mi chiederà le mie chiavi?
+R: Mai. Convivo non ti chiede password, codici, dati bancari né soldi per messaggio. Se qualcuno dice di essere del team e li chiede, è una truffa: segnalalo e avvisaci.
+
+[bloquear-usuario]
+P: Come blocco qualcuno?
+P: Voglio che una persona smetta di scrivermi
+P: Cosa succede quando blocco un utente?
+P: Posso sbloccare qualcuno?
+P: Come blocco un utente?
+P: Come smetto di vedere qualcuno?
+K: bloccare, non disturbare, molestie, sbloccare
+R: Sul profilo o nella chat tocca «Blocca». Non vi vedrete più in tutta l'app e non potrà scriverti. Puoi bloccare e segnalare insieme perché esaminiamo il caso.
+
+[denunciar-usuario]
+P: Come segnalo un utente?
+P: Come segnalo un profilo falso?
+P: Qualcuno mi ha insultato, cosa faccio?
+P: Voglio segnalare un annuncio
+P: Come segnalo qualcuno?
+P: Dov'è il pulsante di segnalazione?
+P: Voglio segnalare un profilo
+K: segnalare, denunciare, abuso, falso, molestie
+R: Usa «Segnala» sul profilo, sull'annuncio o nella chat (anche da RoomMatch con un tocco), scegli il motivo e aggiungi dettagli. Non servono prove: il team esamina il caso e interviene se viola le regole.
+
+[que-pasa-denuncia]
+P: Cosa succede quando segnalo qualcuno?
+P: L'altra persona sa che l'ho segnalata?
+P: Quanto ci mettete a esaminare una segnalazione?
+P: Cosa succede dopo una segnalazione?
+P: La segnalazione è anonima?
+R: La segnalazione è riservata: l'altra persona non sa chi l'ha fatta. Il team la esamina e, a seconda della gravità, avvisa, rimuove contenuti o sospende l'account. Se è un'urgenza o un reato, chiama anche la polizia (112/113).
+
+[contenido-ilegal]
+P: Quali contenuti sono vietati?
+P: Cosa è vietato fare su Convivo?
+P: Quali sono le regole della community?
+R: Sono vietati molestie, discriminazione, dati falsi o sostituzione di persona, truffe, spam, nudità e contenuti violenti, e condividere dati di terzi senza permesso. Violarle può comportare la sospensione dell'account.
+
+[perfil-falso]
+P: Come so se un profilo è reale?
+P: Penso che questo profilo sia falso
+P: Come mi fido di un annuncio?
+R: Guarda i badge (e-mail, telefono, identità, «Casa verificata»), se ci sono recensioni e come risponde. Diffida dei profili non verificati che hanno fretta di incassare. Nel dubbio, segnalalo.
+
+[robo-identidad]
+P: Qualcuno si spaccia per me
+P: Hanno usato le mie foto in un altro profilo
+P: Cosa faccio se mi sostituiscono l'identità?
+R: Segnala il profilo falso con il motivo «sostituzione di persona» e scrivici da Contatti con un link al profilo. Lo esaminiamo con priorità.
+
+[acoso]
+P: Sto subendo molestie, cosa faccio?
+P: Mi hanno mandato messaggi offensivi o minacce
+R: Blocca la persona, segnalala nell'app e conserva gli screenshot. Se ci sono minacce o ti senti in pericolo, chiama il 112; in Italia puoi contattare anche il 1522 in caso di violenza di genere. Noi interverremo sull'account.
+
+[sospecho-fraude-anuncio]
+P: Un annuncio mi sembra una truffa, cosa faccio?
+P: Cosa faccio se ho già pagato un acconto a un truffatore?
+R: Segnala l'annuncio nell'app così lo rimuoviamo e non fare altri pagamenti. Se hai già pagato, contatta la tua banca il prima possibile per cercare di bloccare il bonifico e presenta denuncia alla polizia o ai carabinieri con gli screenshot e i dati del pagamento.
+
+[menores-seguridad]
+P: E se vedo un minorenne nell'app?
+P: Penso che questa persona sia minorenne
+R: Convivo è solo per chi ha più di 16 anni. Segnala il profilo con il motivo «minorenne» e lo esamineremo e, se serve, lo elimineremo.
+
+# ===== 10. PRIVACY E DATI =====
+
+[que-datos]
+P: Quali dati conservate su di me?
+P: Quali informazioni raccogliete?
+P: A cosa servono i miei dati?
+P: Che informazioni raccogliete?
+P: Cosa sapete di me?
+K: dati, privacy, informazioni, raccogliere
+R: Conserviamo ciò che fornisci (account, profilo, preferenze, foto, messaggi, annunci) e dati tecnici minimi perché funzioni e sia sicura (sessioni, dispositivi, registri di sicurezza). Li usiamo per offrire il servizio, proteggere la community e rispettare la legge. Il dettaglio è nell'Informativa sulla privacy.
+
+[vendeis-datos]
+P: Vendete i miei dati?
+P: Condividete le mie informazioni con terzi?
+P: Chi ha accesso ai miei dati?
+P: Vendete le mie informazioni?
+P: Condividete i miei dati con aziende?
+R: Non vendiamo i tuoi dati personali. Condividiamo solo l'indispensabile con i fornitori che fanno funzionare il servizio (hosting e database su Vercel e Supabase) con contratto, e con le autorità quando la legge lo richiede.
+
+[quien-ve-mi-perfil]
+P: Chi può vedere il mio profilo?
+P: Il mio profilo è pubblico?
+P: Mi possono vedere senza avere un account?
+P: Il mio profilo è pubblico?
+P: Chi vede le mie foto?
+R: Il tuo profilo lo vedono persone con un account che corrispondono ai tuoi filtri. Gli annunci di stanze si possono vedere in pagine pubbliche, ma senza dati di contatto. Puoi mettere il profilo in pausa in qualsiasi momento.
+
+[telefono-visible]
+P: Il mio telefono è visibile ad altri utenti?
+P: Possono vedere la mia e-mail?
+R: No. Il tuo telefono e la tua e-mail non vengono mai mostrati ad altri utenti; servono solo per verificarti e inviarti avvisi. La comunicazione avviene nella chat dell'app.
+
+[derechos-rgpd]
+P: Come esercito i miei diritti sulla protezione dei dati?
+P: Voglio accedere, rettificare o cancellare i miei dati
+P: Quali diritti ho sui miei dati?
+P: Posso chiedere che cancelliate i miei dati?
+P: Quali sono i miei diritti GDPR?
+P: Come chiedo la cancellazione dei miei dati?
+P: Come esercito il diritto di accesso?
+K: gdpr, diritti, accesso, rettifica, cancellazione, portabilità, opposizione
+R: Hai diritto di accesso, rettifica, cancellazione, opposizione, limitazione e portabilità. Puoi scaricare i tuoi dati ed eliminare tu stesso l'account dalle Impostazioni; per qualsiasi altro diritto scrivi a {{email}} e rispondiamo entro il termine di legge (un mese). Se non sei soddisfatto, puoi presentare reclamo all'AEPD, all'APDCAT o al Garante per la protezione dei dati personali (garanteprivacy.it).
+
+[descargar-datos]
+P: Come scarico i miei dati?
+P: Posso esportare le mie informazioni?
+P: Voglio una copia di tutto ciò che avete su di me
+P: Come scarico una copia dei miei dati?
+P: Voglio esportare i miei dati
+K: scaricare, esportare, portabilità, copia
+R: In Impostazioni → Sicurezza → «Scarica i miei dati» ottieni un file JSON con profilo, preferenze, attività e messaggi. È il tuo diritto alla portabilità ed è gratuito.
+
+[cuanto-guardais]
+P: Per quanto tempo conservate i miei dati?
+P: Per quanto tempo si conservano i registri?
+P: I dati vecchi vengono cancellati?
+P: Per quanto tempo conservate i miei dati?
+P: Quando cancellate i registri?
+R: Conserviamo i tuoi dati finché hai l'account. Se lo elimini, vengono cancellati. I registri di sicurezza e dei dispositivi si conservano 12 mesi e gli errori tecnici risolti 6 mesi; dopo vengono eliminati automaticamente.
+
+[donde-datos]
+P: Dove sono salvati i miei dati?
+P: I dati sono nell'Unione Europea?
+P: Quali server usate?
+R: Sui server di Supabase (database e archiviazione dei file) e Vercel (l'applicazione). Puoi vedere i fornitori e le garanzie nell'Informativa sulla privacy.
+
+[cookies]
+P: Quali cookie usa Convivo?
+P: Perché compare il banner dei cookie?
+P: Come cambio la mia scelta sui cookie?
+P: Usate cookie pubblicitari?
+P: Usate i cookie?
+P: Come rifiuto i cookie?
+P: Come cambio il consenso ai cookie?
+K: cookie, banner, consenso, tracciamento
+R: Usiamo un cookie tecnico di sessione (necessario per mantenere la tua sessione) e archiviazione locale per le tue preferenze (lingua, tema). L'analitica propria rispetta la tua scelta e non usa cookie né IP. Puoi cambiare la tua scelta nella cookie policy con il pulsante «Modifica il consenso».
+
+[analitica]
+P: Mi tracciate?
+P: Che analitica usate?
+P: Usate Google Analytics?
+P: Posso non essere tracciato?
+P: Usate analitica?
+P: Mi seguono con i cookie?
+R: Misuriamo le visite con un contatore proprio, senza cookie, senza salvare il tuo IP e rispettando «Do Not Track». Se scegli «Solo necessari» nel banner, nemmeno quello. Non usiamo Google Analytics.
+
+[menores-datos]
+P: Cosa fate con i dati dei minori?
+P: Mio figlio si è registrato, cosa faccio?
+R: Il servizio è riservato a chi ha più di 16 anni. Se un minore di quell'età si è registrato, scrivici da Contatti ed elimineremo l'account e i suoi dati.
+
+[chats-privados]
+P: Leggete i miei messaggi?
+P: Le mie chat sono private?
+R: Le chat sono tra le persone che vi partecipano. Non le leggiamo in modo routinario; si esaminano solo in caso di segnalazione o di indizio di frode, e da personale autorizzato.
+
+[ia-datos]
+P: Usate l'intelligenza artificiale con i miei dati?
+P: C'è IA in Convivo?
+R: Il calcolo della compatibilità e il rilevatore di truffe sono regole e algoritmi propri, senza servizi di IA esterni né invio dei tuoi dati a terzi. Il chatbot di aiuto funziona nel tuo browser con una base di domande e risposte.
+
+[derecho-olvido]
+P: Cosa succede ai dati se mi cancello?
+P: Le mie foto vengono eliminate cancellando l'account?
+R: Eliminando l'account vengono cancellati profilo, foto, messaggi, match, annunci e documenti caricati. Si conserva solo ciò che la legge impone, bloccato e per il tempo minimo.
+
+[reclamacion]
+P: Dove faccio reclamo se non sono d'accordo con il trattamento dei miei dati?
+P: A quale autorità posso rivolgermi?
+R: Puoi prima scriverci a {{email}}. Se non ti soddisfa, puoi presentare reclamo all'Agenzia spagnola per la protezione dei dati (aepd.es) o, in Catalogna, all'Autorità catalana per la protezione dei dati (apdcat.cat); se risiedi in Italia, al Garante per la protezione dei dati personali (garanteprivacy.it).
+
+[aviso-legal]
+P: Dove sono le note legali e i termini?
+P: Chi è il titolare del sito?
+P: Dove leggo le condizioni d'uso?
+R: Note legali, Informativa sulla privacy, Cookie policy e Termini d'uso sono a piè di pagina e su /legal. Sono disponibili in spagnolo, catalano, inglese, francese e italiano.
+
+
+# ===== 11. APP, NOTIFICHE E PROBLEMI TECNICI =====
+
+[hay-app-movil]
+P: C'è un'app per il cellulare?
+P: Come installo Convivo sul telefono?
+P: Come installo l'app su iPhone?
+P: Come la installo su Android?
+P: Posso installarla sul computer?
+P: C'è un'app per iPad o tablet?
+P: Come scarico l'app?
+P: Come installo Convivo su Android?
+P: Come installo Convivo su iPhone?
+P: Come la installo su iPad?
+P: Come la installo su Windows o Mac?
+P: Devo scaricarla da uno store?
+K: app, installare, cellulare, iphone, android, ipad, scaricare, pwa
+R: Convivo si installa come app dal browser, senza store, e occupa pochissimo. Android e computer (Chrome/Edge): tocca «Installa» o l'icona nella barra degli indirizzi. iPhone e iPad: in Safari, Condividi → «Aggiungi a Home». Safari su Mac: File → «Aggiungi al Dock». Il pulsante «Installa l'app» nell'intestazione ti guida.
+
+[app-tiendas]
+P: È su Google Play o sull'App Store?
+P: Ci sarà un'app nativa?
+P: È sull'App Store?
+P: È su Google Play?
+R: Stiamo preparando le app per Android, iOS e desktop; nel frattempo la versione installabile dal browser ha le stesse funzioni. Quando saranno negli store lo annunceremo.
+
+[notificaciones]
+P: Come attivo le notifiche?
+P: Non mi arrivano le notifiche
+P: Come tolgo le notifiche?
+P: Che avvisi mi mandate?
+P: Come attivo gli avvisi?
+P: Come disattivo le notifiche?
+P: Non ricevo le notifiche push
+K: notifiche, push, avvisi, allerte
+R: In Impostazioni → Avvisi attivi o disattivi ogni tipo (messaggi, match, visite, ricerche salvate, riepilogo settimanale) via e-mail o push. Devi consentire le notifiche nel browser; su iPhone e iPad funzionano solo con l'app installata nella schermata Home.
+
+[resumen-semanal]
+P: Cos'è il riepilogo settimanale?
+P: Mi arriva un'e-mail ogni lunedì, come la tolgo?
+R: È un'e-mail settimanale con le tue novità (nuovi match, messaggi e annunci che corrispondono). Puoi disattivarla in Impostazioni → Avvisi.
+
+[no-molestar]
+P: Posso silenziare le notifiche di notte?
+P: C'è la modalità «non disturbare»?
+R: Scegli quali avvisi ricevere in Impostazioni → Avvisi e, sul telefono, puoi usare la modalità Non disturbare del sistema per silenziare tutta l'app.
+
+[modo-oscuro]
+P: C'è la modalità scura?
+P: Come attivo la modalità scura?
+P: Come cambio il tema dell'app?
+P: Posso mettere l'app in scuro?
+P: Come passo alla modalità chiara?
+R: Sì. In Impostazioni → App (o dall'icona del tema) scegli chiaro, scuro o segui il sistema.
+
+[funciona-ordenador]
+P: Funziona sul computer?
+P: C'è una versione web?
+P: Posso usare Convivo dal browser?
+P: Posso usarla dal PC?
+P: Funziona nel browser?
+R: Sì. Funziona in qualsiasi browser moderno (Chrome, Edge, Safari, Firefox) su computer, cellulare e tablet, e si adatta a ogni schermo.
+
+[navegadores]
+P: Quali browser sono compatibili?
+P: Funziona su Firefox o Safari?
+P: Funziona su un browser vecchio?
+R: Funziona con le versioni recenti di Chrome, Edge, Firefox e Safari. Su browser molto vecchi possono fallire chat, videochiamate o passkey: aggiorna il browser.
+
+[sin-internet]
+P: Funziona senza internet?
+P: Posso usarla offline?
+R: Serve la connessione per vedere i profili e chattare. Se perdi la rete, vedrai un avviso e ciò che era già caricato; tutto torna quando riprende la connessione.
+
+[app-no-carga]
+P: L'app non si carica
+P: Lo schermo è bianco
+P: La pagina resta in caricamento
+P: Qualcosa non funziona, cosa faccio?
+P: La pagina non si apre
+P: L'app non funziona
+P: Schermo bianco all'apertura
+P: L'app si blocca
+K: non carica, errore, schermo bianco, lenta, si blocca, bug
+R: Aggiorna la pagina (Ctrl/Cmd + Maiusc + R), controlla la connessione e prova in un'altra scheda o browser. Se è l'app installata, chiudila del tutto e riaprila. Se persiste, dicci da Contatti quale dispositivo e browser usi e cosa è successo.
+
+[app-lenta]
+P: L'app è molto lenta
+P: Le foto ci mettono tanto a caricarsi
+R: Prova con un'altra rete (Wi-Fi), chiudi altre schede e aggiorna il browser. Le foto sono servite compresse in WebP per essere leggere; se resta lenta, avvisaci con il tuo dispositivo e la tua connessione.
+
+[error-generico]
+P: Mi esce «Qualcosa è andato storto. Riprova»
+P: Mi compare un errore, cosa significa?
+P: Perché compare «qualcosa è andato storto»?
+P: Mi dà errore nel salvare
+R: È un guasto temporaneo di connessione o del server. Aspetta qualche secondo e riprova. Registriamo gli errori automaticamente per correggerli; se persiste, scrivici da Contatti indicando cosa stavi facendo.
+
+[camara-microfono]
+P: Non mi lascia usare la fotocamera o il microfono
+P: Il browser non chiede il permesso per la fotocamera
+R: Consenti fotocamera e microfono dall'icona del lucchetto nella barra degli indirizzi e ricarica la pagina. Su iPhone, controlla anche Impostazioni → Safari o l'app installata.
+
+[ubicacion-permiso]
+P: Non mi lascia usare la mia posizione
+P: Dice che non ha potuto ottenere la posizione
+R: Consenti la posizione dall'icona del lucchetto del browser e verifica che il GPS del dispositivo sia attivo. Puoi anche scrivere la città o il quartiere a mano senza dare la posizione.
+
+[actualizar-app]
+P: Come aggiorno l'app?
+P: Ho l'ultima versione?
+R: L'app si aggiorna da sola: all'apertura scarica l'ultima versione. Se vedi qualcosa di vecchio, chiudi e riapri l'app installata o ricarica la pagina.
+
+# ===== 12. CONTATTI E VARIE =====
+
+[contacto]
+P: Come vi contatto?
+P: Voglio parlare con una persona del team
+P: Qual è l'e-mail del supporto?
+P: Dove posso scrivervi?
+P: Ho bisogno dell'aiuto di una persona
+P: Come parlo con il supporto?
+P: Qual è la vostra e-mail?
+P: Dov'è il modulo di contatto?
+K: contatto, supporto, aiuto, e-mail, parlare
+R: Usa il modulo della pagina Contatti o scrivi a {{email}}. Rispondiamo il prima possibile, di solito entro uno o due giorni lavorativi. Se è un'urgenza di sicurezza, usa il pulsante di segnalazione dell'app.
+
+[horario-atencion]
+P: Qual è l'orario di assistenza?
+P: Quanto ci mettete a rispondere?
+R: Assistiamo via e-mail e modulo. Di solito rispondiamo entro uno o due giorni lavorativi; le segnalazioni di sicurezza vengono esaminate con priorità.
+
+[telefono-contacto]
+P: Avete un telefono di assistenza?
+P: Posso chiamarvi?
+R: Per ora l'assistenza è via e-mail e tramite il modulo Contatti, per lasciare traccia e poterti aiutare meglio.
+
+[reportar-error]
+P: Come segnalo un errore?
+P: Ho trovato un bug nell'app
+P: Ho trovato un bug
+P: Qualcosa non funziona bene
+R: Scrivici da Contatti: cosa stavi facendo, cosa ti aspettavi, cosa è successo e il tuo dispositivo e browser. Gli screenshot aiutano molto.
+
+[sugerencias]
+P: Ho un'idea per migliorare Convivo
+P: Dove mando i suggerimenti?
+R: Ci piace riceverli: scrivici da Contatti con la tua idea. Le leggiamo tutte e le usiamo per decidere cosa costruire.
+
+[prensa]
+P: Sono un giornalista, con chi parlo?
+P: C'è un contatto per stampa o collaborazioni?
+P: Voglio collaborare con Convivo
+R: Scrivici a {{email}} con l'oggetto «Stampa» o «Collaborazione» e raccontaci la tua proposta.
+
+[quien-esta-detras]
+P: Chi c'è dietro Convivo?
+P: Chi ha creato l'app?
+R: Convivo è un progetto indipendente che vuole facilitare la convivenza e l'accesso all'abitazione condivisa. I dati del titolare sono nelle Note legali.
+
+[nombre-convivo]
+P: Perché si chiama Convivo?
+P: Prima si chiamava BuscoRoomie?
+R: Convivo è il nome attuale del progetto (potresti averlo conosciuto come BuscoRoomie). Nome e dominio definitivi saranno annunciati prima del lancio pubblico.
+
+[no-resuelto]
+P: Non avete risolto il mio dubbio
+P: Ho bisogno di più aiuto
+P: Questo non mi aiuta
+P: Voglio parlare con una persona
+P: Non trovo la mia risposta
+P: Il mio dubbio non è qui
+R: Mi dispiace. Scrivici dalla pagina Contatti con la tua domanda e ti rispondiamo personalmente. Più dettagli ci dai, più in fretta potremo aiutarti.
+
+[hola]
+P: Ciao
+P: Buongiorno
+P: Salve
+P: Ehi
+P: C'è qualcuno?
+P: Buonasera
+P: Buonanotte
+P: Ciao, come va?
+R: Ciao! Sono l'assistente di Convivo. Chiedimi quello che vuoi sull'app (account, profilo, RoomMatch, annunci, chat, sicurezza…) e ti aiuto.
+
+[gracias]
+P: Grazie
+P: Grazie mille
+P: Perfetto, grazie
+P: Ok, ottimo
+R: Di niente! Se ti serve altro, sono qui.
+
+[adios]
+P: Arrivederci
+P: A dopo
+P: Ciao ciao
+R: A presto! In bocca al lupo per la ricerca.
+
+[quien-eres]
+P: Sei un robot?
+P: Sei una persona?
+P: Cosa sei?
+P: Sei un'intelligenza artificiale?
+R: Sono l'assistente di aiuto di Convivo. Non sono una persona né un'IA generativa: cerco in una base di domande frequenti e ti do la risposta più simile. Se non la trovo, ti indirizzo al team.
+
+# ===== 13. CONSIGLI PER CONDIVIDERE CASA =====
+
+[que-es-roomie]
+P: Cos'è un roomie?
+P: Cosa significa roommate?
+P: Cos'è un coinquilino?
+R: Un roomie (o roommate) è la persona con cui condividi la casa. Su Convivo cerchiamo che tu vada d'accordo con lei in budget, zona e abitudini perché la convivenza funzioni.
+
+[elegir-companero]
+P: Come scelgo un buon coinquilino?
+P: Cosa devo chiedere a un possibile coinquilino?
+P: Come so se andremo d'accordo convivendo?
+P: Consigli per scegliere il roomie
+R: Parlate di orari, pulizie, ospiti, rumore, fumo, animali e ripartizione delle spese prima di decidere. Guarda la percentuale di compatibilità e i motivi di «Perché andate d'accordo» e, se potete, fate una videochiamata o una visita di persona.
+
+[primer-mensaje]
+P: Cosa scrivo nel primo messaggio?
+P: Come rompo il ghiaccio?
+P: Idee per iniziare una conversazione
+P: Come mi presento a chi ha pubblicato l'annuncio?
+R: Presentati in due o tre frasi: chi sei, cosa fai, quando vorresti entrare e cosa ti è piaciuto dell'annuncio o del profilo. Evita un semplice «ciao, è ancora disponibile?»: i messaggi concreti ricevono più risposte.
+
+[que-preguntar-visita]
+P: Cosa devo chiedere visitando una stanza?
+P: Cosa controllo vedendo una casa?
+P: Lista di controllo per una visita
+R: Chiedi del contratto e della sua durata, della caparra, quali spese sono a parte, delle regole della casa, dello stato dell'impianto e degli elettrodomestici, del riscaldamento, del rumore e di chi ci vive. Fai foto dello stato e non pagare nulla prima di firmare.
+
+[normas-piso]
+P: Quali regole hanno di solito le case condivise?
+P: Come concordiamo le regole di casa?
+P: Come organizziamo le pulizie?
+R: Conviene concordare per iscritto le pulizie (turni), ospiti e pernottamenti, rumore e orari, fumo, animali e ripartizione delle spese. Un gruppo chat con le regole evita molti conflitti.
+
+[reparto-gastos]
+P: Come dividiamo luce, acqua e internet?
+P: Quali spese paga ciascuno?
+P: Come si divide la bolletta tra coinquilini?
+R: Il più comune è dividere luce, acqua e internet in parti uguali tra gli inquilini, o in proporzione se le stanze sono molto diverse. Usa il calcolatore delle spese di Convivo per vedere il costo reale a persona.
+
+[fianza]
+P: Cos'è la caparra?
+P: Quanto è la caparra di una stanza?
+P: Quando restituiscono la caparra?
+P: Posso pagare la caparra prima di vedere la casa?
+R: È una garanzia che si versa alla firma, di solito di uno o due mesi, e si restituisce alla fine se non ci sono danni. Non pagarla prima di aver visto la casa e firmato un contratto; conserva la ricevuta e le foto dello stato iniziale.
+
+[contrato-habitacion]
+P: Mi serve un contratto per affittare una stanza?
+P: Cosa deve includere un contratto di stanza?
+P: Che differenza c'è tra affittare una stanza e una casa?
+R: È sempre consigliabile un contratto scritto con le parti, prezzo, durata, caparra, spese e regole. L'affitto di una stanza di norma è regolato dal Codice civile e non dalla legge sugli affitti abitativi. Per dubbi legali, consulta un professionista.
+
+[empadronamiento]
+P: Posso trasferire la residenza nella casa (empadronamiento)?
+P: Il proprietario deve lasciarmi registrare la residenza?
+R: È una pratica che si concorda con chi affitta e che conviene chiarire prima di firmare se ti serve (per esempio per pratiche o borse di studio). Consulta la normativa del tuo comune.
+
+[mascotas]
+P: Posso avere un animale in casa?
+P: Come indico che ho un gatto o un cane?
+P: Non voglio vivere con animali
+R: Indicalo nel profilo e nelle preferenze: conta nella compatibilità. Se cerchi con un animale, filtra gli annunci che li accettano e dillo dal primo messaggio.
+
+[fumadores]
+P: Posso cercare case per non fumatori?
+P: Sono fumatore, come lo indico?
+R: Indica nel profilo se fumi e se ti dà fastidio che si fumi in casa; nelle preferenze puoi escludere i profili con quell'abitudine.
+
+[invitados-pareja-visitas]
+P: Cosa faccio con gli ospiti o il mio partner in casa?
+P: Posso portare ospiti a casa?
+R: È una delle regole di cui conviene parlare all'inizio: frequenza delle visite, pernottamenti e preavviso. Nel profilo indichi la tua posizione e Convivo ne tiene conto nella compatibilità.
+
+[horarios-ruido]
+P: Come indico i miei orari?
+P: Lavoro di notte, come lo dico?
+P: Sono molto mattiniero, ne tenete conto?
+R: Nelle tue abitudini indichi se sei mattiniero o nottambulo e quanto rumore tolleri: l'algoritmo lo usa per suggerirti persone con orari simili.
+
+[conflicto-compañero]
+P: Ho un conflitto con il mio coinquilino
+P: Cosa faccio se ci sono problemi di convivenza?
+P: Il mio coinquilino non paga la sua parte
+R: Parlatene con calma e per iscritto, ricordando le regole concordate. Se non si risolve, puoi chiedere aiuto di mediazione al titolare del contratto. Convivo non è parte del contratto e non può risolvere dispute, ma puoi segnalare comportamenti che violano le nostre regole.
+
+[subarrendar]
+P: Posso subaffittare la mia stanza?
+P: Sono inquilino e voglio affittare una stanza
+R: Per subaffittare serve l'autorizzazione del proprietario (di solito per iscritto nel contratto). Senza permesso potresti avere un problema legale; assicurati prima di pubblicare.
+
+[seguro-hogar]
+P: Mi serve un'assicurazione della casa?
+P: Chi paga l'assicurazione dell'appartamento?
+R: L'assicurazione della casa di solito la stipula il proprietario o il titolare; alcuni inquilini ne stipulano anche una sul contenuto o di responsabilità civile. Mettetevi d'accordo prima di entrare.
+
+[mudanza]
+P: Potete aiutarmi con il trasloco?
+P: Ci sono servizi di trasloco?
+R: Convivo non gestisce traslochi. Prima di entrare, fai la checklist d'ingresso (stato della stanza, inventario, letture delle utenze) che trovi in Contratto e ingresso nella chat.
+
+[precio-habitacion-ciudad]
+P: Quanto costa una stanza a Barcellona?
+P: Quanto costa una stanza a Madrid?
+P: Quanto costa una stanza a Valencia?
+R: Dipende dal quartiere e dalle condizioni. In ogni annuncio vedi il prezzo rispetto alla media della zona e nelle pagine di città e quartiere (/habitaciones/…) puoi confrontare annunci reali.
+
+
+# ===== 14. DOMANDE D'USO FREQUENTI (VARIE) =====
+
+[ocultar-perfil-a-alguien]
+P: Posso nascondere il mio profilo a una persona specifica?
+P: Come evito che qualcuno mi veda?
+R: Blocca quella persona: non vi vedrete più in tutta l'app. Puoi anche mettere il profilo in pausa temporaneamente.
+
+[desbloquear]
+P: Come sblocco qualcuno?
+P: Ho bloccato una persona per errore
+R: Scrivici da Contatti indicando chi vuoi sbloccare e ce ne occupiamo. Nel frattempo non potrete né vedervi né scrivervi.
+
+[match-roto]
+P: Posso annullare un match?
+P: Voglio che una conversazione sparisca
+R: Se non vuoi più parlare, blocca la persona; il match e la chat spariscono per entrambi. Se è stato un errore, chiedici aiuto da Contatti.
+
+[perfil-no-aparece]
+P: Il mio profilo non compare agli altri
+P: Nessuno mi vede, perché?
+P: Non ricevo nessun like
+R: Controlla che il profilo non sia in pausa, che tu abbia foto e preferenze complete, che la tua città sia aperta e che non abbia segnato «ho già trovato il coinquilino». I profili senza foto o con poche informazioni vengono mostrati meno.
+
+[anuncio-no-aparece]
+P: Il mio annuncio non compare in Esplora
+P: Ho pubblicato la stanza e non la vedo
+P: Perché nessuno vede il mio annuncio?
+R: Controlla che non sia nascosto per scadenza, segnato come affittato o in pausa, e che abbia foto, prezzo e posizione. A volte ci mette qualche istante a comparire; se passa più tempo, scrivici da Contatti.
+
+[email-notificaciones-spam]
+P: Ricevo troppe e-mail
+P: Come smetto di ricevere e-mail da Convivo?
+P: Come mi cancello dalle e-mail?
+R: In Impostazioni → Avvisi puoi disattivare ogni tipo di avviso via e-mail (match, messaggi, riepilogo settimanale, ricerche salvate). Le e-mail di sicurezza (conferma, password) continuano ad arrivare.
+
+[cambiar-ciudad]
+P: Mi trasferisco, come cambio la mia città?
+P: Come cambio la zona in cui cerco?
+P: Voglio cercare in un'altra città
+R: Cambia la zona in Impostazioni → Profilo → Preferenze. Per guardare un'altra città senza cambiare il profilo, usa il Passport (tra Barcellona, Madrid e Valencia).
+
+[perfil-visto-por-quien]
+P: Compaio come «visto» quando guardo un profilo?
+P: Sanno che ho guardato il loro profilo?
+R: Sì, chi ha attiva la sezione visite può vedere chi ha visitato il suo profilo. Se preferisci non comparire, metti il profilo in pausa.
+
+[hora-reinicio]
+P: A che ora si azzerano i limiti giornalieri?
+P: Quando si rinnovano i Super Like?
+R: Alle 11:00 ora di Madrid, ogni giorno.
+
+[seguridad-convivo]
+P: Convivo è sicura?
+P: Posso fidarmi dell'app?
+P: Come proteggete il mio account?
+R: Proteggiamo il tuo account con password robusta, verifica in due passaggi facoltativa, passkey, avvisi di nuovo dispositivo e limiti anti-abuso. Verifichiamo inoltre profili e case, rileviamo messaggi di truffa ed esaminiamo ogni segnalazione. Segui comunque sempre le precauzioni di sicurezza quando incontri qualcuno.
+
+[como-se-financia]
+P: Come guadagnate?
+P: Di cosa vive Convivo?
+R: Per ora è un progetto senza ricavi: tutto è gratis. Più avanti potrebbero esserci annunci discreti, ma non faremo pagare l'essenziale.
+
+[trabaja-con-nosotros]
+P: Ci sono offerte di lavoro in Convivo?
+P: Voglio lavorare con voi
+R: Se ti interessa collaborare, scrivici da Contatti raccontandoci chi sei e in cosa potresti aiutare.
+
+[desactivar-geolocalizacion]
+P: Come disattivo la posizione?
+P: Voglio revocare il permesso di posizione
+R: Dall'icona del lucchetto del browser (o dalle impostazioni del sistema per l'app installata) puoi negare la posizione. Convivo continuerà a funzionare; dovrai solo scrivere la città o il quartiere a mano.
+
+[correo-falso-convivo]
+P: Ho ricevuto un'e-mail sospetta da Convivo
+P: Come so se un'e-mail è di Convivo?
+R: Convivo non ti chiede mai password, codici o pagamenti via e-mail. Nel dubbio, non toccare i link: entra nell'app scrivendo tu l'indirizzo e inoltraci l'e-mail da Contatti.
+
+[enlace-caducado]
+P: Il link è scaduto
+P: Dice «link non valido o scaduto»
+R: I link di conferma, recupero e invito scadono per sicurezza. Richiedine uno nuovo dalla schermata corrispondente (confermare l'e-mail, password dimenticata) o chiedi che ti rimandino l'invito.
+
+[invitacion-grupo-caducada]
+P: L'invito al gruppo non funziona
+P: Mi dicono che il gruppo è già pieno
+R: Gli inviti scadono dopo 7 giorni e i gruppi hanno un massimo di persone (2 in coppia, 3 tra amici). Chiedi a chi ti ha invitato di generare un nuovo link o controlla che ci sia posto.
+
+[ya-tengo-roomie-pero-sigo]
+P: Continuo a ricevere messaggi anche se ho già trovato casa
+P: Come evito che continuino a scrivermi?
+R: Segna «ho già trovato il coinquilino» o metti il profilo in pausa per non comparire, e blocca chi continua a scriverti se ti dà fastidio.
+
+[dos-dispositivos]
+P: Posso usare Convivo su due dispositivi contemporaneamente?
+P: Posso accedere dal telefono e dal computer?
+R: Sì. La tua sessione è valida su più dispositivi e i messaggi si sincronizzano. Puoi vedere e chiudere le sessioni in Impostazioni → Sicurezza.
+
+[cuenta-compartida]
+P: Posso condividere il mio account con il mio partner?
+P: Due persone possono usare lo stesso account?
+R: No: ogni persona deve avere il proprio account. Per cercare insieme usate la modalità coppia o amici, che collega i vostri profili.
+
+[eliminar-foto-dni]
+P: Ho caricato il documento per sbaglio
+P: Posso ritirare il documento che ho caricato?
+R: Scrivici da Contatti indicando il tuo account e lo eliminiamo. Ricorda che non viene mai mostrato sul tuo profilo.
+
+[busqueda-por-texto]
+P: Posso cercare per quartiere o via?
+P: Come cerco un quartiere specifico?
+R: In Esplora e sulla mappa scrivi la città o il quartiere (per esempio Malasaña o Gràcia) nella barra di ricerca e scegli la zona; puoi regolare il raggio.
+
+[ayuda-donde]
+P: Dove trovo l'aiuto?
+P: Dov'è la chat di aiuto?
+P: Come apro l'assistente?
+R: Il pulsante di aiuto (icona del punto interrogativo nell'intestazione su mobile, o il pulsante flottante sul computer) apre questo assistente in qualsiasi schermata.
+
+[cerrar-chat-ayuda]
+P: Come chiudo la chat di aiuto?
+P: Come riavvio la conversazione con te?
+R: Tocca la X dell'intestazione per chiuderla, o la freccia circolare per iniziare una nuova conversazione.
+
+[version-app]
+P: Che versione di Convivo ho?
+P: Ci sono novità nell'app?
+R: Convivo si aggiorna automaticamente, quindi hai sempre l'ultima versione. Le novità importanti te le segnaliamo nell'app e via e-mail.
+
+[accesibilidad]
+P: L'app è accessibile?
+P: Funziona con lo screen reader?
+P: Posso ingrandire il testo?
+R: Lavoriamo perché Convivo sia accessibile: si può usare con tastiera e screen reader, ha un buon contrasto e la modalità scura, e rispetta lo zoom del browser. Se trovi una barriera, segnalacela da Contatti.
+
+[recomendar-amigo]
+P: Come consiglio Convivo a un amico?
+P: Voglio condividere l'app
+R: Condividi il tuo link d'invito da Profilo → Attività: il tuo amico si registra con quello e voi due ottenete un Boost.
+

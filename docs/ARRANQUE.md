@@ -449,6 +449,8 @@ Recomendación: pasar a **Supabase Pro** y **Vercel Pro** antes de abrir al púb
 | Regenerar imagen para compartir, `favicon.ico` y WebP | `npx tsx scripts/build-assets.ts` |
 | Medir rendimiento móvil (4G lento, CPU ×4) | `npx vite build && npx lhci autorun --config=lighthouserc.mobile.json` (presupuesto: LCP < 3 s) |
 | Rotar `APP_SECRET` | `docs/SEGURIDAD.md` → «Rotación de APP_SECRET» |
+| Añadir o corregir una pregunta del chatbot | Edita `public/faq/qa.<idioma>.txt` (formato en la cabecera de cada archivo: `[id]`, `P:` preguntas, `K:` palabras clave, `R:` respuesta). Usa el **mismo id en los 5 idiomas**. `{{email}}` se sustituye por el correo de contacto. `npx vitest run tests/faq.test.ts` comprueba volumen (≥ 1.000 preguntas), ids iguales, que cada pregunta recupere su entrada y que lo ajeno al producto no reciba respuesta. |
+| Ver qué preguntas no sabe contestar el chatbot | *Admin → Soporte* → «preguntas sin respuesta». Añade una entrada a los 5 archivos con las variantes que hayan escrito los usuarios |
 
 ## 17. Solución de problemas
 

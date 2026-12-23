@@ -1,4 +1,3 @@
-import { SITE } from "./site";
 /**
  * Motor del chatbot de soporte.
  *
@@ -48,9 +47,9 @@ export interface BotAnswer {
 /* Normalización de texto                                              */
 /* ------------------------------------------------------------------ */
 
-/** Palabras vacías en los 10 idiomas soportados (no aportan significado). */
+/** Palabras vacías de los 5 idiomas soportados (es, ca, en, fr, it); no aportan significado. */
 const STOPWORDS = new Set([
-  // castellano / catalán / gallego
+  // castellano / catalán
   "el", "la", "los", "las", "un", "una", "unos", "unas", "de", "del", "al", "a", "ante",
   "con", "sin", "por", "para", "en", "y", "e", "o", "u", "que", "qué", "como", "cómo",
   "cual", "cuál", "cuando", "cuándo", "donde", "dónde", "quien", "quién", "es", "son", "ser", "estar",
@@ -58,7 +57,8 @@ const STOPWORDS = new Set([
   "me", "te", "se", "lo", "le", "les", "nos", "yo", "tu", "el", "ella", "hay", "hace",
   "puedo", "puede", "pueden", "si", "sí", "no", "muy", "mas", "más", "pero", "porque",
   "els", "les", "amb", "per", "què", "com", "meu", "meva", "teu", "està", "són",
-  "da", "do", "dos", "das", "unha", "coa", "polo", "pola", "onde", "cando",
+  "pot", "puc", "puguis", "tinc", "tens", "vull", "vols", "hi", "ha", "mateix", "quan", "on", "qui", "quin", "quina",
+  "del", "dels", "als", "uns", "unes", "aquest", "aquesta", "això", "ens", "em", "et", "li", "ho", "si", "sí",
   // inglés
   "the", "a", "an", "of", "to", "in", "on", "at", "for", "with", "without", "and",
   "or", "is", "are", "am", "be", "been", "was", "were", "do", "does", "did", "can",
@@ -70,7 +70,8 @@ const STOPWORDS = new Set([
   "le", "la", "les", "un", "une", "des", "du", "de", "et", "ou", "est", "sont",
   "je", "tu", "il", "elle", "nous", "vous", "ils", "mon", "ma", "mes", "ton",
   "quoi", "comment", "quand", "où", "pourquoi", "pour", "avec", "sans", "dans",
-  "puis", "peux", "peut", "ne", "pas", "que", "qui",
+  "puis", "peux", "peut", "ne", "pas", "que", "qui", "au", "aux", "sur", "ce", "cet", "cette", "ces",
+  "suis", "sois", "veux", "dois", "fait", "faire", "mes", "tes", "ses", "notre", "votre", "leur",
   // alemán
   "der", "die", "das", "den", "dem", "des", "ein", "eine", "einen", "einem",
   "und", "oder", "ist", "sind", "war", "ich", "du", "er", "sie", "es", "wir",
@@ -80,7 +81,8 @@ const STOPWORDS = new Set([
   "il", "lo", "la", "i", "gli", "le", "un", "uno", "una", "di", "da", "del",
   "e", "o", "è", "sono", "io", "tu", "lui", "lei", "noi", "voi", "loro",
   "che", "come", "quando", "dove", "perché", "per", "con", "senza", "non",
-  "posso", "può", "mio", "mia", "tuo", "tua",
+  "posso", "può", "mio", "mia", "tuo", "tua", "al", "alla", "allo", "ai", "agli", "alle", "nel", "nella",
+  "nei", "nelle", "sul", "sulla", "dei", "delle", "ho", "hai", "ha", "hanno", "devo", "voglio", "cosa", "qual", "quale",
   // árabe (partículas frecuentes)
   "من", "في", "على", "الى", "إلى", "عن", "مع", "هل", "ما", "ماذا", "كيف",
   "متى", "اين", "أين", "هذا", "هذه", "ذلك", "التي", "الذي", "و", "او", "أو",
@@ -202,18 +204,17 @@ export function parseQaFile(raw: string): QaEntry[] {
 
 const cache = new Map<string, QaEntry[]>();
 
-/** Idiomas con archivo propio. El resto cae en inglés. */
-const AVAILABLE = new Set(["es", "en"]);
+/** Idiomas con archivo propio (los 5 de la app). Cualquier otro cae en inglés. */
+export const QA_LANGS = ["es", "ca", "en", "fr", "it"] as const;
+const AVAILABLE = new Set<string>(QA_LANGS);
 
 export function resolveQaLang(lang: string): string {
   const base = (lang || "en").split("-")[0].toLowerCase();
-  if (AVAILABLE.has(base)) return base;
-  // El castellano cubre razonablemente catalán y gallego por proximidad léxica
-  if (base === "ca" || base === "gl" || base === "eu") return "es";
-  return "en";
+  return AVAILABLE.has(base) ? base : "en";
 }
 
-export async function loadQa(lang: string): Promise<QaEntry[]> {
+/** `email` sustituye a {{email}} en las respuestas (correo de contacto del sitio). */
+export async function loadQa(lang: string, email = ""): Promise<QaEntry[]> {
   const file = resolveQaLang(lang);
   const hit = cache.get(file);
   if (hit) return hit;
@@ -221,11 +222,11 @@ export async function loadQa(lang: string): Promise<QaEntry[]> {
   try {
     const res = await fetch(`/faq/qa.${file}.txt`, { cache: "force-cache" });
     if (!res.ok) throw new Error(String(res.status));
-    const entries = parseQaFile((await res.text()).split("{{email}}").join(SITE.email));
+    const entries = parseQaFile((await res.text()).split("{{email}}").join(email));
     cache.set(file, entries);
     return entries;
   } catch {
-    if (file !== "en") return loadQa("en");
+    if (file !== "en") return loadQa("en", email);
     cache.set(file, []);
     return [];
   }
