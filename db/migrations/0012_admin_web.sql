@@ -39,4 +39,4 @@ begin
 end $$;
 
 revoke all on function public.admin_web_stats(int) from public;
-grant execute on function public.admin_web_stats(int) to authenticated;
+grant execute on function public.admin_web_stats(int) to app_user;
