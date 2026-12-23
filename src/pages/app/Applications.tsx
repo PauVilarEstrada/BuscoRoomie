@@ -1,3 +1,4 @@
+import { tx } from "../../lib/tx";
 import { useEffect, useMemo, useState } from "react";
 
 import { Calendar, Check, FileText, Inbox, Send, X } from "lucide-react";
@@ -15,9 +16,9 @@ import { ageFrom, one } from "../../types/db";
 type Tab = "received" | "sent";
 
 const STATUS: Record<Application["status"], { label: string; tone: string }> = {
-  pending: { label: "Pendiente", tone: "bg-amber-100 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300" },
-  accepted: { label: "Aceptada", tone: "bg-emerald-100 text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300" },
-  rejected: { label: "Rechazada", tone: "bg-red-100 text-red-700 dark:bg-red-500/15 dark:text-red-300" },
+  pending: { label: tx("Pendiente"), tone: "bg-amber-100 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300" },
+  accepted: { label: tx("Aceptada"), tone: "bg-emerald-100 text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300" },
+  rejected: { label: tx("Rechazada"), tone: "bg-red-100 text-red-700 dark:bg-red-500/15 dark:text-red-300" },
 };
 
 function StatusChip({ status }: { status: Application["status"] }) {
@@ -56,7 +57,7 @@ export default function Applications() {
   }
 
   async function withdraw(a: Application) {
-    if (!window.confirm("¿Retirar esta solicitud?")) return;
+    if (!window.confirm(tx("¿Retirar esta solicitud?"))) return;
     setSent((xs) => xs.filter((x) => x.id !== a.id));
     await withdrawApplication(a.id);
   }
@@ -65,10 +66,10 @@ export default function Applications() {
 
   return (
     <div>
-      <PageHeader title="Solicitudes" subtitle="Peticiones formales para reservar una habitación." back="/app/settings?tab=actividad" backLabel="Perfil" />
+      <PageHeader title={tx("Solicitudes")} subtitle={tx("Peticiones formales para reservar una habitación.")} back="/app/settings?tab=actividad" backLabel={tx("Perfil")} />
 
       <div className="mb-4 inline-flex rounded-full bg-surface-2 p-1" role="tablist">
-        {([["received", "Recibidas", Inbox], ["sent", "Enviadas", Send]] as const).map(([id, label, Icon]) => (
+        {([["received", tx("Recibidas"), Inbox], ["sent", tx("Enviadas"), Send]] as const).map(([id, label, Icon]) => (
           <button
             key={id}
             role="tab"
@@ -86,13 +87,13 @@ export default function Applications() {
 
       {!loading && list.length === 0 && (
         tab === "received" ? (
-          <EmptyState icon={<Inbox size={26} />} title="Aún no has recibido solicitudes" body="Cuando alguien quiera reservar tu habitación, lo verás aquí con su mensaje y documentación." />
+          <EmptyState icon={<Inbox size={26} />} title={tx("Aún no has recibido solicitudes")} body={tx("Cuando alguien quiera reservar tu habitación, lo verás aquí con su mensaje y documentación.")} />
         ) : (
           <EmptyState
             icon={<Send size={26} />}
-            title="No has enviado solicitudes"
-            body="Desde un anuncio en Explorar puedes pedir la habitación formalmente con tu fecha de entrada."
-            action={<ButtonLink to="/app/feed">Ir a Explorar</ButtonLink>}
+            title={tx("No has enviado solicitudes")}
+            body={tx("Desde un anuncio en Explorar puedes pedir la habitación formalmente con tu fecha de entrada.")}
+            action={<ButtonLink to="/app/feed">{tx("Ir a Explorar")}</ButtonLink>}
           />
         )
       )}
@@ -110,7 +111,7 @@ export default function Applications() {
                     {person?.name}{person?.birth_date && tab === "received" ? `, ${ageFrom(person.birth_date)}` : ""}
                   </p>
                   <p className="truncate text-sm text-muted">
-                    {flat ? `${flat.flat_location} · ${flat.price} €/mes` : person?.location}
+                    {flat ? tx("{{v0}} · {{v1}} €/mes", { v0: flat.flat_location, v1: flat.price }) : person?.location}
                   </p>
                   {a.move_in && <p className="mt-0.5 inline-flex items-center gap-1 text-xs text-subtle"><Calendar size={12} /> Entrada: {new Date(a.move_in).toLocaleDateString()}</p>}
                 </div>
@@ -121,18 +122,18 @@ export default function Applications() {
               <div className="mt-3 flex flex-wrap items-center gap-2">
                 {a.has_doc && (
                   <a href={documentUrl(a.id)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-sm font-medium text-brand-600 hover:underline dark:text-brand-300">
-                    <FileText size={14} /> Documentación adjunta
+                    <FileText size={14} /> {tx("Documentación adjunta")}
                   </a>
                 )}
                 <span className="flex-1" />
                 {tab === "received" && a.status === "pending" && (
                   <>
-                    <Button size="sm" variant="outline" onClick={() => setAnswer({ app: a, status: "rejected" })}><X size={15} /> Rechazar</Button>
-                    <Button size="sm" onClick={() => setAnswer({ app: a, status: "accepted" })}><Check size={15} /> Aceptar</Button>
+                    <Button size="sm" variant="outline" onClick={() => setAnswer({ app: a, status: "rejected" })}><X size={15} /> {tx("Rechazar")}</Button>
+                    <Button size="sm" onClick={() => setAnswer({ app: a, status: "accepted" })}><Check size={15} /> {tx("Aceptar")}</Button>
                   </>
                 )}
                 {tab === "sent" && a.status === "pending" && (
-                  <Button size="sm" variant="ghost" onClick={() => void withdraw(a)}>Retirar</Button>
+                  <Button size="sm" variant="ghost" onClick={() => void withdraw(a)}>{tx("Retirar")}</Button>
                 )}
               </div>
             </li>
@@ -140,15 +141,15 @@ export default function Applications() {
         })}
       </ul>
 
-      <Modal open={answer !== null} onClose={() => setAnswer(null)} title={answer?.status === "accepted" ? "Aceptar solicitud" : "Rechazar solicitud"}>
+      <Modal open={answer !== null} onClose={() => setAnswer(null)} title={answer?.status === "accepted" ? tx("Aceptar solicitud") : tx("Rechazar solicitud")}>
         <p className="mb-3 text-sm text-muted">
           {answer?.status === "accepted"
-            ? "Le avisaremos de que la habitación es suya. Añade los siguientes pasos (fianza, firma, llaves)."
-            : "Le avisaremos con amabilidad. Puedes explicar el motivo si quieres."}
+            ? tx("Le avisaremos de que la habitación es suya. Añade los siguientes pasos (fianza, firma, llaves).")
+            : tx("Le avisaremos con amabilidad. Puedes explicar el motivo si quieres.")}
         </p>
-        <textarea value={note} onChange={(e) => setNote(e.target.value)} rows={3} maxLength={500} placeholder="Mensaje opcional" className={`${inputClass} h-auto py-2.5`} />
+        <textarea value={note} onChange={(e) => setNote(e.target.value)} rows={3} maxLength={500} placeholder={tx("Mensaje opcional")} className={`${inputClass} h-auto py-2.5`} />
         <Button className="mt-4 w-full" variant={answer?.status === "accepted" ? "primary" : "danger"} onClick={() => void confirmAnswer()}>
-          {answer?.status === "accepted" ? "Aceptar" : "Rechazar"}
+          {answer?.status === "accepted" ? tx("Aceptar") : tx("Rechazar")}
         </Button>
       </Modal>
     </div>

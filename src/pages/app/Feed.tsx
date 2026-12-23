@@ -194,19 +194,19 @@ export default function Feed() {
         <motion.div
           initial={{ opacity: 0, height: 0 }}
           animate={{ opacity: 1, height: "auto" }}
-          className="overflow-hidden rounded-2xl border border-line bg-white p-4"
+          className="overflow-hidden rounded-2xl border border-line bg-surface p-4"
         >
           <div className="flex flex-col gap-3">
             <div className="grid grid-cols-2 gap-3">
               <input
                 type="number" placeholder={t("feed.max_price")} value={filters.maxPrice}
                 onChange={(e) => setF("maxPrice", e.target.value === "" ? "" : Number(e.target.value))}
-                className="rounded-xl border border-line bg-white px-3 py-2 text-sm outline-none focus:border-brand-500"
+                className="rounded-xl border border-line bg-surface px-3 py-2 text-sm outline-none focus:border-brand-500"
               />
               <input
                 placeholder={t("feed.zone_ph")} value={filters.zone}
                 onChange={(e) => setF("zone", e.target.value)}
-                className="rounded-xl border border-line bg-white px-3 py-2 text-sm outline-none focus:border-brand-500"
+                className="rounded-xl border border-line bg-surface px-3 py-2 text-sm outline-none focus:border-brand-500"
               />
             </div>
             {roleOptions.length > 1 && (
@@ -299,7 +299,7 @@ export default function Feed() {
                     </Button>
                     <button onClick={() => toggleFav(c.profile.id)} aria-label={t("feed.save_fav")}
                       className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl border transition ${
-                        favs.has(c.profile.id) ? "border-brand-500 bg-brand-50 text-brand-500 dark:bg-brand-500/10" : "border-line text-subtle hover:text-brand-500"
+                        favs.has(c.profile.id) ? "border-brand-500 bg-brand-50 text-brand-500 dark:text-brand-300 dark:bg-brand-500/10" : "border-line text-subtle hover:text-brand-500"
                       }`}>
                       <Bookmark size={18} fill={favs.has(c.profile.id) ? "currentColor" : "none"} />
                     </button>

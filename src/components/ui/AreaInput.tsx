@@ -1,3 +1,4 @@
+import { tx } from "../../lib/tx";
 import { useId, useMemo } from "react";
 import { MapPin } from "lucide-react";
 import { inputClass } from "./forms";
@@ -10,7 +11,7 @@ const MIN_TO_WARN = 3;
  * Madrid y Valencia. Si la ciudad no es una de ellas, avisa de que estamos
  * en lista de espera (puede registrarse igualmente).
  */
-export default function AreaInput({ value, onChange, placeholder = "Ej. Gràcia, Barcelona", required, showWaitlist = true }: {
+export default function AreaInput({ value, onChange, placeholder = tx("Ej. Gràcia, Barcelona"), required, showWaitlist = true }: {
   value: string;
   onChange: (v: string) => void;
   placeholder?: string;
@@ -40,8 +41,7 @@ export default function AreaInput({ value, onChange, placeholder = "Ej. Gràcia,
       </div>
       {outside && (
         <p className="mt-2 rounded-xl bg-amber-50 px-3 py-2 text-xs text-amber-900 dark:bg-amber-500/10 dark:text-amber-200">
-          De momento estamos en {METROS.map((m) => m.name).join(", ")} y sus áreas metropolitanas. Puedes registrarte igualmente:
-          te avisaremos en cuanto lleguemos a tu ciudad.
+          {tx("De momento estamos en")}{" "}{METROS.map((m) => m.name).join(", ")} {tx("y sus áreas metropolitanas. Puedes registrarte igualmente: te avisaremos en cuanto lleguemos a tu ciudad.")}
         </p>
       )}
     </div>

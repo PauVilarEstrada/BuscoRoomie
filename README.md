@@ -2,7 +2,7 @@
 
 Plataforma web **instalable** (PWA) para encontrar habitación, ofrecer la tuya o formar un grupo para alquilar en España. RoomMatch (swipe con algoritmo de compatibilidad), feed, mapa, chat 1 a 1 y de grupo, notificaciones y panel de administración. Gratis.
 
-> El nombre «Convivo» es provisional (ver `docs/INFORME.md`, apartado de marca). El estado del proyecto, lo pendiente, la competencia y las mejoras propuestas están en **[`docs/INFORME-2.md`](docs/INFORME-2.md)** (último) y [`docs/INFORME.md`](docs/INFORME.md) (primera fase). Para ponerlo en marcha: **[`docs/ARRANQUE.md`](docs/ARRANQUE.md)**.
+> El nombre «Convivo» es provisional (ver `docs/INFORME.md`, apartado de marca). El estado del proyecto, lo pendiente, la competencia y las mejoras propuestas están en **[`docs/INFORME-3.md`](docs/INFORME-3.md)** (último), [`docs/INFORME-2.md`](docs/INFORME-2.md) y [`docs/INFORME.md`](docs/INFORME.md) (primera fase). Para ponerlo en marcha: **[`docs/ARRANQUE.md`](docs/ARRANQUE.md)**.
 
 ## Arquitectura
 
@@ -35,7 +35,7 @@ Supabase Realtime (solo "señales" sin contenido; respaldo por sondeo)
 | `server/` | API: `app.ts` (middleware), `routes/` (auth, passkeys, perfil, chat, datos, rpc, verificación, admin, cron, SEO, ficheros), `security/` (cripto, sesiones, dispositivos, límites, auditoría), `storage.ts`, `notify.ts` (push y correo), `safety.ts` (detector de estafas), `errors.ts`. |
 | `db/migrations/` | Esquema consolidado y migraciones numeradas (se aplican una vez). |
 | `scripts/` | `migrate.ts` (migraciones + buckets) y `seed-admin.ts` (alta de administrador). |
-| `src/` | Frontend React: `pages/`, `components/` (ui, chat, auth, layout…), `services/` (llamadas a la API), `lib/` (api, realtime, pwa, pow…), `locales/` (11 idiomas). |
+| `src/` | Frontend React: `pages/`, `components/` (ui, chat, auth, layout…), `services/` (llamadas a la API), `lib/` (api, realtime, pwa, pow…), `locales/` (castellano, catalán, inglés, francés e italiano; `locales/ui/` traduce los textos `tx("…")`). |
 | `tests/` | Integración de la API contra Postgres real (auth, permisos, chat, RGPD, barrido de funciones SQL). |
 | `e2e/` | Pruebas de extremo a extremo con Playwright (escritorio y móvil). |
 | `shared/` | Código común a web y API (ciudades y barrios de lanzamiento). |
@@ -86,6 +86,9 @@ Abre http://localhost:5173. Sin variables de Supabase, los archivos se guardan e
 | `npm run typecheck` | Tipos de frontend, servidor, scripts y tests. |
 | `npm test` | Tests (necesita `DATABASE_URL` con las migraciones aplicadas). |
 | `npm run db:migrate` | Aplica migraciones pendientes y crea los buckets de Storage. |
+| `npm run lighthouse` | Build + Lighthouse con presupuesto de rendimiento. |
+| `npm run load-test` | Prueba de carga de RoomMatch y chat contra un entorno local o de pruebas. |
+| `npx tsx scripts/i18n-scan.ts` | Lista textos de interfaz sin traducir (`--write` los envuelve en `tx()`). |
 | `npm run e2e` | E2E con Playwright (levanta API y web; necesita la base local migrada). |
 | `npm run db:seed-admin` | Crea o restablece un administrador (contraseña temporal obligatoria de cambiar). |
 

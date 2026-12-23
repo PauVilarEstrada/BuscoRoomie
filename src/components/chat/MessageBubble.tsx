@@ -1,3 +1,4 @@
+import { tx } from "../../lib/tx";
 import { memo, useRef, useState } from "react";
 import { AlertTriangle, Check, CheckCheck, Clock, Copy, CornerUpLeft, Pencil, RotateCw, SmilePlus, Trash2 } from "lucide-react";
 import { Link } from "react-router";
@@ -29,15 +30,15 @@ export interface BubbleMessage {
 }
 
 const RISK_TEXT: Record<NonNullable<BubbleMessage["risk"]>, string> = {
-  payment: "Cuidado: nunca pagues fianza ni reserva antes de ver el piso y firmar un contrato.",
-  external_link: "Este mensaje lleva un enlace externo. No introduzcas datos de pago ni contraseñas.",
-  off_platform: "Desconfía si no puede enseñarte el piso en persona o por videollamada.",
+  payment: tx("Cuidado: nunca pagues fianza ni reserva antes de ver el piso y firmar un contrato."),
+  external_link: tx("Este mensaje lleva un enlace externo. No introduzcas datos de pago ni contraseñas."),
+  off_platform: tx("Desconfía si no puede enseñarte el piso en persona o por videollamada."),
 };
 
 const ROLE_LABEL: Record<string, string> = {
-  room_provider: "Ofrece habitación",
-  room_seeker: "Busca habitación",
-  group_seeker: "Busca grupo",
+  room_provider: tx("Ofrece habitación"),
+  room_seeker: tx("Busca habitación"),
+  group_seeker: tx("Busca grupo"),
 };
 
 interface Props {
@@ -59,9 +60,9 @@ interface Props {
 }
 
 function Status({ m }: { m: BubbleMessage }) {
-  if (m.status === "sending") return <Clock size={13} aria-label="Enviando" />;
-  if (m.read) return <CheckCheck size={14} className="text-sky-300" aria-label="Leído" />;
-  return <Check size={14} aria-label="Enviado" />;
+  if (m.status === "sending") return <Clock size={13} aria-label={tx("Enviando")} />;
+  if (m.read) return <CheckCheck size={14} className="text-sky-300" aria-label={tx("Leído")} />;
+  return <Check size={14} aria-label={tx("Enviado")} />;
 }
 
 function MessageBubble({ m, mine, myId, first, last, senderName, replyName, onReply, onReact, onEdit, onDelete, onRetry, onOpenImage, onJumpTo }: Props) {
@@ -106,25 +107,25 @@ function MessageBubble({ m, mine, myId, first, last, senderName, replyName, onRe
               className={`mb-1.5 block w-full rounded-lg border-l-2 px-2.5 py-1.5 text-left text-xs ${mine ? "border-white/70 bg-white/15" : "border-brand-500 bg-surface-2"}`}
             >
               <span className="block font-semibold">{replyName(m.reply.sender_id)}</span>
-              <span className="line-clamp-2 opacity-80">{m.reply.content || (m.reply.has_image ? "📷 Foto" : "Mensaje")}</span>
+              <span className="line-clamp-2 opacity-80">{m.reply.content || (m.reply.has_image ? tx("📷 Foto") : tx("Mensaje"))}</span>
             </button>
           )}
 
-          {deleted && <span className="text-sm">Mensaje eliminado</span>}
+          {deleted && <span className="text-sm">{tx("Mensaje eliminado")}</span>}
 
           {!deleted && m.card && (
             <Link to={`/u/${m.card.id}`} className={`-mx-1 mb-1.5 flex items-center gap-3 rounded-xl p-2 ${mine ? "bg-white/15" : "bg-surface-2"}`}>
               <Avatar name={m.card.name} photos={m.card.photos} size="md" />
               <span className="min-w-0">
                 <span className="block truncate text-sm font-semibold">{m.card.name}</span>
-                <span className={`block text-xs ${mine ? "text-white/80" : "text-muted"}`}>{ROLE_LABEL[m.card.role ?? ""] ?? "Ver perfil"} · Ver perfil</span>
+                <span className={`block text-xs ${mine ? "text-white/80" : "text-muted"}`}>{ROLE_LABEL[m.card.role ?? ""] ?? tx("Ver perfil")} {tx("· Ver perfil")}</span>
               </span>
             </Link>
           )}
 
           {!deleted && m.image_url && (
             <button onClick={() => onOpenImage(m.image_url ?? "")} className="-mx-1.5 -mt-0.5 mb-1 block overflow-hidden rounded-xl">
-              <img src={m.image_url} alt="Imagen enviada" loading="lazy" className="max-h-72 w-full min-w-40 object-cover" />
+              <img src={m.image_url} alt={tx("Imagen enviada")} loading="lazy" className="max-h-72 w-full min-w-40 object-cover" />
             </button>
           )}
           {!deleted && m.audio_url && <VoicePlayer url={m.audio_url} secs={m.audio_secs} mine={mine} />}
@@ -138,8 +139,8 @@ function MessageBubble({ m, mine, myId, first, last, senderName, replyName, onRe
 
           {!deleted && m.status !== "sending" && (
             <div className={`absolute top-1/2 hidden -translate-y-1/2 items-center gap-0.5 group-hover:flex ${mine ? "right-full mr-1.5" : "left-full ml-1.5"}`}>
-              <IconBtn label="Reaccionar" onClick={() => setMenu(true)}><SmilePlus size={16} /></IconBtn>
-              <IconBtn label="Responder" onClick={() => onReply(m)}><CornerUpLeft size={16} /></IconBtn>
+              <IconBtn label={tx("Reaccionar")} onClick={() => setMenu(true)}><SmilePlus size={16} /></IconBtn>
+              <IconBtn label={tx("Responder")} onClick={() => onReply(m)}><CornerUpLeft size={16} /></IconBtn>
             </div>
           )}
         </div>
@@ -166,7 +167,7 @@ function MessageBubble({ m, mine, myId, first, last, senderName, replyName, onRe
 
         {m.status === "failed" && (
           <button onClick={() => onRetry?.(m)} className="mt-1 flex items-center gap-1 text-xs font-medium text-red-600">
-            <RotateCw size={12} /> No enviado · Reintentar
+            <RotateCw size={12} /> {tx("No enviado · Reintentar")}
           </button>
         )}
 
@@ -181,10 +182,10 @@ function MessageBubble({ m, mine, myId, first, last, senderName, replyName, onRe
                   </button>
                 ))}
               </div>
-              <MenuItem icon={<CornerUpLeft size={16} />} label="Responder" onClick={() => { onReply(m); setMenu(false); }} />
-              {m.content && <MenuItem icon={<Copy size={16} />} label="Copiar" onClick={() => { void navigator.clipboard?.writeText(m.content); setMenu(false); }} />}
-              {canEdit && onEdit && <MenuItem icon={<Pencil size={16} />} label="Editar" onClick={() => { onEdit(m); setMenu(false); }} />}
-              {mine && onDelete && <MenuItem icon={<Trash2 size={16} />} label="Eliminar" danger onClick={() => { onDelete(m); setMenu(false); }} />}
+              <MenuItem icon={<CornerUpLeft size={16} />} label={tx("Responder")} onClick={() => { onReply(m); setMenu(false); }} />
+              {m.content && <MenuItem icon={<Copy size={16} />} label={tx("Copiar")} onClick={() => { void navigator.clipboard?.writeText(m.content); setMenu(false); }} />}
+              {canEdit && onEdit && <MenuItem icon={<Pencil size={16} />} label={tx("Editar")} onClick={() => { onEdit(m); setMenu(false); }} />}
+              {mine && onDelete && <MenuItem icon={<Trash2 size={16} />} label={tx("Eliminar")} danger onClick={() => { onDelete(m); setMenu(false); }} />}
             </div>
           </>
         )}

@@ -1,3 +1,4 @@
+import { tx } from "../../lib/tx";
 import { Briefcase, Cake, Cigarette, Clock, Home, MapPin, PartyPopper, PawPrint, Sparkles, Wallet, type LucideIcon } from "lucide-react";
 import { matchReasons, type MatchReason } from "../../services/matchService";
 import type { Profile } from "../../types/db";
@@ -12,9 +13,9 @@ export default function WhyMatch({ me, profile }: { me: Profile; profile: Profil
   const reasons = matchReasons(me, profile);
   if (reasons.length === 0) return null;
   return (
-    <section aria-label="Por qué encajáis" className="rounded-2xl bg-emerald-50/70 p-3 dark:bg-emerald-500/10">
+    <section aria-label={tx("Por qué encajáis")} className="rounded-2xl bg-emerald-50/70 p-3 dark:bg-emerald-500/10">
       <p className="mb-1.5 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-emerald-700 dark:text-emerald-300">
-        <Sparkles size={13} /> Por qué encajáis
+        <Sparkles size={13} /> {tx("Por qué encajáis")}
       </p>
       <ul className="space-y-1">
         {reasons.map((r) => {

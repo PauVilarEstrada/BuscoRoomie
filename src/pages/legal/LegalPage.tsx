@@ -1,23 +1,64 @@
-import { Navigate, useParams, Link } from "react-router";
+import { Link, Navigate, useParams } from "react-router";
 import { useTranslation } from "react-i18next";
 import { ArrowLeft } from "lucide-react";
 import Logo from "../../components/ui/Logo";
 import LanguageSelect from "../../components/ui/LanguageSelect";
 import Button from "../../components/ui/Button";
-import { LEGAL, type DocKey } from "./content";
+import LegalLinks from "../../components/legal/LegalLinks";
+import { LEGAL_ALIASES, LEGAL_SLUGS, SITE, type LegalSlug } from "../../lib/site";
+import { useSeo } from "../../lib/useSeo";
+import { tx } from "../../lib/tx";
+import { ca } from "./docs/ca";
+import { en } from "./docs/en";
+import { es } from "./docs/es";
+import { fr } from "./docs/fr";
+import { it } from "./docs/it";
+import { LEGAL_UPDATED, type LegalSet } from "./docs/types";
 
+// Los 5 idiomas van dentro de la página (unos 15 KB comprimidos): un viaje de red menos al abrirla.
+const DOCS: Record<string, LegalSet> = { es, ca, en, fr, it };
+
+const PENDING = () => tx("(pendiente de completar por el titular)");
+
+/** Sustituye los marcadores {holder}, {email}… por los datos del sitio. */
+function fill(text: string): string {
+  const values: Record<string, string> = {
+    holder: SITE.holder || PENDING(),
+    holderId: SITE.holderId || PENDING(),
+    address: SITE.address || PENDING(),
+    email: SITE.email,
+    domain: SITE.url || window.location.origin,
+  };
+  return text.replace(/\{(\w+)\}/g, (m, k: string) => values[k] ?? m); // eslint-disable-line ts-patterns/require-regex-example -- marcadores {nombre}
+}
+
+/** Aviso legal, privacidad, cookies y términos, en el idioma del usuario. */
 export default function LegalPage() {
-  const { doc } = useParams<{ doc: string }>();
+  const { doc = "" } = useParams<{ doc: string }>();
   const { i18n, t } = useTranslation();
+  const lang = (i18n.resolvedLanguage ?? i18n.language ?? "es").split("-")[0] ?? "es";
+  const slug = (LEGAL_SLUGS as readonly string[]).includes(doc) ? (doc as LegalSlug) : LEGAL_ALIASES[doc.toLowerCase()];
+  const content = slug ? (DOCS[lang] ?? es)[slug] : null;
 
-  if (!doc || !(doc in LEGAL)) return <Navigate to="/" replace />;
-  const lang = i18n.language.startsWith("en") ? "en" : "es";
-  const content = LEGAL[doc as DocKey][lang];
+  useSeo({
+    title: content?.title ?? SITE.name,
+    description: content ? fill(content.intro).slice(0, 160) : "",
+    path: slug ? `/legal/${slug}` : undefined,
+  });
+
+  if (!slug) return <Navigate to="/" replace />;
+  if (doc !== slug) return <Navigate to={`/legal/${slug}`} replace />;
 
   function resetConsent() {
-    localStorage.removeItem("br-consent");
+    try {
+      localStorage.removeItem("br-consent");
+    } catch {
+      /* sin almacenamiento */
+    }
     window.location.reload();
   }
+
+  const date = new Date(LEGAL_UPDATED).toLocaleDateString(lang, { day: "numeric", month: "long", year: "numeric" });
 
   return (
     <div className="mx-auto min-h-dvh max-w-2xl px-4 py-6">
@@ -31,36 +72,30 @@ export default function LegalPage() {
         {t("legal.back")}
       </Link>
 
-      <h1 className="text-3xl font-extrabold tracking-tight">{content.title}</h1>
-      <p className="mt-1 text-sm text-subtle">
-        {t("legal.updated")}: {content.updated}
-      </p>
-      <p className="mt-4 text-muted">{content.intro}</p>
+      {content && (
+        <article>
+          <h1 className="text-3xl font-extrabold tracking-tight">{content.title}</h1>
+          <p className="mt-1 text-sm text-subtle">{t("legal.updated")}: {date}</p>
+          <p className="mt-4 text-muted">{fill(content.intro)}</p>
 
-      <div className="mt-8 flex flex-col gap-6">
-        {content.sections.map((s) => (
-          <section key={s.h}>
-            <h2 className="mb-2 font-bold">{s.h}</h2>
-            {s.p.map((para, i) => (
-              <p key={i} className="mb-2 text-sm leading-relaxed text-muted">
-                {para}
-              </p>
+          <div className="mt-8 flex flex-col gap-6">
+            {content.sections.map((s) => (
+              <section key={s.h}>
+                <h2 className="mb-2 font-bold">{fill(s.h)}</h2>
+                {s.p.map((para) => (
+                  <p key={para} className="mb-2 text-sm leading-relaxed text-muted">{fill(para)}</p>
+                ))}
+              </section>
             ))}
-          </section>
-        ))}
-      </div>
+          </div>
 
-      {doc === "cookies" && (
-        <Button variant="secondary" className="mt-8" onClick={resetConsent}>
-          {t("legal.change_consent")}
-        </Button>
+          {slug === "cookies" && (
+            <Button variant="secondary" className="mt-8" onClick={resetConsent}>{t("legal.change_consent")}</Button>
+          )}
+        </article>
       )}
 
-      <div className="mt-10 flex gap-4 border-t border-line pt-6 text-sm">
-        <Link to="/legal/privacy" className="text-brand-500 hover:underline">{t("legal.privacy")}</Link>
-        <Link to="/legal/cookies" className="text-brand-500 hover:underline">{t("legal.cookies")}</Link>
-        <Link to="/legal/terms" className="text-brand-500 hover:underline">{t("legal.terms")}</Link>
-      </div>
+      <LegalLinks className="mt-10 border-t border-line pt-6" />
     </div>
   );
 }

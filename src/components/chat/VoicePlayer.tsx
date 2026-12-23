@@ -1,3 +1,4 @@
+import { tx } from "../../lib/tx";
 import { useEffect, useRef, useState } from "react";
 import { Play, Pause } from "lucide-react";
 
@@ -41,7 +42,7 @@ export default function VoicePlayer({ url, secs, mine }: { url: string; secs?: n
 
   return (
     <div className="flex items-center gap-2.5 py-1">
-      <button onClick={toggle} aria-label={playing ? "Pausar" : "Reproducir"}
+      <button onClick={toggle} aria-label={playing ? tx("Pausar") : tx("Reproducir")}
         className={`grid h-9 w-9 shrink-0 place-items-center rounded-full ${mine ? "bg-white/25 text-white" : "bg-brand-500 text-white"}`}>
         {playing ? <Pause size={16} /> : <Play size={16} className="ml-0.5" />}
       </button>

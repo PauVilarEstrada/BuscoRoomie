@@ -292,3 +292,9 @@ export async function getAmbassadors(): Promise<AmbassadorRow[]> {
 export async function reviewAmbassador(id: string, approve: boolean) {
   await api.post(`/admin/ambassadors/${id}`, { approve });
 }
+
+// ---------- Rendimiento ----------
+export interface RouteLatency { route: string; count: number; errors: number; avg_ms: number; p50_lt_ms: number | null; p95_lt_ms: number | null; max_ms: number }
+export async function getLatency(hours = 24): Promise<RouteLatency[]> {
+  return (await api.get<{ routes: RouteLatency[] }>(`/admin/latency?hours=${hours}`)).routes;
+}

@@ -1,7 +1,6 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 import { RouterProvider } from "react-router";
-import { router } from "./App";
 import { initPwa } from "./lib/pwa";
 import { initErrorReporting } from "./lib/errorReporter";
 import { i18nReady } from "./lib/i18n";
@@ -10,6 +9,8 @@ import "./index.css";
 
 void (async () => {
   await i18nReady.catch(() => undefined);
+  // La app se carga después del idioma: los textos calculados al importar cada módulo salen ya traducidos.
+  const { router } = await import("./App");
   ReactDOM.createRoot(document.getElementById("root")!).render(
     <React.StrictMode>
       <RouterProvider router={router} />

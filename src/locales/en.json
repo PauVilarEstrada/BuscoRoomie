@@ -239,8 +239,8 @@
     "block": "Block user"
   },
   "cookies": {
-    "title": "🍪 One sec: cookies",
-    "text": "We use essential cookies to make the app work and, with your permission, advertising cookies to keep Convivo free. We never sell your data.",
+    "title": "🍪 Your privacy",
+    "text": "Convivo only uses what it needs to work (your session, language and theme) plus anonymous statistics without cookies. If we ever show ads to keep Convivo free, we will ask you first. We never sell your data.",
     "more": "Learn more",
     "essential": "Essential only",
     "accept_all": "Accept all"
@@ -251,7 +251,10 @@
     "change_consent": "Change my cookie preferences",
     "privacy": "Privacy",
     "cookies": "Cookies",
-    "terms": "Terms of use"
+    "terms": "Terms of use",
+    "notice": "Legal notice",
+    "nav": "Legal information and contact",
+    "contact": "Contact"
   },
   "support": {
     "title": "Help",
@@ -260,7 +263,7 @@
     "placeholder": "Ask me anything about Convivo…",
     "send": "Send",
     "greeting": "Hi! I'm the Convivo assistant. I can help with plans, modes, your profile, safety or privacy. What would you like to know?",
-    "fallback": "I'm sorry, I don't have that information. I can only answer questions about how Convivo works. For anything else, write to searchroomie@gmail.com — Monday to Sunday, 24 hours a day, and the team will get back to you.",
+    "fallback": "I'm sorry, I don't have that information. I can only answer questions about how Convivo works. For anything else, write to {{email}} — Monday to Sunday, 24 hours a day, and the team will get back to you.",
     "related": "You might also want to ask:",
     "email_cta": "Email the team",
     "clear": "New conversation",
@@ -635,7 +638,7 @@
         },
         {
           "q": "How do I contact you?",
-          "a": "Write to searchroomie@gmail.com. You can do it Monday to Sunday, 24 hours a day, and the team will get back to you."
+          "a": "Write to {{email}}. You can do it Monday to Sunday, 24 hours a day, and the team will get back to you."
         }
       ]
     },

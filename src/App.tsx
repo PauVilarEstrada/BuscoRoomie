@@ -2,6 +2,7 @@ import type { ComponentType } from "react";
 import { createBrowserRouter, Navigate, Outlet } from "react-router";
 import Landing from "./pages/Landing";
 import CookieBanner from "./components/legal/CookieBanner";
+import PageViews from "./components/legal/PageViews";
 import ErrorPage from "./components/layout/ErrorPage";
 
 /**
@@ -28,6 +29,7 @@ export const router = createBrowserRouter([
       <>
         <Outlet />
         <CookieBanner />
+        <PageViews />
       </>
     ),
     children: [
@@ -44,6 +46,8 @@ export const router = createBrowserRouter([
       { path: "/auth/verify", lazy: page(() => import("./pages/auth/VerifyEmail")) },
       { path: "/auth/change-password", lazy: page(() => import("./pages/auth/ChangePassword")) },
       { path: "/auth/setup-mfa", lazy: page(() => import("./pages/auth/SetupMfa")) },
+      { path: "/contacto", lazy: page(() => import("./pages/Contact")) },
+      { path: "/contact", element: <Navigate to="/contacto" replace /> },
       { path: "/legal/:doc", lazy: page(() => import("./pages/legal/LegalPage")) },
       // Convivo es gratis: la antigua página de precios lleva a la portada.
       { path: "/pricing", element: <Navigate to="/#gratis" replace /> },

@@ -32,10 +32,10 @@ export default function VerificationsSection({ overview, onChange }: { overview:
           {pendingIds.length === 0 ? <p className="text-sm text-subtle">{t("adm.no_pending_verifs")}</p> : (
             pendingIds.map((u) => (
               <div key={u.id} className={`${card} flex items-center gap-3`}>
-                <span className="grid h-9 w-9 place-items-center rounded-full bg-brand-50 font-bold text-brand-500 dark:bg-brand-500/10">{u.name[0]}</span>
+                <span className="grid h-9 w-9 place-items-center rounded-full bg-brand-50 font-bold text-brand-500 dark:text-brand-300 dark:bg-brand-500/10">{u.name[0]}</span>
                 <div className="min-w-0 flex-1">
                   <p className="font-semibold">{u.name}</p>
-                  <button onClick={async () => setDocUrl(await admin.getIdDocUrl(u.id))} className="text-xs font-medium text-brand-500 hover:underline">
+                  <button onClick={async () => setDocUrl(await admin.getIdDocUrl(u.id))} className="text-xs font-medium text-brand-500 dark:text-brand-300 hover:underline">
                     {t("adm.view_id_doc")}
                   </button>
                 </div>

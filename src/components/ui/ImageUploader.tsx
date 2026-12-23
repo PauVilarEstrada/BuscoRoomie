@@ -1,3 +1,4 @@
+import { tx } from "../../lib/tx";
 import { useRef } from "react";
 import { ImagePlus, X } from "lucide-react";
 
@@ -22,7 +23,7 @@ export default function ImageUploader({ label, min, max, files, onChange }: Prop
     <div>
       <div className="mb-1.5 flex items-baseline justify-between">
         <span className="text-sm font-medium">{label}</span>
-        <span className={`text-xs ${files.length < min ? "text-brand-500" : "text-subtle"}`}>
+        <span className={`text-xs ${files.length < min ? "text-brand-500 dark:text-brand-300" : "text-subtle"}`}>
           {files.length}/{max} (mín. {min})
         </span>
       </div>
@@ -34,7 +35,7 @@ export default function ImageUploader({ label, min, max, files, onChange }: Prop
               type="button"
               onClick={() => onChange(files.filter((_, j) => j !== i))}
               className="absolute top-1 right-1 grid h-6 w-6 place-items-center rounded-full bg-black/60 text-white"
-              aria-label="Quitar foto"
+              aria-label={tx("Quitar foto")}
             >
               <X size={14} />
             </button>

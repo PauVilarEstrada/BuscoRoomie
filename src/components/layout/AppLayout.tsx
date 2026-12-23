@@ -1,3 +1,4 @@
+import { tx } from "../../lib/tx";
 import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation, useNavigate, useOutlet } from "react-router";
 import { useTranslation } from "react-i18next";
@@ -24,11 +25,11 @@ const PAGE_ENTER_Y = 8;
 const PAGE_FADE_S = 0.16;
 
 const TABS = [
-  { to: "/app/match", key: "nav.match", label: "RoomMatch", icon: Flame },
-  { to: "/app/feed", key: "nav.feed", label: "Explorar", icon: LayoutGrid },
-  { to: "/app/map", key: "nav.map", label: "Mapa", icon: MapPin },
-  { to: "/app/messages", key: "nav.messages", label: "Mensajes", icon: MessageCircle },
-  { to: "/app/settings", key: "nav.settings", label: "Perfil", icon: UserRound },
+  { to: "/app/match", key: "nav.match", label: tx("RoomMatch"), icon: Flame },
+  { to: "/app/feed", key: "nav.feed", label: tx("Explorar"), icon: LayoutGrid },
+  { to: "/app/map", key: "nav.map", label: tx("Mapa"), icon: MapPin },
+  { to: "/app/messages", key: "nav.messages", label: tx("Mensajes"), icon: MessageCircle },
+  { to: "/app/settings", key: "nav.settings", label: tx("Perfil"), icon: UserRound },
 ];
 
 function Badge({ n }: { n: number }) {
@@ -101,7 +102,7 @@ export default function AppLayout() {
     return onSignal(() => void load());
   }, [location.pathname]);
 
-  const tabs = profile?.is_admin ? [...TABS, { to: "/admin", key: "nav.admin", label: "Admin", icon: ShieldCheck }] : TABS;
+  const tabs = profile?.is_admin ? [...TABS, { to: "/admin", key: "nav.admin", label: tx("Admin"), icon: ShieldCheck }] : TABS;
 
   return (
     <div className="flex min-h-dvh bg-canvas">
@@ -114,7 +115,7 @@ export default function AppLayout() {
           <span className="xl:hidden"><Logo to="/app" compact /></span>
           <span className="hidden xl:block"><Logo to="/app" /></span>
         </div>
-        <nav className="flex flex-1 flex-col gap-1" aria-label="Principal">
+        <nav className="flex flex-1 flex-col gap-1" aria-label={tx("Principal")}>
           {tabs.map(({ to, key, label, icon: Icon }) => (
             <NavLink
               key={to}
@@ -133,7 +134,7 @@ export default function AppLayout() {
           ))}
         </nav>
         <div className="flex flex-col gap-1">
-          <button onClick={toggleTheme} title="Cambiar tema" className="flex h-12 items-center gap-3.5 rounded-xl px-3.5 text-[15px] font-medium text-muted transition hover:bg-surface-2 hover:text-fg">
+          <button onClick={toggleTheme} title={tx("Cambiar tema")} className="flex h-12 items-center gap-3.5 rounded-xl px-3.5 text-[15px] font-medium text-muted transition hover:bg-surface-2 hover:text-fg">
             {theme === "dark" ? <Sun size={22} /> : <Moon size={22} />}
             <span className="hidden xl:inline">{theme === "dark" ? t("settings.theme_light", "Modo claro") : t("settings.theme_dark", "Modo oscuro")}</span>
           </button>
@@ -142,7 +143,7 @@ export default function AppLayout() {
               <Avatar name={profile.name} photos={profile.photos} size="sm" />
               <span className="hidden min-w-0 xl:block">
                 <span className="block truncate text-sm font-semibold">{profile.name}</span>
-                <span className="block truncate text-xs text-subtle">Ver perfil</span>
+                <span className="block truncate text-xs text-subtle">{tx("Ver perfil")}</span>
               </span>
             </Link>
           )}
@@ -156,10 +157,10 @@ export default function AppLayout() {
             <div className="flex h-14 items-center justify-between px-4">
               <Logo to="/app" />
               <div className="flex items-center">
-                <NavLink to="/app/favorites" aria-label="Favoritos" className={({ isActive }) => `grid h-10 w-10 place-items-center rounded-full transition hover:bg-surface-2 ${isActive ? "text-accent-500" : "text-muted"}`}>
+                <NavLink to="/app/favorites" aria-label={tx("Favoritos")} className={({ isActive }) => `grid h-10 w-10 place-items-center rounded-full transition hover:bg-surface-2 ${isActive ? "text-accent-500" : "text-muted"}`}>
                   <Heart size={20} />
                 </NavLink>
-                <button onClick={openSupport} aria-label="Ayuda" className="grid h-10 w-10 place-items-center rounded-full text-muted transition hover:bg-surface-2">
+                <button onClick={openSupport} aria-label={tx("Ayuda")} className="grid h-10 w-10 place-items-center rounded-full text-muted transition hover:bg-surface-2">
                   <LifeBuoy size={20} />
                 </button>
                 <NotificationBell />
@@ -171,7 +172,7 @@ export default function AppLayout() {
         {/* Acciones superiores en escritorio */}
         {!fullBleed && (
           <div className="sticky top-0 z-20 hidden items-center justify-end gap-1 px-8 pt-5 md:flex print:!hidden">
-            <NavLink to="/app/favorites" aria-label="Favoritos" className={({ isActive }) => `grid h-10 w-10 place-items-center rounded-full transition hover:bg-surface-2 ${isActive ? "text-accent-500" : "text-muted"}`}>
+            <NavLink to="/app/favorites" aria-label={tx("Favoritos")} className={({ isActive }) => `grid h-10 w-10 place-items-center rounded-full transition hover:bg-surface-2 ${isActive ? "text-accent-500" : "text-muted"}`}>
               <Heart size={20} />
             </NavLink>
             <NotificationBell />
@@ -206,7 +207,7 @@ export default function AppLayout() {
 
         {/* Barra inferior — móvil (oculta dentro de una conversación) */}
         {!inConversation && (
-          <nav aria-label="Principal" className="pb-safe fixed inset-x-0 bottom-0 z-30 print:hidden border-t border-line bg-surface/90 backdrop-blur-xl md:hidden">
+          <nav aria-label={tx("Principal")} className="pb-safe fixed inset-x-0 bottom-0 z-30 print:hidden border-t border-line bg-surface/90 backdrop-blur-xl md:hidden">
             <div className="grid h-16 grid-cols-5">
               {TABS.map(({ to, key, label, icon: Icon }) => (
                 <NavLink

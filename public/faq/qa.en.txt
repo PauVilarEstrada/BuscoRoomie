@@ -1,907 +1,1904 @@
 # Convivo — Support chatbot knowledge base (English)
 #
-# FORMAT (do not change it, the chatbot parses this file):
-#   [id]           unique entry id
-#   P: ...         main question
-#   P: ...         (optional) alternative phrasings, the more the better
-#   K: a, b, c     (optional) loose keywords that reinforce matching
+# FORMAT (do not change, the chatbot parses it):
+#   [id]           unique identifier (same in all languages)
+#   P: ...         main question and variants (the more ways to ask, the better)
+#   K: a, b, c     (optional) loose keywords that boost matching
 #   R: ...         answer (may span several lines until the next entry)
-#
-# Lines starting with # are comments and are ignored.
-# To add another language: copy this file as qa.<code>.txt and translate it.
+# Lines starting with # are comments. {{email}} is replaced by the contact email.
+# CI checks that all 5 languages have the same ids and at least 1,000 questions each.
 
-# =====================================================================
-# 1. WHAT CONVIVO IS
-# =====================================================================
+# ===== 1. WHAT IS CONVIVO =====
 
 [que-es]
 P: What is Convivo?
 P: What is this website about?
 P: What is this app for?
 P: What exactly do you do?
-K: what is, app, website, purpose
-R: Convivo is a Spanish app for finding a room, a flatmate, or people to rent a whole flat with. It works with a matching system similar to dating apps: we show you profiles that are compatible with you, you swipe, and when there is interest on both sides the chat opens. Unlike a classic property portal, we don't just show you rooms, we introduce you to people you would actually get along with.
+P: Explain what Convivo is
+P: What is this?
+P: How does this app work?
+P: Is this an app to find flatmates?
+P: What does Convivo offer?
+K: what is, purpose, application, web, app
+R: Convivo is an app to find a room, a flatmate or people to rent a whole flat with. We show you profiles that are compatible with you (RoomMatch), you swipe, and when both sides are interested a chat opens. We don't just show rooms: we introduce you to people you'd get along with.
 
 [como-empiezo]
 P: How do I get started?
-P: What do I need to do first?
-K: start, first steps, begin
-R: Four steps, about two minutes: 1) Sign up with your email. 2) Choose your mode (looking for a room, offering a room, or looking for people to rent with). 3) Fill in your profile and upload a few photos. 4) Start swiping in RoomMatch. As soon as you get a mutual match, the chat opens.
+P: What do I need to do to start?
+P: I just signed up, where do I begin?
+P: First steps
+P: How does Convivo work step by step?
+P: How do I use Convivo?
+P: Where do I start?
+P: I'm new, what do I do?
+P: I don't know how it works
+K: start, begin, first steps, tutorial
+R: 1) Create your account and confirm your email. 2) Complete your profile: choose whether you're looking for a room, offering one or looking for a group, and add photos. 3) Open RoomMatch and swipe through profiles. 4) When you match, chat and propose a visit. The first-steps guide on the home screen shows what's missing.
 
 [somos-inmobiliaria]
 P: Are you a real estate agency?
-P: Do you rent out flats yourselves?
-K: agency, estate agent, landlord
-R: No. Convivo only puts people in touch. We don't own flats, we don't manage rentals, we are not part of any contract and we never charge commission on a deal. Whatever you agree with the other person is entirely between you.
+P: Do you manage the rentals?
+P: Do you charge a commission for renting a room?
+P: Do you draw up the contracts?
+P: Is Convivo an agency?
+P: Are there commissions or fees for renting?
+P: Who closes the deal, you or the users?
+K: agency, commission, estate agent, intermediary
+R: No. Convivo is a meeting point between people: we are not an agency, we don't intermediate in the rental, we charge no commission and we never handle anyone's money. You agree price, deposit and contract directly between yourselves.
 
 [que-diferencia]
-P: How are you different from Idealista or Badi?
-P: Why should I use you instead of another portal?
-K: difference, competitors, better, why you
-R: Classic portals show you rooms and leave you guessing what living there would be like. We calculate real compatibility between people: budget, area, schedules, tidiness, social life, smoking, pets, occupation and languages. We also explain why you match instead of just showing a number. And everything essential is free.
+P: How are you different from Idealista or Fotocasa?
+P: What does Convivo have that listing portals don't?
+P: Why use Convivo instead of a property portal?
+P: What makes you different?
+P: How is it different from Badi?
+P: Why not use Idealista?
+K: idealista, fotocasa, habitaclia, badi, portals, difference
+R: Portals show listings; Convivo shows people and measures compatibility (budget, area, habits, schedules). We also verify profiles and flats, detect scam signals, and the chat lives inside the app, so you don't have to give your phone number to strangers.
 
 [para-quien]
-P: Who is this app for?
-P: Who can use it?
-K: who for, audience, users
-R: Anyone aged 16 or over who is looking for a room, wants to rent out a room in their flat, or wants to form a group to rent a whole flat. It's especially useful for students, Erasmus, people relocating for work, and anyone looking for short-term living arrangements.
+P: Who is Convivo for?
+P: Is it only for students?
+P: Can I use it if I work?
+P: Is it for couples or groups of friends?
+P: Can anyone use it?
+P: Is it only for young people?
+P: Are there people my age?
+P: Is it for university students?
+K: students, workers, couples, friends, erasmus
+R: Anyone who shares a flat: students, Erasmus, people who work, couples and groups of friends. In your profile you state your situation and preferences so we only suggest people you'd fit with.
 
 [donde-funciona]
+P: Which cities does it work in?
+P: Is it available in my city?
 P: Does it work all over Spain?
-P: Which cities are you in?
-K: cities, spain, coverage, area
-R: Yes, across all of Spain. The map covers the whole country, with most activity in Madrid, Barcelona, Valencia, Seville, Bilbao, Malaga, Granada, Zaragoza and Pamplona. The more people there are in your city, the better the results, so if you're among the first, invite people you know.
+P: Is Convivo available in Barcelona, Madrid and Valencia?
+P: I live in another city, can I sign up?
+P: Does it work in Barcelona?
+P: Does it work in Madrid?
+P: Does it work in Valencia?
+P: Does it work in Seville, Bilbao or Malaga?
+P: Which cities are open?
+K: cities, barcelona, madrid, valencia, spain, area
+R: For now we are open in Barcelona, Madrid and Valencia and their metropolitan areas, so there are enough people from day one. If you sign up from another city, you join the waiting list and we'll let you know by email and notification when we open it.
+
+[lista-espera]
+P: How does the waiting list work?
+P: My city isn't available, what do I do?
+P: Will you tell me when you open my city?
+P: Can I join the waiting list for another city?
+P: When will you open my city?
+P: Can I use the app if my city isn't open?
+P: I see a waiting list notice
+K: waiting list, closed city, notify, open city
+R: If your area isn't open yet, your sign-up counts as a waiting-list entry: we save your city and, when we open it, we'll notify you by email and by notification if you have them on. Meanwhile you can complete your profile.
 
 [edad-minima]
-P: What is the minimum age?
-P: Can I use it if I'm under 18?
-P: I'm 15, can I join?
-P: Can I sign up at 17?
-K: age, minimum, minor, 16
-R: You must be at least 16 years old. It's a hard requirement checked against the date of birth you give when signing up. Accounts belonging to under-16s are removed.
-
-[cuanto-tardo]
-P: How long does it take to find a flat?
-K: how long, time, fast
-R: It depends on your city, your budget and how complete your profile is. In big cities some people get their first conversations the same day. What speeds it up most: several photos, a real bio, and answering messages quickly.
-
-# =====================================================================
-# 2. MODES
-# =====================================================================
-
-[modalidades]
-P: What modes are there?
-P: What profile types can I choose?
-K: modes, types, profiles
-R: Three: 1) "Looking for a room", if you need a room in an existing flat. 2) "Offering a room", if you have a spare room in your flat. 3) "Looking for people to rent with", if you want to form a group and rent a whole flat from scratch. You can switch mode whenever you like from Settings.
-
-[modalidad-busco]
-P: How does "Looking for a room" work?
-K: looking for room, seeker, search
-R: You set your maximum budget, the areas you're interested in, your move-in date, how long you'd stay, and your living preferences (tidiness, schedules, social life, smoking, pets). With that we show you compatible rooms and people in RoomMatch, on the map and in Explore.
-
-[modalidad-ofrezco]
-P: How does "Offering a room" work?
-P: I have a spare room, how do I list it?
-K: offer room, listing, publish, advert
-R: You fill in the flat and room details: price, deposit, bills included, square metres, floor, lift, orientation, energy certificate, furnished or not, bed type, private bathroom, and availability date. You can add photos and even a video. From there you receive likes and applications from compatible people, and you choose who to talk to.
-
-[modalidad-grupo]
-P: How does the group mode work?
-P: Can I look for people to rent a whole flat?
-K: group, together, whole flat, team
-R: You set your budget per person, the areas, the move-in date and how many of you there are or want to be. You can create a group, invite people with a link, and use a group chat to organise the search, the house rules and how you split bills. You can also join existing open groups.
-
-[cambiar-modalidad]
-P: Can I change my mode?
-P: I picked the wrong mode
-K: change mode, wrong, switch
-R: Yes, whenever you want. Go to Settings and switch mode. Your account, photos and chats are kept; only the form you fill in and the profiles we show you change.
-
-[varias-modalidades]
-P: Can I use two modes at the same time?
-K: two modes, simultaneously, both
-R: Each account has one active mode at a time, so your profile stays clear to everyone else. You can switch as often as you need, but not be in two modes at once.
-
-[grupos-invitar]
-P: How do I invite someone to my group?
-K: invite, link, group, add people
-R: From your group, tap invite and share the link that is generated. Anyone who opens it joins the group directly, even if they don't have an account yet: they sign up and are added automatically. The group owner can remove members and rename the group.
-
-[grupos-abiertos]
-P: Can I join an existing group?
-P: Are there open groups?
-K: join, open group, enter group
-R: Yes. In group mode you'll see open groups looking for people, with their budget per person, areas and move-in date. You can join open ones directly, no invitation needed.
-
-# =====================================================================
-# 3. PLANS AND PRICING
-# =====================================================================
+P: What is the minimum age to use Convivo?
+P: I'm 16, can I sign up?
+P: Can minors use it?
+P: Can I use the app at 15?
+P: Is there a maximum age?
+P: Can I use it at 40?
+P: Can I sign up as a minor?
+K: age, minor, 16, adult
+R: Convivo is only for people aged 16 or over; if we detect a minor's account we delete it. Note that signing a rental contract normally requires being an adult.
 
 [es-gratis]
 P: Is it free?
+P: How much does Convivo cost?
 P: Do I have to pay to use it?
-P: How much does it cost?
-K: free, cost, price, pay
-R: Yes, you can use it free and without a card. The free plan lets you create your profile, list your room, search the map, match and chat, with some daily limits. If you want more volume, there are three optional subscriptions: Lite from €0.99/month (more likes and chats, with ads), and Plus and Pro from €2.99/month (which also remove the ads).
-
-[plan-free]
-P: What does the free plan include?
-P: What can I do without paying?
-P: What are the free plan limits?
-P: How many likes do I get per day?
-P: How many chats can I start per day?
-K: free plan, limits, includes
-R: The Free plan includes: 10 likes a day in RoomMatch, 3 chats a day started from the listing or the map, 1 Super Like a day, and full access to the map, Explore, groups, favourites and chatting with your matches. You'll see some ads. Limits reset every day at 11:00 (Spanish time).
-
-[plan-lite]
-P: What does the Lite plan include?
-P: What do I get for €0.99?
-P: How much is Lite?
-P: Is there a cheaper plan than Plus?
-K: lite, 0.99, cheap plan, cheaper
-R: Lite costs €0.99/month or €9.99/year. It's the cheapest one, for people who want a bit more than free without paying much: 20 likes a day, 5 chats a day, 2 Super Likes a day, one Boost a day to stand out for 30 minutes, and a badge on your profile. It still shows ads (if you want ad-free browsing and the AI profile assistant, you need Plus or Pro).
-
-[plan-plus]
-P: What does the Plus plan include?
-P: What do I get for €2.99?
-K: plus, 2.99, first plan
-R: Plus costs €2.99/month or €29.99/year and includes: no ads, 20 likes a day, 10 chats a day, 3 Super Likes a day, seeing who liked you, one Boost a day to stand out for 30 minutes, an extra Passport every month, a badge on your profile, more visibility, and the AI profile assistant.
-
-[plan-pro]
-P: What does the Pro plan include?
-P: What do I get for €4.99?
-P: How much is Pro?
-P: What is the price of the Pro plan?
-K: pro, 4.99, second plan, maximum, pro price, how much pro
-R: Pro costs €4.99/month or €49.99/year and includes everything in Plus but expanded: 50 likes a day, 20 chats a day, 6 Super Likes a day, no ads, seeing who liked you, daily Boost, monthly Passport, badge, the AI profile assistant, and top priority in the order profiles are shown.
-
-[diferencia-planes]
-P: What's the difference between the plans?
-P: What's the difference between Lite, Plus and Pro?
-P: Which plan should I choose?
-K: difference, compare, lite plus pro, which plan
-R: Lite (€0.99) is the budget step: 20 likes, 5 chats and 2 Super Likes a day, with ads. Plus (€2.99) gives you 20 likes, 10 chats and 3 Super Likes a day, removes ads, and adds the AI profile assistant, seeing who liked you and a monthly Passport. Pro (€4.99) raises that to 50 likes, 20 chats and 6 Super Likes, and puts you at top priority among the profiles shown. If you're searching urgently in a big city, Pro pays off; if you're taking your time, Lite or Plus is plenty.
-
-[precio-anual]
-P: Is it cheaper to pay yearly?
-P: Is there an annual discount?
-K: annual, yearly, discount, cheaper
-R: Yes. Plus is €29.99/year instead of €35.88 paying monthly, and Pro is €49.99/year instead of €59.88. That's roughly 16% saved in both cases.
-
-[metodos-pago]
-P: How can I pay?
-P: What payment methods do you accept?
-K: pay, card, payment method, visa
-R: By credit or debit card, through a secure payment gateway. We never see or store your full card number: the details go straight to the payment provider, which meets industry security standards.
-
-[cancelar-suscripcion]
-P: Can I cancel my subscription?
-P: Is there a minimum contract?
-P: How do I cancel Pro?
-P: How do I cancel Plus?
-P: I want to stop paying the subscription
-K: cancel, unsubscribe, commitment
-R: You can cancel any time, with no minimum term and no penalty, from Settings. You keep the benefits until the end of the period you've already paid for, and then your account moves to the free plan without losing your profile, matches or chats.
-
-[devolucion]
-P: Do you give refunds?
-P: I want my money back
-K: refund, money back
-R: If you paid by mistake or had a problem with the service, write to searchroomie@gmail.com explaining the case and we'll look into it. As a consumer in Spain you have a 14-day right of withdrawal from purchase, unless you've already started using the service and expressly agreed to it.
-
-[cobro-no-reconocido]
-P: I've been charged and I don't know why
-P: There's a charge I don't recognise
-K: charge, billing, unknown charge
-R: Sorry for the scare. Write to searchroomie@gmail.com from your account email with the date and amount of the charge, and we'll review it as soon as possible. If the charge shouldn't have happened, we refund it.
-
-[cambiar-plan]
-P: Can I change plan?
-P: Can I upgrade from Plus to Pro?
-K: change plan, upgrade, downgrade
-R: Yes, you can move up or down whenever you like from Settings. Upgrading applies the new benefits immediately. Downgrading keeps what you've paid for until the end of the current period.
-
-[porque-limites]
-P: Why are there like limits?
-P: Why can't I have unlimited likes?
-K: limits, why, likes, cap
-R: Two reasons. Quality: without limits people like everyone, matches stop meaning anything and conversations go nowhere. And safety: limits slow down bots and mass messaging. The free plan gives you 10 likes a day, which is enough for a relaxed search.
-
-[cuando-resetean]
-P: When do my likes reset?
-P: What time do I get my likes back?
-K: reset, refresh, time, counter
-R: Every day at 11:00 in the morning, Spanish time, for everyone equally. That's when your likes, chats and Super Likes reset according to your plan.
+P: Do I need to enter a card?
+P: Are there paid plans or subscriptions?
+P: Do you charge for posting or chatting?
+P: Is Convivo free of charge?
+P: Do I have to pay anything?
+P: Is there a premium version?
+P: Do you have a Plus or Pro plan?
+P: Are there paid plans?
+P: What does it cost to use the app?
+K: free, price, pay, cost, subscription, premium, card
+R: Yes, Convivo is free and doesn't ask for a card. There are no paid plans right now: every feature is open to everyone (daily limits only exist to stop spam). In the future there may be discreet ads, never charges for the essentials.
 
 [gratis-siempre]
+P: Will it be free forever?
+P: Will you charge me later on?
+P: What happens if you ever charge for something?
 P: Will it stay free?
-P: Are you going to start charging?
-K: always free, future, charge
-R: The essentials (creating a profile, listing a room, searching, matching and chatting) will stay free. Subscriptions are optional and, together with advertising, are what keeps the project running.
+P: Will you charge in the future?
+K: always free, future, charge later
+R: Creating a profile, searching, matching and chatting won't be charged. If we ever add something paid, it will be optional and announced in advance; you won't lose what you already have.
 
 [anuncios]
-P: Why are there ads?
-P: How do I remove the ads?
-K: ads, advertising, banners
-R: Ads are what makes the free plan possible. We try to keep them discreet and out of the way. If they bother you, either paid plan (Plus or Pro) removes them completely.
+P: Are there ads in the app?
+P: Why am I seeing ads?
+P: Can I remove the ads?
+P: Do you sell my data to advertisers?
+P: Are there ads in the app?
+P: Will I see ads?
+P: Do you fund yourselves with advertising?
+K: advertising, ads, adsense
+R: There are no ads today. If we turn them on in the future, they'll be discreet and will respect your cookie banner choice: without your consent no personalised ads are loaded. We never sell your personal data.
 
-# =====================================================================
-# 4. ROOMMATCH AND THE ALGORITHM
-# =====================================================================
+[modalidades]
+P: What modes are there?
+P: What's the difference between looking for a room, offering a room and looking for a group?
+P: Which option do I choose when signing up?
+P: I want to rent a whole flat with friends, what do I pick?
+P: What kinds of search are there?
+P: What's the difference between profiles?
+P: What does "looking for a group" mean?
+K: mode, looking for room, offering room, group, whole flat
+R: There are three: "I'm looking for a room" (you want to join a flat), "I'm offering a room" (you have a free room and want a flatmate) and "I'm looking for a group" (you want to set up a flat with other people). You choose one at the start and can change it later in settings.
 
-[que-es-roommatch]
-P: What is RoomMatch?
-P: How does the swiping work?
-K: roommatch, swipe, cards
-R: RoomMatch is the main screen, where we show you profiles one at a time sorted by compatibility with you. Swipe right if you're interested, left if not, and up for a Super Like. If the other person likes you back, it's a match and the chat opens.
+[modalidad-busco]
+P: What is "I'm looking for a room"?
+P: I want to find a room, how do I do it?
+P: How do I look for a room in a shared flat?
+P: I'm looking for a room
+P: I want to join a shared flat
+P: How do I find flatmates?
+R: With "I'm looking for a room" you state budget, area, dates and habits. RoomMatch suggests flats and compatible flatmates, and in Explore and the map you can browse and filter listings. When you like something, like it or request the room.
 
-[como-funciona-algoritmo]
-P: How does the algorithm work?
-P: How do you decide which profiles to show me?
-P: Why am I seeing this person?
-K: algorithm, order, compatibility, why shown
-R: In two stages. First we rule out the impossible: out of budget, outside your areas, incompatible with your dealbreakers, or dates that don't work. Then we score everyone left on budget, area, schedules, tidiness, social life, smoking, pets, occupation, languages and gender preference, and show them highest affinity first.
+[modalidad-ofrezco]
+P: What is "I'm offering a room"?
+P: I have a free room, how do I offer it?
+P: I'm an owner and want to share my flat
+P: Can I post a room if I'm a tenant?
+P: I want to rent a room in my flat
+P: How do I look for a flatmate for my flat?
+P: Can I offer my room as a tenant?
+R: With "I'm offering a room" you publish your listing (photos, price, expenses, rules) and get people compatible with you. You can offer it whether you own or rent the flat, as long as you're allowed to sublet.
 
-[porcentaje-compatibilidad]
-P: What does the compatibility percentage mean?
-K: percentage, compatibility, affinity
-R: It's the result of comparing your answers with the other person's across every living criterion, each with its own weight. 90% doesn't guarantee you'll be friends, but it does mean that on the practical side (money, area, schedules, tidiness, habits) you're starting from very similar ground. We also explain where you agree and where you don't.
+[modalidad-grupo]
+P: What is "I'm looking for a group"?
+P: We're several people and want to rent a flat together
+P: How do I set up a group to rent?
+P: I want to set up a flat with friends
+P: How do I look for a flat for several people?
+K: group, whole flat, several, friends
+R: With "I'm looking for a group" you create or join a group of people who want to rent a flat together. You can invite friends with a link or discover open groups that still have spots.
 
-[no-salen-perfiles]
-P: No profiles are showing up
-P: I've run out of cards
-K: no profiles, empty, ran out
-R: That's usually down to filters that are too strict or few people in your area. Try widening your budget, adding nearby areas, relaxing a dealbreaker, or extending your date range. If still nobody appears, there just aren't many users in your city yet: come back in a few days, new people join constantly.
+[cambiar-modalidad]
+P: Can I change mode?
+P: I found a room but now I want to offer one
+P: How do I switch from looking to offering a room?
+P: Can I change what I'm looking for?
+P: I picked the wrong mode
+R: Yes. In Profile → Preferences you can change what you're looking for at any time. Your history, matches and chats are kept.
 
-[super-like]
-P: What is the Super Like?
-K: super like, star
-R: It's a way to stand out with someone you're really interested in: they see your Super Like before deciding, so you get far more attention. You get 1 a day on the free plan, 3 with Plus and 6 with Pro. They reset at 11:00.
+[varias-modalidades]
+P: Can I look for a room and offer another at the same time?
+P: Can I have several listings?
+R: Yes. You can look for a room and also have a free room posted at the same time. Each listing has its own photos, price and statistics.
 
-[deshacer-swipe]
-P: Can I undo a swipe?
-P: I swiped by mistake
-K: undo, rewind, mistake
-R: Yes, you can undo your last swipe with the undo button. Note: only the last one, and if a match has already happened it can't be reversed that way; you'd have to block the person from the chat.
+# ===== 2. ACCOUNT, ACCESS AND ACCOUNT SECURITY =====
 
-[que-es-boost]
-P: What is Boost?
-K: boost, stand out, visibility
-R: Boost puts your profile near the front of the queue for people in your area for 30 minutes, so you get many more views in a short time. It's available on paid plans, one Boost a day. It works best at peak hours, in the evening.
+[registro]
+P: How do I sign up?
+P: How do I create an account?
+P: I don't know how to register
+P: I want to sign up
+P: I want to create an account
+P: How do I register?
+P: What do I need to sign up?
+P: Can I sign up with Google?
+P: Can I sign up with my phone number?
+K: sign up, register, create account
+R: Tap "Create account", enter your email and a strong password, and accept the terms and privacy policy. We send you an email to confirm your address and then you complete your profile.
 
-[que-es-passport]
-P: What is Passport?
-P: Can I search in another city?
-K: passport, another city, moving, travel
-R: Passport lets you switch your search area to another city and start meeting people there before you move. Every account gets one free, and paid plans add one more each month. Very useful if you're going on Erasmus or being relocated for work.
+[requisitos-contrasena]
+P: What are the password requirements?
+P: How many characters must my password have?
+P: It says my password is weak
+P: What password can I use?
+P: How many characters does the password need?
+P: Why doesn't it accept my password?
+P: Does the password need numbers or symbols?
+K: password, requirements, weak, characters
+R: It must be at least 10 characters and not a very common password. The longer and less predictable, the better: a phrase with several words works great. We recommend using a password manager.
 
-[top-picks]
-P: What are Top Picks?
-K: top picks, selection, best
-R: A daily selection of the profiles with the highest affinity with you, calculated each morning. It's the quick way to see the best without swiping for half an hour.
+[mostrar-contrasena]
+P: How do I see the password I'm typing?
+P: Is there an eye icon to show the password?
+R: In the password field there's an eye icon on the right: tap it to show or hide your password as you type.
 
-[deal-breakers]
-P: What are dealbreakers?
-P: Can I rule out certain profiles?
-K: dealbreakers, hard filters, exclude
-R: They're non-negotiable conditions you set in your preferences: no smokers, must accept pets, LGBTQ+ friendly only, and so on. Profiles that don't meet them never appear again, neither in RoomMatch nor in the listing.
-
-[quien-me-ha-dado-like]
-P: Can I see who liked me?
-K: who liked me, likes received
-R: On the free plan you see how many people liked you, but not who. With Plus or Pro you see their profiles and can like them back to match instantly.
-
-[como-hago-match]
-P: How does a match happen?
-P: When does the chat open?
-K: match, chat opens, mutual
-R: When two people like each other. At that moment the match celebration appears and the chat between you opens automatically. You can also message without a match using direct chats from the listing or the map, within your daily limit.
-
-[mas-matches]
-P: How do I get more matches?
-P: How can I improve my results?
-K: more matches, tips, improve
-R: What works best: upload at least three or four well-lit photos where your face is visible, write a real two- or three-sentence bio about your schedule and what you're like to live with, fill in the whole form (complete profiles are shown more), verify your account, and reply quickly. On a paid plan, the AI profile assistant helps with your bio and gives you a score with concrete tips.
-
-# =====================================================================
-# 5. PROFILE, PHOTOS AND ACCOUNT
-# =====================================================================
-
-[cambiar-fotos]
-P: How do I change my photos?
-P: How do I add more photos?
-K: photos, change, upload, images
-R: Go to Settings and the photos section. There you can add new ones, delete the ones you don't want, reorder them and choose your main photo, which is the one shown in chats and on cards.
-
-[cuantas-fotos]
-P: How many photos can I upload?
-K: how many photos, number
-R: You can upload several photos of yourself and, if you're offering a room, photos of the flat and the room too. We recommend at least three or four personal ones: profiles with a single photo get far fewer likes.
-
-[cambiar-nombre]
-P: Can I change my name?
-P: Why won't it let me change my name?
-K: name, change name, surname
-R: Yes, but with a limit: only once every 14 days. It's a measure against accounts that constantly change identity to escape reports.
-
-[cambiar-email]
-P: Can I change my email address?
-K: email, change email
-R: Yes, from Settings. Bear in mind you'll have to verify the new address, just like when you signed up, and that only one account per email address is allowed.
-
-[bio-que-escribo]
-P: What should I write in my bio?
-P: I don't know what to put on my profile
-K: bio, description, what to write
-R: Keep it practical: what you do, your schedule (early bird or night owl), what you're like at home (tidy, quiet, sociable), whether you smoke, whether you have a pet, and what you want in a flatmate. Two or three honest sentences beat a generic paragraph. On Plus or Pro, the profile assistant writes it for you from four loose ideas.
-
-[perfil-completo]
-P: What is the profile completeness percentage?
-K: complete profile, percentage, incomplete
-R: It shows how much information you've filled in. It matters because complete profiles are shown before incomplete ones and inspire far more trust. We tell you exactly what's missing to reach 100%.
-
-[insignias]
-P: What are the badges?
-P: How do I earn badges?
-K: badges, medals, achievements
-R: They're markers shown on your profile: verified, seniority based on how long you've been with us, good reviews, popularity, complete profile, ambassador for inviting people, couple, and music taste. Almost all are earned by using the app well, not by paying. You can see the full catalogue and how to earn each one in Settings.
-
-[borrar-cuenta]
-P: How do I delete my account?
-K: delete account, remove, close account
-R: You can permanently delete your account from Settings. Your profile, photos, matches and messages are erased. It can't be undone, so be sure. If you have an active subscription, cancel it first.
-
-[pausar-cuenta]
-P: Can I pause my account without deleting it?
-K: pause, hide, temporarily, break
-R: Yes. If you've already found a place you can tick "I've found a roomie" to stop appearing in searches, and there's also Do Not Disturb to stop notifications. Your account and conversations are kept.
-
-[recuperar-contraseña]
-P: I forgot my password
-P: How do I reset my password?
-K: password, forgot, reset
-R: On the login screen tap "I forgot my password" and we'll email you a link to set a new one. If it doesn't arrive within a few minutes, check your spam folder.
+[confirmar-email]
+P: How do I confirm my email?
+P: I don't get the confirmation email
+P: The confirmation link doesn't work
+P: Can I resend the verification email?
+P: It says "email not confirmed"
+P: Where do I confirm my email?
+P: I can't find the verification email
+P: The verification link has expired
+P: How long does the confirmation email take?
+K: confirm, verify email, mail, link, resend
+R: Open the email we sent and tap the link. If it doesn't arrive, check spam or promotions and wait a few minutes; from Settings → Your account you can resend it. The link expires for security: if it has, request a new one. Until you confirm there's a limit of 30 messages per day.
 
 [no-llega-correo]
-P: I'm not receiving the verification email
-K: no email, verification, spam
-R: First check your spam or promotions folder and make sure the address is spelled correctly. You can request a new email from the verification screen itself. If it still doesn't arrive, write to searchroomie@gmail.com and we'll sort it out.
+P: I don't receive Convivo emails
+P: I get no emails
+P: The emails go to spam
+P: What address do you write from?
+P: The email doesn't arrive
+P: I don't get the recovery email
+P: Why am I not getting emails?
+P: Emails go to the spam folder
+K: mail, email, spam, not arriving, not receiving
+R: Check spam and promotions, and make sure the email on your account is spelled correctly. Add our sender to your contacts so it doesn't land in spam. If after an hour it still doesn't arrive, write to {{email}} using the contact form.
+
+[recuperar-contrasena]
+P: I forgot my password
+P: How do I recover my password?
+P: I don't remember my password, what do I do?
+P: I want to reset my password
+P: I forgot my key
+P: I can't remember my password
+P: How do I reset my password?
+P: The link to change my password doesn't work
+K: forgot, recover, reset, password
+R: On the sign-in screen tap "Forgot your password?", enter your email and we'll send you a link to create a new one. The link expires quickly; if it has, repeat the process. For security, other sessions are closed when you change it.
+
+[cambiar-contrasena]
+P: How do I change my password?
+P: I want to set a different password
+P: Where do I change my password?
+P: How do I modify my password?
+P: I want to update my password
+R: In Settings → Security → Change password: enter your current one and the new one. When you change it we close your session on all other devices to protect your account.
 
 [no-puedo-entrar]
+P: I can't sign in
+P: It says my password is wrong
+P: My account is locked
+P: Too many attempts, what do I do?
+P: It won't let me in
 P: I can't log in
+P: It says the email or password isn't correct
+P: It blocks my access
 P: It won't let me into my account
-K: cannot login, sign in, error
-R: Check the email is spelled correctly and try resetting your password from "I forgot my password". If it says your account is blocked or suspended, write to searchroomie@gmail.com and we'll explain why.
+K: login, sign in, locked, error, attempts
+R: Check your email and password (including capitals). After several failed attempts access is blocked for a few minutes as protection: wait 15 minutes. If you can't remember your password, use "Forgot your password?". If it keeps failing, write to us from Contact.
 
-# =====================================================================
-# 6. VERIFICATION AND SAFETY
-# =====================================================================
+[cuenta-bloqueada-baneada]
+P: My account has been suspended
+P: My account is banned, why?
+P: How do I appeal a suspension?
+P: It says my account was blocked by an administrator
+K: ban, suspended, blocked, expelled, moderation
+R: We suspend accounts that break the rules (scams, harassment, false data, impersonation). If you think it was a mistake, write to {{email}} from the account's email with your explanation and we'll review it manually.
 
-[verificacion-obligatoria]
-P: Do I have to verify my account?
-P: Is verification mandatory?
-K: verify, mandatory, verification
-R: Only your email is mandatory. Your phone number is optional, and so is verifying it. Uploading an ID document is entirely voluntary, but it's what gives you the highest trust level and the most visible badge.
+[sesion-cerrada]
+P: The app logs me out by itself
+P: Why do I have to sign in again?
+P: How long does my session last?
+P: Why does my session close?
+P: I have to sign in every time
+R: A session lasts 30 days. It can end if you change your password, close it from another device, clear your browser data or block the necessary cookies.
 
-[niveles-verificacion]
-P: What verification levels are there?
-P: How do I get the verified badge?
-K: levels, verified, badge
-R: Three levels: verified email, verified phone and verified ID document. The more you have, the more prominent your badge and the more trust you generate. Verified profiles get noticeably more replies.
+[sesiones-abiertas]
+P: How do I see which devices I'm signed in on?
+P: I want to sign out on all devices
+P: Can I sign out of my phone from my computer?
+P: I think someone has accessed my account
+P: How do I sign out of another device?
+P: Where do I see connected devices?
+P: Someone is using my account
+K: sessions, devices, sign out, hacked, unauthorised access
+R: In Settings → Security → Open sessions you see the devices with a session and can close one or all the others. If you suspect someone got into your account, change your password (it closes all sessions) and enable two-step verification.
 
-[codigo-verificacion]
-P: How long does the verification code last?
-P: My code expired
-K: code, expires, sms
-R: The code has 6 characters and expires 15 minutes after it's generated. If it's expired, just request a new one from the same screen.
+[aviso-dispositivo-nuevo]
+P: I got a new device sign-in alert
+P: What does the "new device" email mean?
+P: It wasn't me, what do I do?
+P: Why do you warn me about a new login?
+P: I got an email about an unknown sign-in
+R: We email you every time someone signs in from a new device. If it was you, ignore it. If not, change your password now, close the other sessions and enable two-step verification.
 
-[verificar-telefono]
-P: Why should I verify my phone?
-K: phone, mobile, sms, verify phone
-R: Verifying your phone gives you a badge and makes people trust you more. Your number is never shown to other users: we only use it to verify you and to prevent duplicate accounts, since only one account per number is allowed.
+[mfa-que-es]
+P: What is two-step verification?
+P: How do I enable two-factor?
+P: How do I enable 2FA?
+P: Can I use Google Authenticator?
+P: How do I enable two-factor authentication?
+P: What authenticator app do I need?
+P: Is two-factor mandatory?
+P: Where do I enable the security code?
+K: 2fa, mfa, two steps, authenticator, two factor, totp
+R: It's an extra layer: besides your password you enter a 6-digit code from an authenticator app (Google Authenticator, Authy, 1Password…). Enable it in Settings → Security → Two-step verification by scanning the QR code. It's mandatory for administrators.
 
-[dni-para-que]
-P: Why do you ask for my ID document?
-P: Is it safe to upload my ID?
-K: id, passport, document, dni
-R: We don't ask for it: it's optional and only if you want the highest verification level. If you upload it, it's stored in private storage, it's never visible to other users, and only the moderation team reviews it to approve your verification. You can use the app perfectly well without ever uploading it.
+[mfa-perdido]
+P: I lost the phone with my authenticator
+P: I can't sign in because I don't have the two-step code
+P: How do I turn off two-step verification?
+P: I lost my phone, how do I get in?
+P: I can't access my authenticator
+P: I changed phones and can't sign in
+R: If you still have an open session, turn it off in Settings → Security with your password and a code. If you can no longer sign in and don't have the phone, write to {{email}} from the account's email and we'll verify your identity before disabling it.
+
+[passkeys]
+P: What is a passkey?
+P: Can I sign in with my fingerprint or Face ID?
+P: How do I add a passkey?
+P: I want to sign in without typing a password
+P: Windows Hello
+P: Can I sign in with my fingerprint?
+P: How do I use Face ID to sign in?
+P: What are access keys?
+P: How do I remove a passkey?
+K: passkey, fingerprint, face id, biometrics, passwordless
+R: A passkey lets you sign in with your fingerprint, Face ID or Windows Hello, without typing a password. Add one in Settings → Security → Passkeys. You can have several and remove them any time; your password still works.
+
+[cambiar-email]
+P: How do I change my email?
+P: I want to use another email on my account
+P: I no longer use the email I signed up with
+P: I want to change my email address
+P: Can I use another email?
+P: I mistyped my email
+R: Write to us from the contact form with your current and new email; for security we change it after checking you're the account owner.
 
 [cuentas-duplicadas]
 P: Can I have two accounts?
-K: two accounts, duplicate, multiple
-R: No. Only one account per email address and one per phone number. Duplicate accounts are removed, not least because they're the usual way of dodging daily limits and bans.
+P: Can I create another account if I'm blocked?
+P: I have a duplicate account
+P: Can I have several accounts?
+P: I made another account by accident
+R: Each person must have a single account. We detect duplicate accounts and ban evasion (for example, several accounts from the same device) and close them. If you created one by mistake, delete the one you don't use from Settings.
 
-[bloquear-usuario]
-P: How do I block someone?
-K: block, don't want to talk
-R: From the chat with that person there's a block option. We'll ask you for a reason, because that information helps us spot repeat behaviour and remove people who deserve it. Once blocked, they can't message you or appear to you again.
+[borrar-cuenta]
+P: How do I delete my account?
+P: I want to permanently delete my account
+P: I want to unsubscribe
+P: Is my data deleted if I delete the account?
+P: How do I remove my account?
+P: I want to delete my data and account
+P: How do I leave Convivo?
+P: Can a deleted account be recovered?
+K: delete, remove, unsubscribe, account, permanent
+R: In Settings → Security → Delete account (we ask for your password). Your profile, photos, messages, matches and listings are permanently deleted and it can't be undone. We only keep what the law requires, for the strictly necessary time.
 
-[denunciar-usuario]
-P: How do I report someone?
-K: report, flag, complaint
-R: You can report at any time, from the profile card, the full profile or the chat, without having spoken first. Tell us what happened in as much detail as you can. Every report is reviewed by a person on the team.
+[pausar-cuenta]
+P: Can I pause my profile without deleting it?
+P: I'm going on holiday, how do I stop appearing?
+P: I want to stop receiving likes for a while
+P: How do I reactivate my profile?
+P: How do I pause my profile?
+P: Can I hide temporarily?
+P: I want to disappear for a few days
+P: Can a paused account be reactivated?
+K: pause, holiday, hide profile, disappear
+R: Yes. In Settings → Profile → "Pause my profile" you stop appearing in RoomMatch, Explore, the map and public pages, without losing anything. You can pick an automatic reactivation date or reactivate it yourself whenever you like.
 
-[que-pasa-denuncia]
-P: What happens when I report someone?
-P: Does reporting actually do anything?
-K: what happens, report, consequences
-R: Each report becomes a ticket reviewed by the moderation team. Depending on severity, the user is warned, suspended or permanently removed. In serious cases we also block their email and phone so they can't sign up again. Your report is anonymous to the other person.
+[encontre-piso]
+P: I've found a flat, what do I do?
+P: How do I mark that I found a roomie?
+P: I want to stop appearing because I found a room
+P: I already have a flat
+P: I've already found flatmates
+P: How do I stop appearing in searches?
+K: found flat, found, already have
+R: Mark "found roomie" on your profile or listing: you stop appearing in searches and your listing becomes "rented". You can switch it back on if it doesn't work out.
 
-[estafas]
-P: How do I avoid scams?
-P: Someone is asking me for money upfront
-K: scam, fraud, money upfront
-R: Golden rule: never pay anything upfront to someone you haven't met in person and without seeing the flat. Be suspicious of people in a hurry, of anyone "abroad who'll courier you the keys", of anyone rushing you off the app, and of prices that are too good. We will never ask you for money for a room. If it happens, report it and write to us.
+[nombre-cambiar]
+P: Can I change my name?
+P: I made a mistake typing my name
+P: How often can I change my name?
+P: I want to use another name
+P: Can I use a nickname?
+P: Can I use just my first name?
+R: Yes, from your profile. Only one change every 14 days is allowed to prevent impersonation. Use your real name or the one your friends know you by.
 
-[pedis-dinero]
-P: Does Convivo ask for money for a room?
-P: Do I have to pay you a deposit?
-K: deposit, pay for room, booking
-R: Never. We don't manage rentals and we never handle anyone's rent money. The only thing we charge for is the optional subscriptions, always from inside the app. If someone asks you for a payment on behalf of Convivo, it's a scam: report it.
 
-[moderacion-fotos]
-P: Do you check the photos?
-P: What photos am I not allowed to upload?
-K: moderation, banned photos, review
-R: Yes, there's automatic image moderation and detection of duplicate or stolen photos within the platform. Nudity, violence, close-ups of minors, visible personal data and images that aren't yours are not allowed.
+# ===== 3. PROFILE, PHOTOS AND VERIFICATION =====
 
-[seguridad-quedadas]
-P: What precautions should I take when meeting someone?
-P: Is it safe to go and view a flat?
-K: meeting, viewing, safety, precautions
-R: The basics: meet during the day, tell someone you trust where you're going and with whom, keep the conversation inside the app until you trust them, never share bank details, and never hand over money without a contract or without seeing the flat. If something feels off, don't go.
+[perfil-completo]
+P: How do I complete my profile?
+P: What details do I have to fill in?
+P: Why does it ask for so much data?
+P: Is it mandatory to fill in the whole profile?
+P: What happens if I leave the profile half done?
+P: What should I put in my profile?
+P: How do I improve my profile?
+P: Do I have to fill in every question?
+P: Can I skip the onboarding?
+K: profile, complete, data, onboarding, progress
+R: The more complete, the better your matches: budget, area, dates, habits (tidiness, schedules, smoking, pets) and photos. The process saves your progress and you can skip optional steps (photos, questions) and finish them later from Settings → Profile.
 
-[me-han-bloqueado]
-P: I've been blocked, why?
-P: My account is suspended
-K: blocked, suspended, banned
-R: Suspensions come from accumulated reports or a serious breach of the rules. If you think it's a mistake, write to searchroomie@gmail.com from your account email and the team will review the case.
+[subir-fotos]
+P: How do I upload photos?
+P: How many photos can I upload?
+P: Which photos work best?
+P: It won't let me upload the photo
+P: What image format can I use?
+P: How do I change my profile photo?
+P: How do I add more photos?
+P: How do I delete a photo?
+P: My photo won't upload
+P: Can I change the order of my photos?
+K: photos, upload, image, avatar, gallery
+R: In Settings → Profile → Photos. Upload 3 or 4 with good light where your face is visible; the first is your main photo and you can reorder them. Any usual phone or camera image works (JPG, PNG, WebP…); we convert it to WebP and strip any location data. If it fails, try a smaller photo.
 
-# =====================================================================
-# 7. CHAT AND COMMUNICATION
-# =====================================================================
+[foto-rechazada]
+P: A photo of mine was rejected
+P: Which photos aren't allowed?
+P: Why was my photo removed?
+P: Why isn't my photo showing?
+P: What kind of photos are prohibited?
+R: We don't allow nudity, violent or offensive content, photos of others without permission, or images with sensitive data (documents, number plates). If it was a mistake, upload another or write to us from Contact.
 
-[como-chat]
-P: How does the chat work?
-P: When can I message someone?
-K: chat, messages, talk, write
-R: You can chat with your matches without limit. You can also start direct chats with people from the listing or the map without matching, within your daily limit (3 a day on free, 10 with Plus, 20 with Pro). Messages arrive instantly and you'll see when the other person is typing and when they've read your message.
+[bio-que-escribo]
+P: What do I write in my bio?
+P: Help me with my description
+P: How do I make a good profile?
+P: What should I say about myself?
+P: How do I write a good bio?
+P: Example of a profile description
+P: What do I write in "about me"?
+R: Be specific and honest: what you do, your schedule, what you're like at home (tidiness, noise, guests), what you want in a flatmate and a hobby. Three or four sentences are enough; avoid personal data like phone or address.
 
-[enviar-fotos-chat]
-P: Can I send photos in the chat?
-K: send photos, images, chat photo
-R: Yes, you can send images inside the conversation. Be careful what you share: don't send personal documents, bank details, or anything you wouldn't want passed on.
+[prompts-preguntas]
+P: What are the profile questions?
+P: What are the short answers for?
+P: Can I answer questions to show my personality?
+P: What are the quick profile questions?
+P: Do I have to answer the questions?
+R: They're short prompts (for example, "my perfect Sunday") that enrich your profile and make a good icebreaker. They're optional and you edit them in your profile.
 
-[traducir-mensajes]
-P: Can I translate messages?
-P: Someone is writing to me in another language
-K: translate, translation, language
-R: Yes. Any written message can be translated into your language with one tap. Very handy if you're flat-hunting as an Erasmus student or people write to you from abroad. Translation works on text messages.
+[quiz-roomie]
+P: What is the "what kind of roomie are you" quiz?
+P: Where is the quiz?
+P: Can I share my result?
+P: What kind of roomie am I?
+P: Is there a personality test?
+R: It's a fun short quiz that tells you what kind of flatmate you are. You can share the result with friends; it doesn't affect compatibility.
 
-[rompehielos]
-P: What are icebreakers?
-P: I don't know how to start the conversation
-K: icebreakers, first message, opener
-R: They're suggested opening messages based on what you have in common, so you don't have to start with a "hi how are you" that almost nobody answers. They appear when you open a new chat.
+[verificacion-niveles]
+P: What verification levels are there?
+P: What do the verification badges mean?
+P: How do I get the green badge?
+P: What's the difference between verified email, phone and identity?
+P: What is the verified badge?
+P: How many types of verification are there?
+P: What is verifying for?
+P: What is the green check?
+K: verification, badge, levels, verified, check
+R: There are three levels: 1) confirmed email, 2) phone verified with an SMS code, and 3) identity verified with ID card or passport (the highest trust). Each level adds a visible badge to your profile and makes you more credible.
 
-[proponer-visita]
-P: Can I arrange a viewing from the chat?
-K: viewing, arrange, meet, appointment
-R: Yes, from the chat itself you can propose a day and time for a viewing, and the other person accepts or proposes another. That way it's all recorded in the conversation instead of getting lost in scattered messages.
+[verificacion-obligatoria]
+P: Is verification mandatory?
+P: Why should I verify my profile?
+P: What do I gain by verifying my profile?
+P: Do I have to verify my account?
+P: What happens if I don't verify?
+P: Do I need to upload my ID?
+R: It isn't mandatory, but verified profiles get more replies because they build trust. Confirming your email is required to write without limit.
 
-[no-contestan]
-P: Nobody replies to my messages
-K: no reply, ignored, no answer
-R: It's normal for not everyone to reply, especially in very busy cities. What helps a lot: a specific first message (mention something from their profile and say clearly what you're looking for and when), a complete and verified profile, and messaging at active hours. On each profile you can see their average response time and last seen.
+[verificar-telefono]
+P: How do I verify my phone?
+P: I don't get the SMS code
+P: The verification code is wrong
+P: How many characters does the code have?
+P: Does the code expire?
+P: How do I verify my number?
+P: The SMS doesn't arrive
+P: How long does the SMS take?
+P: I typed the phone wrong, what do I do?
+K: phone, sms, code, mobile
+R: Add your number and request the code: it's 6 characters (5 numbers and 1 letter) and expires in 15 minutes. If it doesn't arrive, check the prefix and signal and wait a minute before resending. If it still doesn't arrive, write to us from Contact.
 
-[ultima-conexion]
-P: What does "active now" mean?
-K: active now, last seen, online
-R: It shows whether that person is using the app right now, or when they last did. It saves you writing to abandoned accounts.
+[verificar-dni]
+P: How do I verify my identity with my ID?
+P: Why do you ask for my ID?
+P: Is it safe to upload my document?
+P: Who sees my ID?
+P: What do you do with the photo of my document?
+P: How do I verify my ID?
+P: Is it safe to send my identity document?
+P: Can I verify with my passport?
+P: What do you do with my ID?
+K: id, dni, passport, document, identity
+R: You upload a clear photo of your ID or passport and an administrator reviews it to grant the identity badge. The document is stored in a private space, only the review team sees it, it doesn't appear on your profile and it's deleted if you delete your account. We never ask for it in the chat.
 
-[chat-grupal]
-P: Is there a group chat?
-K: group chat, group conversation
-R: Yes. Every group has its own real-time chat to organise the search, with house rules, expense splitting and an unread counter. The group owner manages the members.
+[verificacion-rechazada]
+P: My identity verification was rejected
+P: Why don't they accept my document?
+P: Can I try verifying again?
+P: Why do you reject my document?
+P: My verification failed
+R: It's usually a blurry, glaring or cropped photo. Upload a complete, legible, valid document again. If it's rejected again, we'll tell you why and you can write to us from Contact.
 
-[borrar-conversacion]
-P: Can I delete a conversation?
-K: delete chat, remove conversation
-R: You can block the person so the conversation is no longer active and they can't write to you again. If you need specific messages removed for a justified reason, write to searchroomie@gmail.com.
+[insignias]
+P: What badges are there on Convivo?
+P: What does the ambassador badge mean?
+P: What is "Replies fast"?
+P: What do the profile icons mean?
+P: What is the ambassador badge?
+P: What does the blue badge mean?
+P: How many badges are there?
+R: Badges reflect trust and activity: verifications (email, phone, identity), "Verified flat" on listings, "Ambassador" for the university programme, and notes like "Usually replies in under 1 h".
 
-# =====================================================================
-# 8. MAP, SEARCH AND LISTINGS
-# =====================================================================
+[ver-mi-perfil-publico]
+P: How do others see my profile?
+P: Can I see my profile as others see it?
+P: What information is public?
+P: How do others see me?
+P: What information do they see about me?
+R: Others see your name, approximate age, photos, bio, preferences and verifications. Your email, phone, exact address and document are not visible.
 
-[como-mapa]
-P: How does the map work?
-K: map, area, search map, location
-R: The map shows available rooms across Spain, clustered where there are many together and with the price on the marker itself. You can search a city or neighbourhood, use your location and apply all the filters. You can also draw your own search area by hand.
+[quien-ha-visitado]
+P: Can I see who visited my profile?
+P: Where do I see visits to my profile?
+P: Who has seen my profile?
+P: How do I know who visited me?
+R: Yes, free for everyone, in Profile → Activity. You'll see who has recently looked at your profile, just as others see that you looked at theirs.
+
+[tu-ubicacion]
+P: Does it show my exact location?
+P: Can people tell where I live?
+P: Why does it ask for my location?
+P: Do they know where I live?
+P: Is my address shared?
+P: What do you do with my location?
+R: No. We only show the area or neighbourhood, never your address or exact position. Your device location is only used if you ask (for example, to centre the map or calculate a commute) and is not published.
+
+[idiomas]
+P: What languages is Convivo in?
+P: How do I change the language?
+P: Is Convivo available in Catalan, English, French or Italian?
+P: I want to use the app in English
+P: How do I change the app language?
+P: Is Convivo in English?
+P: Is it in Catalan?
+P: Is it in French or Italian?
+P: What language do I get emails in?
+K: language, catalan, english, french, italian, idioma
+R: Convivo is available in Spanish, Catalan, English, French and Italian. Change the language from the selector in the header or in Settings → App; it's saved to your account and also sets the language of the emails and alerts we send you.
+
+# ===== 4. ROOMMATCH, LIKES AND COMPATIBILITY =====
+
+[que-es-roommatch]
+P: What is RoomMatch?
+P: How does swiping work?
+P: What do the RoomMatch buttons mean?
+P: How do I get a match?
+P: Explain RoomMatch to me
+P: What is a match?
+P: How does swipe work?
+P: What do I do in RoomMatch?
+P: What does swiping right mean?
+P: What does matching mean?
+K: roommatch, match, swipe, like
+R: RoomMatch shows you compatible profiles and listings one at a time. Swipe right (or tap the heart) if you're interested and left if not. If the interest is mutual a match is created and the chat opens.
+
+[como-funciona-compatibilidad]
+P: How is the compatibility percentage calculated?
+P: What is the compatibility algorithm?
+P: What data does the algorithm use?
+P: Why do I get a low percentage with someone?
+P: What does the percentage mean?
+P: How do you know if we're compatible?
+P: How is compatibility calculated?
+P: Is the percentage reliable?
+K: compatibility, percentage, algorithm, calculation
+R: We compare what you've stated: budget versus price, area, dates, habits (tidiness, schedules, smoking, pets, guests) and what each of you wants. The more complete your profile, the more reliable. It doesn't use photos or third-party data and all profiles compete equally.
+
+[por-que-encajais]
+P: What is "Why you fit"?
+P: Why are you recommending this person?
+P: Where do I see the reasons for compatibility?
+P: Why would we make good flatmates?
+P: What are the compatibility reasons?
+R: Under the percentage we show 3 specific reasons with real data, for example: "It costs €520, within your €600 budget", "You both look in Gràcia" or "Same tidiness level".
+
+[no-salen-perfiles]
+P: No more profiles show up
+P: I ran out of profiles in RoomMatch
+P: Why does nobody appear?
+P: RoomMatch is empty
+P: Why are there no more people in RoomMatch?
+P: When do new profiles appear?
+P: I always see the same profiles
+K: no profiles, empty, nobody
+R: It happens when you've seen everyone compatible with your filters. Widen your area or budget, check your city is open and come back later: new profiles are added every day. You can also browse listings directly in Explore or the map.
+
+[limite-likes]
+P: How many likes can I give per day?
+P: It says I've reached the like limit
+P: What time do likes reset?
+P: Why is there a daily limit?
+P: Is there a like limit?
+P: It won't let me give more likes
+P: When do I get likes again?
+P: How many likes do I have per day?
+K: limit, likes, daily, reset, how many
+R: You can give up to 100 likes, 5 Super Likes and start 30 direct chats per day. The counter resets every day at 11:00 (Madrid time). The limits exist only to curb spam and automated accounts.
+
+[super-like]
+P: What is a Super Like?
+P: How many Super Likes can I give?
+P: What is the Super Like for?
+P: What does the other person see if I Super Like them?
+P: How do I give a Super Like?
+P: What does the Super Like do?
+P: How many Super Likes do I have?
+R: It's a way to stand out with someone you really like: that person sees that you gave them a Super Like. You get 5 per day (they renew at 11:00, Madrid time).
+
+[deshacer-swipe]
+P: Can I undo a swipe?
+P: I swiped left by accident
+P: I made a mistake and dismissed someone
+P: Can I go back in RoomMatch?
+P: I dismissed someone by mistake
+K: undo, back, mistake, dismiss
+R: Yes, right after swiping an "Undo" button appears to bring back the last profile. After that moment it can't be recovered, although it may show up again later.
+
+[quien-me-dio-like]
+P: How do I see who liked me?
+P: Can I see my received likes?
+P: Is it free to see who liked me?
+P: Where do I see who likes me?
+P: Can I see who liked me without paying?
+P: How do I return a like?
+K: received likes, who liked me, admirers
+R: In "Liked you" you see who has shown interest in you and can like them back instantly to match. It's free for everyone.
+
+[como-hago-match]
+P: How do I get more matches?
+P: I'm not getting matches, what can I improve?
+P: Tips to get more matches
+P: Why am I not getting likes?
+P: How do I get more likes?
+P: Why does nobody match with me?
+P: How do I make my profile stand out?
+R: Upload 3 or 4 sharp photos showing your face, write a specific bio, complete your profile and verify your phone or identity. Reply quickly, keep your location and budget realistic and use the Boost during busy hours.
+
+[boost]
+P: What is the Boost?
+P: How do I use the Boost?
+P: How long does the Boost last?
+P: How do I get extra Boosts?
+P: What is the Boost for?
+P: When can I use the Boost?
+P: How many Boosts do I have?
+K: boost, stand out, visibility, promote
+R: The Boost moves your profile up the queue of people in your area for 30 minutes and you can use it once a day. By inviting friends or being an ambassador you earn extra Boosts, which last 24 hours.
+
+[passport]
+P: What is Passport?
+P: Can I search in another city?
+P: I'm moving city, can I see profiles from there?
+P: How do I change city in the search?
+P: What is Passport for?
+K: passport, change city, other city, move
+R: Passport lets you set another city to see profiles from there and start meeting people before you move. For now it only works between open cities: Barcelona, Madrid and Valencia.
+
+[top-picks]
+P: What are Top Picks?
+P: What are the daily recommendations?
+P: What are the recommendations?
+P: What is "Top Picks"?
+R: They're the profiles most compatible with you according to the algorithm, highlighted at the top and renewed every day.
+
+[deal-breakers]
+P: Can I mark things I can't stand?
+P: I want to filter out smokers or pets
+P: How do I avoid incompatible profiles?
+P: Can I exclude smokers?
+P: Can I rule out people with pets?
+K: hard filters, smoker, pets, non-negotiable
+R: Yes. In Preferences you mark which habits don't suit you (for example smoking or pets) and the algorithm penalises or excludes those profiles. The clearer you are, the less time you waste.
+
+[editar-preferencias]
+P: How do I change my search preferences?
+P: I want to change my budget or area
+P: Where do I edit what I'm looking for?
+P: Where do I change my preferences?
+P: I want to change my budget
+P: I want to change the area where I search
+R: In Settings → Profile → Preferences you can change budget, area, dates, habits and what you're looking for. Changes apply straight away to RoomMatch and Explore.
+
+[match-desaparece]
+P: A match has disappeared
+P: Why can't I see someone I matched with?
+P: My match doesn't show in messages
+R: It may be because that person paused or deleted their account, blocked you, or had their account suspended. If you think it's a mistake, write to us from Contact.
+
+[modo-pareja]
+P: Can I look for a flat as a couple?
+P: What is couple mode?
+P: How do I link my profile with my partner?
+P: I'm looking for a flat with my partner
+P: How do I look for a room as a couple?
+K: couple, boyfriend, girlfriend, as a couple
+R: Yes. In Profile → Activity you create a "couple" group and invite your partner with a link; your profiles are shown together and both are taken into account when looking for a flat.
+
+[modo-amigos]
+P: Can I look for a flat with friends?
+P: What is friends mode?
+P: How many people can be in the group?
+P: I'm looking for a flat with my friends
+P: How many friends can I add?
+R: Yes. Create a "friends" group (up to 3 people) and invite the others with an invitation link that expires after 7 days. You'll search together and your profiles are shown as a group.
+
+[salir-grupo-pareja]
+P: How do I leave the couple or friends group?
+P: I no longer want to search with this person
+P: I want to leave the group
+R: Go to Profile → Activity and tap "Leave group". If only one person remains, the group is deleted automatically.
+
+[modo-erasmus]
+P: Is there an Erasmus mode?
+P: I'm going to study for a semester, how do I say so?
+P: Can I enter the dates of my stay?
+P: I'm an Erasmus student
+P: Are there options for short stays?
+P: I'll only be here a few months
+K: erasmus, semester, exchange, temporary stay
+R: Yes. Say in your profile that you're an exchange student and the dates of your stay: we then only suggest flats and flatmates available for that period.
+
+[cerca-universidad]
+P: Can I search for rooms near my university?
+P: Are there pages per university?
+P: I want to live near UPF/UB/UAM
+P: I'm looking for a room near the university
+P: Are there listings near my campus?
+K: university, campus, near, upf, ub, uam
+R: Yes. The room pages by university (24 campuses in Barcelona, Madrid and Valencia) show listings within 3.5 km with distance and approximate commute. You can also set your campus in Settings to see the commute on each listing.
+
+
+# ===== 5. EXPLORE, MAP, FILTERS AND TOOLS =====
+
+[explorar]
+P: What is Explore?
+P: Where do I see all the listings?
+P: How do I search rooms without swiping?
+P: I want to see a list of rooms
+P: Where do I see the list of listings?
+P: I want to see all the rooms
+P: What's the difference between Explore and RoomMatch?
+K: explore, list, listings, feed, search
+R: Explore is the list of listings with filters (price, area, expenses included, furnished, dates…). It's the alternative to RoomMatch if you prefer to see everything and choose yourself, and from there you can message the advertiser or request the room.
+
+[mapa]
+P: How do I use the map?
+P: Can I see listings on a map?
+P: How do I search by area on the map?
+P: Is there a listings map?
+P: How do I see rooms on the map?
+K: map, area, location, neighbourhood
+R: In the Map tab you see listings on the city map. Search a city or neighbourhood, or use your location, and move or zoom the map; each marker opens the listing.
 
 [dibujar-zona]
-P: Can I draw my search area?
-K: draw, polygon, area, zone
-R: Yes. On the map there's a tool to draw a polygon over the area you care about, and you'll only see listings inside it. Great when your criterion is "less than 15 minutes' walk from here" rather than a specific neighbourhood.
+P: Can I draw my search area on the map?
+P: How do I mark the area where I want to live?
+P: How do I delete the drawn area?
+P: How do I draw an area on the map?
+P: Can I search within a specific area?
+R: Yes. On the map turn on drawing and tap the corners of the area you like; you'll only see listings inside it. You can undo the last point or clear the whole area.
 
 [filtros]
-P: What filters can I use?
-K: filters, refine, criteria
-R: You can filter by price, area, move-in date, room type, private bathroom, furnished, bills included, pets, smoking, flatmates' age, household language, LGBTQ+ friendly, short stays, proximity to the metro or your university, and more.
+P: What filters are there?
+P: How do I filter by price?
+P: Can I search only rooms with a private bathroom?
+P: I only want furnished flats
+P: How do I use the filters?
+P: Can I filter by price?
+P: Can I filter by expenses included?
+K: filters, price, furnished, private bathroom, expenses
+R: You can filter by minimum and maximum price, radius, expenses included, furnished, private bathroom, lift, heating, dates and more. Use "Clear all" to start from scratch.
 
 [guardar-busqueda]
 P: Can I save a search?
-P: Will you notify me when something new appears?
-K: saved search, alerts, notify new
-R: Yes. Save your filters as a search and we'll alert you when a matching listing appears or when one of your favourites drops in price. It's the best way to avoid checking all day.
+P: How do I get alerts for new listings?
+P: How do I create a search alert?
+P: I want to be notified when something appears in my area
+P: How do I save my filters?
+P: I want alerts for new listings
+P: How do I get notified of new rooms?
+K: alert, saved search, notify
+R: Save your filters from Explore and in Profile → Alerts → Saved searches turn on the alert: we message you by email and push notification when a matching listing appears.
 
 [favoritos]
-P: How do I save a listing?
+P: How do I save a listing to favourites?
 P: Where are my favourites?
-K: favourites, save, bookmarks
-R: Tap the save icon on any profile or listing and it goes to your favourites list, reachable from Settings. From there you can also compare them.
+P: How do I remove a favourite?
+P: Where are my saved listings?
+P: How do I save a listing?
+R: Tap the save icon on the listing. Saved items are in Favourites and you can remove them with "Remove from saved".
 
 [comparador]
-P: Can I compare several flats?
-K: compare, comparison, side by side
-R: Yes. From your favourites you can put several listings side by side and compare price, size, extras and compatibility at a glance, without opening and closing tabs.
-
-[precio-medio]
-P: How do I know whether a price is expensive?
-P: What's the going rate in my area?
-K: average price, expensive, market
-R: On each listing we show the average price of similar rooms in that area, so you know whether it's above or below market before you negotiate.
+P: Can I compare rooms?
+P: How do I compare several listings?
+P: Where is the comparison tool?
+P: How do I compare rooms?
+P: Can I see two listings side by side?
+R: Save at least 2 rooms to favourites and open "Compare rooms": you'll see price, expenses, deposit, floor, orientation, amenities and commute side by side.
 
 [calculadora-gastos]
-P: What is the expenses calculator?
-P: How do I know the total cost?
-K: expenses, calculator, total cost, bills
-R: It adds up rent, utilities, service charges and deposit to give you the real cost per person per month. That way you compare listings by what you'll actually pay, not just the rent.
+P: What is the expenses calculator for?
+P: How do I split the flat's costs?
+P: How do I work out how much I'll pay in total?
+P: How much will the room cost me per month?
+P: Shared expenses calculator
+K: calculator, expenses, split, electricity, water, internet
+R: Enter rent, electricity, water, internet and other costs and the number of people: the calculator tells you how much each person pays per month. It's useful to compare the real cost of two rooms.
+
+[precio-medio]
+P: How do I know if the price is fair?
+P: What's the average price in the area?
+P: What is the suspicious price alert?
+P: Is this price expensive?
+P: How do I know if a room is cheap?
+P: Why does it warn me that the price is suspicious?
+K: fair price, average, cheap, suspicious, bargain
+R: On every listing we compare it with the area average. If it costs less than 60% of the average (with enough listings to compare), we warn you: it may be a real deal, but also a scam signal. Never pay anything before seeing the flat.
+
+[trayecto]
+P: Can I see how long it takes me to get to work or university?
+P: How do I set my daily destination?
+P: How accurate is the commute time?
+P: How long does it take from the flat to my work?
+P: Can I see the time to the university?
+P: How do you calculate the commute?
+K: commute, travel, time, distance, transport
+R: Yes. In Settings → App → "Where do you go every day?" you choose your campus or location, and on each listing you'll see the commute on foot, by bike and by public transport. It's an approximate estimate: it calculates the real distance and applies average speeds, without knowing lines or timetables.
+
+[ficha-convivencia]
+P: What is the living sheet?
+P: How do I introduce myself to the landlord?
+P: Can I download my profile as a PDF?
+P: What is the PDF sheet?
+P: How do I introduce myself to the owner?
+K: sheet, pdf, landlord, owner, introduce
+R: In Profile → Activity → "Living sheet" you generate a page with your photo, details, what you're looking for, habits, verifications, reviews and a QR to your profile. Tap Print to save it as a PDF and send it to the landlord.
+
+[contrato-checklist]
+P: Do you have a contract template?
+P: What is the move-in checklist?
+P: Can I print a room contract?
+P: Where do I download a room contract?
+P: What is the checklist?
+K: contract, checklist, move-in, template, deposit
+R: Yes: from the chat → menu → "Contract and move-in" you get a room rental contract template and a move-in checklist (room condition, inventory, meter readings) to print. They are guidance templates, not legal advice.
+
+[visitas]
+P: How do I propose a visit?
+P: How do I schedule seeing a room?
+P: Where do I see my visits?
+P: Do you remind me before the visit?
+P: How do I arrange to see a room?
+P: Where do I see my scheduled visits?
+P: Can I add the visit to my calendar?
+K: visit, calendar, meet, see flat, reminder
+R: From any chat tap the calendar button → "Propose visit" with a date and time. If the other person accepts, it goes into My visits with a reminder the day before and you can add it to your calendar (.ics).
+
+[compartir-fuera]
+P: Can I share a listing on WhatsApp?
+P: How do I share a profile or listing with a friend?
+P: Can I send a listing in the chat?
+P: How do I share a listing?
+P: Can I send a listing by WhatsApp?
+R: Yes. On any card tap "Share outside Convivo" (WhatsApp, Instagram, Telegram…) or "Share in a chat" to send it to a conversation. The recipient sees a preview with title, photo and price.
+
+[paginas-ciudad]
+P: What are the city and neighbourhood pages?
+P: Can I see listings without signing up?
+P: Do listings show up on Google?
+R: The public city, neighbourhood and university pages (for example, /habitaciones/barcelona) show listings with no account needed. To write, match or see more details you need to sign up.
+
+# ===== 6. POSTING A LISTING AND MANAGING IT =====
 
 [publicar-anuncio]
-P: How do I list my room?
-K: publish, listing, post room
-R: Choose the "Offering a room" mode and fill in the flat details: location, price, deposit, bills, square metres, floor, extras and room details. Add photos and, if you can, a video. The more complete it is, the more applications you'll get.
+P: How do I post a room?
+P: How do I create a listing?
+P: I have a free room, what do I do?
+P: What do I need to post?
+P: How do I advertise my room?
+P: I want to upload a listing
+P: What data does the listing ask for?
+P: How do I post my flat?
+K: post, listing, create, free room, offer
+R: Choose "I'm offering a room" and fill in the listing: photos, price, expenses, deposit, dates, amenities and house rules. The more good photos and clear details, the more requests. Posting is free and there's no commission.
 
 [cuesta-publicar]
-P: Does it cost money to post a listing?
-K: listing price, cost, free advert
-R: No, listing is free. We don't charge per advert, we don't force you to pay to be featured, and we take no commission when you rent. Subscriptions are optional and only give advantages inside the app.
+P: Does it cost to post a listing?
+P: Do you charge to highlight my room?
+P: How many listings can I have?
+P: Is it free to post a room?
+P: Do you charge commission for posting?
+R: No, posting is free with no commission. There are no charges to promote either: the free daily Boost gives you extra visibility.
 
-[solicitudes]
-P: What are applications?
-P: How do I manage who wants my room?
-K: applications, candidates, manage
-R: If you're offering a room, people can send you a formal application with whatever documentation you ask for. You see them all in an organised panel and can accept or reject; the person is notified automatically. Nobody gets lost among the chats.
+[editar-anuncio]
+P: How do I edit my listing?
+P: I want to change the price of my room
+P: How do I add or remove listing photos?
+P: How do I modify my listing?
+P: Can I change the listing price?
+R: Open your listing and tap "Edit": you can change price, dates, description and photos whenever you want. Editing it also counts as confirming it's still available.
+
+[caducidad-anuncio]
+P: Why are you asking if my room is still available?
+P: Why has my listing disappeared?
+P: My listing hid itself
+P: How often do I confirm it's still free?
+P: How do I republish my listing?
+P: Why isn't my listing showing any more?
+P: It asks me if my room is still available
+P: My listing is hidden, how do I reactivate it?
+P: Why does my listing get hidden?
+K: expiry, still available, hidden, disappeared, confirm
+R: Every 14 days we ask if the room is still free (in-app notice, push and email). If you don't answer within 3 days, the listing is hidden so we don't show flats that are already taken. One tap republishes it, and editing it counts as confirmation.
+
+[anuncio-alquilado]
+P: How do I mark my room as rented?
+P: I've rented my room, what do I do with the listing?
+P: I've already rented the room
+P: How do I remove my listing?
+R: Mark "found roomie" on your listing: it becomes "Rented" and stops showing in searches. If it doesn't work out, you can reactivate it.
 
 [estadisticas-anuncio]
-P: Can I see how many views my listing has?
-K: statistics, views, analytics
-R: Yes. If you're offering a room you get listing statistics: views received, likes and how they evolve. Useful for working out whether the problem is the price, the photos or the description.
+P: How do I see how many people have viewed my listing?
+P: What are the listing statistics?
+P: How do I know if my price is competitive?
+P: How many people see my listing?
+P: Where do I see the listing views?
+R: In Profile → Activity → Statistics you see views, likes, requests and how your price compares to the area average. Use it to adjust photos or price if there's little interest.
 
-[calendario-disponibilidad]
-P: How do I set when the room is available?
-K: availability, calendar, dates, free from
-R: In the listing you set the date it's available from and you can mark periods when it isn't. That saves you being contacted about impossible dates.
+[solicitudes-recibidas]
+P: What is a room request?
+P: How do I accept or reject a request?
+P: I got a request, what do I do?
+P: How do I formally request a room?
+P: How do I manage requests?
+P: What is "request room"?
+P: How do I ask for a room?
+K: request, book, petition, accept, reject
+R: A request is a formal petition to take the room, with a message, move-in date and, if you like, documentation (private). The advertiser receives it in Requests, can accept or reject it (with an optional reason) and you see its status: pending, accepted, rejected or withdrawn.
+
+[retirar-solicitud]
+P: Can I withdraw a request I sent?
+P: I no longer want the room, how do I cancel the request?
+P: How do I cancel my request?
+P: I want to withdraw my request
+R: Yes, in Requests → Sent tap "Withdraw" on the pending request. We notify the advertiser.
+
+[documentacion-privada]
+P: Can I attach my payslip to a request?
+P: Who sees the documentation I attach?
+P: Is attaching documents mandatory?
+P: What documents can I attach?
+P: Is the documentation I upload private?
+R: It's optional and private: only the person receiving your request sees it. Attach the minimum necessary (for example, proof of income) and redact data that isn't needed.
+
+[piso-verificado]
+P: What is "Verified flat"?
+P: How do I verify my flat?
+P: Why should I verify my listing?
+P: How is an address verified?
+P: How do I get the verified flat badge?
+P: What does verified flat mean?
+P: How do I verify my listing's address?
+K: verified flat, verify listing, address, geolocation
+R: The badge confirms the flat exists and is where the listing says. You verify from Statistics with a photo taken at the flat (its location is compared with the address and used only once) or with a video call with the team. Verified listings build more trust.
+
+[fotos-anuncio]
+P: What photos should I upload to my listing?
+P: How many photos does a good listing need?
+P: Can I upload photos from the internet?
+P: What photos do I put in my listing?
+P: How many photos can I upload to the listing?
+R: Your own sharp, well-lit photos: room, common areas, bathroom and kitchen. Don't upload images from other places: we compare photos between listings and review copied ones, and may suspend the account.
 
 [video-piso]
-P: Can I upload a video of the flat?
-K: video, tour, virtual
-R: Yes, you can add a video of the flat and also a personal intro video. Listings with video generate noticeably more trust and fewer wasted viewings.
+P: Can I do a video call to show the flat?
+P: Can I see the flat by video before going?
+P: Can I show the flat by video call?
+R: Yes, there's a video call in the chat: ideal for showing the room remotely or for the team to verify the flat. It starts with the camera icon and needs camera and microphone permission.
 
-# =====================================================================
-# 9. AI PROFILE ASSISTANT
-# =====================================================================
+[precio-anuncio]
+P: What price should I set for my room?
+P: How much does a room cost in my area?
+P: How much do I charge for my room?
+P: What price is reasonable?
+R: Check your area's average in the listing statistics. A price far below average causes distrust (and triggers the suspicious price alert) and one far above reduces requests.
 
-[asistente-que-es]
-P: What is the profile assistant?
-P: Do you have artificial intelligence?
-K: assistant, ai, artificial intelligence, auto bio
-R: It's an AI-powered helper for writing your profile. You give it four loose ideas about yourself and it returns several bio proposals in your language, plus a score for your profile with concrete tips to improve it. You pick the one you like and can edit it before saving.
+[gastos-incluidos]
+P: How do I say whether expenses are included?
+P: What is the deposit?
+P: How do I say expenses are included?
+P: How much is the deposit?
+R: In the listing you mark whether the price includes water, electricity and internet or they're extra, and the deposit (normally one or two months). Clarifying beforehand avoids misunderstandings with applicants.
 
-[asistente-quien]
-P: Who can use the profile assistant?
-P: Is the assistant free?
-P: Is the AI free?
-P: Do I have to pay to use the AI?
-P: Does the artificial intelligence cost money?
-K: assistant free, ai free, ai paid, who can, included
-R: The profile assistant is included in the paid plans, Plus and Pro. On the free plan you can of course write your bio by hand, but the AI help is one of the subscription benefits.
+[varias-habitaciones]
+P: Can I post several rooms from the same flat?
+P: I have several flats, can I advertise them all?
+R: Yes, each room is a separate listing with its own photos, price and statistics.
 
-[asistente-como]
-P: How do I use the profile assistant?
-P: Where is the AI button?
-P: I just paid, how do I activate the AI?
-P: How do I write my bio with AI?
-K: use assistant, where is it, activate ai, ai button, how ai works
-R: It's in Profile (Settings) → the "Bio" section, right under the text box: the "Write my bio with AI" button. Write four loose ideas about yourself (for example: "nurse, night shifts, tidy, I have a cat") and within seconds it proposes three bios with different tones, a profile score from 0 to 100, and concrete tips. Pick the one you like, edit it if you want, and save. Nothing is published until you hit save. If you've just subscribed, you also have a notification with the step-by-step explanation.
+[calendario-disponibilidad]
+P: How do I say when my room is available?
+P: Can I set an availability date?
+R: In the listing you set "Available from" and, if you like, until when. People searching with different dates won't see your listing among their matches.
 
-[asistente-datos]
-P: What does the AI do with what I write?
-P: Does the AI store my data?
-K: ai data, privacy ai, training
-R: We only send the minimum text needed to generate the proposal, never your email, phone or ID. The provider does not use those texts to train its models, and we only store the bio you decide to save.
 
-[asistente-limite]
-P: How many times can I use the assistant?
-K: assistant limit, how many times
-R: You get a generous number of generations per day, more than enough to get your bio right. If you hit the limit, it resets the next day.
+# ===== 7. CHAT AND MESSAGES =====
 
-[chatbot-que-es]
-P: Who am I talking to?
-P: Are you a human or a bot?
-K: bot, robot, human, person
-R: I'm Convivo's automated assistant. I look your question up in our FAQ knowledge base and give you the closest matching answer. I'm not a person, so if your case is unusual or I can't find anything, the best move is to email searchroomie@gmail.com and the team will reply.
+[como-chat]
+P: How does the chat work?
+P: How do I talk to someone?
+P: When can I write to a person?
+P: Can I write to someone without a match?
+P: How do I send a message?
+P: How do I talk to another user?
+P: Can I chat without a match?
+P: Where are my messages?
+K: chat, messages, write, talk, conversation
+R: When there's a match a chat opens. You can also start a direct chat with whoever posts a listing from Explore (up to 30 new direct chats per day). Messages arrive in real time and you see when they've been sent and read.
 
-# =====================================================================
-# 10. PERSONAL DATA AND PRIVACY
-# =====================================================================
+[no-contestan]
+P: They don't reply, what do I do?
+P: I've had no answer for days
+P: How long do people take to reply?
+P: Why doesn't the advertiser reply?
+P: Why don't they reply to me?
+P: How long do they take to reply?
+P: Nobody answers me
+R: They may not have seen your message or the room may already be rented. Write a specific message (who you are, when you'd move in, budget), wait a couple of days and, if there's no reply, move on to other options. If the person posts listings, you can see how quickly they usually reply.
+
+[enviar-fotos-chat]
+P: Can I send photos in the chat?
+P: How do I send an image?
+P: How do I send photos of the flat?
+P: How do I send a photo in the chat?
+P: Can I send images?
+R: Yes. Tap the image icon in the chat, pick the photo and send it. Images are compressed and have their location data removed before sending.
+
+[notas-de-voz]
+P: Can I send voice messages?
+P: How do I record a voice note?
+P: How do I cancel a voice note?
+P: How do I send an audio message?
+P: Can I send voice notes?
+R: Yes. Tap the microphone in the chat to record and then "Send voice note", or discard it before sending. You need to give microphone permission in the browser.
+
+[editar-borrar-mensaje]
+P: Can I edit a sent message?
+P: How do I delete a message?
+P: I made a typo, can I fix it?
+P: Can I delete a message I sent?
+P: How do I edit a message?
+R: Yes. In the message menu you have "Edit" and "Delete". A deleted message leaves a "Message deleted" notice in the conversation.
+
+[responder-reaccionar]
+P: Can I reply to a specific message?
+P: Can I react with an emoji?
+R: Yes. In the message menu you have "Reply" to quote it and "React" to add an emoji.
+
+[respuestas-rapidas]
+P: What are quick replies?
+P: How do I create message templates?
+P: I always answer the same thing, can I save it?
+P: How many quick replies can I have?
+P: How do I use reply templates?
+P: Where is the lightning button?
+K: templates, quick replies, save message
+R: It's the ⚡ button in the chat: you save up to 10 own templates for the questions you repeat (price, dates, house rules) and send them with a tap. There are 4 suggested to get you started and you can save what you're typing as a quick reply.
+
+[ultima-conexion]
+P: Can people see when I'm online?
+P: Can I hide my last seen?
+P: What does "seen" or "read" mean?
+R: It shows whether you're online or your recent activity. The "Read" indicator tells that the message has been seen. If you don't want it shown, you can pause your profile.
+
+[buscar-conversacion]
+P: How do I search a conversation?
+P: How do I find an old message?
+R: At the top of the message list there's a search box for conversations by name. When you open a chat, earlier messages load as you scroll up.
+
+[silenciar-chat]
+P: How do I mute a chat?
+P: I want to stop getting alerts from one conversation
+P: Can I turn off alerts for a specific chat?
+R: Alerts are controlled globally in Settings → Alerts (messages, matches, visits…). If someone is bothering you, block them: they'll stop writing to you and appearing in the app.
+
+[borrar-conversacion]
+P: How do I delete a conversation?
+P: Can I remove a chat?
+P: Is it also deleted for the other person?
+P: I want to delete all my messages
+R: You can delete specific messages you've sent from their menu. An entire conversation disappears when you block the other person, when either account is deleted or when you delete your account (all your messages are erased).
+
+[chat-grupal]
+P: How does the group chat work?
+P: How do I talk to my group?
+P: How do I create a chat for several people?
+R: Each group has its shared chat. Open it from Messages → Groups; all members see the same messages and you can send photos and voice notes as in a normal chat.
+
+[videollamada]
+P: How do I make a video call?
+P: The video call doesn't work
+P: I can't see my camera
+P: Is a video call safe?
+P: It says "Could not connect"
+P: Can I make video calls?
+P: How do I call by video?
+P: The video call won't connect
+P: I can't hear anything in the video call
+K: video call, call, camera, microphone, webrtc
+R: Tap the camera icon in the chat; the other person gets an incoming-call notice. The call goes straight between browsers. If it fails, grant camera and microphone permission, try another network (some company or university networks block video calls) and make sure you both have the app open.
+
+[tarjeta-compartida]
+P: What is a profile or listing card in the chat?
+P: How do I share a listing with someone in the chat?
+R: You can send a card with a profile or listing inside a conversation; the recipient can open it directly. It's used to recommend a flat to a friend or introduce a potential flatmate.
+
+[mensaje-con-enlace]
+P: Why do I get a warning on a message with a link?
+P: They tell me not to click the link
+P: Why does it flag my message as suspicious?
+P: Why is there a warning on the message?
+P: What does "this message contains an external link" mean?
+K: link, warning, suspicious, scam, detector
+R: We detect messages that ask for advance payments, take the conversation outside Convivo or contain external links, and warn the recipient. It's not an accusation: it's protection. Don't enter payment details or passwords on links you receive.
+
+[limite-mensajes]
+P: It says I've reached the message limit
+P: Why can't I send more messages?
+P: How many messages can I send?
+P: Is there a daily message limit?
+P: I can't send more messages
+R: There's a limit of 60 messages per minute against bots. If you haven't confirmed your email there's also a maximum of 30 messages per day until you do: confirm your email and it disappears.
+
+[mensaje-no-enviado]
+P: My message says "Not sent"
+P: The message stays on sending
+P: My messages aren't sending
+P: Why isn't my message sending?
+P: My message doesn't arrive
+R: Check your connection and tap "Retry" on the message. If it keeps failing, refresh the page; if you've reached the daily message limit, confirm your email.
+
+[notificacion-mensaje]
+P: Why am I not notified of new messages?
+P: I don't get chat notifications
+R: Turn on notifications in Settings → Alerts and allow browser or app notifications. On mobile, check that "Do not disturb" isn't on and that the installed app has permission.
+
+# ===== 8. GROUPS, INVITATIONS AND AMBASSADORS =====
+
+[grupos-invitar]
+P: How do I create a group?
+P: How do I invite my friends to my group?
+P: How does the invitation link work?
+P: How long does the invitation link last?
+P: How do I invite someone to my group?
+P: How do I create a search group?
+K: group, invite, link, friends, join
+R: In "I'm looking for a group" create the group and share the invitation link (via WhatsApp, for example). Whoever opens it joins after signing in. Couple or friends invitations expire after 7 days.
+
+[grupos-abiertos]
+P: How do I find a group to join?
+P: What are open groups?
+P: I want to join a group that's looking for a flat
+P: Where do I see groups with spots?
+P: I want to join a group
+R: Open groups are those that still have spots. Go to "Discover open groups", look at their members and ask to join; the creator accepts or declines.
+
+[referidos]
+P: How do I invite friends to Convivo?
+P: What do I get if I invite someone?
+P: Where is my invitation link?
+P: How many Boosts do I get for inviting?
+P: How do I invite a friend?
+P: What reward is there for inviting?
+K: referrals, invite, code, boosts, reward
+R: In Profile → Activity you have your invitation link. Each person who signs up with it adds an extra Boost for you (and for them), and you see how many you've brought.
+
+[embajadores]
+P: What is the ambassador programme?
+P: How do I become an ambassador at my university?
+P: What do I get for being an ambassador?
+P: How do I become an ambassador?
+P: What is a university ambassador?
+K: ambassador, university, programme, campus
+R: It's for students who want to help their university discover Convivo. Apply on the /embajadores page (university, motivation, Instagram); if approved you get the "Ambassador" badge, 5 Boosts and your link with the sign-up count.
+
+[reseñas]
+P: How do reviews work?
+P: Can I leave someone a review?
+P: Why can't I review this person?
+P: How do I leave a review?
+P: Where do I see my reviews?
+R: You can only review someone you've had a real conversation with: that way we avoid fake reviews. Reviews appear on the profile and on the living sheet.
+
+[quitar-resena]
+P: I got an unfair review
+P: Can I delete a review about me?
+R: If a review breaks the rules (insults, personal data or falsehoods), report it and we'll review it. Negative but legitimate reviews aren't removed.
+
+# ===== 9. SAFETY AND SCAMS =====
+
+[seguridad-quedadas]
+P: Is it safe to meet someone from Convivo?
+P: Safety tips for viewing a flat
+P: How do I avoid scams?
+P: What precautions should I take?
+P: I'm going to see a room, what should I know?
+P: Is it safe to meet strangers?
+P: What should I do before seeing a flat?
+P: Tips for renting safely
+K: safety, meet, visit, precaution, tips
+R: Meet first via chat or video call, visit the flat in daytime and accompanied if you can, tell someone where you're going and don't sign or pay anything before visiting the flat. Be wary if they can't show it to you in person or by video call.
+
+[estafas-comunes]
+P: What scams exist with room rentals?
+P: How do I recognise a scam?
+P: They ask for a deposit before I see the flat, is that safe?
+P: Is it normal to be asked for money in advance?
+P: How do I spot a scam?
+P: What signs does a fake listing have?
+P: They ask me to transfer money before seeing the flat
+P: What is the reservation scam?
+P: Can I pay by Bizum?
+K: scam, fraud, deposit, advance, bizum, transfer
+R: Scam signs: they ask for a "reservation" before you see the flat, prices far below market, urgency, excuses not to show the room (they're "abroad"), payments by Bizum or transfer to strangers and moving the conversation outside the app. Never pay without seeing the flat and signing a contract.
+
+[pedis-dinero]
+P: Are you going to ask me for money or bank details?
+P: Someone said they're from the Convivo team and asks me to pay
+P: Does Convivo ever ask for my password?
+P: Will Convivo ask me for money?
+P: Will anyone on the team ask for my passwords?
+R: Never. Convivo doesn't ask you for passwords, codes, bank details or money by message. If someone claims to be the team and asks, it's a scam: report it and let us know.
+
+[bloquear-usuario]
+P: How do I block someone?
+P: I want a person to stop writing to me
+P: What happens when I block a user?
+P: Can I unblock someone?
+P: How do I block a user?
+P: How do I stop seeing someone?
+K: block, stop, harassment, unblock
+R: On the profile or chat tap "Block". You'll stop seeing each other across the app and they can't write to you. You can block and report at the same time so we review the case.
+
+[denunciar-usuario]
+P: How do I report a user?
+P: How do I report a fake profile?
+P: Someone insulted me, what do I do?
+P: I want to report a listing
+P: How do I report someone?
+P: Where is the report button?
+P: I want to report a profile
+K: report, abuse, fake, harassment
+R: Use "Report" on the profile, listing or chat (also from RoomMatch with one tap), choose the reason and add details. No evidence is required: the team reviews the case and acts if it breaks the rules.
+
+[que-pasa-denuncia]
+P: What happens when I report someone?
+P: Does the other person know I reported them?
+P: How long do you take to review a report?
+P: What happens after reporting?
+P: Is the report anonymous?
+R: Reports are confidential: the other person doesn't know who made it. The team reviews it and, depending on severity, warns, removes content or suspends the account. If it's an emergency or a crime, also call the police (091/112).
+
+[contenido-ilegal]
+P: What content is forbidden?
+P: What is forbidden in Convivo?
+P: What are the community rules?
+R: Forbidden: harassment, discrimination, false data or impersonation, scams, spam, nudity and violent content, and sharing other people's data without permission. Breaking them can mean account suspension.
+
+[perfil-falso]
+P: How do I know if a profile is real?
+P: I think this profile is fake
+P: How do I trust a listing?
+R: Look at the badges (email, phone, identity, "Verified flat"), whether there are reviews and how they respond. Be wary of unverified profiles in a hurry to be paid. If in doubt, report it.
+
+[robo-identidad]
+P: Someone is pretending to be me
+P: They used my photos on another profile
+P: What do I do if I'm being impersonated?
+R: Report the fake profile with the reason "impersonation" and write to us from Contact with a link to the profile. We review it as a priority.
+
+[acoso]
+P: I'm being harassed, what do I do?
+P: I received offensive messages or threats
+R: Block the person, report them in the app and keep screenshots. If there are threats or you feel in danger, call 112; in Spain you can also contact 016 in cases of gender violence. We'll act on the account.
+
+[sospecho-fraude-anuncio]
+P: A listing looks like fraud, what do I do?
+P: What if I already paid a deposit to a scammer?
+R: Report the listing in the app so we remove it and make no more payments. If you've already paid, contact your bank as soon as possible to try to stop the transfer and file a report with the police or Guardia Civil with screenshots and payment details.
+
+[menores-seguridad]
+P: What if I see a minor in the app?
+P: I think this person is underage
+R: Convivo is only for people over 16. Report the profile with the reason "underage" and we'll review it and remove it if appropriate.
+
+
+# ===== 10. PRIVACY AND DATA =====
 
 [que-datos]
-P: What data do you store about me?
-K: data, information, store, collect
-R: Only what's needed for the app to work: your profile data (name, age, location, living preferences and photos), your email, your phone if you choose to give it, your messages and your activity in the app. It's all detailed in the privacy policy, linked in the footer.
+P: What data do you keep about me?
+P: What information do you collect?
+P: What do you use my data for?
+P: What information do you collect?
+P: What do you know about me?
+K: data, privacy, information, collect
+R: We keep what you provide (account, profile, preferences, photos, messages, listings) and minimal technical data so the service works and is secure (sessions, devices, security logs). We use it to provide the service, protect the community and comply with the law. The detail is in the Privacy policy.
 
 [vendeis-datos]
 P: Do you sell my data?
 P: Do you share my information with third parties?
-K: sell data, third parties, share
-R: We do not sell your personal data. We only share the minimum necessary with the providers that run the service (hosting, email delivery, payment gateway), always under a data protection agreement. We never sell your information to advertisers.
+P: Who has access to my data?
+P: Do you sell my information?
+P: Do you share my data with companies?
+R: We don't sell your personal data. We only share what's essential with the providers that run the service (hosting and database at Vercel and Supabase) under contract, and with the authorities when the law requires it.
 
 [quien-ve-mi-perfil]
 P: Who can see my profile?
 P: Is my profile public?
-K: who sees, public, visible
-R: Registered users we show it to based on compatibility, plus anyone who opens your profile link if you share it yourself. We never show your email, phone, full surname or exact address: locations on the map are approximate.
+P: Can people see me without an account?
+P: Is my profile public?
+P: Who sees my photos?
+R: Your profile is seen by people with an account who match your filters. Room listings can be seen on public pages, but without contact details. You can pause your profile at any time.
 
 [telefono-visible]
-P: Is my phone number visible?
-K: phone visible, number, private
-R: No. Your phone number is never shown to other users. We only use it to verify your account and to prevent duplicate accounts.
-
-[ubicacion-exacta]
-P: Is my exact address shown on the map?
-K: address, exact location, map privacy
-R: No. Flat locations on the map are shown approximately. You share the exact address yourself, by chat, with whoever you choose and whenever you choose.
+P: Is my phone shown to other users?
+P: Can they see my email?
+R: No. Your phone and email are never shown to other users; they're only used to verify you and send you alerts. Communication happens through the app's chat.
 
 [derechos-rgpd]
-P: Can I request my data?
-P: What are my data rights?
-K: gdpr, rights, access, portability
-R: Yes. You have the right to access, correct, delete, restrict processing of, object to and port your data. You can delete your account directly from Settings, and for anything else write to searchroomie@gmail.com from your account email.
+P: How do I exercise my data protection rights?
+P: I want to access, correct or delete my data
+P: What rights do I have over my data?
+P: Can I ask you to delete my data?
+P: What are my GDPR rights?
+P: How do I ask for my data to be deleted?
+P: How do I exercise the right of access?
+K: gdpr, rights, access, rectification, erasure, portability, objection
+R: You have the rights of access, rectification, erasure, objection, restriction and portability. You can download your data and delete your account yourself from Settings; for any other right write to {{email}} and we'll reply within the legal deadline (one month). If you're not satisfied, you can complain to the data protection authority.
+
+[descargar-datos]
+P: How do I download my data?
+P: Can I export my information?
+P: I want a copy of everything you have about me
+P: How do I get a copy of my data?
+P: I want to export my data
+K: download, export, portability, copy
+R: In Settings → Security → "Download my data" you get a JSON file with your profile, preferences, activity and messages. It's your portability right and it's free.
 
 [cuanto-guardais]
 P: How long do you keep my data?
-K: how long, retention, period
-R: For as long as your account is active. If you delete it, we erase your personal data, except what we're legally required to keep (billing, for example) or the bare minimum needed to stop someone removed for serious safety reasons from signing up again.
-
-[cookies]
-P: What cookies do you use?
-P: How do I change my cookie consent?
-K: cookies, consent, banner
-R: We use the technical cookies needed for your session to work and, only if you accept, analytics and advertising ones. You can change your choice at any time from the cookies link in the footer, where everything is explained in detail.
+P: How long are logs kept?
+P: Is old data deleted?
+P: How long do you retain my data?
+P: When do you delete the logs?
+R: We keep your data while you have the account. If you delete it, it's erased. Security and device logs are kept for 12 months and resolved technical errors for 6 months; afterwards they're deleted automatically.
 
 [donde-datos]
 P: Where is my data stored?
-K: where, servers, europe
-R: On servers within the European Union, with encryption in transit and access control. The privacy policy lists the providers we use.
+P: Is the data in the European Union?
+P: What servers do you use?
+R: On Supabase servers (database and file storage) and Vercel (the application). You can see the providers and safeguards in the Privacy policy.
+
+[cookies]
+P: What cookies does Convivo use?
+P: Why does the cookie banner appear?
+P: How do I change my cookie choice?
+P: Do you use advertising cookies?
+P: Do you use cookies?
+P: How do I reject cookies?
+P: How do I change the cookie consent?
+K: cookies, banner, consent, tracking
+R: We use a technical session cookie (needed to keep you signed in) and local storage for your preferences (language, theme). Our own analytics respects your choice and uses no cookies or IP. You can change your choice in the cookie policy with the "Change consent" button.
+
+[analitica]
+P: Do you track me?
+P: What analytics do you use?
+P: Do you use Google Analytics?
+P: Can I avoid being tracked?
+P: Do you use analytics?
+P: Do cookies follow me?
+R: We measure visits with our own counter, without cookies, without storing your IP and respecting "Do Not Track". If you choose "Essential only" in the banner, not even that. We don't use Google Analytics.
 
 [menores-datos]
-P: What about minors' data?
-K: minors, under 16, child protection
-R: We don't allow accounts for under-16s. If we find one, we delete it along with its data. If you believe an account belongs to a minor, report it or write to us.
+P: What do you do with minors' data?
+P: My child has signed up, what do I do?
+R: The service is for people over 16. If someone below that age has signed up, write to us from Contact and we'll delete the account and its data.
 
-# =====================================================================
-# 11. LANGUAGES, DEVICES AND NOTIFICATIONS
-# =====================================================================
+[chats-privados]
+P: Do you read my messages?
+P: Are my chats private?
+R: Chats are between the people taking part. We don't read them routinely; they're only reviewed if there's a report or a fraud signal, and by authorised staff.
 
-[idiomas]
-P: What languages is it available in?
-P: Can I change the language?
-K: languages, translated, change language
-R: The app is fully available in eleven languages: English, Spanish, Portuguese, French, German, Arabic, Catalan, Basque, Galician, Mandarin Chinese and Italian. You can change it from the selector at the top or in Settings, and it's remembered for next time.
+[ia-datos]
+P: Do you use artificial intelligence with my data?
+P: Is there AI in Convivo?
+R: Compatibility calculation and the scam detector are our own rules and algorithms, with no external AI services and no sending your data to third parties. The help chatbot runs in your browser with a question-and-answer base.
 
-[idioma-arabe]
-P: Does it work right-to-left in Arabic?
-K: arabic, rtl, right to left
-R: Yes. When you choose Arabic, the whole interface switches to right-to-left reading.
+[derecho-olvido]
+P: What happens to the data if I delete my account?
+P: Are my photos deleted when I delete the account?
+R: When you delete your account, profile, photos, messages, matches, listings and uploaded documents are erased. Only what the law requires may be kept, blocked and for the minimum time.
+
+[reclamacion]
+P: Where do I complain if I disagree with how my data is handled?
+P: Which authority can I complain to?
+R: You can first write to {{email}}. If that doesn't satisfy you, you can complain to the Spanish Data Protection Agency (aepd.es) or, in Catalonia, the Catalan Data Protection Authority (apdcat.cat).
+
+[aviso-legal]
+P: Where are the legal notice and terms?
+P: Who owns the website?
+P: Where do I read the terms of use?
+R: The Legal notice, Privacy policy, Cookie policy and Terms of use are in the website footer and at /legal. They're available in Spanish, Catalan, English, French and Italian.
+
+# ===== 11. APP, NOTIFICATIONS AND TECHNICAL PROBLEMS =====
 
 [hay-app-movil]
-P: Do you have a mobile app?
+P: Is there a mobile app?
+P: How do I install Convivo on my phone?
+P: How do I install the app on iPhone?
+P: How do I install it on Android?
+P: Can I install it on my computer?
+P: Is there an app for iPad or tablet?
+P: How do I download the app?
+P: How do I install Convivo on Android?
+P: How do I install Convivo on iPhone?
+P: How do I install it on iPad?
+P: How do I install it on Windows or Mac?
+P: Do I have to download it from a store?
+K: app, install, mobile, iphone, android, ipad, download, pwa
+R: Convivo installs as an app from the browser, with no store, and takes very little space. Android and computer (Chrome/Edge): tap "Install" or the icon in the address bar. iPhone and iPad: in Safari, Share → "Add to Home Screen". Safari on Mac: File → "Add to Dock". The "Install app" button in the header guides you.
+
+[app-tiendas]
 P: Is it on Google Play or the App Store?
-P: Is there an Android app?
-P: Is there an iPhone app?
-P: How do I install the app?
-K: app, mobile, download, play store
-R: Convivo runs in the browser and can be installed on your phone like an app: open the site on your phone and choose "add to home screen". It takes up very little space, works just like an app and supports notifications.
+P: Will there be a native app?
+P: Is it on the App Store?
+P: Is it on Google Play?
+R: We're preparing the Android, iOS and desktop apps; meanwhile the version installable from the browser has the same features. We'll announce it when they're in the stores.
 
 [notificaciones]
 P: How do I turn on notifications?
-P: I'm not getting alerts
-K: notifications, alerts, push
-R: When you first come in we ask permission to send notifications; if you declined, you can enable it in your browser or phone settings for this site. Inside the app, Settings lets you choose what to be notified about: likes, messages or search alerts.
+P: I don't get notifications
+P: How do I turn notifications off?
+P: What alerts do you send me?
+P: How do I turn on alerts?
+P: How do I turn off notifications?
+P: I don't receive push notifications
+K: notifications, push, alerts
+R: In Settings → Alerts you turn each type on or off (messages, matches, visits, saved searches, weekly summary) by email or push. You must allow notifications in the browser; on iPhone and iPad they only work with the app installed on the home screen.
+
+[resumen-semanal]
+P: What is the weekly summary?
+P: I get an email every Monday, how do I stop it?
+R: It's a weekly email with your news (new matches, messages and matching listings). You can turn it off in Settings → Alerts.
 
 [no-molestar]
-P: What is Do Not Disturb mode?
-K: do not disturb, mute, dnd
-R: It's a mode that silences alerts while it's on. It switches itself off automatically at 8:00 the next morning, so you don't accidentally leave it on forever.
+P: Can I mute notifications at night?
+P: Is there a "do not disturb" mode?
+R: You can choose which alerts you receive in Settings → Alerts and, on your phone, use the system's Do Not Disturb mode to silence the whole app.
 
 [modo-oscuro]
 P: Is there a dark mode?
-K: dark mode, theme
-R: Yes. You can switch between light and dark themes with the button at the top, and your preference is saved.
+P: How do I turn on dark mode?
+P: How do I change the app theme?
+P: Can I put the app in dark mode?
+P: How do I switch to light mode?
+R: Yes. In Settings → App (or from the theme icon) you choose light, dark or follow the system.
 
 [funciona-ordenador]
 P: Does it work on a computer?
-K: computer, desktop, pc, tablet
-R: Yes, it works on phone, tablet and computer, in both portrait and landscape. It's designed mobile-first but adapts to any screen.
+P: Is there a web version?
+P: Can I use Convivo from the browser?
+P: Can I use it from a PC?
+P: Does it work in the browser?
+R: Yes. It works in any modern browser (Chrome, Edge, Safari, Firefox) on computer, mobile and tablet, and adapts to each screen.
+
+[navegadores]
+P: Which browsers are supported?
+P: Does it work in Firefox or Safari?
+P: Does it work in an old browser?
+R: It works in recent versions of Chrome, Edge, Firefox and Safari. In very old browsers the chat, video calls or passkeys may fail: update your browser.
 
 [sin-internet]
 P: Does it work offline?
-K: offline, no internet, connection
-R: You need a connection to browse profiles and chat, since everything happens in real time. Installed as an app some parts load faster, but internet is required to use it.
+P: Can I use it without a connection?
+R: You need a connection to see profiles and chat. If you lose the network you'll see a notice and what was already loaded; everything returns when the connection does.
 
-# =====================================================================
-# 12. REVIEWS, REFERRALS AND OTHER FEATURES
-# =====================================================================
+[app-no-carga]
+P: The app doesn't load
+P: The screen is blank
+P: The page keeps loading
+P: Something isn't working, what do I do?
+P: The page won't open
+P: The app doesn't work
+P: Blank screen when opening
+P: The app freezes
+K: not loading, error, blank screen, slow, fails, bug
+R: Refresh the page (Ctrl/Cmd + Shift + R), check your connection and try another tab or browser. If it's the installed app, close it completely and open it again. If it persists, tell us from Contact which device and browser you use and what happened.
 
-[reseñas]
-P: How do reviews work?
-P: Can I rate someone?
-P: I want to review a flatmate
-P: How do I leave a rating?
-K: reviews, rate, stars, ratings
-R: You can leave a review of 1 to 5 stars and up to 150 characters, but only for people you've matched with or spoken to in the chat. That stops fake reviews from people who don't know you at all.
+[app-lenta]
+P: The app is very slow
+P: Photos take a long time to load
+R: Try another network (Wi-Fi), close other tabs and update your browser. Photos are served compressed in WebP to stay light; if it's still slow, let us know your device and connection.
 
-[quitar-reseña]
-P: Someone left me an unfair review
-P: Can a review be removed?
-K: unfair review, remove review, fake
-R: If a review breaks the rules (insults, personal data, obvious lies), report it or write to searchroomie@gmail.com with the details and we'll review it. We don't remove reviews just for being negative if they're legitimate.
+[error-generico]
+P: I get "Something went wrong. Try again"
+P: An error appears, what does it mean?
+P: Why does it say "something went wrong"?
+P: I get an error when saving
+R: It's a temporary connection or server failure. Wait a few seconds and retry. We log errors automatically to fix them; if it's persistent, write to us from Contact saying what you were doing.
 
-[referidos]
-P: What do I get for inviting friends?
-P: Is there a referral programme?
-K: referral, invite friends, reward
-R: Every person who signs up with your link earns you days of premium benefits and brings you closer to the ambassador badge. Your link is in Settings.
+[camara-microfono]
+P: It won't let me use the camera or microphone
+P: The browser doesn't ask for camera permission
+R: Allow camera and microphone from the padlock icon in the address bar and reload the page. On iPhone, also check Settings → Safari or the installed app.
 
-[modo-pareja]
-P: Can we search as a couple?
-P: What is couple mode?
-K: couple, two people, partner
-R: Yes. You each keep your own profile, one sends the pairing link and the other accepts. From then on you can post listings together, see shared chats and appear as a couple in searches, which is what you need to be offered flats that accept two people.
+[ubicacion-permiso]
+P: It won't let me use my location
+P: It says the location couldn't be obtained
+R: Allow location from the browser's padlock icon and check that the device's GPS is on. You can type the city or neighbourhood by hand without sharing your location.
 
-[modo-erasmus]
-P: Is it useful for Erasmus?
-P: Is there anything for short stays?
-K: erasmus, short term, season, students
-R: Yes. You can mark your profile as Erasmus or short-stay and set the semester, then filter for people and flats in the same situation. You also get message translation and the household-language filter.
+[actualizar-app]
+P: How do I update the app?
+P: Do I have the latest version?
+R: The app updates itself: when you open it, it downloads the latest version. If you see something old, close and reopen the installed app or reload the page.
 
-[cerca-universidad]
-P: Can I search near my university?
-K: university, campus, metro, transport
-R: Yes, you can filter by proximity to universities and to the metro, which is usually what really matters when you're making that trip every single day.
-
-[prompts]
-P: What are the profile prompts?
-K: prompts, profile questions
-R: They're short questions you can answer on your profile ("my ideal Sunday is...") so people get to know you beyond the raw data. They're great for breaking the ice.
-
-[quiz]
-P: What is the personality quiz?
-K: quiz, test, personality
-R: A short questionnaire about living habits that sharpens your compatibility with everyone else and gives people a quick idea of what you're like at home. It's optional.
-
-[video-presentacion]
-P: Can I add an intro video?
-K: intro video, presentation
-R: Yes, you can add a short video introducing yourself. It builds far more trust than photos alone, especially if you're flat-hunting from another city.
-
-[encontre-piso]
-P: I've already found a flat, what now?
-P: How do I stop appearing?
-K: found, already have flat, done
-R: Tick "I've found a roomie" in Settings and you'll stop appearing in searches while keeping your account in case you need it later. And if it went well, leave a review for the person you met — it helps everyone else.
-
-# =====================================================================
-# 13. CONTACT AND INCIDENTS
-# =====================================================================
+# ===== 12. CONTACT AND MISCELLANEOUS =====
 
 [contacto]
-P: How can I contact you?
-P: Do you have a contact email?
-P: I want to talk to a human
-K: contact, email, support, team
-R: Write to searchroomie@gmail.com. You can do so Monday to Sunday, 24 hours a day, and the team will get back to you. It's the direct line for incidents, account questions, payments, privacy or suggestions.
+P: How do I contact you?
+P: I want to talk to someone on the team
+P: What is the support email?
+P: Where can I write to you?
+P: I need help from a person
+P: How do I talk to support?
+P: What is your email?
+P: Where is the contact form?
+K: contact, support, help, email, talk
+R: Use the form on the Contact page or write to {{email}}. We reply as soon as possible, normally within one or two working days. For a safety emergency, use the app's report button.
 
 [horario-atencion]
-P: What are your opening hours?
-P: When can I write to you?
-P: When does support close?
-P: Do you answer at weekends?
-P: Are you open on holidays?
-K: hours, availability, when, opening
-R: You can write to searchroomie@gmail.com at any time, Monday to Sunday, 365 days a year. We read every email and the team will get back to you.
+P: What are your support hours?
+P: How long do you take to reply?
+R: We attend by email and form. We normally reply within one or two working days; safety reports are reviewed as a priority.
 
 [telefono-contacto]
-P: Do you have a customer service phone number?
-P: Do you have WhatsApp?
-P: Are you on social media?
-P: Is there a live chat with a person?
-K: phone, call, number
-R: For now support is by email, at searchroomie@gmail.com. That way everything is in writing and we can review your case properly with the information in front of us.
+P: Do you have a support phone?
+P: Can I call you?
+R: For now support is by email and the Contact form, to keep a record and help you better.
 
 [reportar-error]
-P: I found a bug, where do I report it?
-P: The app isn't working properly
-K: bug, error, broken, not working
-R: Write to searchroomie@gmail.com telling us what happened, on which screen, and with which device and browser. A screenshot helps enormously and saves us a lot of time fixing it.
+P: How do I report a bug?
+P: I found a fault in the app
+P: I found a bug
+P: Something doesn't work right
+R: Write to us from Contact: what you were doing, what you expected, what happened, and your device and browser. Screenshots help a lot.
 
 [sugerencias]
-P: Can I suggest an improvement?
-P: I have an idea for the app
-K: suggestion, idea, feature request
-R: Yes, and we love getting them. Write to searchroomie@gmail.com with your idea. A good part of what's in the app came from user suggestions.
+P: I have an idea to improve Convivo
+P: Where do I send suggestions?
+R: We love to get them: write to us from Contact with your idea. We read them all and use them to decide what to build.
 
 [prensa]
 P: I'm a journalist, who do I talk to?
-P: Do you have a press contact?
-K: press, media, journalist, partnership
-R: Email searchroomie@gmail.com stating the outlet and what you need, and we'll get back to you.
+P: Is there a contact for press or collaborations?
+P: I want to collaborate with Convivo
+R: Write to {{email}} with the subject "Press" or "Collaboration" and tell us your proposal.
 
-[app-no-carga]
-P: The site is slow or won't load
-K: slow, won't load, loading error
-R: Try reloading the page, closing and reopening the app, and checking your connection. If it persists, try another browser and write to searchroomie@gmail.com telling us your device and browser.
+[quien-esta-detras]
+P: Who is behind Convivo?
+P: Who created the app?
+R: Convivo is an independent project that aims to make shared housing and living together easier. The owner's details are in the Legal notice.
+
+[nombre-convivo]
+P: Why is it called Convivo?
+P: Was it called BuscoRoomie before?
+R: Convivo is the project's current name (you may have known it as BuscoRoomie). The final name and domain will be announced before the public launch.
 
 [no-resuelto]
-P: You haven't answered my question
-P: This doesn't help
-P: I want to talk to the team
-K: not resolved, doesn't help, human, something else
-R: Sorry I couldn't help. Write to searchroomie@gmail.com with the details of your case: you can do it Monday to Sunday, 24 hours a day, and the team will get back to you.
-
-[gracias]
-P: Thanks
-P: Perfect, thank you very much
-K: thanks, thank you, great, ok
-R: You're welcome. If anything else comes up, I'm here. And if you need to speak to a person from the team, write to searchroomie@gmail.com.
+P: You haven't solved my question
+P: I need more help
+P: This doesn't help me
+P: I want to talk to a human
+P: I can't find my answer
+P: My question isn't here
+R: Sorry about that. Write to us from the Contact page with your question and we'll reply personally. The more detail you give, the faster we can help.
 
 [hola]
 P: Hello
 P: Hi
 P: Good morning
-K: hi, hello, hey, greetings
-R: Hi, I'm the Convivo assistant. I can help with questions about plans, modes, your profile, safety, privacy or how the app works. What would you like to know?
+P: Hey
+P: Anyone there?
+P: Good afternoon
+P: Good evening
+P: Hi, how are you?
+R: Hi! I'm Convivo's assistant. Ask me anything about the app (account, profile, RoomMatch, listings, chat, safety…) and I'll help.
 
-# =====================================================================
-# 12. NEW FEATURES AND ACCOUNT
-# =====================================================================
+[gracias]
+P: Thanks
+P: Thank you very much
+P: Perfect, thanks
+P: Okay, great
+R: You're welcome! If you need anything else, I'm here.
 
-[mostrar-contrasena]
-P: Can I see the password I'm typing?
-P: How do I show the password?
-P: Is there a button to reveal the password?
-K: show password, reveal password, eye, hide password
-R: Yes. On the log in, sign up and reset password screens there's an eye icon inside the password field. Tap it to show or hide what you type, so you can make sure there are no typos before continuing.
+[adios]
+P: Goodbye
+P: See you later
+P: Bye
+R: See you soon! Good luck with your search.
 
-[requisitos-contrasena]
-P: What are the password requirements?
-P: Why won't it let me register with my password?
-P: What password can I use?
-K: password requirements, secure password, uppercase number, register
-R: When you sign up we ask for a password of at least 6 characters that contains at least one uppercase letter, one lowercase letter and one number. You also have to type it twice and both must match. You'll see a checklist that turns green as you meet each requirement.
+[quien-eres]
+P: Are you a robot?
+P: Are you a person?
+P: What are you?
+P: Are you artificial intelligence?
+R: I'm Convivo's help assistant. I'm not a person or a generative AI: I search a base of frequent questions and give you the closest answer. If I can't find it, I'll point you to the team.
 
-[notas-de-voz]
-P: Can I send voice notes?
-P: How do I send audio in the chat?
-P: Can I send voice messages?
-K: voice note, audio, record, microphone, voice message
-R: Yes. In the chat, when the message field is empty, the button on the right is a microphone: tap to record your voice note (up to 2 minutes) and send it. You can cancel it before sending with the trash icon. The other person listens to it with a player inside the conversation.
 
-[no-inicio-sesion-google]
-P: I can't log in with Google
-P: The Google button gives me an error
-P: I get "provider is not enabled" with Google
-K: google, log in, provider is not enabled, login error
-R: If tapping "Continue with Google" shows an error like "provider is not enabled", it means Google sign-in isn't turned on yet in the server configuration. In the meantime you can create your account and log in with your email and password as normal; Google sign-in will be enabled later.
+# ===== 13. TIPS FOR SHARING A FLAT =====
+
+[que-es-roomie]
+P: What is a roomie?
+P: What does roommate mean?
+P: What is a flatmate?
+R: A roomie (or roommate) is the person you share a flat with. At Convivo we aim for you to fit with them in budget, area and habits so living together works.
+
+[elegir-companero]
+P: How do I choose a good flatmate?
+P: What should I ask a potential flatmate?
+P: How do I know if we'll live well together?
+P: Tips for choosing a roomie
+R: Talk about schedules, cleaning, guests, noise, smoking, pets and how to split costs before deciding. Look at the compatibility percentage and the "Why you fit" reasons, and if you can, do a video call or an in-person visit.
+
+[primer-mensaje]
+P: What do I write in the first message?
+P: How do I break the ice?
+P: Ideas to start a conversation
+P: How do I introduce myself to an advertiser?
+R: Introduce yourself in two or three sentences: who you are, what you do, when you'd like to move in and what you liked about the listing or profile. Avoid a plain "hi, is it still available?": specific messages get more replies.
+
+[que-preguntar-visita]
+P: What should I ask when visiting a room?
+P: What do I check when viewing a flat?
+P: Checklist for a visit
+R: Ask about the contract and its length, the deposit, which expenses are extra, the house rules, the condition of the installations and appliances, heating, noise and who lives there. Take photos of the condition and don't pay anything before signing.
+
+[normas-piso]
+P: What rules do shared flats usually have?
+P: How do we agree house rules?
+P: How do we organise cleaning?
+R: It's best to agree in writing on cleaning (rotas), guests and overnight stays, noise and hours, smoking, pets and cost sharing. A group chat with the rules avoids many conflicts.
+
+[reparto-gastos]
+P: How do we split electricity, water and internet?
+P: What expenses does each person pay?
+P: How is the bill divided between flatmates?
+R: The most common way is to split electricity, water and internet equally between tenants, or proportionally if the rooms are very different. Use Convivo's expenses calculator to see the real cost per person.
+
+[fianza]
+P: What is the deposit?
+P: How much is the deposit for a room?
+P: When is the deposit returned?
+P: Can I pay the deposit before seeing the flat?
+R: It's a guarantee handed over when signing, normally one or two months, and returned at the end if there's no damage. Don't pay it before seeing the flat and signing a contract; keep the receipt and photos of the initial condition.
+
+[contrato-habitacion]
+P: Do I need a contract to rent a room?
+P: What should a room contract include?
+P: What's the difference between renting a room and a flat?
+R: A written contract with the parties, price, duration, deposit, expenses and rules is always advisable. A room rental is usually governed by the Civil Code rather than the housing leasing law. For legal questions, consult a professional.
+
+[empadronamiento]
+P: Can I register as a resident at the flat?
+P: Does the landlord have to let me register?
+R: It's a procedure agreed with the person renting and worth clarifying before signing if you need it (for example for paperwork or grants). Check your town hall's rules.
+
+[mascotas]
+P: Can I have a pet in the flat?
+P: How do I say I have a cat or a dog?
+P: I don't want to live with pets
+R: State it in your profile and preferences: it's taken into account in compatibility. If you're looking for a flat with a pet, filter listings that allow them and say so in your first message.
+
+[fumadores]
+P: Can I search for non-smoking flats?
+P: I'm a smoker, how do I say so?
+R: Mark in your profile whether you smoke and whether you mind others smoking at home; in preferences you can exclude profiles with that habit.
+
+[invitados-pareja-visitas]
+P: What about guests or my partner at home?
+P: Can I bring guests to the flat?
+R: It's one of the rules most worth discussing at the start: how often, overnight stays and notice. In your profile you state your position and Convivo takes it into account for compatibility.
+
+[horarios-ruido]
+P: How do I state my schedule?
+P: I work nights, how do I say so?
+P: I'm an early riser, is that taken into account?
+R: In your habits you say whether you're an early bird or a night owl and how much noise you tolerate: the algorithm uses it to suggest people with similar schedules.
+
+[conflicto-compañero]
+P: I have a conflict with my flatmate
+P: What do I do if there are living problems?
+P: My flatmate doesn't pay their share
+R: Talk calmly and in writing, recalling the agreed rules. If it isn't resolved, you can ask the contract holder to mediate. Convivo isn't a party to the contract and can't settle disputes, but you can report conduct that breaks our rules.
+
+[subarrendar]
+P: Can I sublet my room?
+P: I'm a tenant and want to rent out a room
+R: To sublet you need the owner's authorisation (normally in writing in the contract). Without permission you could have a legal problem; make sure before posting.
+
+[seguro-hogar]
+P: Do I need home insurance?
+P: Who pays the flat's insurance?
+R: Home insurance is usually taken out by the owner or contract holder; some tenants also take contents or liability cover. Agree on it before moving in.
+
+[mudanza]
+P: Can you help me with the move?
+P: Are there moving services?
+R: Convivo doesn't handle moves. Before moving in, do the move-in checklist (room condition, inventory, meter readings) you'll find under Contract and move-in in the chat.
+
+[precio-habitacion-ciudad]
+P: How much does a room cost in Barcelona?
+P: How much does a room cost in Madrid?
+P: How much does a room cost in Valencia?
+R: It depends on the neighbourhood and conditions. On every listing you see the price against the area average, and on the city and neighbourhood pages (/habitaciones/…) you can compare real listings.
+
+# ===== 14. FREQUENT USE QUESTIONS (MISC) =====
+
+[ocultar-perfil-a-alguien]
+P: Can I hide my profile from a specific person?
+P: How do I stop someone seeing me?
+R: Block that person: you'll stop seeing each other across the app. You can also pause your profile temporarily.
+
+[desbloquear]
+P: How do I unblock someone?
+P: I blocked a person by mistake
+R: Write to us from Contact saying whom you want to unblock and we'll handle it. Meanwhile you won't see or message each other.
+
+[match-roto]
+P: Can I undo a match?
+P: I want a conversation to disappear
+R: If you don't want to keep talking, block the person; the match and chat disappear for both. If it was a mistake, ask us for help from Contact.
+
+[perfil-no-aparece]
+P: My profile isn't shown to other people
+P: Nobody sees me, why?
+P: I get no likes at all
+R: Check that your profile isn't paused, that you have photos and complete preferences, that your city is open and that you haven't marked "found roomie". Profiles without a photo or with little information are shown less.
+
+[anuncio-no-aparece]
+P: My listing doesn't show in Explore
+P: I posted the room and can't see it
+P: Why does nobody see my listing?
+R: Check that it isn't hidden by expiry, marked as rented or paused, and that it has photos, price and location. Sometimes it takes a moment to appear; if it takes longer, write to us from Contact.
+
+[email-notificaciones-spam]
+P: I get too many emails
+P: How do I stop receiving Convivo emails?
+P: How do I unsubscribe from emails?
+R: In Settings → Alerts you can turn off each type of email alert (matches, messages, weekly summary, saved searches). Security emails (confirmation, password) keep arriving.
+
+[cambiar-ciudad]
+P: I'm moving, how do I change my city?
+P: How do I change the area where I search?
+P: I want to search in another city
+R: Change the area in Settings → Profile → Preferences. To look at another city without changing your profile, use Passport (between Barcelona, Madrid and Valencia).
+
+[perfil-visto-por-quien]
+P: Do I show as "seen" when I look at a profile?
+P: Do they know I looked at their profile?
+R: Yes, whoever has the visits section turned on can see who visited their profile. If you prefer not to appear, pause your profile.
+
+[hora-reinicio]
+P: What time do the daily limits reset?
+P: When do Super Likes renew?
+R: At 11:00 Madrid time, every day.
+
+[seguridad-convivo]
+P: Is Convivo safe?
+P: Can I trust the app?
+P: How do you protect my account?
+R: We protect your account with a strong password, optional two-step verification, passkeys, new-device alerts and anti-abuse limits. We also verify profiles and flats, detect scam messages and review every report. Even so, always follow safety precautions when meeting.
+
+[como-se-financia]
+P: How do you make money?
+P: What does Convivo live on?
+R: For now it's a project with no revenue: everything is free. In the future there may be discreet ads, but we won't charge for the essentials.
+
+[trabaja-con-nosotros]
+P: Are there job offers at Convivo?
+P: I want to work with you
+R: If you'd like to collaborate, write to us from Contact telling us who you are and how you could help.
+
+[desactivar-geolocalizacion]
+P: How do I turn off location?
+P: I want to revoke location permission
+R: From the browser's padlock icon (or the system settings for the installed app) you can deny location. Convivo keeps working; you'll just type the city or neighbourhood by hand.
+
+[correo-falso-convivo]
+P: I received a suspicious email from Convivo
+P: How do I know if an email is from Convivo?
+R: Convivo never asks for passwords, codes or payments by email. If in doubt, don't click links: open the app by typing the address yourself and forward the email to us from Contact.
+
+[enlace-caducado]
+P: The link has expired
+P: It says "invalid or expired link"
+R: Confirmation, recovery and invitation links expire for security. Request a new one from the relevant screen (confirm email, forgot password) or ask for the invitation to be resent.
+
+[invitacion-grupo-caducada]
+P: The group invitation doesn't work
+P: They tell me the group is already full
+R: Invitations expire after 7 days and groups have a maximum size (2 for couples, 3 for friends). Ask whoever invited you to generate a new link or check there's room.
+
+[ya-tengo-roomie-pero-sigo]
+P: I still get messages although I found a flat
+P: How do I stop people from writing to me?
+R: Mark "found roomie" or pause your profile to stop appearing, and block anyone who keeps writing if it bothers you.
+
+[dos-dispositivos]
+P: Can I use Convivo on two devices at once?
+P: Can I sign in on my phone and computer?
+R: Yes. Your session is valid on several devices and messages sync. You can see and close sessions in Settings → Security.
+
+[cuenta-compartida]
+P: Can I share my account with my partner?
+P: Can two people use the same account?
+R: No: each person must have their own account. To search together use couple or friends mode, which links your profiles.
+
+[eliminar-foto-dni]
+P: I uploaded my ID by mistake
+P: Can I withdraw the document I uploaded?
+R: Write to us from Contact with your account and we'll delete it. Remember it's never shown on your profile.
+
+[busqueda-por-texto]
+P: Can I search by neighbourhood or street?
+P: How do I search a specific neighbourhood?
+R: In Explore and the map type the city or neighbourhood (for example, Malasaña or Gràcia) in the search box and pick the area; you can adjust the radius.
+
+[ayuda-donde]
+P: Where do I find help?
+P: Where is the help chat?
+P: How do I open the assistant?
+R: The help button (question-mark icon in the header on mobile, or the floating button on desktop) opens this assistant on any screen.
+
+[cerrar-chat-ayuda]
+P: How do I close the help chat?
+P: How do I restart the conversation with you?
+R: Tap the X in the header to close it, or the circular arrow to start a new conversation.
+
+[version-app]
+P: What version of Convivo do I have?
+P: Is there anything new in the app?
+R: Convivo updates automatically, so you always have the latest version. We announce important news in the app and by email.
+
+[accesibilidad]
+P: Is the app accessible?
+P: Does it work with a screen reader?
+P: Can I increase the text size?
+R: We work to make Convivo accessible: it can be used with a keyboard and screen reader, has good contrast and dark mode, and respects browser zoom. If you find a barrier, tell us from Contact.
+
+[recomendar-amigo]
+P: How do I recommend Convivo to a friend?
+P: I want to share the app
+R: Share your invitation link from Profile → Activity: your friend signs up with it and you both earn a Boost.
+

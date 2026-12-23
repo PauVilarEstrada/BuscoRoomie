@@ -1,5 +1,6 @@
+import { tx } from "../lib/tx";
+import { useSeo } from "../lib/useSeo";
 import { useState } from "react";
-import { Link } from "react-router";
 import { Trans, useTranslation } from "react-i18next";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -17,9 +18,11 @@ import { ButtonLink } from "../components/ui/Button";
 import AdSlot from "../components/ui/AdSlot";
 import LanguageSelect from "../components/ui/LanguageSelect";
 import Modalidades from "../components/landing/Modalidades";
+import LegalLinks from "../components/legal/LegalLinks";
 import SupportChat from "../components/support/SupportChat";
 import Counter from "../components/landing/Counter";
 import { useThemeStore } from "../stores/themeStore";
+import { SITE } from "../lib/site";
 
 /* ---------- animación de entrada reutilizable ---------- */
 const fadeUp = {
@@ -67,8 +70,8 @@ function PhoneMockup() {
                 <span className="rounded-full bg-white/20 px-2 py-0.5 text-[10px] font-bold text-white backdrop-blur">
                   {t("home.phone.badge")}
                 </span>
-                <p className="mt-1 font-bold text-white">Laura, 24</p>
-                <p className="text-xs text-white/80">Gràcia · {t("home.phone.price")}</p>
+                <p className="mt-1 font-bold text-white">{tx("Laura, 24")}</p>
+                <p className="text-xs text-white/80">{tx("Gràcia ·")}{" "}{t("home.phone.price")}</p>
               </div>
             </div>
             <motion.span
@@ -76,7 +79,7 @@ function PhoneMockup() {
               transition={{ duration: 4.5, times: [0, 0.5, 0.65, 0.76], repeat: Infinity, repeatDelay: 1 }}
               className="absolute top-4 left-3 -rotate-12 rounded-md border-4 border-emerald-300 px-2 py-0.5 text-lg font-extrabold text-emerald-300"
             >
-              LIKE
+              "LIKE"
             </motion.span>
           </motion.div>
           {/* Botones */}
@@ -119,7 +122,7 @@ function Faq() {
   const faqs = t("home.faq.items", { returnObjects: true }) as { q: string; a: string }[];
   const [open, setOpen] = useState<number | null>(0);
   return (
-    <div className="mx-auto max-w-2xl divide-y divide-zinc-200 rounded-2xl border border-line bg-white dark:divide-zinc-800">
+    <div className="mx-auto max-w-2xl divide-y divide-line rounded-2xl border border-line bg-surface">
       {faqs.map((f, i) => (
         <div key={f.q}>
           <button
@@ -153,6 +156,7 @@ function Faq() {
 /* ================= LANDING ================= */
 export default function Landing() {
   const { t } = useTranslation();
+  useSeo({ title: tx("Encuentra tu roomie ideal"), description: tx("Encuentra habitación, roomie o grupo con quien alquilar en Barcelona, Madrid y Valencia. Compatibilidad real, chat y mapa. 100 % gratis."), path: "/" });
   const { theme, toggleTheme } = useThemeStore();
 
   const steps = t("home.steps.items", { returnObjects: true }) as { title: string; desc: string }[];
@@ -210,21 +214,18 @@ export default function Landing() {
             >
               <Euro size={13} /> {t("home.hero.badge")}
             </motion.span>
-            <motion.h1
-              initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 }}
+            {/* Sin animación de entrada: es el elemento más grande (LCP) y debe pintarse en cuanto hay HTML. */}
+            <h1
               className="mt-5 text-[40px] font-bold leading-[1.05] tracking-tight sm:text-5xl lg:text-[60px]"
             >
               {t("home.hero.title")}{" "}
               <span className="bg-gradient-to-r from-brand-600 via-brand-500 to-accent-500 bg-clip-text text-transparent">
                 {t("home.hero.title_accent")}
               </span>
-            </motion.h1>
-            <motion.p
-              initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.12 }}
-              className="mt-5 max-w-lg text-lg text-muted"
-            >
+            </h1>
+            <p className="mt-5 max-w-lg text-lg text-muted">
               {t("home.hero.subtitle")}
-            </motion.p>
+            </p>
             <motion.div
               initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}
               className="mt-8 flex flex-col gap-3 sm:flex-row"
@@ -263,7 +264,7 @@ export default function Landing() {
         {/* ===== BANDA DE MÉTRICAS ===== */}
         <section className="py-6">
           <motion.div {...fadeUp}
-            className="grid grid-cols-2 gap-4 rounded-3xl border border-line bg-white p-6 text-center sm:grid-cols-4">
+            className="grid grid-cols-2 gap-4 rounded-3xl border border-line bg-surface p-6 text-center sm:grid-cols-4">
             {[
               { to: 3, suffix: "", label: metricLabels.modalidades },
               { to: 15, suffix: "+", label: metricLabels.criteria },
@@ -271,7 +272,7 @@ export default function Landing() {
               { to: 0, prefix: "", suffix: " €", label: metricLabels.commission },
             ].map((s) => (
               <div key={s.label}>
-                <p className="text-3xl font-extrabold text-brand-500">
+                <p className="text-3xl font-extrabold text-brand-500 dark:text-brand-300">
                   <Counter to={s.to} suffix={s.suffix} prefix={s.prefix ?? ""} />
                 </p>
                 <p className="mt-1 text-xs text-muted">{s.label}</p>
@@ -289,7 +290,7 @@ export default function Landing() {
             {steps.map((step, i) => {
               const Icon = STEP_ICONS[i] ?? Flame;
               return (
-                <motion.div key={step.title} {...fadeUp} transition={{ duration: 0.5, delay: i * 0.1 }} className="relative rounded-3xl border border-line bg-white p-6">
+                <motion.div key={step.title} {...fadeUp} transition={{ duration: 0.5, delay: i * 0.1 }} className="relative rounded-3xl border border-line bg-surface p-6">
                   <span className="absolute top-4 right-5 text-4xl font-extrabold text-zinc-100 dark:text-zinc-800">
                     {i + 1}
                   </span>
@@ -327,7 +328,7 @@ export default function Landing() {
                     const Icon = FEATURE_ICONS[gi]?.[i] ?? Sparkles;
                     return (
                       <motion.div key={item.title} {...fadeUp} transition={{ duration: 0.45, delay: (i % 3) * 0.06 }}
-                        className="rounded-3xl border border-line bg-white p-6 transition-shadow hover:shadow-lg">
+                        className="rounded-3xl border border-line bg-surface p-6 transition-shadow hover:shadow-lg">
                         <span className="mb-4 grid h-11 w-11 place-items-center rounded-xl bg-brand-50 text-brand-500 dark:bg-brand-500/10 dark:text-brand-400">
                           <Icon size={22} />
                         </span>
@@ -360,7 +361,7 @@ export default function Landing() {
               const Icon = TRUST_ICONS[i] ?? ShieldCheck;
               return (
                 <motion.div key={item.title} {...fadeUp} transition={{ duration: 0.45, delay: (i % 3) * 0.06 }}
-                  className="rounded-3xl border border-line bg-white p-6">
+                  className="rounded-3xl border border-line bg-surface p-6">
                   <span className="mb-4 grid h-11 w-11 place-items-center rounded-xl bg-emerald-50 text-emerald-600 dark:bg-emerald-500/10 dark:text-emerald-400">
                     <Icon size={22} />
                   </span>
@@ -381,7 +382,7 @@ export default function Landing() {
           <div className="grid gap-4 sm:grid-cols-3">
             {METROS.map((m) => (
               <a key={m.id} href={`/habitaciones/${m.id}`} className="card group p-6 transition hover:-translate-y-0.5 hover:shadow-[var(--shadow-pop)]">
-                <MapPin className="text-brand-600" />
+                <MapPin className="text-brand-600 dark:text-brand-300" />
                 <p className="mt-4 text-xl font-bold">{m.name}</p>
                 <p className="mt-1 text-sm text-muted">{m.neighborhoods.slice(0, 4).join(", ")}…</p>
                 <p className="mt-4 text-sm font-semibold text-brand-600 group-hover:underline dark:text-brand-300">{t("home.cities.cta", "Ver habitaciones")} →</p>
@@ -430,7 +431,7 @@ export default function Landing() {
           <div className="grid gap-4 md:grid-cols-3">
             <motion.a
               {...fadeUp}
-              href="mailto:searchroomie@gmail.com"
+              href={`mailto:${SITE.email}`}
               className="group flex flex-col justify-between rounded-3xl bg-gradient-to-br from-brand-500 to-brand-700 p-8 text-white md:col-span-2"
             >
               <div>
@@ -443,12 +444,12 @@ export default function Landing() {
                 </p>
               </div>
               <p className="mt-6 text-2xl font-extrabold break-all group-hover:underline sm:text-3xl">
-                searchroomie@gmail.com
+                {SITE.email}
               </p>
             </motion.a>
 
             <motion.div {...fadeUp} transition={{ duration: 0.5, delay: 0.08 }} className="flex flex-col gap-4">
-              <div className="flex-1 rounded-3xl border border-line bg-white p-6">
+              <div className="flex-1 rounded-3xl border border-line bg-surface p-6">
                 <span className="mb-4 grid h-11 w-11 place-items-center rounded-xl bg-brand-50 text-brand-500 dark:bg-brand-500/10 dark:text-brand-400">
                   <Clock size={22} />
                 </span>
@@ -457,7 +458,7 @@ export default function Landing() {
                   {t("home.contact.hours_desc")}
                 </p>
               </div>
-              <div className="flex-1 rounded-3xl border border-line bg-white p-6">
+              <div className="flex-1 rounded-3xl border border-line bg-surface p-6">
                 <span className="mb-4 grid h-11 w-11 place-items-center rounded-xl bg-emerald-50 text-emerald-600 dark:bg-emerald-500/10 dark:text-emerald-400">
                   <ShieldCheck size={22} />
                 </span>
@@ -490,12 +491,7 @@ export default function Landing() {
       {/* Footer */}
       <footer className="border-t border-line py-8 text-center text-sm text-muted">
         <p>{t("landing.footer")}</p>
-        <div className="mt-3 flex flex-wrap justify-center gap-4">
-          <a href="/legal/privacidad.html" className="hover:text-fg hover:underline">{t("legal.privacy")}</a>
-          <a href="/legal/cookies.html" className="hover:text-fg hover:underline">{t("legal.cookies")}</a>
-          <Link to="/legal/terms" className="hover:text-fg hover:underline">{t("legal.terms")}</Link>
-          <a href="mailto:searchroomie@gmail.com" className="hover:text-fg hover:underline">searchroomie@gmail.com</a>
-        </div>
+        <LegalLinks className="mt-3 justify-center" />
         <p className="mx-auto mt-4 max-w-2xl px-4 text-xs text-subtle">
           {t("home.footer_disclaimer")}
         </p>

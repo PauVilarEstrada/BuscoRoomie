@@ -16,5 +16,5 @@
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["server", "api", "scripts", "tests", "shared"]
+  "include": ["server", "api", "scripts", "tests", "shared", "src/lib/faqBot.ts"]
 }

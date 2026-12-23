@@ -113,7 +113,7 @@ export default function UsersSection({ overview, onChange }: { overview: admin.A
                           <button onClick={() => openUser(u)} className="text-left hover:text-brand-500">
                             <span className="font-semibold">{u.name} {u.last_name ?? ""}</span>
                             {u.is_banned && <span className="ml-2 rounded-full bg-red-100 px-1.5 text-[10px] font-bold text-red-600 dark:bg-red-500/10">{t("adm.banned_badge")}</span>}
-                            {u.is_admin && <span className="ml-1 rounded-full bg-brand-100 px-1.5 text-[10px] font-bold text-brand-600 dark:bg-brand-500/10">{t("adm.admin")}</span>}
+                            {u.is_admin && <span className="ml-1 rounded-full bg-brand-100 px-1.5 text-[10px] font-bold text-brand-600 dark:text-brand-300 dark:bg-brand-500/10">{t("adm.admin")}</span>}
                             <span className="block text-xs text-subtle">{u.location} · {u.role ?? t("adm.no_mode")}</span>
                           </button>
                         </td>
@@ -133,7 +133,7 @@ export default function UsersSection({ overview, onChange }: { overview: admin.A
             <div className="overflow-hidden rounded-2xl border border-line">
               {stats.map((s) => (
                 <button key={s.blocked_id} onClick={() => openDetail(s)}
-                  className="flex w-full items-center gap-3 border-b border-line bg-white px-4 py-3 text-left last:border-0 hover:bg-surface-2 dark:hover:bg-zinc-800/60">
+                  className="flex w-full items-center gap-3 border-b border-line bg-surface px-4 py-3 text-left last:border-0 hover:bg-surface-2">
                   <div className="min-w-0 flex-1">
                     <p className="font-semibold">{s.name}
                       {s.banned && <span className="ml-2 rounded-full bg-red-100 px-2 py-0.5 text-[10px] font-bold text-red-600 dark:bg-red-500/10">{t("adm.banned_badge")}</span>}
@@ -199,7 +199,7 @@ export default function UsersSection({ overview, onChange }: { overview: admin.A
                   [t("adm.us_reviews"), userStats.reviews],
                 ] as [string, number][]).map(([label, val]) => (
                   <div key={label} className="rounded-xl bg-surface-2 p-3 text-center">
-                    <p className="text-xl font-extrabold text-brand-500">{val}</p>
+                    <p className="text-xl font-extrabold text-brand-500 dark:text-brand-300">{val}</p>
                     <p className="text-[11px] text-subtle">{label}</p>
                   </div>
                 ))}
@@ -209,7 +209,7 @@ export default function UsersSection({ overview, onChange }: { overview: admin.A
             )}
 
             <Link to={`/u/${userDetail.id}`} onClick={() => setUserDetail(null)}
-              className="mt-4 block text-center text-sm font-semibold text-brand-500 hover:underline">
+              className="mt-4 block text-center text-sm font-semibold text-brand-500 dark:text-brand-300 hover:underline">
               {t("adm.view_public_profile")}
             </Link>
           </>

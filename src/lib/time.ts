@@ -1,3 +1,4 @@
+import { tx } from "./tx";
 /** Utilidades de fecha para el chat y las listas. */
 
 const DAY_MS = 86_400_000;
@@ -14,8 +15,8 @@ export function timeOf(iso: string, locale?: string): string {
 export function dayLabel(iso: string, locale?: string): string {
   const d = new Date(iso);
   const now = new Date();
-  if (sameDay(d, now)) return "Hoy";
-  if (sameDay(d, new Date(now.getTime() - DAY_MS))) return "Ayer";
+  if (sameDay(d, now)) return tx("Hoy");
+  if (sameDay(d, new Date(now.getTime() - DAY_MS))) return tx("Ayer");
   if (now.getTime() - d.getTime() < WEEK_DAYS * DAY_MS) return d.toLocaleDateString(locale, { weekday: "long" });
   return d.toLocaleDateString(locale, { day: "numeric", month: "short", year: "numeric" });
 }

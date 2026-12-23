@@ -1,0 +1,17 @@
+# Configuración de gitleaks. Extiende las reglas por defecto y solo ignora
+# las contraseñas FICTICIAS de las pruebas automáticas (no protegen ningún dato real).
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Contraseñas de prueba de tests, E2E y prueba de carga"
+condition = "OR"
+paths = [
+  '''^tests/''',
+  '''^e2e/''',
+  '''^scripts/load-test\.ts$''',
+]
+regexes = [
+  '''convivir-es-genial-42''',
+  '''carga-de-prueba-2026''',
+]

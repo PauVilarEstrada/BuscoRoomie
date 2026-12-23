@@ -1,3 +1,4 @@
+import { tx } from "../../lib/tx";
 import { useTranslation } from "react-i18next";
 import type { StayLength, GenderPref, GroupStatus, Occupation } from "../../types/db";
 import { Field, TextInput, Select, Toggle, Slider, ChipsInput } from "../../components/ui/forms";
@@ -9,7 +10,7 @@ import {
   stayLengthLabel, genderPrefLabel, groupStatusLabel, bedTypeLabel, occupationLabel,
 } from "../../lib/labels";
 
-const ORIENTATIONS = ["Exterior", "Interior", "Norte", "Sur", "Este", "Oeste"];
+const ORIENTATIONS = [tx("Exterior"), tx("Interior"), tx("Norte"), tx("Sur"), tx("Este"), tx("Oeste")];
 const ORIENTATION_I18N: Record<string, string> = {
   Exterior: "rf.orient.exterior", Interior: "rf.orient.interior", Norte: "rf.orient.north",
   Sur: "rf.orient.south", Este: "rf.orient.east", Oeste: "rf.orient.west",
@@ -350,7 +351,7 @@ export function ProviderForm({ data, onChange }: { data: ProviderData; onChange:
       <Slider label={t("rf.schedule_flat")} value={data.schedule} onChange={(v) => set("schedule", v)} minLabel={t("rf.sched_min")} maxLabel={t("rf.sched_max")} />
       <Field label={t("rf.describe_flat")}>
         <textarea rows={3} required value={data.flat_bio} onChange={(e) => set("flat_bio", e.target.value)}
-          className="w-full rounded-xl border border-line bg-white px-4 py-2.5 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20" />
+          className="w-full rounded-xl border border-line bg-surface px-4 py-2.5 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20" />
       </Field>
     </div>
   );
@@ -385,7 +386,7 @@ export const defaultGroup: GroupData = {
   smoker: false,
   tidiness: 3,
   social_life: 3,
-  expense_split: "A partes iguales",
+  expense_split: tx("A partes iguales"),
   db_no_smokers: false,
   db_pet_friendly: false,
   is_erasmus: false,

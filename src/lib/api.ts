@@ -1,3 +1,4 @@
+import { tx } from "./tx";
 /**
  * Cliente HTTP de la API propia (/api). La sesión viaja en una cookie
  * httpOnly que el JavaScript no puede leer: no hay tokens en localStorage.
@@ -51,13 +52,13 @@ async function request<T>(method: string, path: string, payload?: unknown): Prom
     body: encode(payload),
   };
   const res = await fetch(`/api${path}`, init).catch(() => {
-    throw new ApiError(0, NETWORK_ERROR, "No hay conexión. Revisa tu red e inténtalo de nuevo.");
+    throw new ApiError(0, NETWORK_ERROR, tx("No hay conexión. Revisa tu red e inténtalo de nuevo."));
   });
   const text = await res.text();
   const data = text ? (JSON.parse(text) as Record<string, unknown>) : {};
   if (!res.ok) {
     if (res.status === UNAUTHENTICATED) unauthenticatedListeners.forEach((fn) => fn());
-    throw new ApiError(res.status, String(data.error ?? "error"), String(data.message ?? "Algo ha fallado."));
+    throw new ApiError(res.status, String(data.error ?? "error"), String(data.message ?? tx("Algo ha fallado.")));
   }
   return data as T;
 }

@@ -1,3 +1,4 @@
+import { tx } from "../../lib/tx";
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { X, Crop, Brush, Undo2, Send, Check } from "lucide-react";
@@ -165,11 +166,11 @@ export default function ImageEditor({ file, index, total, onSend, onCancel, capt
     >
       {/* Cabecera */}
       <div className="flex items-center justify-between px-4 py-3 text-white">
-        <button onClick={onCancel} aria-label="Cancelar" className="grid h-9 w-9 place-items-center rounded-full hover:bg-white/10">
+        <button onClick={onCancel} aria-label={tx("Cancelar")} className="grid h-9 w-9 place-items-center rounded-full hover:bg-white/10">
           <X size={20} />
         </button>
-        <span className="text-sm font-semibold">{total > 1 ? `Foto ${index} de ${total}` : "Editar foto"}</span>
-        <button onClick={undo} aria-label="Deshacer" className="grid h-9 w-9 place-items-center rounded-full hover:bg-white/10">
+        <span className="text-sm font-semibold">{total > 1 ? tx("Foto {{v0}} de {{v1}}", { v0: index, v1: total }) : tx("Editar foto")}</span>
+        <button onClick={undo} aria-label={tx("Deshacer")} className="grid h-9 w-9 place-items-center rounded-full hover:bg-white/10">
           <Undo2 size={18} />
         </button>
       </div>
@@ -205,15 +206,15 @@ export default function ImageEditor({ file, index, total, onSend, onCancel, capt
         <div className="flex items-center gap-2">
           <button onClick={() => setTool("brush")}
             className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold ${tool === "brush" ? "bg-brand-500 text-white" : "bg-zinc-800 text-zinc-300"}`}>
-            <Brush size={15} /> Pincel
+            <Brush size={15} /> {tx("Pincel")}
           </button>
           <button onClick={() => setTool("crop")}
             className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold ${tool === "crop" ? "bg-brand-500 text-white" : "bg-zinc-800 text-zinc-300"}`}>
-            <Crop size={15} /> Recortar
+            <Crop size={15} /> {tx("Recortar")}
           </button>
           {tool === "crop" && cropRect && cropRect.w > 10 && (
             <button onClick={applyCrop} className="flex items-center gap-1.5 rounded-full bg-emerald-500 px-3 py-1.5 text-sm font-semibold text-white">
-              <Check size={15} /> Aplicar
+              <Check size={15} /> {tx("Aplicar")}
             </button>
           )}
         </div>
@@ -223,13 +224,13 @@ export default function ImageEditor({ file, index, total, onSend, onCancel, capt
           <div className="flex items-center gap-3">
             <div className="flex gap-1.5">
               {COLORS.map((c) => (
-                <button key={c} onClick={() => setColor(c)} aria-label={`Color ${c}`}
+                <button key={c} onClick={() => setColor(c)} aria-label={tx("Color {{v0}}", { v0: c })}
                   className={`h-7 w-7 rounded-full border-2 ${color === c ? "border-white" : "border-transparent"}`}
                   style={{ background: c }} />
               ))}
             </div>
             <input type="range" min={2} max={28} value={size} onChange={(e) => setSize(Number(e.target.value))}
-              className="flex-1 accent-brand-500" aria-label="Grosor del pincel" />
+              className="flex-1 accent-brand-500" aria-label={tx("Grosor del pincel")} />
           </div>
         )}
 
@@ -238,7 +239,7 @@ export default function ImageEditor({ file, index, total, onSend, onCancel, capt
           <input
             value={caption}
             onChange={(e) => setCaption(e.target.value)}
-            placeholder="Añade un mensaje…"
+            placeholder={tx("Añade un mensaje…")}
             className="min-w-0 flex-1 rounded-full border border-zinc-700 bg-zinc-800 px-4 py-2.5 text-sm text-white outline-none focus:border-brand-500"
           />
           <Button onClick={send} className="shrink-0">

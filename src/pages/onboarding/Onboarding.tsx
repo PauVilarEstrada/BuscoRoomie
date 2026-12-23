@@ -1,3 +1,4 @@
+import { tx } from "../../lib/tx";
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router";
 import { useTranslation } from "react-i18next";
@@ -235,7 +236,7 @@ export default function Onboarding() {
 
               <details className="group rounded-2xl border border-line bg-surface px-4 py-3">
                 <summary className="cursor-pointer list-none text-sm font-medium">
-                  {t("onb.more_title")} <span className="text-subtle">{t("onb.more_optional")} · puedes hacerlo más tarde</span>
+                  {t("onb.more_title")} <span className="text-subtle">{t("onb.more_optional")} {tx("· puedes hacerlo más tarde")}</span>
                 </summary>
                 <div className="mt-3 flex flex-col gap-2">
                   {PROMPT_KEYS.map((key) => (
@@ -270,7 +271,7 @@ export default function Onboarding() {
                 </button>
               ))}
               <div className="flex gap-3">
-                <Button variant="outline" onClick={() => setStep(0)}>Atrás</Button>
+                <Button variant="outline" onClick={() => setStep(0)}>{tx("Atrás")}</Button>
                 <Button className="flex-1" disabled={!role} onClick={() => setConfirmOpen(true)}>{t("common.continue")}</Button>
               </div>
             </div>
@@ -283,7 +284,7 @@ export default function Onboarding() {
               {role === "room_provider" && <ProviderForm data={provider} onChange={setProvider} />}
               {role === "group_seeker" && <GroupForm data={group} onChange={setGroup} />}
               <div className="flex gap-3">
-                <Button variant="outline" onClick={() => setStep(1)}>Atrás</Button>
+                <Button variant="outline" onClick={() => setStep(1)}>{tx("Atrás")}</Button>
                 <Button className="flex-1" onClick={() => setStep(3)}>{t("common.continue")}</Button>
               </div>
             </div>
@@ -301,9 +302,9 @@ export default function Onboarding() {
                 {saving ? t("onb.saving") : t("onb.finish")}
               </Button>
               <button type="button" disabled={saving} onClick={() => void finish(true)} className="text-sm font-medium text-muted hover:text-fg">
-                Añadir las fotos más tarde
+                {tx("Añadir las fotos más tarde")}
               </button>
-              <p className="-mt-3 text-center text-xs text-subtle">Los perfiles con fotos reciben muchos más likes. Te lo recordaremos.</p>
+              <p className="-mt-3 text-center text-xs text-subtle">{tx("Los perfiles con fotos reciben muchos más likes. Te lo recordaremos.")}</p>
             </div>
           )}
         </motion.div>

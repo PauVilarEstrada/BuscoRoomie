@@ -1,3 +1,4 @@
+import { tx } from "../../lib/tx";
 import { useEffect, useMemo, useState } from "react";
 
 import { CalendarDays, CalendarPlus, Check, MapPin, MessageCircle, X } from "lucide-react";
@@ -22,7 +23,7 @@ interface VisitRow {
 
 const VISIT_MINUTES = 45;
 const MINUTE_MS = 60_000;
-const STATUS_LABEL = { pending: "Pendiente", accepted: "Confirmada", declined: "Rechazada" } as const;
+const STATUS_LABEL = { pending: tx("Pendiente"), accepted: tx("Confirmada"), declined: tx("Rechazada") } as const;
 const STATUS_TONE = {
   pending: "bg-amber-100 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300",
   accepted: "bg-emerald-100 text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300",
@@ -41,10 +42,10 @@ function downloadIcs(v: VisitRow) {
   const ics = [
     "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Convivo//Visitas//ES", "BEGIN:VEVENT",
     `UID:${v.id}@convivo`, `DTSTAMP:${icsDate(new Date())}`, `DTSTART:${icsDate(start)}`, `DTEND:${icsDate(end)}`,
-    `SUMMARY:Visita al piso con ${v.other.name}`,
+    `SUMMARY:${tx("Visita al piso con {{v0}}", { v0: v.other.name })}`,
     `LOCATION:${v.address ?? ""}`,
-    `DESCRIPTION:${(v.note ?? "Visita acordada en Convivo").replace(/\n/g, " ")}`, // eslint-disable-line ts-patterns/require-regex-example -- saltos de línea a espacios
-    "BEGIN:VALARM", "TRIGGER:-PT1H", "ACTION:DISPLAY", "DESCRIPTION:Visita en 1 hora", "END:VALARM",
+    `DESCRIPTION:${(v.note ?? tx("Visita acordada en Convivo")).replace(/\n/g, " ")}`, // eslint-disable-line ts-patterns/require-regex-example -- saltos de línea a espacios
+    "BEGIN:VALARM", "TRIGGER:-PT1H", "ACTION:DISPLAY", `DESCRIPTION:${tx("Visita en 1 hora")}`, "END:VALARM",
     "END:VEVENT", "END:VCALENDAR",
   ].join("\r\n");
   const a = document.createElement("a");
@@ -103,12 +104,12 @@ export default function Visits() {
           <div className="mt-3 flex flex-wrap gap-2">
             {mineToAnswer && (
               <>
-                <Button size="sm" onClick={() => void answer(v, "accepted")}><Check size={15} /> Confirmar</Button>
-                <Button size="sm" variant="outline" onClick={() => void answer(v, "declined")}><X size={15} /> Rechazar</Button>
+                <Button size="sm" onClick={() => void answer(v, "accepted")}><Check size={15} /> {tx("Confirmar")}</Button>
+                <Button size="sm" variant="outline" onClick={() => void answer(v, "declined")}><X size={15} /> {tx("Rechazar")}</Button>
               </>
             )}
-            {v.status === "accepted" && <Button size="sm" variant="outline" onClick={() => downloadIcs(v)}><CalendarPlus size={15} /> Añadir al calendario</Button>}
-            <ButtonLink to={`/app/messages/${v.match_id}`} size="sm" variant="ghost"><MessageCircle size={15} /> Chat</ButtonLink>
+            {v.status === "accepted" && <Button size="sm" variant="outline" onClick={() => downloadIcs(v)}><CalendarPlus size={15} /> {tx("Añadir al calendario")}</Button>}
+            <ButtonLink to={`/app/messages/${v.match_id}`} size="sm" variant="ghost"><MessageCircle size={15} /> {tx("Chat")}</ButtonLink>
           </div>
         </div>
       </li>
@@ -117,20 +118,20 @@ export default function Visits() {
 
   return (
     <div>
-      <PageHeader title="Visitas" subtitle="Te avisamos el día antes de cada visita confirmada." back="/app/messages" backLabel="Mensajes" />
+      <PageHeader title={tx("Visitas")} subtitle={tx("Te avisamos el día antes de cada visita confirmada.")} back="/app/messages" backLabel={tx("Mensajes")} />
       {visits === null && <div className="card h-40 animate-pulse" />}
       {visits?.length === 0 && (
-        <EmptyState icon={<CalendarDays size={26} />} title="Aún no tienes visitas" body="Propón una visita desde cualquier chat con el botón del calendario." action={<ButtonLink to="/app/messages">Ir a mensajes</ButtonLink>} />
+        <EmptyState icon={<CalendarDays size={26} />} title={tx("Aún no tienes visitas")} body={tx("Propón una visita desde cualquier chat con el botón del calendario.")} action={<ButtonLink to="/app/messages">{tx("Ir a mensajes")}</ButtonLink>} />
       )}
       {upcoming.length > 0 && (
         <>
-          <h2 className="mb-2 text-sm font-semibold text-muted">Próximas</h2>
+          <h2 className="mb-2 text-sm font-semibold text-muted">{tx("Próximas")}</h2>
           <ul className="space-y-3">{upcoming.map(renderVisit)}</ul>
         </>
       )}
       {past.length > 0 && (
         <>
-          <h2 className="mb-2 mt-6 text-sm font-semibold text-muted">Anteriores</h2>
+          <h2 className="mb-2 mt-6 text-sm font-semibold text-muted">{tx("Anteriores")}</h2>
           <ul className="space-y-3 opacity-80">{past.map(renderVisit)}</ul>
         </>
       )}

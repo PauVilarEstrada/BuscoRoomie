@@ -22,8 +22,8 @@
     { "src": "/icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
   ],
   "screenshots": [
-    { "src": "/icons/screenshot-wide.png", "sizes": "1366x860", "type": "image/png", "form_factor": "wide", "label": "Mensajes en el ordenador" },
-    { "src": "/icons/screenshot-narrow.png", "sizes": "390x844", "type": "image/png", "form_factor": "narrow", "label": "Chat en el móvil" }
+    { "src": "/icons/screenshot-wide.webp", "sizes": "1366x860", "type": "image/webp", "form_factor": "wide", "label": "Mensajes en el ordenador" },
+    { "src": "/icons/screenshot-narrow.webp", "sizes": "390x844", "type": "image/webp", "form_factor": "narrow", "label": "Chat en el móvil" }
   ],
   "shortcuts": [
     { "name": "RoomMatch", "url": "/app/match", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },

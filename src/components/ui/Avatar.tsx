@@ -1,3 +1,4 @@
+import { tx } from "../../lib/tx";
 import { avatarUrl } from "../../lib/avatar";
 import { presenceOf } from "../../lib/presence";
 import type { Photo } from "../../types/db";
@@ -38,7 +39,7 @@ export default function Avatar({ name, photos, size = "md", lastActiveAt, classN
           {(name || "?").trim().charAt(0).toUpperCase()}
         </span>
       )}
-      {online && <span className="absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-surface bg-emerald-500" aria-label="Activo ahora" />}
+      {online && <span className="absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-surface bg-emerald-500" aria-label={tx("Activo ahora")} />}
     </span>
   );
 }

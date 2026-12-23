@@ -60,7 +60,7 @@ export default function SupportSection() {
           {/* Preguntas que el chatbot no supo responder */}
           <div>
             <h2 className="mb-1 flex items-center gap-2 text-lg font-bold">
-              <HelpCircle size={18} className="text-brand-500" /> {t("adm.unanswered_q")}
+              <HelpCircle size={18} className="text-brand-500 dark:text-brand-300" /> {t("adm.unanswered_q")}
             </h2>
             <p className="mb-3 text-sm text-muted">
               {t("adm.unanswered_desc_1")}{" "}
@@ -84,7 +84,7 @@ export default function SupportSection() {
                       <tr key={i} className="border-b border-line last:border-0/60">
                         <td className="p-3">{g.question}</td>
                         <td className="p-3 text-subtle">{g.lang.toUpperCase()}</td>
-                        <td className="p-3 text-right font-bold text-brand-500">{g.times}</td>
+                        <td className="p-3 text-right font-bold text-brand-500 dark:text-brand-300">{g.times}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -137,7 +137,7 @@ export default function SupportSection() {
             </div>
 
             <a href={`mailto:${supportOpen.email}?subject=Re: ${encodeURIComponent(supportOpen.subject)}`}
-              className="mt-3 block text-center text-sm font-semibold text-brand-500 hover:underline">
+              className="mt-3 block text-center text-sm font-semibold text-brand-500 dark:text-brand-300 hover:underline">
               {t("adm.reply_email")}
             </a>
           </>

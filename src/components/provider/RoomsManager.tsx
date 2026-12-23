@@ -1,3 +1,4 @@
+import { tx } from "../../lib/tx";
 import { useEffect, useState } from "react";
 import { Plus, Trash2, Check, DoorOpen, CircleCheck } from "lucide-react";
 import Button from "../ui/Button";
@@ -54,9 +55,7 @@ export default function RoomsManager() {
   return (
     <div className="space-y-3">
       <p className="text-sm text-muted">
-        Si tu piso tiene <strong>varias habitaciones</strong>, añádelas aquí con su precio y estado.
-        Cuando alquiles una, márcala como alquilada: el anuncio sigue publicado mientras quede
-        alguna libre.
+        {tx("Si tu piso tiene")}{" "}<strong>{tx("varias habitaciones")}</strong>{tx(", añádelas aquí con su precio y estado. Cuando alquiles una, márcala como alquilada: el anuncio sigue publicado mientras quede alguna libre.")}
       </p>
 
       {rooms.map((r) => (
@@ -64,7 +63,7 @@ export default function RoomsManager() {
           <div className="flex items-center gap-2">
             <TextInput
               defaultValue={r.name}
-              placeholder="Nombre (ej. Habitación exterior)"
+              placeholder={tx("Nombre (ej. Habitación exterior)")}
               onBlur={(e) => saveField(r.id, { name: e.target.value })}
               className="flex-1"
             />
@@ -78,7 +77,7 @@ export default function RoomsManager() {
           </div>
           <TextInput
             defaultValue={r.description}
-            placeholder="Descripción corta (ej. con balcón, cama doble)"
+            placeholder={tx("Descripción corta (ej. con balcón, cama doble)")}
             onBlur={(e) => saveField(r.id, { description: e.target.value })}
             className="mt-2"
           />
@@ -91,9 +90,9 @@ export default function RoomsManager() {
                   : "bg-zinc-200 text-muted dark:bg-zinc-700 dark:text-zinc-300"
               }`}
             >
-              {r.status === "disponible" ? <><DoorOpen size={13} /> Disponible</> : <><CircleCheck size={13} /> Alquilada</>}
+              {r.status === "disponible" ? <><DoorOpen size={13} /> {tx("Disponible")}</> : <><CircleCheck size={13} /> {tx("Alquilada")}</>}
             </button>
-            <button onClick={() => remove(r.id)} aria-label="Borrar habitación"
+            <button onClick={() => remove(r.id)} aria-label={tx("Borrar habitación")}
               className="grid h-8 w-8 place-items-center rounded-full text-subtle hover:bg-red-50 hover:text-red-500 dark:hover:bg-red-500/10">
               <Trash2 size={15} />
             </button>
@@ -105,16 +104,16 @@ export default function RoomsManager() {
       <div className="rounded-2xl border border-dashed border-line p-3">
         <div className="flex items-center gap-2">
           <TextInput value={nueva.name} onChange={(e) => setNueva({ ...nueva, name: e.target.value })}
-            placeholder="Nombre de la habitación" className="flex-1" />
+            placeholder={tx("Nombre de la habitación")} className="flex-1" />
           <div className="flex w-24 items-center gap-1">
             <TextInput type="number" value={nueva.price} min={1}
               onChange={(e) => setNueva({ ...nueva, price: e.target.value })} placeholder="€" />
           </div>
         </div>
         <TextInput value={nueva.description} onChange={(e) => setNueva({ ...nueva, description: e.target.value })}
-          placeholder="Descripción (opcional)" className="mt-2" />
+          placeholder={tx("Descripción (opcional)")} className="mt-2" />
         <Button onClick={add} disabled={adding || !nueva.name.trim() || !nueva.price} variant="secondary" className="mt-2 w-full">
-          {adding ? <Check size={16} /> : <><Plus size={16} /> Añadir habitación</>}
+          {adding ? <Check size={16} /> : <><Plus size={16} /> {tx("Añadir habitación")}</>}
         </Button>
       </div>
     </div>

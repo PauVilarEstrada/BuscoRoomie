@@ -1,3 +1,4 @@
+import { tx } from "../../lib/tx";
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ImagePlus, Star, Trash2 } from "lucide-react";
@@ -50,7 +51,7 @@ export default function PhotosSettings() {
           </div>
         ))}
         {photos.length < MAX_PHOTOS && (
-          <button onClick={() => fileRef.current?.click()} disabled={busy} aria-label="Añadir fotos"
+          <button onClick={() => fileRef.current?.click()} disabled={busy} aria-label={tx("Añadir fotos")}
             className="grid aspect-square place-items-center rounded-xl border-2 border-dashed border-line text-subtle transition hover:border-brand-400 hover:text-brand-600">
             <ImagePlus size={22} />
           </button>

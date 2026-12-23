@@ -5,7 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="description" content="Encuentra habitación, roomie o grupo con quien alquilar en España. Swipea como en Tinder y haz match con gente compatible. 100% gratis." />
     <title>Convivo · Encuentra tu roomie ideal</title>
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href="__SITE_URL__/" />
     <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
@@ -22,14 +24,28 @@
     <meta property="og:site_name" content="Convivo" />
     <meta property="og:title" content="Convivo · Encuentra tu roomie ideal" />
     <meta property="og:description" content="Swipea como en Tinder para encontrar habitación, roomie o grupo con quien alquilar. Compatibilidad real, chat en tiempo real y mapa. Gratis." />
-    <meta property="og:image" content="/icons/icon-512.png" />
+    <meta property="og:url" content="__SITE_URL__/" />
+    <meta property="og:image" content="__SITE_URL__/og-default.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Convivo: encuentra habitación y roomie ideal" />
     <meta property="og:locale" content="es_ES" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Convivo · Encuentra tu roomie ideal" />
     <meta name="twitter:description" content="Encuentra habitación, roomie o grupo con quien alquilar en España. Gratis." />
-    <meta name="twitter:image" content="/icons/icon-512.png" />
+    <meta name="twitter:image" content="__SITE_URL__/og-default.jpg" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="format-detection" content="telephone=no" />
+
+    <!-- Datos estructurados para Google (organización y sitio web) -->
+    <script type="application/ld+json">
+      {"@context":"https://schema.org","@graph":[
+        {"@type":"Organization","@id":"__SITE_URL__/#org","name":"Convivo","url":"__SITE_URL__/","logo":"__SITE_URL__/icons/icon-512.png","description":"Plataforma gratuita para encontrar habitación, roomie o grupo con quien alquilar en España."},
+        {"@type":"WebSite","@id":"__SITE_URL__/#web","url":"__SITE_URL__/","name":"Convivo","inLanguage":["es","ca","en","fr","it"],"publisher":{"@id":"__SITE_URL__/#org"}}
+      ]}
+    </script>
     <!-- Tema antes del primer render (sin parpadeo). Fichero externo para cumplir la CSP. -->
     <script src="/theme-init.js"></script>
   </head>

@@ -320,7 +320,7 @@ ${listingCards(withTimes)}
   .get("/sitemap.xml", (c) => {
     const origin = originOf(c);
     const urls = [
-      "/", "/habitaciones", "/legal/privacidad", "/legal/cookies", "/legal/terminos",
+      "/", "/habitaciones", "/contacto", "/legal/notice", "/legal/privacy", "/legal/cookies", "/legal/terms",
       ...METROS.flatMap((m) => [`/habitaciones/${m.id}`, ...[...m.neighborhoods, ...m.towns].map((a) => `/habitaciones/${m.id}/${slugify(a)}`)]),
       ...UNIVERSITIES.map((u) => `/habitaciones/${u.city}/cerca-de/${u.id}`),
       "/embajadores",

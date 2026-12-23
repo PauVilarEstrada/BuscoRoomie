@@ -10,7 +10,7 @@ Referencia de dónde vive cada parte del proyecto y cómo se conectan. Actualiza
 |---|---|---|---|
 | **GitHub** | Código fuente | `PauVilarEstrada/BuscoRoomie` | https://github.com/PauVilarEstrada/BuscoRoomie |
 | **Vercel** | Frontend (web app, Vite) | Proyecto `busco-roomie` | https://busco-roomie.vercel.app |
-| **Supabase** | Base de datos + Auth + Storage | Ref `hbfqsugghfadxhmarybs` | https://hbfqsugghfadxhmarybs.supabase.co |
+| **Supabase** | Base de datos + Auth + Storage | Ref `TU-PROYECTO` | https://TU-PROYECTO.supabase.co |
 | **Google Cloud** | OAuth "Login con Google" | Proyecto `busco-roomie-503120` | https://console.cloud.google.com |
 
 Flujo: **GitHub** (push a `main`) → **Vercel** compila y despliega → la app llama a **Supabase** → el login con Google pasa por **Google Cloud** y vuelve a Supabase.
@@ -38,8 +38,8 @@ Flujo: **GitHub** (push a `main`) → **Vercel** compila y despliega → la app 
 > Vite **solo** expone al navegador las variables que empiezan por `VITE_`. Las que crea la integración de Supabase (`SUPABASE_*`, `POSTGRES_*`, `NEXT_PUBLIC_*`) la app **no las lee**.
 
 ```
-VITE_SUPABASE_URL=https://hbfqsugghfadxhmarybs.supabase.co
-VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_zX76j71Cb9MTUzPSGfAEgQ_aQW56Q8V
+VITE_SUPABASE_URL=https://TU-PROYECTO.supabase.co
+VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_XXXXXXXX
 ```
 
 - Marcar para **Production** (mínimo). Preview/Development opcional.
@@ -52,11 +52,11 @@ VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_zX76j71Cb9MTUzPSGfAEgQ_aQW56Q8V
 
 - **Organización:** Pau (plan Free)
 - **Proyecto:** Busco Roomie
-- **Ref del proyecto:** `hbfqsugghfadxhmarybs`
-- **URL:** `https://hbfqsugghfadxhmarybs.supabase.co`
+- **Ref del proyecto:** `TU-PROYECTO`
+- **URL:** `https://TU-PROYECTO.supabase.co`
 - **Región / compute:** West EU (Ireland) · `eu-west-1` · `t3a.nano`
 - **GitHub vinculado:** `PauVilarEstrada/BuscoRoomie`
-- **Callback OAuth:** `https://hbfqsugghfadxhmarybs.supabase.co/auth/v1/callback`
+- **Callback OAuth:** `https://TU-PROYECTO.supabase.co/auth/v1/callback`
 - **Google provider:** Habilitado (Authentication → Sign In / Providers → Google)
 
 ### Configuración de URLs (Authentication → URL Configuration)
@@ -83,10 +83,10 @@ https://busco-roomie.vercel.app
 
 ### URIs de redireccionamiento autorizados
 ```
-https://hbfqsugghfadxhmarybs.supabase.co/auth/v1/callback
+https://TU-PROYECTO.supabase.co/auth/v1/callback
 ```
 
-> El redirect debe apuntar SIEMPRE al callback de Supabase del proyecto correcto (`hbfqsugghfadxhmarybs`), no al dominio de Vercel.
+> El redirect debe apuntar SIEMPRE al callback de Supabase del proyecto correcto (`TU-PROYECTO`), no al dominio de Vercel.
 
 ---
 
@@ -97,4 +97,4 @@ https://hbfqsugghfadxhmarybs.supabase.co/auth/v1/callback
 
 **Causa:** en Vercel no existían las variables `VITE_` → el build de producción no tenía la URL/clave de Supabase del proyecto correcto (apuntaba al proyecto viejo `obpuilcnclzlcggxrdgi`, donde Google no está habilitado). En localhost sí funcionaba porque usaba el `.env` local (que no llega a Vercel por estar en `.gitignore`).
 
-**Solución:** crear en Vercel `VITE_SUPABASE_URL` y `VITE_SUPABASE_PUBLISHABLE_KEY` con los valores del proyecto `hbfqsugghfadxhmarybs` y hacer Redeploy.
+**Solución:** crear en Vercel `VITE_SUPABASE_URL` y `VITE_SUPABASE_PUBLISHABLE_KEY` con los valores del proyecto `TU-PROYECTO` y hacer Redeploy.

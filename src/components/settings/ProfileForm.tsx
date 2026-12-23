@@ -1,3 +1,4 @@
+import { tx } from "../../lib/tx";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import Button from "../ui/Button";
@@ -78,10 +79,10 @@ export default function ProfileForm() {
         <textarea rows={4} maxLength={500} value={form.bio} onChange={(e) => set("bio", e.target.value)} className={inputClass} />
       </Field>
       <details className="rounded-xl border border-line px-4 py-3">
-        <summary className="cursor-pointer text-sm font-medium">Más datos (opcional)</summary>
+        <summary className="cursor-pointer text-sm font-medium">{tx("Más datos (opcional)")}</summary>
         <div className="mt-3 flex flex-col gap-3">
           <div className="grid grid-cols-2 gap-3">
-            <Field label="Instagram">
+            <Field label={tx("Instagram")}>
               <TextInput placeholder="@usuario" value={form.instagram} onChange={(e) => set("instagram", e.target.value)} />
             </Field>
             <Field label={t("settings.f_phone")}>

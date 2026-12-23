@@ -16,6 +16,7 @@ import { adminRoutes } from "./routes/admin.js";
 import { authRoutes } from "./routes/auth.js";
 import { passkeyRoutes } from "./routes/passkeys.js";
 import { chatRoutes } from "./routes/chat.js";
+import { metricsMiddleware } from "./metrics.js";
 import { ambassadorRoutes } from "./routes/ambassadors.js";
 import { cronRoutes } from "./routes/cron.js";
 import { dataRoutes } from "./routes/data.js";
@@ -23,6 +24,7 @@ import { fileRoutes } from "./routes/files.js";
 import { profileRoutes } from "./routes/profile.js";
 import { rpcRoutes } from "./routes/rpc.js";
 import { verificationRoutes } from "./routes/verification.js";
+import { publicRoutes } from "./routes/public.js";
 import { seoRoutes } from "./routes/seo.js";
 
 const MAX_BODY_BYTES = 8_388_608; // 8 MiB
@@ -49,6 +51,9 @@ function clientIp(headers: Headers): string {
 
 export function createApp() {
   const app = new Hono<AppEnv>().basePath("/api");
+
+  // Latencia por endpoint (panel de administración → Rendimiento)
+  app.use("*", metricsMiddleware);
 
   // Contexto de la petición + cabeceras de seguridad para las respuestas de la API
   app.use("*", async (c, next) => {
@@ -167,6 +172,7 @@ export function createApp() {
   app.route("/", dataRoutes);
   app.route("/", verificationRoutes);
   app.route("/seo", seoRoutes);
+  app.route("/", publicRoutes);
 
   app.notFound((c) => c.json({ error: "not_found", message: "No encontrado." }, HTTP.notFound));
 

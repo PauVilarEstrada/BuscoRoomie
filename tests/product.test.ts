@@ -77,4 +77,13 @@ describe("producto", () => {
     const card = await admin.get<{ profile: { ambassador: boolean } }>(`/api/profiles/${userId}`);
     expect(card.json.profile.ambassador).toBe(true);
   });
+
+  it("mide la latencia por endpoint agrupada por patrón de ruta", async () => {
+    const res = await admin.get<{ routes: { route: string; count: number; p95_lt_ms: number | null }[] }>("/api/admin/latency?hours=1");
+    expect(res.status).toBe(OK);
+    const me = res.json.routes.find((r) => r.route === "GET /api/ambassadors/me");
+    expect(me?.count).toBeGreaterThanOrEqual(1);
+    expect(res.json.routes.some((r) => r.route.includes(":id"))).toBe(true);
+    expect((await user.get("/api/admin/latency")).status).toBe(403);
+  });
 });

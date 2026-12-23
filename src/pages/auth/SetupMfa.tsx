@@ -1,3 +1,4 @@
+import { tx } from "../../lib/tx";
 import { useNavigate } from "react-router";
 import AuthShell from "../../components/auth/AuthShell";
 import MfaSetup from "../../components/auth/MfaSetup";
@@ -20,9 +21,9 @@ export default function SetupMfa() {
 
   return (
     <AuthShell
-      title="Protege tu cuenta de administración"
-      subtitle="Las cuentas con acceso al panel deben usar verificación en dos pasos. Solo te llevará un minuto."
-      footer={<button onClick={() => void logout()} className="font-medium hover:text-fg">Cerrar sesión</button>}
+      title={tx("Protege tu cuenta de administración")}
+      subtitle={tx("Las cuentas con acceso al panel deben usar verificación en dos pasos. Solo te llevará un minuto.")}
+      footer={<button onClick={() => void logout()} className="font-medium hover:text-fg">{tx("Cerrar sesión")}</button>}
     >
       <MfaSetup onDone={() => void done()} />
     </AuthShell>

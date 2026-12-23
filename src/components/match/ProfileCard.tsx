@@ -1,3 +1,4 @@
+import { tx } from "../../lib/tx";
 import WhyMatch from "./WhyMatch";
 import { useState, useEffect, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
@@ -67,7 +68,7 @@ export default function ProfileCard({
   }, [profile.id, provider]);
 
   return (
-    <div className="flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-white shadow-lg">
+    <div className="flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-surface shadow-lg">
       {/* Galería */}
       <div className="relative h-72 shrink-0 sm:h-80">
         <PhotoCarousel urls={gallery} alt={profile.name} />
@@ -103,7 +104,7 @@ export default function ProfileCard({
             )}
             {profile.squad?.members?.length ? (
               <span className="inline-flex items-center gap-1 rounded-full bg-white/20 px-2 py-0.5 text-[11px] font-bold text-white backdrop-blur">
-                {profile.squad.kind === "couple" ? "💑" : "👯"} Busca con {profile.squad.members.map((m) => m.name).join(" y ")}
+                {profile.squad.kind === "couple" ? "💑" : "👯"} {tx("Busca con")}{" "}{profile.squad.members.map((m) => m.name).join(" y ")}
               </span>
             ) : null}
           </div>
@@ -114,7 +115,7 @@ export default function ProfileCard({
               onClick={(e) => { e.stopPropagation(); onReport(); }}
               onPointerDown={(e) => e.stopPropagation()}
               aria-label={t("pc.report_profile")}
-              title="Denunciar"
+              title={tx("Denunciar")}
               className="grid h-8 w-8 place-items-center rounded-full bg-black/35 text-white/90 backdrop-blur transition hover:bg-red-500"
             >
               <Flag size={15} />
@@ -124,8 +125,8 @@ export default function ProfileCard({
             <button
               onClick={(e) => { e.stopPropagation(); onShare(); }}
               onPointerDown={(e) => e.stopPropagation()}
-              aria-label="Compartir en un chat"
-              title="Compartir en un chat"
+              aria-label={tx("Compartir en un chat")}
+              title={tx("Compartir en un chat")}
               className="grid h-8 w-8 place-items-center rounded-full bg-black/35 text-white/90 backdrop-blur transition hover:bg-brand-600"
             >
               <Share2 size={15} />
@@ -142,7 +143,7 @@ export default function ProfileCard({
             {provider?.flat_location ?? (zones?.length ? zones.join(", ") : profile.location)}
           </span>
           {price != null && (
-            <span className="inline-flex items-center gap-1 font-semibold text-brand-500">
+            <span className="inline-flex items-center gap-1 font-semibold text-brand-500 dark:text-brand-300">
               <Euro size={14} />{price}{t("pc.per_month")}
             </span>
           )}
@@ -221,7 +222,7 @@ export default function ProfileCard({
           <>
             <button
               onClick={() => setOpen((v) => !v)}
-              className="mt-1 inline-flex items-center gap-1 self-start text-sm font-semibold text-brand-500"
+              className="mt-1 inline-flex items-center gap-1 self-start text-sm font-semibold text-brand-500 dark:text-brand-300"
             >
               {open ? t("pc.see_less") : t("pc.see_more")}
               <motion.span animate={{ rotate: open ? 180 : 0 }}><ChevronDown size={16} /></motion.span>
@@ -266,7 +267,7 @@ function Details({ profile }: { profile: Profile }) {
 
   const Row = ({ icon: Icon, children }: { icon: typeof Bed; children: ReactNode }) => (
     <div className="flex items-center gap-2 text-sm text-muted">
-      <Icon size={14} className="shrink-0 text-brand-500" />
+      <Icon size={14} className="shrink-0 text-brand-500 dark:text-brand-300" />
       {children}
     </div>
   );
@@ -303,7 +304,7 @@ function Details({ profile }: { profile: Profile }) {
                 className="aspect-video w-full" loading="lazy" />
             </div>
           ) : (
-            <a href={provider.video_url} target="_blank" rel="noreferrer" className="col-span-full inline-flex items-center gap-2 text-sm font-medium text-brand-500 hover:underline">
+            <a href={provider.video_url} target="_blank" rel="noreferrer" className="col-span-full inline-flex items-center gap-2 text-sm font-medium text-brand-500 dark:text-brand-300 hover:underline">
               <Video size={14} /> {t("pc.see_video")}
             </a>
           ))}
@@ -330,7 +331,7 @@ function Details({ profile }: { profile: Profile }) {
                 [t("pc.amn_ac"), provider.has_ac], [t("pc.amn_heating"), provider.has_heating],
                 [t("pc.amn_dishwasher"), provider.has_dishwasher], [t("pc.amn_private_bath"), provider.room_has_bathroom],
               ].filter(([, v]) => v).map(([label]) => (
-                <span key={label as string} className="rounded-full bg-white px-2.5 py-1 text-[11px] font-medium">
+                <span key={label as string} className="rounded-full bg-surface px-2.5 py-1 text-[11px] font-medium">
                   {label as string}
                 </span>
               ))}

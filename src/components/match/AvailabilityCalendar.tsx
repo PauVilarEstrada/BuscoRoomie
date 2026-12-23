@@ -1,3 +1,4 @@
+import { tx } from "../../lib/tx";
 import { useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
@@ -46,8 +47,8 @@ export default function AvailabilityCalendar({
         ))}
       </div>
       <div className="mt-2 flex gap-3 text-[10px] text-subtle">
-        <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-emerald-400" /> Libre</span>
-        <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-red-400" /> Ocupado</span>
+        <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-emerald-400" /> {tx("Libre")}</span>
+        <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-red-400" /> {tx("Ocupado")}</span>
       </div>
     </div>
   );

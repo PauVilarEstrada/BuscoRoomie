@@ -1,6 +1,7 @@
 // Etiquetas traducibles de los enums de la BD.
 // Los VALORES de los enums (claves) son los que se guardan en la base de datos y
 // no cambian nunca; solo se traduce el texto que se muestra al usuario.
+import { tx } from "./tx";
 import i18n from "./i18n";
 import type { Gender, Occupation, StayLength, GenderPref, GroupStatus, BlockReason } from "../types/db";
 
@@ -25,7 +26,7 @@ export const BLOCK_REASON_KEYS: BlockReason[] = [
 ];
 
 // Los valores de tipo de cama se guardan en la BD como estas cadenas canónicas.
-export const BED_TYPES = ["Individual", "Doble", "Queen", "Sofá cama", "Sin cama"];
+export const BED_TYPES = [tx("Individual"), tx("Doble"), tx("Queen"), tx("Sofá cama"), tx("Sin cama")];
 const BED_TYPE_I18N: Record<string, string> = {
   "Individual": "enums.bed.individual",
   "Doble": "enums.bed.double",

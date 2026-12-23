@@ -1,3 +1,4 @@
+import { tx } from "../../lib/tx";
 import { useEffect, useRef, useState } from "react";
 import { BadgeCheck, Camera, Loader2, Video } from "lucide-react";
 import Button from "../ui/Button";
@@ -48,11 +49,11 @@ export default function ListingVerification() {
       const pos = await currentPosition();
       const res = await upload<{ distance: number | null }>("/listing-verification", file, { lat: pos.coords.latitude, lng: pos.coords.longitude }, file.name);
       setMessage(res.distance !== null && res.distance > NEAR_M
-        ? `Recibido. Parece que estás a ${res.distance} m de la dirección del anuncio: lo revisaremos con más detalle.`
-        : "¡Recibido! Lo revisaremos en menos de 48 h.");
+        ? tx("Recibido. Parece que estás a {{v0}} m de la dirección del anuncio: lo revisaremos con más detalle.", { v0: res.distance })
+        : tx("¡Recibido! Lo revisaremos en menos de 48 h."));
       await load();
     } catch (err) {
-      setMessage(err instanceof ApiError ? err.message : "Necesitamos tu ubicación para comprobar que estás en el piso. Actívala e inténtalo de nuevo.");
+      setMessage(err instanceof ApiError ? err.message : tx("Necesitamos tu ubicación para comprobar que estás en el piso. Actívala e inténtalo de nuevo."));
     } finally {
       setBusy(null);
     }
@@ -62,7 +63,7 @@ export default function ListingVerification() {
     setBusy("video");
     try {
       await api.post("/listing-verification", { method: "video", note: "" });
-      setMessage("Solicitud enviada. Te escribiremos para acordar una videollamada de 5 minutos.");
+      setMessage(tx("Solicitud enviada. Te escribiremos para acordar una videollamada de 5 minutos."));
       await load();
     } finally {
       setBusy(null);
@@ -74,17 +75,17 @@ export default function ListingVerification() {
 
   return (
     <section className="card p-5">
-      <h2 className="flex items-center gap-2 font-semibold"><BadgeCheck size={18} className="text-emerald-500" /> Verifica tu piso</h2>
-      <p className="mt-1 text-sm text-muted">Los anuncios verificados reciben más confianza y más solicitudes. Elige una opción:</p>
+      <h2 className="flex items-center gap-2 font-semibold"><BadgeCheck size={18} className="text-emerald-500" /> {tx("Verifica tu piso")}</h2>
+      <p className="mt-1 text-sm text-muted">{tx("Los anuncios verificados reciben más confianza y más solicitudes. Elige una opción:")}</p>
 
       {pending ? (
         <p className="mt-4 flex items-center gap-2 rounded-xl bg-amber-50 px-3 py-2.5 text-sm text-amber-900 dark:bg-amber-500/10 dark:text-amber-200">
-          <Loader2 size={16} className="animate-spin" /> Verificación en revisión ({pending.method === "photos" ? "foto" : "videollamada"}).
+          <Loader2 size={16} className="animate-spin" /> {tx("Verificación en revisión (")}{pending.method === "photos" ? "foto" : "videollamada"}).
         </p>
       ) : (
         <div className="mt-4 grid gap-2 sm:grid-cols-2">
-          <Button variant="outline" onClick={() => camera.current?.click()} loading={busy === "photo"}><Camera size={17} /> Foto desde el piso</Button>
-          <Button variant="outline" onClick={() => void requestVideo()} loading={busy === "video"}><Video size={17} /> Pedir videollamada</Button>
+          <Button variant="outline" onClick={() => camera.current?.click()} loading={busy === "photo"}><Camera size={17} /> {tx("Foto desde el piso")}</Button>
+          <Button variant="outline" onClick={() => void requestVideo()} loading={busy === "video"}><Video size={17} /> {tx("Pedir videollamada")}</Button>
           <input
             ref={camera}
             type="file"
@@ -99,9 +100,9 @@ export default function ListingVerification() {
           />
         </div>
       )}
-      {lastRejected?.admin_note && !pending && <p className="mt-3 text-sm text-red-600">Última revisión: {lastRejected.admin_note}</p>}
+      {lastRejected?.admin_note && !pending && <p className="mt-3 text-sm text-red-600">{tx("Última revisión:")}{" "}{lastRejected.admin_note}</p>}
       {message && <p className="mt-3 text-sm text-muted">{message}</p>}
-      <p className="mt-3 text-xs text-subtle">La foto solo la ve el equipo de Convivo y la ubicación se usa una vez para comprobar la dirección.</p>
+      <p className="mt-3 text-xs text-subtle">{tx("La foto solo la ve el equipo de Convivo y la ubicación se usa una vez para comprobar la dirección.")}</p>
     </section>
   );
 }

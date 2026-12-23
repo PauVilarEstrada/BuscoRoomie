@@ -12,3 +12,6 @@ dist
 # Playwright
 playwright-report/
 test-results/
+lighthouse-report/
+.lighthouseci/
+lighthouse-report-mobile/

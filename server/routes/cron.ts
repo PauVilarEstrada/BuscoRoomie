@@ -7,6 +7,7 @@ import { env } from "../env.js";
 import { fail, HTTP, type AppEnv, type Ctx } from "../http.js";
 import { safeEqual } from "../security/crypto.js";
 import { purgeExpiredSessions } from "../security/session.js";
+import { isLang, MAIL, render } from "../messages.js";
 import { sql } from "../db.js";
 import { listObjects, removeFiles, type Bucket } from "../storage.js";
 import { deliverPending } from "../notify.js";
@@ -36,7 +37,7 @@ async function visitReminders(): Promise<number> {
     insert into public.notifications (user_id, actor_id, type, payload)
     select user_id, other, 'visit_reminder',
            jsonb_build_object('match_id', match_id, 'visit_id', id,
-             'when_label', 'el ' || to_char(scheduled_at at time zone 'Europe/Madrid', 'DD/MM "a las" HH24:MI'))
+             'when_at', scheduled_at)
       from people
     returning id`;
   return rows.length;
@@ -86,8 +87,8 @@ async function cleanOrphans(): Promise<number> {
 /** Resumen semanal por correo: perfiles nuevos en tu ciudad. */
 async function weeklySummary(origin: string): Promise<number> {
   if (!isMailConfigured()) return 0;
-  const rows = await sql()<{ user_id: string; email: string; name: string; city: string; n: number }[]>`
-    select p.id as user_id, u.email::text as email, p.name, p.location as city,
+  const rows = await sql()<{ user_id: string; email: string; name: string; city: string; n: number; lang: string }[]>`
+    select p.id as user_id, u.email::text as email, u.lang, p.name, p.location as city,
            (select count(*)::int from public.profiles o
              where o.id <> p.id and not o.is_banned and not o.is_admin and o.role is not null
                and o.created_at > now() - interval '7 days'
@@ -101,11 +102,9 @@ async function weeklySummary(origin: string): Promise<number> {
   const toSend = rows.filter((r) => r.n > 0);
   await Promise.all(
     toSend.map(async (r) => {
-      await sendMail({
-        to: r.email,
-        subject: `${r.n} perfiles nuevos en ${r.city} esta semana`,
-        text: `¡Hola, ${r.name}!\n\nEsta semana se han unido ${r.n} personas nuevas en ${r.city} que podrían encajar contigo.\n\nÉchales un vistazo: ${origin}/app/match\n\nPuedes desactivar este resumen en Ajustes → Notificaciones.`,
-      }).catch(() => undefined);
+      const lang = isLang(r.lang) ? r.lang : "es";
+      const vars = { n: r.n, city: r.city, name: r.name, url: `${origin}/app/match` };
+      await sendMail({ to: r.email, subject: render(MAIL.weeklySubject, lang, vars), text: render(MAIL.weeklyBody, lang, vars) }).catch(() => undefined);
       await sql()`insert into app.mail_state (user_id, weekly_sent_at) values (${r.user_id}, now())
                   on conflict (user_id) do update set weekly_sent_at = now()`;
     }),
@@ -147,6 +146,11 @@ export const cronRoutes = new Hono<AppEnv>()
     await purgeExpiredSessions();
     const reminders = await visitReminders();
     const listings = await listingChecks();
+    await sql()`delete from app.request_metrics where hour < now() - interval '30 days'`;
+    // Plazos de conservación que promete la política de privacidad.
+    await sql()`delete from app.audit_log where created_at < now() - interval '12 months'`;
+    await sql()`delete from app.error_events where resolved_at is not null and resolved_at < now() - interval '6 months'`;
+    await sql()`delete from app.user_devices where last_seen < now() - interval '12 months'`;
     const delivered = await deliverPending(originOf(c));
     const monday = new Date().getUTCDay() === MONDAY;
     const weekly = monday ? await weeklySummary(originOf(c)) : 0;

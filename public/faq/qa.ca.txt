@@ -1,0 +1,1904 @@
+# Convivo — Base de coneixement del xatbot de suport (català)
+#
+# FORMAT (no el canviïs, el xatbot l'analitza):
+#   [id]           identificador únic (igual en tots els idiomes)
+#   P: ...         pregunta principal i variants (com més maneres de preguntar, millor)
+#   K: a, b, c     (opcional) paraules clau soltes que reforcen la coincidència
+#   R: ...         resposta (pot ocupar diverses línies fins a la propera entrada)
+# Les línies que comencen per # són comentaris. {{email}} se substitueix pel correu de contacte.
+# La CI comprova que els 5 idiomes tenen els mateixos ids i almenys 1.000 preguntes cadascun.
+
+# ===== 1. QUÈ ÉS CONVIVO =====
+
+[que-es]
+P: Què és Convivo?
+P: De què va aquesta web?
+P: Per a què serveix aquesta aplicació?
+P: Què feu exactament?
+P: Explica'm què és Convivo
+P: Què és això?
+P: Com funciona aquesta app?
+P: És una app per buscar companys de pis?
+P: Què ofereix Convivo?
+K: que es, serveix, aplicacio, web, app
+R: Convivo és una aplicació per trobar habitació, company de pis o gent amb qui llogar un pis sencer. Et mostrem perfils compatibles amb tu (RoomMatch), llisques, i quan hi ha interès de les dues parts s'obre el xat. No ensenyem només habitacions: et presentem persones amb qui encaixes per conviure.
+
+[como-empiezo]
+P: Com començo a fer-la servir?
+P: Què he de fer per començar?
+P: Acabo d'entrar, per on començo?
+P: Primers passos
+P: Com funciona Convivo pas a pas?
+P: Com faig servir Convivo?
+P: Per on començo?
+P: Sóc nou, què faig?
+P: No sé com funciona
+K: comencar, primers passos, tutorial
+R: 1) Crea el teu compte i confirma el correu. 2) Completa el perfil: tria si busques habitació, n'ofereixes una o busques grup, i puja fotos. 3) Entra a RoomMatch i llisca perfils. 4) Quan hi ha match, escriviu al xat i proposeu una visita. La guia de primers passos de la pantalla principal et va marcant el que falta.
+
+[somos-inmobiliaria]
+P: Sou una immobiliària?
+P: Gestioneu els lloguers?
+P: Cobreu comissió per llogar una habitació?
+P: Feu vosaltres els contractes?
+P: Convivo és una agència?
+P: Hi ha comissions o taxes per llogar?
+P: Qui tanca el tracte, vosaltres o els usuaris?
+K: immobiliaria, comissio, agencia, intermediari
+R: No. Convivo és un punt de trobada entre persones: no som agència, no intervenim en el lloguer, no cobrem comissió i mai toquem els diners de ningú. Els acords (preu, fiança, contracte) els tanqueu directament entre vosaltres.
+
+[que-diferencia]
+P: En què us diferencieu d'Idealista o Fotocasa?
+P: Què té Convivo que no tinguin els portals?
+P: Per què fer servir Convivo i no un portal immobiliari?
+P: Què us fa diferents?
+P: En què es diferencia de Badi?
+P: Per què no fer servir Idealista?
+K: idealista, fotocasa, habitaclia, badi, portals, diferencia
+R: Els portals mostren anuncis; Convivo mostra persones i mesura la compatibilitat (pressupost, zona, hàbits, horaris). A més, verifiquem perfils i pisos, detectem senyals d'estafa i el xat és dins l'app, així que no has de donar el teu telèfon a desconeguts.
+
+[para-quien]
+P: Per a qui és Convivo?
+P: És només per a estudiants?
+P: Puc fer-la servir si treballo?
+P: Serveix per a parelles o grups d'amics?
+P: Pot fer-la servir qualsevol?
+P: És només per a joves?
+P: Hi ha gent de la meva edat?
+P: És per a estudiants universitaris?
+K: estudiants, treballadors, parelles, amics, erasmus
+R: Per a qualsevol persona que comparteixi pis: estudiants, Erasmus, gent que treballa, parelles i grups d'amics. Al perfil indiques la teva situació i preferències perquè et proposem només gent amb qui encaixes.
+
+[donde-funciona]
+P: En quines ciutats funciona?
+P: Està disponible a la meva ciutat?
+P: Funciona a tot Espanya?
+P: Hi ha Convivo a Barcelona, Madrid i València?
+P: Visc en una altra ciutat, em puc registrar?
+P: Funciona a Barcelona?
+P: Funciona a Madrid?
+P: Funciona a València?
+P: Funciona a Sevilla, Bilbao o Màlaga?
+P: Quines ciutats estan obertes?
+K: ciutats, barcelona, madrid, valencia, espanya, zona
+R: De moment obrim Barcelona, Madrid i València amb les seves àrees metropolitanes, perquè hi hagi prou gent des del primer dia. Si et registres des d'una altra ciutat, t'apuntem a la llista d'espera i t'avisem per correu i notificació quan l'obrim.
+
+[lista-espera]
+P: Com funciona la llista d'espera?
+P: La meva ciutat no està disponible, què faig?
+P: M'avisareu quan obriu la meva ciutat?
+P: Puc apuntar-me a la llista d'espera d'una altra ciutat?
+P: Quan obrireu la meva ciutat?
+P: Puc fer servir l'app si la meva ciutat no està oberta?
+P: Em surt un avís de llista d'espera
+K: llista d'espera, ciutat tancada, avisar, obrir ciutat
+R: Si la teva zona encara no està oberta, el teu registre compta com a llista d'espera: guardem la teva ciutat i, quan l'obrim, t'avisarem per correu i per notificació si les tens activades. Mentrestant pots completar el teu perfil.
+
+[edad-minima]
+P: Quina edat mínima cal per fer servir Convivo?
+P: Tinc 16 anys, em puc registrar?
+P: Poden fer-la servir menors d'edat?
+P: Puc fer servir l'app amb 15 anys?
+P: Hi ha límit d'edat màxima?
+P: Puc fer-la servir amb 40 anys?
+P: Puc registrar-me sent menor?
+K: edat, menor, 16, major d'edat
+R: Convivo és només per a persones de 16 anys o més; si detectem un compte d'una persona menor, l'eliminem. Tingues en compte que per signar un contracte de lloguer normalment cal ser major d'edat.
+
+[es-gratis]
+P: És gratis?
+P: Quant costa Convivo?
+P: He de pagar per fer-la servir?
+P: Cal posar targeta?
+P: Hi ha plans de pagament o subscripció?
+P: Cobreu per publicar o per xatejar?
+P: Convivo és gratuïta?
+P: Cal pagar alguna cosa?
+P: Hi ha versió premium?
+P: Teniu pla Plus o Pro?
+P: Existeixen plans de pagament?
+P: Què costa fer servir l'app?
+K: gratis, preu, pagar, cost, subscripcio, premium, targeta
+R: Sí, Convivo és gratis i no demana targeta. Ara mateix no hi ha plans de pagament: totes les funcions estan obertes per a tothom (els límits diaris només hi són per frenar l'spam). En el futur podria haver-hi anuncis discrets, mai cobraments per allò essencial.
+
+[gratis-siempre]
+P: Serà gratis sempre?
+P: M'ho cobrareu més endavant?
+P: Què passarà si algun dia cobreu alguna cosa?
+P: Continuarà sent gratuïta?
+P: Cobrareu en el futur?
+K: sempre gratis, futur, cobrar mes endavant
+R: Crear perfil, buscar, fer match i xatejar no es cobraran. Si algun dia afegim alguna cosa de pagament, serà opcional i t'ho anunciarem amb antelació; no perdràs el que ja tens.
+
+[anuncios]
+P: Hi ha publicitat a l'app?
+P: Per què veig anuncis?
+P: Puc treure els anuncis?
+P: Veneu les meves dades a anunciants?
+P: Hi ha anuncis a l'app?
+P: Em sortiran anuncis?
+P: Us financeu amb publicitat?
+K: publicitat, anuncis, ads, adsense
+R: Avui no hi ha publicitat. Si l'activem en el futur, serà discreta i respectarà la teva elecció del bàner de galetes: sense el teu consentiment no es carreguen anuncis personalitzats. Mai venem les teves dades personals.
+
+[modalidades]
+P: Quines modalitats hi ha?
+P: Quina diferència hi ha entre buscar habitació, oferir habitació i buscar grup?
+P: Quina opció trio en registrar-me?
+P: Vull llogar un pis sencer amb amics, què trio?
+P: Quins tipus de cerca hi ha?
+P: Quina diferència hi ha entre els perfils?
+P: Què vol dir "busco grup"?
+K: modalitat, cerco habitacio, ofereixo habitacio, grup, pis sencer
+R: Hi ha tres: "Busco habitació" (vols entrar en un pis), "Ofereixo habitació" (en tens una de lliure i busques company) i "Busco grup" (vols muntar un pis amb altres persones). En tries una al començar i pots canviar-la després a la configuració.
+
+[modalidad-busco]
+P: Què és "Busco habitació"?
+P: Vull trobar una habitació, com ho faig?
+P: Com busco habitació en un pis compartit?
+P: Busco una habitació
+P: Vull entrar en un pis compartit
+P: Com trobo companys de pis?
+R: Amb "Busco habitació" indiques pressupost, zona, dates i hàbits. RoomMatch et proposa pisos i companys compatibles, i a Explorar i al mapa pots veure els anuncis i filtrar-los. Quan alguna cosa t'agradi, dona-li like o sol·licita l'habitació.
+
+[modalidad-ofrezco]
+P: Què és "Ofereixo habitació"?
+P: Tinc una habitació lliure, com l'ofereixo?
+P: Sóc propietari i vull compartir el meu pis
+P: Puc publicar una habitació si sóc llogater?
+P: Vull llogar una habitació del meu pis
+P: Com busco un company per al meu pis?
+P: Puc oferir la meva habitació sent llogater?
+R: Amb "Ofereixo habitació" publiques el teu anunci (fotos, preu, despeses, normes) i reps persones compatibles amb tu. Pots oferir-la tant si ets propietari com llogater, sempre que tinguis permís per sotsllogar.
+
+[modalidad-grupo]
+P: Què és "Busco grup"?
+P: Som diversos i volem llogar junts un pis
+P: Com munto un grup per llogar?
+P: Vull muntar un pis amb amics
+P: Com busco un pis per a diversos?
+K: grup, pis sencer, diversos, amics
+R: Amb "Busco grup" crees o t'uneixes a un grup de persones que volen llogar un pis juntes. Pots convidar amics amb un enllaç o descobrir grups oberts que encara tenen places.
+
+[cambiar-modalidad]
+P: Puc canviar de modalitat?
+P: Ja he trobat habitació però ara en vull oferir una
+P: Com passo de buscar a oferir habitació?
+P: Puc canviar el que busco?
+P: M'he equivocat en triar la modalitat
+R: Sí. A Perfil → Preferències pots canviar el que busques quan vulguis. El teu historial, matches i xats es mantenen.
+
+[varias-modalidades]
+P: Puc buscar habitació i oferir-ne una altra alhora?
+P: Puc tenir diversos anuncis?
+R: Sí. Pots buscar habitació i, alhora, tenir publicada una habitació lliure. Cada anunci té les seves pròpies fotos, preu i estadístiques.
+
+# ===== 2. COMPTE, ACCÉS I SEGURETAT DEL COMPTE =====
+
+[registro]
+P: Com em registro?
+P: Com creo un compte?
+P: No sé com registrar-me
+P: Vull donar-me d'alta
+P: Vull crear un compte
+P: Com em dono d'alta?
+P: Què necessito per registrar-me?
+P: Puc registrar-me amb Google?
+P: Puc registrar-me amb el telèfon?
+K: registre, crear compte, alta, sign up
+R: Prem "Crea un compte", escriu el teu correu, una contrasenya segura i accepta els termes i la política de privacitat. T'enviem un correu per confirmar l'adreça i després completes el perfil.
+
+[requisitos-contrasena]
+P: Quins requisits té la contrasenya?
+P: Quants caràcters ha de tenir la meva contrasenya?
+P: Em diu que la contrasenya és feble
+P: Quina contrasenya puc fer servir?
+P: Quants caràcters necessita la contrasenya?
+P: Per què no accepta la meva contrasenya?
+P: La contrasenya ha de tenir números o símbols?
+K: contrasenya, password, requisits, feble, caracters
+R: Ha de tenir almenys 10 caràcters i no ser una contrasenya gaire comuna. Com més llarga i impredictible, millor: una frase amb diverses paraules funciona molt bé. Et recomanem fer servir un gestor de contrasenyes.
+
+[mostrar-contrasena]
+P: Com veig la contrasenya que escric?
+P: Hi ha un ull per mostrar la contrasenya?
+R: Al camp de contrasenya hi ha una icona d'ull a la dreta: prem-la per mostrar-la o amagar-la mentre escrius.
+
+[confirmar-email]
+P: Com confirmo el meu correu?
+P: No em arriba el correu de confirmació
+P: L'enllaç de confirmació no funciona
+P: Puc reenviar el correu de verificació?
+P: Em diu "correu sense confirmar"
+P: On confirmo el meu correu?
+P: No trobo el correu de verificació
+P: L'enllaç de verificació ha caducat
+P: Quant triga a arribar el correu de confirmació?
+K: confirmar, verificar correu, enllac, reenviar
+R: Obre el correu que t'hem enviat i prem l'enllaç. Si no arriba, mira el correu brossa o promocions i espera uns minuts; des de Configuració → El teu compte pots reenviar-lo. L'enllaç caduca per seguretat: si ha caducat, demana'n un de nou. Fins que el confirmis hi ha un límit de 30 missatges al dia.
+
+[no-llega-correo]
+P: No em arriben els correus de Convivo
+P: No rebo cap correu
+P: Els correus arriben a brossa
+P: Des de quina adreça m'escriviu?
+P: El correu no arriba
+P: No em arriba el correu de recuperació
+P: Per què no rebo correus?
+P: Els correus van a la carpeta de brossa
+K: correu, email, brossa, no arriba, no rebo
+R: Revisa brossa i promocions, i comprova que el correu del teu compte estigui ben escrit. Afegeix el nostre remitent als teus contactes perquè no caigui a brossa. Si passada una hora continua sense arribar, escriu-nos a {{email}} des del formulari de contacte.
+
+[recuperar-contrasena]
+P: He oblidat la meva contrasenya
+P: Com recupero la meva contrasenya?
+P: No recordo la clau, què faig?
+P: Vull restablir la meva contrasenya
+P: Se m'ha oblidat la clau
+P: No me'n recordo de la contrasenya
+P: Com reinicio la meva contrasenya?
+P: L'enllaç per canviar la contrasenya no funciona
+K: oblidat, recuperar, restablir, reset, clau
+R: A la pantalla d'accés prem "Has oblidat la contrasenya?", escriu el teu correu i t'enviem un enllaç per crear-ne una de nova. L'enllaç caduca aviat; si ha caducat, repeteix el procés. Per seguretat es tanquen les altres sessions en canviar-la.
+
+[cambiar-contrasena]
+P: Com canvio la meva contrasenya?
+P: Vull posar una altra contrasenya
+P: On es canvia la contrasenya?
+P: Com modifico la meva contrasenya?
+P: Vull actualitzar la meva clau
+R: A Configuració → Seguretat → Canvia la contrasenya: escrius l'actual i la nova. En canviar-la tanquem la sessió a la resta de dispositius per protegir el teu compte.
+
+[no-puedo-entrar]
+P: No puc iniciar sessió
+P: Em diu que la contrasenya és incorrecta
+P: El meu compte està bloquejat
+P: Massa intents, què faig?
+P: No em deixa entrar
+P: No aconsegueixo iniciar sessió
+P: Diu que el correu o la contrasenya no són correctes
+P: Em bloqueja l'accés
+P: No em deixa accedir al meu compte
+K: login, entrar, iniciar sessio, bloquejat, error, intents
+R: Comprova el correu i la contrasenya (majúscules incloses). Després de diversos intents fallits es bloqueja l'accés uns minuts com a protecció: espera 15 minuts. Si no recordes la contrasenya, fes servir "Has oblidat la contrasenya?". Si continua fallant, escriu-nos des de Contacte.
+
+[cuenta-bloqueada-baneada]
+P: M'han suspès el compte
+P: El meu compte està expulsat, per què?
+P: Com recorro una suspensió?
+P: Diu que el meu compte ha estat bloquejat per un administrador
+K: ban, suspes, bloquejat, expulsat, moderacio
+R: Suspenem comptes que incompleixen les normes (estafa, assetjament, dades falses, suplantació). Si creus que ha estat un error, escriu-nos a {{email}} des del correu del compte amb la teva explicació i ho revisem manualment.
+
+[sesion-cerrada]
+P: L'app em tanca la sessió sola
+P: Per què he de tornar a entrar?
+P: Quant dura la meva sessió?
+P: Per què es tanca la meva sessió?
+P: He d'iniciar sessió cada vegada
+R: La sessió dura 30 dies. Pot tancar-se si canvies la contrasenya, si la tanques des d'un altre dispositiu, si esborres les dades del navegador o si bloqueges les galetes necessàries.
+
+[sesiones-abiertas]
+P: Com veig en quins dispositius tinc sessió?
+P: Vull tancar la sessió a tots els dispositius
+P: Puc tancar la sessió del mòbil des de l'ordinador?
+P: Crec que algú ha entrat al meu compte
+P: Com tanco la sessió en un altre dispositiu?
+P: On veig els dispositius connectats?
+P: Algú està fent servir el meu compte
+K: sessions, dispositius, tancar sessio, pirateig, acces no autoritzat
+R: A Configuració → Seguretat → Sessions obertes veus els dispositius amb sessió i pots tancar-ne una o totes les altres. Si sospites que algú ha entrat al teu compte, canvia la contrasenya (tanca totes les sessions) i activa la verificació en dos passos.
+
+[aviso-dispositivo-nuevo]
+P: M'ha arribat un avís d'inici de sessió des d'un dispositiu nou
+P: Què significa el correu de "dispositiu nou"?
+P: No he estat jo, què faig?
+P: Per què m'avisen d'un accés nou?
+P: M'arriba un correu d'inici de sessió desconegut
+R: T'avisem per correu cada cop que s'inicia sessió des d'un dispositiu nou. Si has estat tu, ignora-ho. Si no, canvia la contrasenya ja, tanca les altres sessions i activa la verificació en dos passos.
+
+[mfa-que-es]
+P: Què és la verificació en dos passos?
+P: Com activo el doble factor?
+P: Com activo 2FA?
+P: Puc fer servir Google Authenticator?
+P: Com activo l'autenticació de dos factors?
+P: Quina app d'autenticació necessito?
+P: És obligatori el doble factor?
+P: On activo el codi de seguretat?
+K: 2fa, mfa, dos passos, autenticador, doble factor, totp
+R: És una capa extra: a més de la contrasenya, introdueixes un codi de 6 xifres d'una app d'autenticació (Google Authenticator, Authy, 1Password…). Activa-la a Configuració → Seguretat → Verificació en dos passos escanejant el QR. Per als administradors és obligatòria.
+
+[mfa-perdido]
+P: He perdut el mòbil amb l'autenticador
+P: No puc entrar perquè no tinc el codi de dos passos
+P: Com desactivo la verificació en dos passos?
+P: He perdut el mòbil, com entro?
+P: No tinc accés al meu autenticador
+P: He canviat de mòbil i no puc entrar
+R: Si encara tens la sessió oberta, desactiva-la a Configuració → Seguretat amb la teva contrasenya i un codi. Si ja no pots entrar i no tens el mòbil, escriu-nos des del correu del compte a {{email}} i verificarem la teva identitat abans de desactivar-la.
+
+[passkeys]
+P: Què és una passkey?
+P: Puc entrar amb l'empremta o amb Face ID?
+P: Com afegeixo una passkey?
+P: Vull entrar sense escriure la contrasenya
+P: Windows Hello
+P: Puc entrar amb l'empremta dactilar?
+P: Com faig servir Face ID per entrar?
+P: Què són les claus d'accés?
+P: Com trec una passkey?
+K: passkey, empremta, face id, biometria, sense contrasenya
+R: Una passkey et deixa entrar amb l'empremta, Face ID o Windows Hello, sense escriure contrasenya. Afegeix-la a Configuració → Seguretat → Passkeys. En pots tenir diverses i treure-les quan vulguis; la contrasenya continua funcionant.
+
+[cambiar-email]
+P: Com canvio el meu correu?
+P: Vull fer servir un altre correu al meu compte
+P: Ja no faig servir el correu amb què em vaig registrar
+P: Vull canviar el meu correu electrònic
+P: Puc fer servir un altre correu?
+P: M'he equivocat en escriure el meu correu
+R: Escriu-nos des del formulari de contacte indicant el teu correu actual i el nou; per seguretat el canviem després de comprovar que ets el titular del compte.
+
+[cuentas-duplicadas]
+P: Puc tenir dos comptes?
+P: Puc crear un altre compte si em bloquegen?
+P: Tinc un compte duplicat
+P: Puc tenir diversos comptes?
+P: M'he fet un altre compte sense voler
+R: Cada persona ha de tenir un sol compte. Detectem comptes duplicats i evasió de bloquejos (per exemple, diversos comptes des del mateix dispositiu) i els tanquem. Si en vas crear un per error, esborra el que no facis servir des de Configuració.
+
+[borrar-cuenta]
+P: Com esborro el meu compte?
+P: Vull eliminar el meu compte definitivament
+P: Vull donar-me de baixa
+P: S'esborren les meves dades si elimino el compte?
+P: Com elimino el meu compte?
+P: Vull esborrar les meves dades i el meu compte
+P: Com me'n vaig de Convivo?
+P: Es pot recuperar un compte esborrat?
+K: esborrar, eliminar, baixa, compte, definitiu
+R: A Configuració → Seguretat → Elimina el compte (et demanem la contrasenya). S'esborren el teu perfil, fotos, missatges, matches i anuncis de forma permanent i no es pot desfer. Només guardem el que la llei ens obligui a conservar i pel termini estrictament necessari.
+
+[pausar-cuenta]
+P: Puc posar en pausa el meu perfil sense esborrar-lo?
+P: Me'n vaig de vacances, com deixo d'aparèixer?
+P: Vull deixar de rebre likes un temps
+P: Com reactivo el meu perfil?
+P: Com poso en pausa el meu perfil?
+P: Puc amagar-me temporalment?
+P: Vull desaparèixer uns dies
+P: Es pot reactivar un compte en pausa?
+K: pausar, vacances, amagar perfil, desaparèixer
+R: Sí. A Configuració → Perfil → "Posa en pausa el meu perfil" deixes d'aparèixer a RoomMatch, Explorar, el mapa i les pàgines públiques, sense perdre res. Pots triar una data de reactivació automàtica o reactivar-lo tu quan vulguis.
+
+[encontre-piso]
+P: Ja he trobat pis, què faig?
+P: Com marco que ja he trobat roomie?
+P: Vull deixar d'aparèixer perquè ja he trobat habitació
+P: Ja tinc pis
+P: Ja he trobat companys
+P: Com deixo d'aparèixer a les cerques?
+K: trobat pis, trobat, ja tinc
+R: Marca "ja he trobat roomie" al teu perfil o anunci: deixes d'aparèixer a les cerques i el teu anunci passa a "llogada". Pots tornar-ho a activar si la cosa no surt bé.
+
+[nombre-cambiar]
+P: Puc canviar el meu nom?
+P: M'he equivocat en escriure el meu nom
+P: Cada quant puc canviar el nom?
+P: Vull posar un altre nom
+P: Puc fer servir un sobrenom?
+P: Puc posar només el meu nom sense cognoms?
+R: Sí, des del teu perfil. Només es permet un canvi cada 14 dies per evitar suplantacions. Fes servir el teu nom real o amb el qual et coneixen els teus amics.
+
+
+# ===== 3. PERFIL, FOTOS I VERIFICACIÓ =====
+
+[perfil-completo]
+P: Com completo el meu perfil?
+P: Quines dades he d'omplir?
+P: Per què em demana tantes dades?
+P: És obligatori omplir tot el perfil?
+P: Què passa si deixo el perfil a mitges?
+P: Què he de posar al meu perfil?
+P: Com milloro el meu perfil?
+P: Cal omplir totes les preguntes?
+P: Puc saltar-me l'onboarding?
+K: perfil, completar, dades, onboarding, progres
+R: Com més complet, millors matches: pressupost, zona, dates, hàbits (ordre, horaris, fumar, mascotes) i fotos. El procés guarda el teu progrés i pots saltar els passos opcionals (fotos, preguntes) i acabar-los després des de Configuració → Perfil.
+
+[subir-fotos]
+P: Com pujo fotos?
+P: Quantes fotos puc pujar?
+P: Quines fotos funcionen millor?
+P: No em deixa pujar la foto
+P: Quin format d'imatge puc fer servir?
+P: Com canvio la meva foto de perfil?
+P: Com afegeixo més fotos?
+P: Com esborro una foto?
+P: No es puja la meva foto
+P: Puc canviar l'ordre de les meves fotos?
+K: fotos, pujar, imatge, avatar, galeria
+R: A Configuració → Perfil → Fotos. Puja'n 3 o 4 amb bona llum on es vegi la teva cara; la primera és la teva foto principal i les pots reordenar. Val qualsevol imatge habitual del mòbil o la càmera (JPG, PNG, WebP…); la convertim a WebP i traiem les dades d'ubicació que dugui. Si falla, prova amb una foto més petita.
+
+[foto-rechazada]
+P: M'han rebutjat una foto
+P: Quines fotos no estan permeses?
+P: Per què s'ha eliminat la meva foto?
+P: Per què no es veu la meva foto?
+P: Quin tipus de fotos estan prohibides?
+R: No permetem nuesos, contingut violent o ofensiu, fotos de tercers sense permís, ni imatges amb dades sensibles (documents, matrícules). Si ha estat un error, puja'n una altra o escriu-nos des de Contacte.
+
+[bio-que-escribo]
+P: Què escric a la meva biografia?
+P: Ajuda'm amb la meva descripció
+P: Com faig un bon perfil?
+P: Què he d'explicar sobre mi?
+P: Com escric una bona bio?
+P: Exemple de descripció per al meu perfil
+P: Què escric a "sobre mi"?
+R: Sigues concret i honest: a què et dediques, els teus horaris, com ets a casa (ordre, soroll, visites), què busques en un company i alguna afició. Tres o quatre frases basten; evita dades personals com telèfon o adreça.
+
+[prompts-preguntas]
+P: Què són les preguntes del perfil?
+P: Per a què serveixen les respostes curtes?
+P: Puc respondre preguntes per mostrar la meva personalitat?
+P: Què són les preguntes ràpides del perfil?
+P: És obligatori respondre les preguntes?
+R: Són frases curtes (per exemple, "el meu pla perfecte de diumenge") que enriqueixen el teu perfil i serveixen per trencar el gel. Són opcionals i les edites al teu perfil.
+
+[quiz-roomie]
+P: Què és el test de "quin tipus de roomie ets"?
+P: On és el quiz?
+P: Puc compartir el meu resultat?
+P: Quin tipus de roomie sóc?
+P: Hi ha algun test de personalitat?
+R: És un test divertit de poques preguntes que et diu quin tipus de company de pis ets. Pots compartir el resultat amb els teus amics; no afecta la compatibilitat.
+
+[verificacion-niveles]
+P: Quins nivells de verificació hi ha?
+P: Què signifiquen les insígnies de verificació?
+P: Com aconsegueixo la insígnia verda?
+P: Quina diferència hi ha entre correu, telèfon i identitat verificats?
+P: Què és la insígnia de verificat?
+P: Quants tipus de verificació hi ha?
+P: Per a què serveix verificar?
+P: Què és el check verd?
+K: verificacio, insignia, nivells, verificat, check
+R: Hi ha tres nivells: 1) correu confirmat, 2) telèfon verificat amb un codi SMS, i 3) identitat verificada amb DNI o passaport (la màxima confiança). Cada nivell suma una insígnia visible al teu perfil i et dona més credibilitat.
+
+[verificacion-obligatoria]
+P: És obligatori verificar-se?
+P: Per què hauria de verificar el meu perfil?
+P: Què guanyo verificant el meu perfil?
+P: He de verificar el meu compte?
+P: Què passa si no em verifico?
+P: Cal pujar el DNI?
+R: No és obligatori, però els perfils verificats reben més respostes perquè generen més confiança. Confirmar el correu sí que és necessari per escriure sense límit.
+
+[verificar-telefono]
+P: Com verifico el meu telèfon?
+P: No em arriba el codi SMS
+P: El codi de verificació és incorrecte
+P: Quants caràcters té el codi?
+P: El codi caduca?
+P: Com verifico el meu número?
+P: L'SMS no arriba
+P: Quant triga a arribar l'SMS?
+P: He posat malament el telèfon, què faig?
+K: telefon, sms, codi, mobil
+R: Afegeix el teu número i demana el codi: són 6 caràcters (5 números i 1 lletra) i caduca en 15 minuts. Si no arriba, comprova el prefix i la cobertura i espera un minut abans de reenviar-lo. Si continua sense arribar, escriu-nos des de Contacte.
+
+[verificar-dni]
+P: Com verifico la meva identitat amb el DNI?
+P: Per a què demaneu el DNI?
+P: És segur pujar el meu document?
+P: Qui veu el meu DNI?
+P: Què feu amb la foto del meu document?
+P: Com verifico el meu DNI?
+P: És segur enviar el meu document d'identitat?
+P: Puc verificar-me amb el passaport?
+P: Què feu amb el meu DNI?
+K: dni, passaport, document, identitat
+R: Puges una foto clara del teu DNI o passaport i un administrador la revisa per donar la insígnia d'identitat. El document es guarda en un espai privat, només el veu l'equip de revisió, no apareix al teu perfil i s'elimina si esborres el compte. Mai el demanem pel xat.
+
+[verificacion-rechazada]
+P: M'han rebutjat la verificació d'identitat
+P: Per què no accepten el meu document?
+P: Puc tornar a intentar la verificació?
+P: Per què rebutgen el meu document?
+P: La meva verificació ha fallat
+R: Sol deure's a una foto borrosa, amb reflexos o tallada. Torna a pujar un document complet, llegible i en vigor. Si el tornen a rebutjar, t'indicarem el motiu i pots escriure'ns des de Contacte.
+
+[insignias]
+P: Quines insígnies hi ha a Convivo?
+P: Què significa la insígnia d'ambaixador?
+P: Què és "Respon ràpid"?
+P: Què signifiquen les icones del perfil?
+P: Què és la insígnia d'ambaixador?
+P: Què significa la insígnia blava?
+P: Quantes insígnies hi ha?
+R: Les insígnies reflecteixen confiança i activitat: verificacions (correu, telèfon, identitat), "Pis verificat" als anuncis, "Ambaixador/a" per al programa universitari i avisos com "Sol respondre en menys d'1 h".
+
+[ver-mi-perfil-publico]
+P: Com veuen el meu perfil els altres?
+P: Puc veure el meu perfil tal com el veuen els altres?
+P: Quina informació és pública?
+P: Com em veuen els altres?
+P: Quina informació veuen de mi?
+R: Les altres persones veuen el teu nom, edat aproximada, fotos, bio, preferències i verificacions. El teu correu, telèfon, adreça exacta i document no són visibles.
+
+[quien-ha-visitado]
+P: Puc veure qui ha visitat el meu perfil?
+P: On veig les visites al meu perfil?
+P: Qui ha vist el meu perfil?
+P: Com sé qui m'ha visitat?
+R: Sí, gratis per a tothom, a Perfil → Activitat. Veuràs qui ha mirat el teu perfil recentment, igual que els altres veuen que tu has mirat el seu.
+
+[tu-ubicacion]
+P: Mostra la meva ubicació exacta?
+P: Poden saber on visc?
+P: Per què em demana la ubicació?
+P: Saben on visc?
+P: Es comparteix la meva adreça?
+P: Què feu amb la meva ubicació?
+R: No. Només mostrem la zona o el barri, mai la teva adreça ni la teva posició exacta. La ubicació del teu dispositiu només s'usa si tu ho demanes (per exemple, per centrar el mapa o calcular un trajecte) i no es publica.
+
+[idiomas]
+P: En quins idiomes està Convivo?
+P: Com canvio l'idioma?
+P: Hi ha Convivo en català, anglès, francès o italià?
+P: Vull fer servir l'app en anglès
+P: Com canvio l'idioma de l'app?
+P: Hi ha Convivo en anglès?
+P: Està en català?
+P: Està en francès o en italià?
+P: En quin idioma rebo els correus?
+K: idioma, catala, angles, frances, italia, language
+R: Convivo està en castellà, català, anglès, francès i italià. Canvia l'idioma des del selector de la capçalera o a Configuració → App; es guarda al teu compte i també defineix l'idioma dels correus i avisos que t'enviem.
+
+# ===== 4. ROOMMATCH, LIKES I COMPATIBILITAT =====
+
+[que-es-roommatch]
+P: Què és RoomMatch?
+P: Com funciona lliscar?
+P: Què signifiquen els botons de RoomMatch?
+P: Com es fa un match?
+P: Explica'm RoomMatch
+P: Què és el match?
+P: Com funciona el swipe?
+P: Què faig a RoomMatch?
+P: Què vol dir lliscar cap a la dreta?
+P: Què és fer match?
+K: roommatch, match, lliscar, swipe, like
+R: RoomMatch et mostra d'un en un perfils i anuncis compatibles amb tu. Llisca cap a la dreta (o prem el cor) si t'interessa i cap a l'esquerra si no. Si l'interès és mutu es crea un match i s'obre el xat.
+
+[como-funciona-compatibilidad]
+P: Com es calcula el percentatge de compatibilitat?
+P: Què és l'algoritme de compatibilitat?
+P: Quines dades fa servir l'algoritme?
+P: Per què em surt un percentatge baix amb algú?
+P: Què significa el percentatge?
+P: Com sabeu si som compatibles?
+P: Com es calcula la compatibilitat?
+P: És fiable el percentatge?
+K: compatibilitat, percentatge, algoritme, calcul
+R: Comparem el que has indicat: pressupost respecte al preu, zona, dates, hàbits (ordre, horaris, fumar, mascotes, visites) i el que busca cadascú. Com més complet el teu perfil, més fiable. No fa servir fotos ni dades de tercers i tots els perfils competeixen en igualtat.
+
+[por-que-encajais]
+P: Què és "Per què encaixeu"?
+P: Per què em recomanes aquesta persona?
+P: On veig els motius de la compatibilitat?
+P: Per què farem bona parella de companys?
+P: Quins són els motius de compatibilitat?
+R: Sota el percentatge et mostrem 3 motius concrets amb dades reals, per exemple: "Costa 520 €, dins del teu pressupost de 600 €", "Tots dos busqueu a Gràcia" o "Mateix nivell d'ordre".
+
+[no-salen-perfiles]
+P: Ja no surten més perfils
+P: M'he quedat sense perfils a RoomMatch
+P: Per què no apareix ningú?
+P: RoomMatch està buit
+P: Per què no hi ha més persones a RoomMatch?
+P: Quan surten perfils nous?
+P: Sempre veig els mateixos perfils
+K: sense perfils, no surten, buit, ningú
+R: Passa quan has vist tots els compatibles amb els teus filtres. Amplia la zona o el pressupost, revisa que la teva ciutat estigui oberta i torna més tard: s'afegeixen perfils nous cada dia. També pots explorar anuncis directament a Explorar o al mapa.
+
+[limite-likes]
+P: Quants likes puc donar al dia?
+P: Em diu que he arribat al límit de likes
+P: A quina hora es reinicien els likes?
+P: Per què hi ha límit diari?
+P: Hi ha límit de likes?
+P: No em deixa donar més likes
+P: Quan torno a tenir likes?
+P: Quants likes tinc al dia?
+K: limit, likes, diari, reinicia, quants
+R: Pots donar fins a 100 likes, 5 Super Likes i començar 30 xats directes al dia. El comptador es reinicia cada dia a les 11:00 (hora de Madrid). Els límits només hi són per frenar l'spam i els comptes automàtics.
+
+[super-like]
+P: Què és un Super Like?
+P: Quants Super Likes puc donar?
+P: Per a què serveix el Super Like?
+P: Què veu l'altra persona si li dono Super Like?
+P: Com dono un Super Like?
+P: Què fa el Super Like?
+P: Quants Super Likes tinc?
+R: És una manera de destacar amb algú que realment t'interessa: aquesta persona veu que li has donat un Super Like. En tens 5 al dia (es renoven a les 11:00, hora de Madrid).
+
+[deshacer-swipe]
+P: Puc desfer un lliscament?
+P: He llisquat a l'esquerra sense voler
+P: M'he equivocat i he descartat algú
+P: Puc tornar enrere a RoomMatch?
+P: He descartat algú per error
+K: desfer, enrere, error, descartar
+R: Sí, just després de lliscar apareix el botó "Desfés" per recuperar l'últim perfil. Passat aquest moment no es pot recuperar, tot i que potser tornarà a aparèixer més endavant.
+
+[quien-me-dio-like]
+P: Com veig qui m'ha donat like?
+P: Puc veure els meus likes rebuts?
+P: És gratis veure qui m'ha donat like?
+P: On veig a qui li agrado?
+P: Puc veure qui m'ha donat like sense pagar?
+P: Com torno un like?
+K: likes rebuts, qui m'ha donat like, admiradors
+R: A "T'han donat like" veus qui ha mostrat interès per tu i pots tornar-li el like a l'instant per fer match. És gratis per a tothom.
+
+[como-hago-match]
+P: Com aconsegueixo més matches?
+P: No em fan match, què puc millorar?
+P: Consells per tenir més matches
+P: Per què no rebo likes?
+P: Com aconsegueixo més likes?
+P: Per què no em fa match ningú?
+P: Com destaco el meu perfil?
+R: Puja 3 o 4 fotos nítides amb la teva cara, escriu una bio concreta, completa el perfil i verifica el telèfon o la identitat. Respon ràpid, mantén la teva ubicació i pressupost realistes i fes servir el Boost a les hores de més activitat.
+
+[boost]
+P: Què és el Boost?
+P: Com faig servir el Boost?
+P: Quant dura el Boost?
+P: Com aconsegueixo Boosts extra?
+P: Per a què serveix el Boost?
+P: Quan puc fer servir el Boost?
+P: Quants Boosts tinc?
+K: boost, destacar, visibilitat, impulsar
+R: El Boost puja el teu perfil a la cua de la gent de la teva zona durant 30 minuts i el pots fer servir un cop al dia. Amb invitacions o sent ambaixador/a guanyes Boosts extra, que duren 24 hores.
+
+[passport]
+P: Què és el Passport?
+P: Puc buscar en una altra ciutat?
+P: Em canvio de ciutat, puc veure perfils d'allà?
+P: Com canvio de ciutat a la cerca?
+P: Per a què serveix el Passport?
+K: passport, canviar ciutat, una altra ciutat, mudanca
+R: El Passport et permet fixar una altra ciutat per veure perfils d'allà i començar a conèixer gent abans de mudar-te. De moment només funciona entre les ciutats obertes: Barcelona, Madrid i València.
+
+[top-picks]
+P: Què són les Top Picks?
+P: Què són les recomanacions del dia?
+P: Què són les recomanacions?
+P: Què és "Top Picks"?
+R: Són els perfils més compatibles amb tu segons l'algoritme, destacats a l'inici i renovats cada dia.
+
+[deal-breakers]
+P: Puc marcar coses que no suporto?
+P: Vull filtrar fumadors o mascotes
+P: Com evito perfils incompatibles?
+P: Puc excloure fumadors?
+P: Puc descartar gent amb mascotes?
+K: filtres durs, fumador, mascotes, no negociable
+R: Sí. A Preferències marques quins hàbits no t'encaixen (per exemple fumar o mascotes) i l'algoritme penalitza o exclou aquests perfils. Com més clar ho deixis, menys temps perds.
+
+[editar-preferencias]
+P: Com canvio les meves preferències de cerca?
+P: Vull canviar el pressupost o la zona
+P: On edito el que busco?
+P: On canvio les meves preferències?
+P: Vull canviar el meu pressupost
+P: Vull canviar la zona on busco
+R: A Configuració → Perfil → Preferències pots canviar pressupost, zona, dates, hàbits i el que busques. Els canvis s'apliquen de seguida a RoomMatch i Explorar.
+
+[match-desaparece]
+P: Un match ha desaparegut
+P: Per què ja no veig una persona amb qui vaig fer match?
+P: El meu match no apareix a missatges
+R: Pot ser perquè aquesta persona ha posat en pausa o esborrat el seu compte, t'ha bloquejat o s'ha suspès el seu compte. Si creus que és un error, escriu-nos des de Contacte.
+
+[modo-pareja]
+P: Puc buscar pis en parella?
+P: Què és el mode parella?
+P: Com vinculo el meu perfil amb la meva parella?
+P: Busco pis amb la meva parella
+P: Com busco habitació en parella?
+K: parella, nuvi, nuvia, en parella
+R: Sí. A Perfil → Activitat crees un grup "parella" i convides la teva parella amb un enllaç; els vostres perfils es mostren junts i es tenen en compte tots dos en buscar pis.
+
+[modo-amigos]
+P: Puc buscar pis amb amics?
+P: Què és el mode amics?
+P: Quantes persones pot haver-hi al grup?
+P: Busco pis amb els meus amics
+P: Quants amics puc afegir?
+R: Sí. Crea un grup "amics" (fins a 3 persones) i convida els altres amb un enllaç d'invitació que caduca als 7 dies. Buscareu junts i es mostraran els vostres perfils com a grup.
+
+[salir-grupo-pareja]
+P: Com surto del grup de parella o amics?
+P: Ja no vull buscar amb aquesta persona
+P: Vull deixar el grup
+R: Entra a Perfil → Activitat i prem "Surt del grup". Si només queda una persona, el grup s'elimina automàticament.
+
+[modo-erasmus]
+P: Hi ha un mode Erasmus?
+P: Aniré a estudiar un semestre, com ho indico?
+P: Puc posar les dates de la meva estada?
+P: Sóc estudiant Erasmus
+P: Hi ha opcions per a estades curtes?
+P: Només seré aquí uns mesos
+K: erasmus, semestre, intercanvi, estada temporal
+R: Sí. Indica al teu perfil que ets estudiant d'intercanvi i les dates de la teva estada: així només et proposem pisos i companys disponibles per a aquest període.
+
+[cerca-universidad]
+P: Puc buscar habitacions a prop de la meva universitat?
+P: Hi ha pàgines per universitat?
+P: Vull viure a prop de la UPF/UB/UAM
+P: Busco habitació a prop de la universitat
+P: Hi ha anuncis a prop del meu campus?
+K: universitat, campus, a prop de, upf, ub, uam
+R: Sí. Les pàgines d'habitacions per universitat (24 campus de Barcelona, Madrid i València) mostren anuncis a menys de 3,5 km amb distància i trajecte aproximat. També pots fixar el teu campus a Configuració per veure el trajecte a cada anunci.
+
+
+# ===== 5. EXPLORAR, MAPA, FILTRES I EINES =====
+
+[explorar]
+P: Què és Explorar?
+P: On veig tots els anuncis?
+P: Com busco habitacions sense lliscar?
+P: Vull veure una llista d'habitacions
+P: On veig la llista d'anuncis?
+P: Vull veure totes les habitacions
+P: Quina diferència hi ha entre Explorar i RoomMatch?
+K: explorar, llista, anuncis, feed, buscar
+R: Explorar és la llista d'anuncis amb filtres (preu, zona, despeses incloses, moblat, dates…). És l'alternativa a RoomMatch si prefereixes veure-ho tot i triar tu, i des d'allà pots escriure a l'anunciant o sol·licitar l'habitació.
+
+[mapa]
+P: Com faig servir el mapa?
+P: Puc veure els anuncis en un mapa?
+P: Com busco per zona al mapa?
+P: Hi ha mapa d'anuncis?
+P: Com veig les habitacions al mapa?
+K: mapa, zona, ubicacio, barri
+R: A la pestanya Mapa veus els anuncis sobre el mapa de la ciutat. Cerca una ciutat o barri, o fes servir la teva ubicació, i mou o amplia el mapa; cada marcador obre l'anunci.
+
+[dibujar-zona]
+P: Puc dibuixar la meva zona de cerca al mapa?
+P: Com marco l'àrea on vull viure?
+P: Com esborro la zona dibuixada?
+P: Com dibuixo una zona al mapa?
+P: Puc buscar dins d'una àrea concreta?
+R: Sí. Al mapa activa el dibuix i toca els vèrtexs de la zona que t'interessa; només veuràs anuncis dins d'ella. Pots desfer l'últim punt o esborrar la zona sencera.
+
+[filtros]
+P: Quins filtres hi ha?
+P: Com filtro per preu?
+P: Puc buscar només habitacions amb bany propi?
+P: Vull només pisos moblats
+P: Com faig servir els filtres?
+P: Puc filtrar per preu?
+P: Puc filtrar per despeses incloses?
+K: filtres, preu, moblat, bany propi, despeses
+R: Pots filtrar per preu mínim i màxim, radi, despeses incloses, moblat, bany propi, ascensor, calefacció, dates i més. Fes servir "Neteja-ho tot" per començar de zero.
+
+[guardar-busqueda]
+P: Puc desar una cerca?
+P: Com rebo avisos d'anuncis nous?
+P: Com creo una alerta de cerca?
+P: Vull que m'avisin quan hi hagi alguna cosa a la meva zona
+P: Com desio els meus filtres?
+P: Vull alertes de nous anuncis
+P: Com rebo avisos d'habitacions noves?
+K: alerta, cerca desada, avis, notificar
+R: Desa els teus filtres des d'Explorar i a Perfil → Avisos → Cerques desades activa l'avís: t'escrivim per correu i notificació push quan aparegui un anunci que encaixi.
+
+[favoritos]
+P: Com desio un anunci a preferits?
+P: On veig els meus preferits?
+P: Com trec un preferit?
+P: On són els meus anuncis desats?
+P: Com desio un anunci?
+R: Prem la icona de desar a l'anunci. Els desats són a Preferits i els pots treure amb "Treu de desats".
+
+[comparador]
+P: Puc comparar habitacions?
+P: Com comparo diversos anuncis?
+P: On és el comparador?
+P: Com comparo habitacions?
+P: Puc veure dos anuncis un al costat de l'altre?
+R: Desa almenys 2 habitacions a preferits i obre "Compara habitacions": veus preu, despeses, fiança, planta, orientació, serveis i trajecte un al costat de l'altre.
+
+[calculadora-gastos]
+P: Per a què serveix la calculadora de despeses?
+P: Com reparteixo les despeses del pis?
+P: Com calculo quant pagaré en total?
+P: Quant em costarà l'habitació al mes?
+P: Calculadora de despeses compartides
+K: calculadora, despeses, repartiment, llum, aigua, internet
+R: Introdueix lloguer, llum, aigua, internet i altres despeses i el nombre de persones: la calculadora et diu quant paga cadascú al mes. Serveix per comparar el cost real de dues habitacions.
+
+[precio-medio]
+P: Com sé si el preu és just?
+P: Quin és el preu mitjà de la zona?
+P: Què és l'alerta de preu sospitós?
+P: És car aquest preu?
+P: Com sé si una habitació és barata?
+P: Per què m'avisa que el preu és sospitós?
+K: preu just, mitjana, barat, sospitos, ganga
+R: A cada anunci et comparem amb la mitjana de la zona. Si costa menys del 60 % de la mitjana (amb prou anuncis per comparar), t'avisem: pot ser una oferta real, però també un senyal d'estafa. Mai paguis res abans de veure el pis.
+
+[trayecto]
+P: Puc veure quant triga fins a la feina o la universitat?
+P: Com configuro la meva destinació diària?
+P: Quin grau d'exactitud té el temps de trajecte?
+P: Quant trigo des del pis fins a la feina?
+P: Puc veure el temps fins a la universitat?
+P: Com calculeu el trajecte?
+K: trajecte, desplacament, temps, distancia, transport
+R: Sí. A Configuració → App → "On vas cada dia?" tries el teu campus o la teva ubicació, i a cada anunci veuràs el trajecte a peu, en bici i en transport públic. És una estimació aproximada: calcula la distància real i aplica velocitats mitjanes, sense conèixer línies ni horaris.
+
+[ficha-convivencia]
+P: Què és la fitxa de convivència?
+P: Com em presento al propietari?
+P: Puc descarregar el meu perfil en PDF?
+P: Què és la fitxa en PDF?
+P: Com em presento al propietari?
+K: fitxa, pdf, propietari, presentar
+R: A Perfil → Activitat → "Fitxa de convivència" generes una pàgina amb la teva foto, dades, el que busques, hàbits, verificacions, ressenyes i un QR al teu perfil. Prem Imprimeix per desar-la com a PDF i enviar-la al propietari.
+
+[contrato-checklist]
+P: Teniu un model de contracte?
+P: Què és el checklist d'entrada?
+P: Puc imprimir un contracte d'habitació?
+P: On descarrego un contracte d'habitació?
+P: Què és el checklist?
+K: contracte, checklist, entrada, model, fianca
+R: Sí: des del xat → menú → "Contracte i entrada" tens un model de contracte d'habitació i una llista de comprovació d'entrada (estat de l'habitació, inventari, lectures de subministraments) per imprimir. Són models orientatius, no assessorament jurídic.
+
+[visitas]
+P: Com proposo una visita?
+P: Com programo veure una habitació?
+P: On veig les meves visites?
+P: M'avisen abans de la visita?
+P: Com quedo per veure una habitació?
+P: On veig les meves visites programades?
+P: Puc afegir la visita al meu calendari?
+K: visita, calendari, quedar, veure pis, recordatori
+R: Des de qualsevol xat prem el botó del calendari → "Proposa visita" amb data i hora. Si l'altra persona accepta, queda a Les meves visites amb recordatori el dia abans i la pots afegir al teu calendari (.ics).
+
+[compartir-fuera]
+P: Puc compartir un anunci per WhatsApp?
+P: Com comparteixo un perfil o anunci amb un amic?
+P: Puc enviar un anunci pel xat?
+P: Com comparteixo un anunci?
+P: Puc enviar un anunci per WhatsApp?
+R: Sí. A qualsevol targeta prem "Comparteix fora de Convivo" (WhatsApp, Instagram, Telegram…) o "Comparteix en un xat" per enviar-lo a una conversa. Qui el rep veurà una vista prèvia amb títol, foto i preu.
+
+[paginas-ciudad]
+P: Què són les pàgines de ciutat i barri?
+P: Puc veure anuncis sense registrar-me?
+P: Els anuncis surten a Google?
+R: Les pàgines públiques de ciutat, barri i universitat (per exemple, /habitaciones/barcelona) mostren anuncis sense necessitat de compte. Per escriure, fer match o veure més detalls cal registrar-se.
+
+# ===== 6. PUBLICAR UN ANUNCI I GESTIONAR-LO =====
+
+[publicar-anuncio]
+P: Com publico una habitació?
+P: Com creo un anunci?
+P: Tinc una habitació lliure, què faig?
+P: Què necessito per publicar?
+P: Com anuncio la meva habitació?
+P: Vull pujar un anunci
+P: Quines dades demana l'anunci?
+P: Com publico el meu pis?
+K: publicar, anunci, crear, habitacio lliure, oferir
+R: Tria "Ofereixo habitació" i omple l'anunci: fotos, preu, despeses, fiança, dates, serveis i normes del pis. Com més fotos bones i dades clares, més sol·licituds. Publicar és gratis i no hi ha comissió.
+
+[cuesta-publicar]
+P: Costa publicar un anunci?
+P: Cobreu per destacar la meva habitació?
+P: Quants anuncis puc tenir?
+P: És gratis publicar una habitació?
+P: Cobreu comissió per publicar?
+R: No, publicar és gratis i sense comissió. Tampoc hi ha cobraments per destacar: el Boost gratuït diari et dona visibilitat extra.
+
+[editar-anuncio]
+P: Com edito el meu anunci?
+P: Vull canviar el preu de la meva habitació
+P: Com afegeixo o trec fotos de l'anunci?
+P: Com modifico el meu anunci?
+P: Puc canviar el preu de l'anunci?
+R: Obre el teu anunci i prem "Edita": pots canviar preu, dates, descripció i fotos quan vulguis. Editar-lo també compta com a confirmar que continua disponible.
+
+[caducidad-anuncio]
+P: Per què em pregunteu si la meva habitació continua disponible?
+P: Per què ha desaparegut el meu anunci?
+P: El meu anunci s'ha amagat sol
+P: Cada quant confirmo que continua lliure?
+P: Com torno a publicar el meu anunci?
+P: Per què ja no apareix el meu anunci?
+P: Em pregunta si la meva habitació continua disponible
+P: El meu anunci està amagat, com el reactivo?
+P: Per què s'amaga el meu anunci?
+K: caducitat, continua disponible, amagat, va desaparèixer, confirmar
+R: Cada 14 dies et preguntem si l'habitació continua lliure (avís a l'app, push i correu). Si no respons en 3 dies, l'anunci s'amaga per no mostrar pisos ja ocupats. Amb un toc el tornes a publicar, i editar-lo compta com a confirmació.
+
+[anuncio-alquilado]
+P: Com marco la meva habitació com a llogada?
+P: Ja he llogat la meva habitació, què faig amb l'anunci?
+P: Ja he llogat l'habitació
+P: Com trec el meu anunci?
+R: Marca "ja he trobat roomie" al teu anunci: passa a "Llogada" i deixa de sortir a les cerques. Si la cosa no surt bé, el pots reactivar.
+
+[estadisticas-anuncio]
+P: Com veig quanta gent ha vist el meu anunci?
+P: Què són les estadístiques de l'anunci?
+P: Com sé si el meu preu és competitiu?
+P: Quanta gent veu el meu anunci?
+P: On veig les visites de l'anunci?
+R: A Perfil → Activitat → Estadístiques veus visites, likes, sol·licituds i com està el teu preu respecte a la mitjana de la zona. Fes-ho servir per ajustar fotos o preu si hi ha poc interès.
+
+[solicitudes-recibidas]
+P: Què és una sol·licitud d'habitació?
+P: Com accepto o rebutjo una sol·licitud?
+P: M'han enviat una sol·licitud, què faig?
+P: Com sol·licito una habitació formalment?
+P: Com gestiono les sol·licituds?
+P: Què és "sol·licitar habitació"?
+P: Com demano una habitació?
+K: sol·licitud, reservar, peticio, acceptar, rebutjar
+R: Una sol·licitud és una petició formal per quedar-se l'habitació, amb missatge, data d'entrada i, si vols, documentació (privada). Qui anuncia la rep a Sol·licituds, la pot acceptar o rebutjar (amb motiu opcional) i tu veus el seu estat: pendent, acceptada, rebutjada o retirada.
+
+[retirar-solicitud]
+P: Puc retirar una sol·licitud que he enviat?
+P: Ja no vull l'habitació, com cancel·lo la sol·licitud?
+P: Com cancel·lo la meva sol·licitud?
+P: Vull retirar la meva sol·licitud
+R: Sí, a Sol·licituds → Enviades prem "Retira" a la sol·licitud pendent. Avisem l'anunciant.
+
+[documentacion-privada]
+P: Puc adjuntar la meva nòmina a una sol·licitud?
+P: Qui veu la documentació que adjunto?
+P: És obligatori adjuntar documents?
+P: Quins documents puc adjuntar?
+P: És privada la documentació que pujo?
+R: És opcional i privat: només ho veu qui rep la teva sol·licitud. Adjunta el mínim necessari (per exemple, justificant d'ingressos) i tapa dades que no calguin.
+
+[piso-verificado]
+P: Què és "Pis verificat"?
+P: Com verifico el meu pis?
+P: Per què hauria de verificar el meu anunci?
+P: Com es verifica una adreça?
+P: Com aconsegueixo la insígnia de pis verificat?
+P: Què significa pis verificat?
+P: Com verifico l'adreça del meu anunci?
+K: pis verificat, verificar anunci, adreca, geolocalitzacio
+R: La insígnia confirma que el pis existeix i és on diu l'anunci. Verifiques des d'Estadístiques amb una foto feta al pis (se'n compara la ubicació amb l'adreça i només s'usa un cop) o amb una videotrucada amb l'equip. Els anuncis verificats generen més confiança.
+
+[fotos-anuncio]
+P: Quines fotos he de pujar al meu anunci?
+P: Quantes fotos necessita un bon anunci?
+P: Puc pujar fotos d'internet?
+P: Quines fotos poso al meu anunci?
+P: Quantes fotos puc pujar a l'anunci?
+R: Fotos pròpies, nítides i amb bona llum: habitació, zones comunes, bany i cuina. No pugis imatges d'altres llocs: comparem les fotos entre anuncis i revisem les copiades, i podem suspendre el compte.
+
+[video-piso]
+P: Puc fer una videotrucada per ensenyar el pis?
+P: Puc veure el pis per vídeo abans d'anar-hi?
+P: Puc ensenyar el pis per videotrucada?
+R: Sí, hi ha videotrucada al xat: ideal per ensenyar l'habitació a distància o perquè l'equip verifiqui el pis. S'activa amb la icona de càmera i necessita permís per a càmera i micròfon.
+
+[precio-anuncio]
+P: Quin preu poso a la meva habitació?
+P: Quant costa una habitació a la meva zona?
+P: Quant cobro per la meva habitació?
+P: Quin preu és raonable?
+R: Mira la mitjana de la teva zona a les estadístiques de l'anunci. Un preu molt per sota de la mitjana provoca desconfiança (i salta l'avís de preu sospitós) i un de molt per sobre redueix les sol·licituds.
+
+[gastos-incluidos]
+P: Com indico si les despeses estan incloses?
+P: Què és la fiança?
+P: Com poso que les despeses estan incloses?
+P: Quant és la fiança?
+R: A l'anunci marques si el preu inclou aigua, llum i internet o si van a part, i la fiança (normalment un o dos mesos). Aclarir-ho abans evita malentesos amb qui sol·licita.
+
+[varias-habitaciones]
+P: Puc publicar diverses habitacions del mateix pis?
+P: Tinc diversos pisos, els puc anunciar tots?
+R: Sí, cada habitació és un anunci independent amb les seves pròpies fotos, preu i estadístiques.
+
+[calendario-disponibilidad]
+P: Com indico quan està disponible la meva habitació?
+P: Puc posar data de disponibilitat?
+R: A l'anunci indiques "Disponible des de" i, si vols, fins quan. Qui busqui amb dates diferents no veurà el teu anunci entre els compatibles.
+
+# ===== 7. XAT I MISSATGES =====
+
+[como-chat]
+P: Com funciona el xat?
+P: Com parlo amb algú?
+P: Quan puc escriure a una persona?
+P: Puc escriure a algú sense match?
+P: Com envio un missatge?
+P: Com parlo amb un altre usuari?
+P: Puc xatejar sense match?
+P: On són els meus missatges?
+K: xat, missatges, escriure, parlar, conversa
+R: Quan hi ha match s'obre un xat. També pots començar un xat directe amb qui publica un anunci des d'Explorar (fins a 30 xats directes nous al dia). Els missatges arriben en temps real i veuràs quan s'han enviat i llegit.
+
+[no-contestan]
+P: No em contesten, què faig?
+P: Fa dies que no tinc resposta
+P: Quant triga la gent a contestar?
+P: Per què no em respon l'anunciant?
+P: Per què no em contesten?
+P: Quant triguen a contestar-me?
+P: Ningú em respon
+R: Pot ser que no hagi vist el missatge o que l'habitació ja estigui llogada. Escriu un missatge concret (qui ets, quan entres, pressupost), espera un parell de dies i, si no hi ha resposta, segueix amb altres opcions. Si la persona publica anuncis, veus quant sol tardar a respondre.
+
+[enviar-fotos-chat]
+P: Puc enviar fotos pel xat?
+P: Com envio una imatge?
+P: Com envio fotos del pis?
+P: Com envio una foto pel xat?
+P: Puc enviar imatges?
+R: Sí. Prem la icona d'imatge del xat, tria la foto i envia-la. Les imatges es comprimeixen i se'ls treu la ubicació abans d'enviar-se.
+
+[notas-de-voz]
+P: Puc enviar missatges de veu?
+P: Com gravo una nota de veu?
+P: Com cancel·lo una nota de veu?
+P: Com envio un àudio?
+P: Puc enviar notes de veu?
+R: Sí. Prem el micròfon del xat per gravar i després "Envia nota de veu", o descarta-la abans d'enviar-la. Cal donar permís al micròfon al navegador.
+
+[editar-borrar-mensaje]
+P: Puc editar un missatge enviat?
+P: Com esborro un missatge?
+P: M'he equivocat en escriure, el puc corregir?
+P: Puc esborrar un missatge que vaig enviar?
+P: Com edito un missatge?
+R: Sí. Al menú del missatge tens "Edita" i "Elimina". Un missatge eliminat deixa un avís de "Missatge eliminat" a la conversa.
+
+[responder-reaccionar]
+P: Puc respondre a un missatge concret?
+P: Puc reaccionar amb un emoji?
+R: Sí. Al menú del missatge tens "Respon" per citar-lo i "Reacciona" per afegir un emoji.
+
+[respuestas-rapidas]
+P: Què són les respostes ràpides?
+P: Com creo plantilles de missatges?
+P: Contesto sempre el mateix, ho puc desar?
+P: Quantes respostes ràpides puc tenir?
+P: Com faig servir les plantilles de resposta?
+P: On és el botó del llamp?
+K: plantilles, respostes rapides, desar missatge
+R: És el botó ⚡ del xat: deses fins a 10 plantilles pròpies per a les preguntes que repeteixes (preu, dates, normes del pis) i les envies amb un toc. N'hi ha 4 de suggerides per començar i pots desar el que estàs escrivint com a resposta ràpida.
+
+[ultima-conexion]
+P: Es veu quan estic en línia?
+P: Puc amagar la meva última connexió?
+P: Què significa "vist" o "llegit"?
+R: Es mostra si estàs en línia o la teva activitat recent. L'indicador de "Llegit" avisa que el missatge s'ha vist. Si no vols que es vegi, pots posar el teu perfil en pausa.
+
+[buscar-conversacion]
+P: Com busco una conversa?
+P: Com trobo un missatge antic?
+R: A dalt de la llista de missatges hi ha un cercador de converses per nom. En obrir un xat, els missatges anteriors es carreguen en pujar.
+
+[silenciar-chat]
+P: Com silencio un xat?
+P: Vull deixar de rebre avisos d'una conversa
+P: Puc desactivar els avisos d'un xat concret?
+R: Els avisos es controlen de forma global a Configuració → Avisos (missatges, matches, visites…). Si una persona et molesta, bloqueja-la: deixarà d'escriure't i d'aparèixer a l'app.
+
+[borrar-conversacion]
+P: Com esborro una conversa?
+P: Puc eliminar un xat?
+P: S'esborra també per a l'altra persona?
+P: Vull esborrar tots els meus missatges
+R: Pots eliminar missatges concrets que hagis enviat des del seu menú. Una conversa sencera desapareix quan bloqueges l'altra persona, quan algun dels dos comptes s'elimina o en esborrar el teu compte (s'esborren tots els teus missatges).
+
+[chat-grupal]
+P: Com funciona el xat de grup?
+P: Com parlo amb el meu grup?
+P: Com creo un xat per a diversos?
+R: Cada grup té el seu xat compartit. Hi entres des de Missatges → Grups; tots els membres veuen els mateixos missatges i pots enviar fotos i notes de veu com en un xat normal.
+
+[videollamada]
+P: Com faig una videotrucada?
+P: No funciona la videotrucada
+P: No veig la meva càmera
+P: És segur fer una videotrucada?
+P: Diu "No s'ha pogut connectar"
+P: Puc fer videotrucades?
+P: Com truco per vídeo?
+P: La videotrucada no connecta
+P: No se sent a la videotrucada
+K: videotrucada, trucada, camera, microfon, webrtc
+R: Prem la icona de càmera al xat; l'altra persona rep un avís de trucada entrant. La trucada va directa entre navegadors. Si falla, dona permís a càmera i micròfon, prova amb una altra xarxa (hi ha xarxes d'empresa o universitat que bloquegen les videotrucades) i mira que tots dos tingueu l'app oberta.
+
+[tarjeta-compartida]
+P: Què és una targeta de perfil o anunci al xat?
+P: Com comparteixo un anunci amb algú al xat?
+R: Pots enviar una targeta amb un perfil o un anunci dins d'una conversa; qui la rep la pot obrir directament. S'usa per recomanar un pis a un amic o presentar un possible company.
+
+[mensaje-con-enlace]
+P: Per què em surt un avís en un missatge amb enllaç?
+P: Em diuen que no cliqui l'enllaç
+P: Per què marca el meu missatge com a sospitós?
+P: Per què hi ha un avís al missatge?
+P: Què significa "aquest missatge porta un enllaç extern"?
+K: enllac, avis, sospitos, estafa, detector
+R: Detectem missatges que demanen pagaments per avançat, porten la conversa fora de Convivo o contenen enllaços externs, i avisem qui els rep. No és una acusació: és una protecció. No introdueixis dades de pagament ni contrasenyes en enllaços rebuts.
+
+[limite-mensajes]
+P: Em diu que he arribat al límit de missatges
+P: Per què no puc enviar més missatges?
+P: Quants missatges puc enviar?
+P: Hi ha límit de missatges al dia?
+P: No puc enviar més missatges
+R: Hi ha un límit de 60 missatges per minut davant de bots. Si no has confirmat el teu correu, a més hi ha un màxim de 30 missatges al dia fins que ho facis: confirma el correu i desapareix.
+
+[mensaje-no-enviado]
+P: El meu missatge diu "No enviat"
+P: El missatge es queda enviant
+P: No s'envien els meus missatges
+P: Per què no s'envia el meu missatge?
+P: El meu missatge no arriba
+R: Revisa la connexió i prem "Reintenta" al missatge. Si continua fallant, actualitza la pàgina; si has arribat al límit diari de missatges, confirma el correu.
+
+[notificacion-mensaje]
+P: Per què no m'avisen dels missatges nous?
+P: No em arriben les notificacions del xat
+R: Activa les notificacions a Configuració → Avisos i permet les del navegador o l'app. Al mòbil, comprova que no estigui activat "No molestar" i que l'app instal·lada tingui permís.
+
+
+# ===== 8. GRUPS, INVITACIONS I AMBAIXADORS =====
+
+[grupos-invitar]
+P: Com creo un grup?
+P: Com convido els meus amics al meu grup?
+P: Com funciona l'enllaç d'invitació?
+P: Quant dura l'enllaç d'invitació?
+P: Com convido algú al meu grup?
+P: Com creo un grup de cerca?
+K: grup, convidar, enllac, amics, unir-se
+R: A "Busco grup" crea el grup i comparteix l'enllaç d'invitació (per WhatsApp, per exemple). Qui l'obre s'uneix després d'iniciar sessió. Les invitacions de parella o amics caduquen als 7 dies.
+
+[grupos-abiertos]
+P: Com trobo un grup al qual unir-me?
+P: Què són els grups oberts?
+P: Vull unir-me a un grup que busqui pis
+P: On veig grups amb places?
+P: Vull unir-me a un grup
+R: Els grups oberts són els que encara tenen places. Entra a "Descobreix grups oberts", mira els seus membres i demana unir-t'hi; el creador accepta o rebutja.
+
+[referidos]
+P: Com convido amics a Convivo?
+P: Què guanyo si convido algú?
+P: On és el meu enllaç d'invitació?
+P: Quants Boosts em donen per convidar?
+P: Com convido un amic?
+P: Quina recompensa hi ha per convidar?
+K: referits, convidar, codi, boosts, recompensa
+R: A Perfil → Activitat tens el teu enllaç d'invitació. Cada persona que es registra amb ell et suma un Boost extra (i a ella també), i veus quantes n'has portat.
+
+[embajadores]
+P: Què és el programa d'ambaixadors?
+P: Com em faig ambaixador de la meva universitat?
+P: Què guanyo sent ambaixador?
+P: Com em faig ambaixador?
+P: Què és un ambaixador universitari?
+K: ambaixador, universitat, programa, campus
+R: És per a estudiants que volen ajudar la seva universitat a conèixer Convivo. Sol·licita-ho a la pàgina /embajadores (universitat, motivació, Instagram); si ho aprovem reps la insígnia "Ambaixador/a", 5 Boosts i el teu enllaç amb el recompte de registres.
+
+[reseñas]
+P: Com funcionen les ressenyes?
+P: Puc deixar una ressenya a algú?
+P: Per què no puc fer una ressenya d'aquesta persona?
+P: Com deixo una ressenya?
+P: On veig les meves ressenyes?
+R: Només pots fer una ressenya d'algú amb qui hagis tingut una conversa real: així evitem ressenyes falses. Les ressenyes apareixen al perfil i a la fitxa de convivència.
+
+[quitar-resena]
+P: M'han posat una ressenya injusta
+P: Puc esborrar una ressenya sobre mi?
+R: Si una ressenya incompleix les normes (insults, dades personals o falsedats), denuncia-la i la revisem. Les ressenyes negatives però legítimes no s'eliminen.
+
+# ===== 9. SEGURETAT I ESTAFES =====
+
+[seguridad-quedadas]
+P: És segur quedar amb algú de Convivo?
+P: Consells de seguretat per veure un pis
+P: Com evito estafes?
+P: Quines precaucions he de prendre?
+P: Vaig a veure una habitació, què he de saber?
+P: És segur quedar amb desconeguts?
+P: Què he de fer abans de veure un pis?
+P: Consells per llogar amb seguretat
+K: seguretat, quedar, visita, precaucio, consells
+R: Quedeu primer pel xat o videotrucada, ves a veure el pis de dia i acompanyat si pots, avisa algú d'on vas i no signis ni paguis res abans de visitar el pis. Desconfia si no te'l poden ensenyar en persona o per videotrucada.
+
+[estafas-comunes]
+P: Quines estafes hi ha amb lloguers d'habitacions?
+P: Com reconec una estafa?
+P: Em demanen un senyal abans de veure el pis, és segur?
+P: És normal que em demanin diners per avançat?
+P: Com detecto una estafa?
+P: Quins senyals té un anunci fals?
+P: Em demanen transferir diners abans de veure el pis
+P: Què és l'estafa de la reserva?
+P: Puc pagar per Bizum?
+K: estafa, frau, senyal, avancat, bizum, transferencia
+R: Senyals d'estafa: demanen una "reserva" abans de veure el pis, preus molt per sota del mercat, pressa, excuses per no ensenyar l'habitació (són "a l'estranger"), pagaments per Bizum o transferència a desconeguts i moure la conversa fora de l'app. Mai paguis sense veure el pis i signar un contracte.
+
+[pedis-dinero]
+P: Em demanareu diners o dades bancàries?
+P: M'han dit que sóc de l'equip de Convivo i em demanen pagar
+P: Convivo em demana la contrasenya alguna vegada?
+P: Convivo em demanarà diners?
+P: Algú de l'equip em demanarà les meves claus?
+R: Mai. Convivo no et demana contrasenyes, codis, dades bancàries ni diners per missatge. Si algú diu ser de l'equip i ho demana, és una estafa: denuncia-ho i avisa'ns.
+
+[bloquear-usuario]
+P: Com bloquejo algú?
+P: Vull que una persona deixi d'escriure'm
+P: Què passa quan bloquejo un usuari?
+P: Puc desbloquejar algú?
+P: Com bloquejo un usuari?
+P: Com deixo de veure algú?
+K: bloquejar, no molestar, assetjament, desbloquejar
+R: Al perfil o al xat prem "Bloqueja". Deixareu de veure-us a tota l'app i no podrà escriure't. Pots bloquejar i denunciar alhora perquè revisem el cas.
+
+[denunciar-usuario]
+P: Com denuncio un usuari?
+P: Com informo d'un perfil fals?
+P: Algú m'ha insultat, què faig?
+P: Vull denunciar un anunci
+P: Com denuncio algú?
+P: On és el botó de denunciar?
+P: Vull denunciar un perfil
+K: denunciar, reportar, abús, fals, assetjament
+R: Fes servir "Denuncia" al perfil, l'anunci o el xat (també des de RoomMatch amb un toc), tria el motiu i afegeix detalls. No calen proves: l'equip revisa el cas i actua si incompleix les normes.
+
+[que-pasa-denuncia]
+P: Què passa quan denuncio algú?
+P: L'altra persona sap que l'he denunciada?
+P: Quant trigueu a revisar una denúncia?
+P: Què passa després de denunciar?
+P: És anònima la denúncia?
+R: La denúncia és confidencial: l'altra persona no sap qui l'ha feta. L'equip la revisa i, segons la gravetat, avisa, retira contingut o suspèn el compte. Si és una urgència o un delicte, truca també a la policia (091/112).
+
+[contenido-ilegal]
+P: Quin contingut està prohibit?
+P: Què està prohibit fer a Convivo?
+P: Quines són les normes de la comunitat?
+R: Està prohibit l'assetjament, la discriminació, les dades falses o suplantar una altra persona, les estafes, l'spam, els nuesos i el contingut violent, i compartir dades de tercers sense permís. Incomplir-ho pot suposar la suspensió del compte.
+
+[perfil-falso]
+P: Com sé si un perfil és real?
+P: Crec que aquest perfil és fals
+P: Com confio en un anunci?
+R: Fixa't en les insígnies (correu, telèfon, identitat, "Pis verificat"), en si hi ha ressenyes i en com respon. Desconfia de perfils sense verificar amb pressa per cobrar. En cas de dubte, denuncia'l.
+
+[robo-identidad]
+P: Algú es fa passar per mi
+P: Han fet servir les meves fotos en un altre perfil
+P: Què faig si em suplanten?
+R: Denuncia el perfil fals amb el motiu "suplantació" i escriu-nos des de Contacte amb un enllaç al perfil. El revisem amb prioritat.
+
+[acoso]
+P: Estic patint assetjament, què faig?
+P: M'han enviat missatges ofensius o amenaces
+R: Bloqueja la persona, denuncia-la a l'app i guarda captures. Si hi ha amenaces o et sents en perill, truca al 112; a Espanya també pots contactar amb el 016 en casos de violència de gènere. Nosaltres actuarem sobre el compte.
+
+[sospecho-fraude-anuncio]
+P: Un anunci em sembla frau, què faig?
+P: Què faig si ja he pagat un senyal a un estafador?
+R: Denuncia l'anunci a l'app perquè el retirem i no facis més pagaments. Si ja has pagat, contacta amb el teu banc com més aviat millor per intentar frenar la transferència i presenta denúncia a la policia o la Guàrdia Civil amb les captures i dades del pagament.
+
+[menores-seguridad]
+P: I si veig un menor a l'app?
+P: Crec que aquesta persona és menor d'edat
+R: Convivo és només per a majors de 16. Denuncia el perfil amb el motiu "menor d'edat" i el revisarem i eliminarem si escau.
+
+# ===== 10. PRIVACITAT I DADES =====
+
+[que-datos]
+P: Quines dades guardeu de mi?
+P: Quina informació recopileu?
+P: Per a què feu servir les meves dades?
+P: Quina informació recolliu?
+P: Què sabeu de mi?
+K: dades, privacitat, informacio, recopilar
+R: Guardem el que tu aportes (compte, perfil, preferències, fotos, missatges, anuncis) i dades tècniques mínimes perquè funcioni i sigui segura (sessions, dispositius, registres de seguretat). Les fem servir per prestar el servei, protegir la comunitat i complir la llei. Tens el detall a la Política de privacitat.
+
+[vendeis-datos]
+P: Veneu les meves dades?
+P: Compartiu la meva informació amb tercers?
+P: Qui té accés a les meves dades?
+P: Veneu la meva informació?
+P: Compartiu les meves dades amb empreses?
+R: No venem les teves dades personals. Només compartim l'imprescindible amb els proveïdors que fan funcionar el servei (allotjament i base de dades a Vercel i Supabase) sota contracte, i amb les autoritats quan la llei ho exigeix.
+
+[quien-ve-mi-perfil]
+P: Qui pot veure el meu perfil?
+P: El meu perfil és públic?
+P: Em poden veure sense tenir compte?
+P: És públic el meu perfil?
+P: Qui veu les meves fotos?
+R: El teu perfil el veuen persones amb compte que encaixen amb els teus filtres. Els anuncis d'habitacions sí que es poden veure en pàgines públiques, però sense dades de contacte. Pots posar el teu perfil en pausa en qualsevol moment.
+
+[telefono-visible]
+P: Es mostra el meu telèfon a altres usuaris?
+P: Poden veure el meu correu?
+R: No. El teu telèfon i el teu correu mai es mostren a altres usuaris; només serveixen per verificar-te i enviar-te avisos. La comunicació es fa pel xat de l'app.
+
+[derechos-rgpd]
+P: Com exerceixo els meus drets de protecció de dades?
+P: Vull accedir, rectificar o suprimir les meves dades
+P: Quins drets tinc amb les meves dades?
+P: Puc demanar que esborreu les meves dades?
+P: Quins són els meus drets RGPD?
+P: Com demano que esborrin les meves dades?
+P: Com exerceixo el dret d'accés?
+K: rgpd, drets, acces, rectificacio, supressio, portabilitat, oposicio
+R: Tens dret d'accés, rectificació, supressió, oposició, limitació i portabilitat. Pots descarregar les teves dades i eliminar el teu compte tu mateix des de Configuració; per a qualsevol altre dret escriu a {{email}} i responem dins del termini legal (un mes). Si no estàs conforme, pots reclamar davant l'AEPD o l'APDCAT.
+
+[descargar-datos]
+P: Com descarrego les meves dades?
+P: Puc exportar la meva informació?
+P: Vull una còpia de tot el que teniu de mi
+P: Com baixo una còpia de les meves dades?
+P: Vull exportar les meves dades
+K: descarregar, exportar, portabilitat, copia
+R: A Configuració → Seguretat → "Descarrega les meves dades" obtens un fitxer JSON amb el teu perfil, preferències, activitat i missatges. És el teu dret de portabilitat i és gratis.
+
+[cuanto-guardais]
+P: Quant de temps guardeu les meves dades?
+P: Quant de temps es conserven els registres?
+P: S'esborren les dades antigues?
+P: Quant de temps conserveu les meves dades?
+P: Quan esborreu els registres?
+R: Conservem les teves dades mentre tinguis el compte. Si l'elimines, s'esborren. Els registres de seguretat i dispositius es conserven 12 mesos i els errors tècnics resolts 6 mesos; després s'eliminen automàticament.
+
+[donde-datos]
+P: On es guarden les meves dades?
+P: Les dades són a la Unió Europea?
+P: Quins servidors feu servir?
+R: En servidors de Supabase (base de dades i emmagatzematge d'arxius) i Vercel (l'aplicació). Pots veure els proveïdors i les garanties a la Política de privacitat.
+
+[cookies]
+P: Quines galetes fa servir Convivo?
+P: Per què surt el bàner de galetes?
+P: Com canvio la meva elecció de galetes?
+P: Feu servir galetes de publicitat?
+P: Feu servir galetes?
+P: Com rebutjo les galetes?
+P: Com canvio el consentiment de galetes?
+K: galetes, cookies, baner, consentiment, rastreig
+R: Fem servir una galeta tècnica de sessió (necessària per mantenir la teva sessió) i emmagatzematge local per a les teves preferències (idioma, tema). L'analítica pròpia respecta la teva elecció i no fa servir galetes ni IP. Pots canviar la teva elecció a la política de galetes, amb el botó "Canvia el consentiment".
+
+[analitica]
+P: M'esteu rastrejant?
+P: Quina analítica feu servir?
+P: Feu servir Google Analytics?
+P: Puc no ser rastrejat?
+P: Feu servir analítica?
+P: Em segueixen amb galetes?
+R: Mesurem visites amb un comptador propi, sense galetes, sense guardar la teva IP i respectant "No rastregis". Si tries "Només necessàries" al bàner, ni això. No fem servir Google Analytics.
+
+[menores-datos]
+P: Què feu amb les dades de menors?
+P: El meu fill s'ha registrat, què faig?
+R: El servei és per a majors de 16. Si un menor d'aquesta edat s'ha registrat, escriu-nos des de Contacte i eliminarem el compte i les seves dades.
+
+[chats-privados]
+P: Llegiu els meus missatges?
+P: Són privats els meus xats?
+R: Els xats són entre les persones que hi participen. No els llegim de forma rutinària; només es revisen si hi ha una denúncia o un senyal de frau, i pel personal autoritzat.
+
+[ia-datos]
+P: Feu servir intel·ligència artificial amb les meves dades?
+P: Hi ha IA a Convivo?
+R: El càlcul de compatibilitat i el detector d'estafes són regles i algoritmes propis, sense serveis d'IA externs ni enviar les teves dades a tercers. El xatbot d'ajuda funciona al teu navegador amb una base de preguntes i respostes.
+
+[derecho-olvido]
+P: Què passa amb les dades si m'esborro?
+P: S'eliminen les meves fotos en esborrar el compte?
+R: En eliminar el compte s'esborren perfil, fotos, missatges, matches, anuncis i documents pujats. Només es pot conservar el que la llei obligui, bloquejat i el temps mínim.
+
+[reclamacion]
+P: On reclamo si no estic d'acord amb el tractament de les meves dades?
+P: Davant quina autoritat puc queixar-me?
+R: Primer pots escriure'ns a {{email}}. Si no et satisfà, pots reclamar davant l'Agència Espanyola de Protecció de Dades (aepd.es) o, a Catalunya, l'Autoritat Catalana de Protecció de Dades (apdcat.cat).
+
+[aviso-legal]
+P: On són l'avís legal i els termes?
+P: Qui és el titular de la web?
+P: On llegeixo les condicions d'ús?
+R: Avís legal, Política de privacitat, Política de galetes i Termes d'ús són al peu de la web i a /legal. Estan disponibles en castellà, català, anglès, francès i italià.
+
+
+# ===== 11. APP, NOTIFICACIONS I PROBLEMES TÈCNICS =====
+
+[hay-app-movil]
+P: Hi ha app per al mòbil?
+P: Com instal·lo Convivo al mòbil?
+P: Com instal·lo l'app a l'iPhone?
+P: Com la instal·lo a Android?
+P: Puc instal·lar-la a l'ordinador?
+P: Hi ha app per a iPad o tauleta?
+P: Com descarrego l'app?
+P: Com instal·lo Convivo a Android?
+P: Com instal·lo Convivo a iPhone?
+P: Com la instal·lo a l'iPad?
+P: Com la instal·lo a Windows o Mac?
+P: Haig de descarregar-la d'una botiga?
+K: app, instal·lar, mobil, iphone, android, ipad, descarregar, pwa
+R: Convivo s'instal·la com a app des del navegador, sense botigues i ocupa molt poc. Android i ordinador (Chrome/Edge): prem "Instal·la" o la icona de la barra d'adreces. iPhone i iPad: a Safari, Comparteix → "Afegeix a la pantalla d'inici". Safari a Mac: Arxiu → "Afegeix al Dock". El botó "Instal·la l'app" de la capçalera et guia.
+
+[app-tiendas]
+P: Està a Google Play o a l'App Store?
+P: Hi haurà app nativa?
+P: Està a l'App Store?
+P: Està a Google Play?
+R: Estem preparant les apps d'Android, iOS i escriptori; mentrestant la versió instal·lable des del navegador té les mateixes funcions. Quan siguin a les botigues ho anunciarem.
+
+[notificaciones]
+P: Com activo les notificacions?
+P: No em arriben les notificacions
+P: Com trec les notificacions?
+P: Quins avisos m'envieu?
+P: Com activo els avisos?
+P: Com desactivo les notificacions?
+P: No rebo notificacions push
+K: notificacions, push, avisos, alertes
+R: A Configuració → Avisos actives o desactives cada tipus (missatges, matches, visites, cerques desades, resum setmanal) per correu o push. Has de permetre les notificacions al navegador; a iPhone i iPad només funcionen amb l'app instal·lada a la pantalla d'inici.
+
+[resumen-semanal]
+P: Què és el resum setmanal?
+P: Em arriba un correu cada dilluns, com el trec?
+R: És un correu setmanal amb les teves novetats (nous matches, missatges i anuncis que encaixen). El pots desactivar a Configuració → Avisos.
+
+[no-molestar]
+P: Puc silenciar les notificacions a la nit?
+P: Hi ha mode "no molestar"?
+R: Pots triar quins avisos reps a Configuració → Avisos i, al teu mòbil, fer servir el mode No molestar del sistema per silenciar tota l'app.
+
+[modo-oscuro]
+P: Hi ha mode fosc?
+P: Com activo el mode fosc?
+P: Com canvio el tema de l'app?
+P: Puc posar l'app en fosc?
+P: Com canvio a mode clar?
+R: Sí. A Configuració → App (o des de la icona de tema) tries clar, fosc o seguir el sistema.
+
+[funciona-ordenador]
+P: Funciona a l'ordinador?
+P: Hi ha versió web?
+P: Puc fer servir Convivo des del navegador?
+P: Puc fer-la servir des del PC?
+P: Funciona al navegador?
+R: Sí. Funciona en qualsevol navegador modern (Chrome, Edge, Safari, Firefox) a ordinador, mòbil i tauleta, i s'adapta a cada pantalla.
+
+[navegadores]
+P: Quins navegadors són compatibles?
+P: Funciona a Firefox o Safari?
+P: Funciona en un navegador antic?
+R: Funciona en les versions recents de Chrome, Edge, Firefox i Safari. En navegadors molt antics poden fallar el xat, les videotrucades o les passkeys: actualitza el navegador.
+
+[sin-internet]
+P: Funciona sense internet?
+P: Puc fer-la servir sense connexió?
+R: Necessites connexió per veure perfils i xatejar. Si et quedes sense xarxa, veuràs un avís i el que ja estava carregat; tot torna en recuperar la connexió.
+
+[app-no-carga]
+P: L'app no carrega
+P: Es veu la pantalla en blanc
+P: La pàgina es queda carregant
+P: Alguna cosa no funciona, què faig?
+P: La pàgina no s'obre
+P: No funciona l'app
+P: Pantalla en blanc en obrir
+P: L'app es queda penjada
+K: no carrega, error, pantalla en blanc, lent, falla, bug
+R: Actualitza la pàgina (Ctrl/Cmd + Maj + R), comprova la connexió i prova en una altra pestanya o navegador. Si és l'app instal·lada, tanca-la del tot i obre-la de nou. Si persisteix, explica'ns des de Contacte quin dispositiu i navegador fas servir i què ha passat.
+
+[app-lenta]
+P: L'app va molt lenta
+P: Triga molt a carregar les fotos
+R: Prova amb una altra xarxa (Wi-Fi), tanca altres pestanyes i actualitza el navegador. Les fotos se serveixen comprimides en WebP per anar lleugeres; si continua lenta, avisa'ns amb el teu dispositiu i connexió.
+
+[error-generico]
+P: Em surt "Alguna cosa ha fallat. Torna-ho a provar"
+P: Em apareix un error, què significa?
+P: Per què surt "alguna cosa ha fallat"?
+P: Em dona error en desar
+R: És una fallada temporal de connexió o del servidor. Espera uns segons i reintenta. Registrem els errors automàticament per corregir-los; si és persistent, escriu-nos des de Contacte indicant què feies.
+
+[camara-microfono]
+P: No em deixa fer servir la càmera o el micròfon
+P: El navegador no demana permís per a la càmera
+R: Permet la càmera i el micròfon a la icona del cadenat de la barra d'adreces i recarrega la pàgina. A l'iPhone, comprova també Configuració → Safari o l'app instal·lada.
+
+[ubicacion-permiso]
+P: No em deixa fer servir la meva ubicació
+P: Diu que no s'ha pogut obtenir la ubicació
+R: Permet la ubicació a la icona del cadenat del navegador i revisa que el GPS del dispositiu estigui activat. Pots escriure la ciutat o barri a mà sense donar la teva ubicació.
+
+[actualizar-app]
+P: Com actualitzo l'app?
+P: Tinc l'última versió?
+R: L'app s'actualitza sola: en obrir-la descarrega l'última versió. Si veus alguna cosa antiga, tanca i reobre l'app instal·lada o recarrega la pàgina.
+
+# ===== 12. CONTACTE I VARIS =====
+
+[contacto]
+P: Com contacto amb vosaltres?
+P: Vull parlar amb una persona de l'equip
+P: Quin és el correu de suport?
+P: On us puc escriure?
+P: Necessito ajuda d'una persona
+P: Com parlo amb suport?
+P: Quin és el vostre correu?
+P: On és el formulari de contacte?
+K: contacte, suport, ajuda, correu, parlar
+R: Fes servir el formulari de la pàgina Contacte o escriu a {{email}}. Responem tan aviat com podem, normalment en un o dos dies laborables. Si és una urgència de seguretat, fes servir el botó de denunciar de l'app.
+
+[horario-atencion]
+P: Quin és l'horari d'atenció?
+P: Quant trigueu a respondre?
+R: Atenem per correu i formulari. Normalment responem en un o dos dies laborables; les denúncies de seguretat es revisen amb prioritat.
+
+[telefono-contacto]
+P: Teniu telèfon d'atenció?
+P: Us puc trucar?
+R: Per ara l'atenció és per correu i pel formulari de Contacte, per deixar constància i poder ajudar-te millor.
+
+[reportar-error]
+P: Com informo d'un error?
+P: He trobat una fallada a l'app
+P: He trobat un bug
+P: Alguna cosa no funciona bé
+R: Escriu-nos des de Contacte: què feies, què esperaves que passés, què ha passat i el teu dispositiu i navegador. Les captures de pantalla ajuden molt.
+
+[sugerencias]
+P: Tinc una idea per millorar Convivo
+P: On envio suggeriments?
+R: Ens encanta rebre'ls: escriu-nos des de Contacte amb la teva idea. Les llegim totes i les fem servir per decidir què construir.
+
+[prensa]
+P: Sóc periodista, amb qui parlo?
+P: Hi ha contacte per a premsa o col·laboracions?
+P: Vull col·laborar amb Convivo
+R: Escriu-nos a {{email}} amb l'assumpte "Premsa" o "Col·laboració" i explica'ns la teva proposta.
+
+[quien-esta-detras]
+P: Qui hi ha darrere de Convivo?
+P: Qui va crear l'app?
+R: Convivo és un projecte independent que busca facilitar la convivència i l'accés a l'habitatge compartit. Les dades del titular són a l'Avís legal.
+
+[nombre-convivo]
+P: Per què es diu Convivo?
+P: Abans es deia BuscoRoomie?
+R: Convivo és el nom actual del projecte (abans el coneixies com a BuscoRoomie). El nom i domini definitius s'anunciaran abans del llançament públic.
+
+[no-resuelto]
+P: No heu resolt el meu dubte
+P: Necessito més ajuda
+P: Això no m'ajuda
+P: Vull parlar amb un humà
+P: No trobo la meva resposta
+P: El meu dubte no és aquí
+R: Ho sento. Escriu-nos des de la pàgina de Contacte amb la teva pregunta i et responem personalment. Com més detall ens donis, més ràpid et podrem ajudar.
+
+[hola]
+P: Hola
+P: Bones
+P: Bon dia
+P: Ei
+P: Hi ha algú?
+P: Bona tarda
+P: Bona nit
+P: Hola, què tal?
+R: Hola! Sóc l'assistent de Convivo. Pregunta'm el que vulguis sobre l'app (compte, perfil, RoomMatch, anuncis, xat, seguretat…) i t'ajudo.
+
+[gracias]
+P: Gràcies
+P: Moltes gràcies
+P: Perfecte, gràcies
+P: Vale, genial
+R: De res! Si necessites alguna cosa més, aquí sóc.
+
+[adios]
+P: Adéu
+P: Fins després
+P: Ciao
+R: Fins aviat! Molta sort amb la cerca.
+
+[quien-eres]
+P: Ets un robot?
+P: Ets una persona?
+P: Què ets?
+P: Ets intel·ligència artificial?
+R: Sóc l'assistent d'ajuda de Convivo. No sóc una persona ni una IA generativa: cerco en una base de preguntes freqüents i et dono la resposta més semblant. Si no la trobo, et dirigeixo a l'equip.
+
+# ===== 13. CONSELLS PER COMPARTIR PIS =====
+
+[que-es-roomie]
+P: Què és un roomie?
+P: Què significa roommate?
+P: Què és un company de pis?
+R: Un roomie (o roommate) és la persona amb qui comparteixes pis. A Convivo busquem que encaixis amb ell o ella en pressupost, zona i hàbits perquè la convivència funcioni.
+
+[elegir-companero]
+P: Com trio un bon company de pis?
+P: Què he de preguntar a un possible company?
+P: Com sé si ens entendrem convivint?
+P: Consells per triar roomie
+R: Parleu d'horaris, neteja, visites, soroll, fumar, mascotes i repartiment de despeses abans de decidir. Mira el percentatge de compatibilitat i els motius de "Per què encaixeu", i si podeu, feu una videotrucada o una visita en persona.
+
+[primer-mensaje]
+P: Què escric al primer missatge?
+P: Com trenco el gel?
+P: Idees per començar una conversa
+P: Com em presento a un anunciant?
+R: Presenta't en dues o tres frases: qui ets, a què et dediques, quan voldries entrar i què t'ha agradat de l'anunci o del perfil. Evita un simple "hola, continua disponible?": els missatges concrets reben més respostes.
+
+[que-preguntar-visita]
+P: Què he de preguntar en visitar una habitació?
+P: Què reviso en veure un pis?
+P: Llista de comprovació per a una visita
+R: Pregunta pel contracte i la seva durada, la fiança, quines despeses van a part, les normes de la casa, l'estat de la instal·lació i els electrodomèstics, la calefacció, el soroll i qui hi viu. Fes fotos de l'estat i no paguis res abans de signar.
+
+[normas-piso]
+P: Quines normes solen tenir els pisos compartits?
+P: Com acordem les normes de la casa?
+P: Com organitzem la neteja?
+R: Convé acordar per escrit neteja (torns), visites i pernoctacions, soroll i horaris, fumar, mascotes i repartiment de despeses. Un grup de xat amb les normes evita molts conflictes.
+
+[reparto-gastos]
+P: Com repartim les despeses de llum, aigua i internet?
+P: Quines despeses paga cadascú?
+P: Com es divideix la factura entre companys?
+R: El més habitual és dividir llum, aigua i internet a parts iguals entre els llogaters, o proporcional si les habitacions són molt diferents. Fes servir la calculadora de despeses de Convivo per veure el cost real per persona.
+
+[fianza]
+P: Què és la fiança?
+P: Quant és la fiança d'una habitació?
+P: Quan retornen la fiança?
+P: Puc pagar la fiança abans de veure el pis?
+R: És una garantia que es lliura en signar, normalment d'un o dos mesos, i es retorna en acabar si no hi ha desperfectes. No la paguis abans de veure el pis i signar un contracte; guarda el justificant i les fotos de l'estat inicial.
+
+[contrato-habitacion]
+P: Necessito contracte per llogar una habitació?
+P: Què ha d'incloure un contracte d'habitació?
+P: Quina diferència hi ha entre llogar una habitació i un pis?
+R: Sempre és recomanable un contracte per escrit amb les parts, preu, durada, fiança, despeses i normes. Un lloguer d'habitació sol regir-se pel Codi Civil i no per la llei d'arrendaments urbans d'habitatge. Per a dubtes jurídics, consulta un professional.
+
+[empadronamiento]
+P: Puc empadronar-me al pis?
+P: M'ha de deixar el propietari empadronar-me?
+R: És un tràmit que s'acorda amb la persona que lloga i que convé aclarir abans de signar si el necessites (per exemple, per a tràmits o beques). Consulta la normativa del teu ajuntament.
+
+[mascotas]
+P: Puc tenir mascota al pis?
+P: Com indico que tinc un gat o un gos?
+P: No vull conviure amb mascotes
+R: Indica-ho al teu perfil i a preferències: es té en compte a la compatibilitat. Si busques pis amb mascota, filtra els anuncis que les admetin i digues-ho des del primer missatge.
+
+[fumadores]
+P: Puc buscar pisos per a no fumadors?
+P: Sóc fumador, com ho indico?
+R: Marca al teu perfil si fumes i si t'incomoda que fumin a casa; a preferències pots excloure perfils amb aquest hàbit.
+
+[invitados-pareja-visitas]
+P: Què faig amb les visites o amb la meva parella a casa?
+P: Puc portar convidats al pis?
+R: És una de les normes que més convé parlar al principi: freqüència de visites, pernoctacions i avís previ. Al perfil indiques la teva postura i Convivo la té en compte a la compatibilitat.
+
+[horarios-ruido]
+P: Com indico els meus horaris?
+P: Treballo de nit, com ho dic?
+P: Sóc molt matiner, ho tenen en compte?
+R: Als teus hàbits indiques si ets matiner o nocturn i quant soroll toleres: l'algoritme ho fa servir per suggerir-te persones amb horaris semblants.
+
+[conflicto-compañero]
+P: Tinc un conflicte amb el meu company de pis
+P: Què faig si hi ha problemes de convivència?
+P: El meu company no paga la seva part
+R: Parleu-ne amb calma i per escrit, recordant les normes acordades. Si no es resol, pots demanar ajuda mediadora a la persona titular del contracte. Convivo no és part del contracte i no pot resoldre disputes, però pots denunciar conductes que incompleixin les nostres normes.
+
+[subarrendar]
+P: Puc sotsllogar la meva habitació?
+P: Sóc llogater i vull llogar una habitació
+R: Per sotsllogar necessites autorització de la propietat (normalment per escrit al contracte). Sense permís podries tenir un problema legal; assegura-te'n abans de publicar.
+
+[seguro-hogar]
+P: Necessito una assegurança de la llar?
+P: Qui paga l'assegurança del pis?
+R: L'assegurança de la llar sol contractar-la la persona propietària o titular; alguns llogaters contracten a més una de contingut o responsabilitat civil. Acordeu-ho abans d'entrar.
+
+[mudanza]
+P: Em podeu ajudar amb la mudança?
+P: Hi ha serveis de mudances?
+R: Convivo no gestiona mudances. Abans d'entrar, fes el checklist d'entrada (estat de l'habitació, inventari, lectures de subministraments) que trobaràs a Contracte i entrada del xat.
+
+[precio-habitacion-ciudad]
+P: Quant costa una habitació a Barcelona?
+P: Quant costa una habitació a Madrid?
+P: Quant costa una habitació a València?
+R: Depèn del barri i de les condicions. A cada anunci veus el preu respecte a la mitjana de la zona, i a les pàgines de ciutat i barri (/habitaciones/…) pots comparar anuncis reals.
+
+
+# ===== 14. PREGUNTES D'ÚS FREQÜENTS (VARIS) =====
+
+[ocultar-perfil-a-alguien]
+P: Puc amagar el meu perfil a una persona concreta?
+P: Com evito que em vegi algú?
+R: Bloqueja aquesta persona: deixareu de veure-us a tota l'app. També pots posar el teu perfil en pausa temporalment.
+
+[desbloquear]
+P: Com desbloquejo algú?
+P: He bloquejat una persona per error
+R: Escriu-nos des de Contacte indicant a qui vols desbloquejar i ho gestionem. Mentrestant no podreu veure-us ni escriure-us.
+
+[match-roto]
+P: Puc desfer un match?
+P: Vull que desaparegui una conversa
+R: Si no vols continuar parlant, bloqueja la persona; el match i el xat desapareixen per als dos. Si va ser un error, demana'ns ajuda des de Contacte.
+
+[perfil-no-aparece]
+P: El meu perfil no apareix a altres persones
+P: Ningú em veu, per què?
+P: No rebo cap like
+R: Comprova que el teu perfil no estigui en pausa, que tinguis fotos i preferències completes, que la teva ciutat estigui oberta i que no hagis marcat "ja he trobat roomie". Els perfils sense foto o amb poca informació es mostren menys.
+
+[anuncio-no-aparece]
+P: El meu anunci no apareix a Explorar
+P: He publicat l'habitació i no la veig
+P: Per què ningú veu el meu anunci?
+R: Revisa que no estigui amagat per caducitat, marcat com a llogat o en pausa, i que tingui fotos, preu i ubicació. De vegades triga uns instants a aparèixer; si passa més temps, escriu-nos des de Contacte.
+
+[email-notificaciones-spam]
+P: Rebo massa correus
+P: Com deixo de rebre correus de Convivo?
+P: Com em dono de baixa dels correus?
+R: A Configuració → Avisos pots desactivar cada tipus d'avís per correu (matches, missatges, resum setmanal, cerques desades). Els correus de seguretat (confirmació, contrasenya) continuen arribant.
+
+[cambiar-ciudad]
+P: Em mudo, com canvio la meva ciutat?
+P: Com canvio la zona on busco?
+P: Vull buscar en una altra ciutat
+R: Canvia la zona a Configuració → Perfil → Preferències. Per mirar una altra ciutat sense canviar el teu perfil, fes servir el Passport (entre Barcelona, Madrid i València).
+
+[perfil-visto-por-quien]
+P: Apareixo com a "vist" quan miro un perfil?
+P: Saben que he mirat el seu perfil?
+R: Sí, qui té activada la secció de visites pot veure qui ha visitat el seu perfil. Si prefereixes no aparèixer, posa el teu perfil en pausa.
+
+[hora-reinicio]
+P: A quina hora es reinicien els límits diaris?
+P: Quan es renoven els Super Likes?
+R: A les 11:00 hora de Madrid, cada dia.
+
+[seguridad-convivo]
+P: És segura Convivo?
+P: Em puc fiar de l'app?
+P: Com protegiu el meu compte?
+R: Protegim el teu compte amb contrasenya robusta, verificació en dos passos opcional, passkeys, avisos de dispositiu nou i límits anti-abús. A més verifiquem perfils i pisos, detectem missatges d'estafa i revisem cada denúncia. Tot i això, segueix sempre les precaucions de seguretat en quedar.
+
+[como-se-financia]
+P: Com guanyeu diners?
+P: De què viu Convivo?
+R: Per ara és un projecte sense ingressos: tot és gratis. Més endavant podria haver-hi anuncis discrets, però no cobrarem per allò essencial.
+
+[trabaja-con-nosotros]
+P: Hi ha ofertes de feina a Convivo?
+P: Vull treballar amb vosaltres
+R: Si t'interessa col·laborar, escriu-nos des de Contacte explicant-nos qui ets i en què podries ajudar.
+
+[desactivar-geolocalizacion]
+P: Com desactivo la ubicació?
+P: Vull revocar el permís d'ubicació
+R: Des de la icona del cadenat del navegador (o els ajustos del sistema per a l'app instal·lada) pots denegar la ubicació. Convivo continuarà funcionant; només hauràs d'escriure la ciutat o barri a mà.
+
+[correo-falso-convivo]
+P: He rebut un correu sospitós de Convivo
+P: Com sé si un correu és de Convivo?
+R: Convivo mai et demana contrasenyes, codis ni pagaments per correu. Si dubtes, no premis enllaços: entra a l'app escrivint tu mateix l'adreça i reenvia'ns el correu des de Contacte.
+
+[enlace-caducado]
+P: L'enllaç ha caducat
+P: Diu "enllaç no vàlid o caducat"
+R: Els enllaços de confirmació, de recuperació i d'invitació caduquen per seguretat. Sol·licita'n un de nou des de la pantalla corresponent (confirmar correu, he oblidat la contrasenya) o demana que et reenviïn la invitació.
+
+[invitacion-grupo-caducada]
+P: La invitació al grup no funciona
+P: Em diuen que el grup ja és ple
+R: Les invitacions caduquen als 7 dies i els grups tenen un màxim de persones (2 en parella, 3 en amics). Demana a qui et va convidar que generi un enllaç nou o comprova que hi hagi plaça.
+
+[ya-tengo-roomie-pero-sigo]
+P: Continuo rebent missatges tot i que ja he trobat pis
+P: Com evito que em continuïn escrivint?
+R: Marca "ja he trobat roomie" o posa el teu perfil en pausa per deixar d'aparèixer, i bloqueja qui continuï escrivint-te si et molesta.
+
+[dos-dispositivos]
+P: Puc fer servir Convivo en dos dispositius alhora?
+P: Puc iniciar sessió al mòbil i a l'ordinador?
+R: Sí. La teva sessió és vàlida en diversos dispositius i els missatges se sincronitzen. Pots veure i tancar les sessions a Configuració → Seguretat.
+
+[cuenta-compartida]
+P: Puc compartir el meu compte amb la meva parella?
+P: Poden dues persones fer servir el mateix compte?
+R: No: cada persona ha de tenir el seu propi compte. Per buscar junts feu servir el mode parella o amics, que vincula els vostres perfils.
+
+[eliminar-foto-dni]
+P: He pujat el meu DNI per error
+P: Puc retirar el document que vaig pujar?
+R: Escriu-nos des de Contacte indicant el teu compte i l'eliminem. Recorda que mai es mostra al teu perfil.
+
+[busqueda-por-texto]
+P: Puc buscar per barri o carrer?
+P: Com busco un barri concret?
+R: A Explorar i al mapa escriu la ciutat o el barri (per exemple, Malasaña o Gràcia) al cercador i tria la zona; pots ajustar el radi.
+
+[ayuda-donde]
+P: On trobo l'ajuda?
+P: On és el xat d'ajuda?
+P: Com obro l'assistent?
+R: El botó d'ajuda (icona d'interrogant a la capçalera al mòbil, o el botó flotant a l'ordinador) obre aquest assistent a qualsevol pantalla.
+
+[cerrar-chat-ayuda]
+P: Com tanco el xat d'ajuda?
+P: Com reinicio la conversa amb tu?
+R: Prem la X de la capçalera per tancar-lo, o la fletxa circular per començar una conversa nova.
+
+[version-app]
+P: Quina versió de Convivo tinc?
+P: Hi ha novetats a l'app?
+R: Convivo s'actualitza automàticament, així que sempre tens l'última versió. Les novetats importants te les avisem a l'app i per correu.
+
+[accesibilidad]
+P: És accessible l'app?
+P: Funciona amb lector de pantalla?
+P: Puc augmentar la mida del text?
+R: Treballem perquè Convivo sigui accessible: es pot fer servir amb teclat i lector de pantalla, té bon contrast i mode fosc, i respecta el zoom del navegador. Si trobes una barrera, explica-ho'ns des de Contacte.
+
+[recomendar-amigo]
+P: Com recomano Convivo a un amic?
+P: Vull compartir l'app
+R: Comparteix el teu enllaç d'invitació de Perfil → Activitat: el teu amic es registra amb ell i tots dos guanyeu un Boost.
+

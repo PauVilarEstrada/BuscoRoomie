@@ -1,3 +1,4 @@
+import { SITE } from "../../lib/site";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { AnimatePresence, motion } from "framer-motion";
@@ -9,10 +10,10 @@ import {
 import { trackEvent } from "../../services/analyticsService";
 import { logFaqMiss } from "../../services/supportService";
 
-const SUPPORT_EMAIL = "searchroomie@gmail.com";
+const SUPPORT_EMAIL = SITE.email;
 
 /** Preguntas que se ofrecen al abrir el chat. */
-const STARTERS = ["es-gratis", "modalidades", "plan-plus", "verificacion-obligatoria", "contacto"];
+const STARTERS = ["es-gratis", "como-empiezo", "verificacion-niveles", "seguridad-quedadas", "contacto"];
 
 interface Msg {
   id: number;
@@ -54,13 +55,13 @@ export default function SupportChat({ fab = "always" }: { fab?: "always" | "desk
   // Carga diferida del .txt: solo la primera vez que se abre el chat
   useEffect(() => {
     if (!open || entries.length) return;
-    void loadQa(lang).then(setEntries);
+    void loadQa(lang, SUPPORT_EMAIL).then(setEntries);
   }, [open, lang, entries.length]);
 
   // Si el usuario cambia de idioma, recargamos la base y reiniciamos
   useEffect(() => {
     if (!entries.length) return;
-    void loadQa(lang).then((e) => { setEntries(e); setMsgs([]); });
+    void loadQa(lang, SUPPORT_EMAIL).then((e) => { setEntries(e); setMsgs([]); });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lang]);
 

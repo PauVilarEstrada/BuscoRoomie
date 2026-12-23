@@ -1,3 +1,4 @@
+import { tx } from "../../lib/tx";
 import { useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Eye, EyeOff } from "lucide-react";
@@ -6,11 +7,11 @@ import { inputClass } from "../ui/forms";
 export const PASSWORD_MIN = 10;
 
 const LEVELS = [
-  { label: "Muy débil", color: "bg-red-500" },
-  { label: "Débil", color: "bg-orange-500" },
-  { label: "Aceptable", color: "bg-amber-500" },
-  { label: "Buena", color: "bg-emerald-500" },
-  { label: "Excelente", color: "bg-emerald-600" },
+  { label: tx("Muy débil"), color: "bg-red-500" },
+  { label: tx("Débil"), color: "bg-orange-500" },
+  { label: tx("Aceptable"), color: "bg-amber-500" },
+  { label: tx("Buena"), color: "bg-emerald-500" },
+  { label: tx("Excelente"), color: "bg-emerald-600" },
 ];
 const LONG = 14;
 const VERY_LONG = 18;
