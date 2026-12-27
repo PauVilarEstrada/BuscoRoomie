@@ -2,7 +2,7 @@
 
 **Fecha:** 1 de diciembre de 2026  
 **Rama:** `pauvilar2/lucid-pasteur-byt4j8`  
-**Autor:** Pau Vilar — Auxiliar Técnico Informático · Responsable de IA, Brontobyte Cloud
+**Autor:** Pau Vilar
 
 ---
 
@@ -115,7 +115,7 @@ Además: CSP estricta, HSTS, protección CSRF por origen, validación del tipo r
 |---|---|---|---|
 | Login con Google | Supabase Auth + Google | Retirada | Passkeys (WebAuthn), mejor experiencia y más segura |
 | Verificación por SMS | Twilio | Retirada | Verificación por email + DNI (ya existe) |
-| Asistente de bio con IA | Groq | Sustituido por generador local de plantillas | LLM propio en un servidor de Brontobyte Cloud, si se quiere |
+| Asistente de bio con IA | Groq | Sustituido por generador local de plantillas | LLM propio en servidor propio, si se quiere |
 | Traducción de mensajes | Google Translate (endpoint no oficial) | Retirada | Modelo de traducción propio o LibreTranslate autoalojado |
 | Pagos | Stripe | Retirado (todo gratis) | Volver a Stripe cuando haya planes |
 | Moderación automática de fotos | Proveedor externo | No conectada | Detección de duplicados por hash (ya existe) + moderación manual |

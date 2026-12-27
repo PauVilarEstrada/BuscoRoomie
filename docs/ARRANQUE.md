@@ -2,7 +2,7 @@
 
 **Proyecto:** Convivo (nombre provisional)  
 **Fecha:** 1 de diciembre de 2026  
-**Autor:** Pau Vilar — Auxiliar Técnico Informático · Responsable de IA, Brontobyte Cloud
+**Autor:** Pau Vilar
 
 Esta guía explica, paso a paso y en orden, cómo poner Convivo en marcha desde cero con las únicas plataformas que usa: **GitHub**, **Supabase** y **Vercel**. Al final se describen los complementos opcionales (correo, notificaciones push, videollamada, escaneo de seguridad, tiendas de apps y anuncios).
 

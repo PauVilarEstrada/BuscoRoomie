@@ -3,7 +3,7 @@
 **Proyecto:** Convivo (nombre provisional)  
 **Fecha:** 23 de diciembre de 2026  
 **Rama:** `pauvilar2/lucid-pasteur-byt4j8` (sin PR, a la espera de indicación)  
-**Autor:** Pau Vilar — Auxiliar Técnico Informático · Responsable de IA, Brontobyte Cloud
+**Autor:** Pau Vilar
 
 Documentos relacionados: [`INFORME-3.md`](INFORME-3.md), [`ARRANQUE.md`](ARRANQUE.md) (puesta en marcha; incluye variables, textos legales, Search Console y ficha de Google), [`SEGURIDAD.md`](SEGURIDAD.md).
 
