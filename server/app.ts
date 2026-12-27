@@ -1,6 +1,6 @@
 /**
  * Aplicación HTTP (Hono). La misma app corre en Vercel Functions
- * (api/[[...route]].ts) y en local (server/dev.ts).
+ * (api/index.ts) y en local (server/dev.ts).
  */
 import { Hono } from "hono";
 import { bodyLimit } from "hono/body-limit";

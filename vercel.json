@@ -6,26 +6,30 @@
   "rewrites": [
     {
       "source": "/robots.txt",
-      "destination": "/api/seo/robots.txt"
+      "destination": "/api?__path=seo/robots.txt"
     },
     {
       "source": "/s/:id",
-      "destination": "/api/seo/s/:id"
+      "destination": "/api?__path=seo/s/:id"
     },
     {
       "source": "/habitaciones",
-      "destination": "/api/seo/habitaciones"
+      "destination": "/api?__path=seo/habitaciones"
     },
     {
-      "source": "/habitaciones/:path*",
-      "destination": "/api/seo/habitaciones/:path*"
+      "source": "/habitaciones/(.*)",
+      "destination": "/api?__path=seo/habitaciones/$1"
     },
     {
       "source": "/sitemap.xml",
-      "destination": "/api/seo/sitemap.xml"
+      "destination": "/api?__path=seo/sitemap.xml"
     },
     {
-      "source": "/((?!api/).*)",
+      "source": "/api/(.*)",
+      "destination": "/api?__path=$1"
+    },
+    {
+      "source": "/((?!api(?:/|$)).*)",
       "destination": "/index.html"
     }
   ],
