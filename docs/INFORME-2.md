@@ -3,7 +3,7 @@
 **Proyecto:** Convivo (nombre provisional; antes BuscoRoomie)  
 **Fecha:** 1 de diciembre de 2026  
 **Rama:** `pauvilar2/lucid-pasteur-byt4j8` (sin PR, a la espera de indicación)  
-**Autor:** Pau Vilar — Auxiliar Técnico Informático · Responsable de IA, Brontobyte Cloud
+**Autor:** Pau Vilar
 
 Documentos relacionados: [`INFORME.md`](INFORME.md) (fase 1), [`ARRANQUE.md`](ARRANQUE.md) (puesta en marcha de servicios externos), [`SEGURIDAD.md`](SEGURIDAD.md) y [`../native/README.md`](../native/README.md).
 
