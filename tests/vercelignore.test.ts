@@ -6,7 +6,7 @@ describe(".vercelignore", () => {
   it("no excluye código ni recursos del build", () => {
     const ignored = execFileSync(
       "git",
-      ["ls-files", "-ci", "--exclude-from=.vercelignore", "--", "src", "api", "server", "shared", "public", "index.html"],
+      ["ls-files", "-ci", "--exclude-from=.vercelignore", "--", "src", "api", "server", "shared", "public", "scripts", "db", "index.html"],
       { encoding: "utf8" },
     );
     expect(ignored).toBe("");

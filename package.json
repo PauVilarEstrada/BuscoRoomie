@@ -7,6 +7,7 @@
     "dev": "vite",
     "dev:api": "tsx watch --env-file=.env server/dev.ts",
     "build": "tsc -b && vite build",
+    "build:vercel": "npm run build && tsx scripts/deploy-setup.ts",
     "preview": "vite preview",
     "typecheck": "tsc -b",
     "test": "vitest run",
