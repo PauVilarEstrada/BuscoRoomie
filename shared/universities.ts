@@ -3,7 +3,7 @@
  * aproximadas del campus (±300 m). Se usan como destino para estimar el
  * trayecto y para las páginas públicas «habitaciones cerca de…».
  */
-import type { Metro } from "./cities";
+import type { Metro } from "./cities.js";
 
 export interface University {
   /** Identificador estable para la URL: /habitaciones/barcelona/cerca-de/upf-ciutadella */

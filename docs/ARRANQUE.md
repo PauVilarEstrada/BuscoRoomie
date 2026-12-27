@@ -70,7 +70,7 @@ Variables de entorno del servidor (todas en Vercel → *Settings → Environment
 
 | Variable | Obligatoria | Origen | Notas |
 |---|---|---|---|
-| `NODE_ENV` | Sí | — | `production` |
+| `NODE_ENV` | No la definas | — | Vercel la pone en ejecución; si la defines, el build no instala Vite y falla |
 | `DATABASE_URL` | Sí | Supabase | Cadena del *Transaction pooler* (puerto 6543) |
 | `APP_SECRET` | Sí | Generada por ti | 32+ caracteres aleatorios. Si cambia, se cierran todas las sesiones |
 | `APP_ORIGIN` | Sí en producción | Tu dominio | `https://tu-dominio` sin barra final |
