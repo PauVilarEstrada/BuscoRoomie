@@ -136,39 +136,30 @@ Supabase se usa **solo** como Postgres, almacenamiento de ficheros y canal de se
    - *Project Settings → API → service_role / secret key* → `SUPABASE_SERVICE_ROLE_KEY`.
 6. **Copias de seguridad.** En el plan gratuito no hay restauración a un punto en el tiempo. Programa un `pg_dump` periódico (ver apartado 16) o pasa al plan Pro antes de tener usuarios reales.
 
-> Los **buckets** de Storage (`photos` público; `chat` y `documents` privados) los crea automáticamente `npm run db:migrate` si encuentra `SUPABASE_URL` y `SUPABASE_SERVICE_ROLE_KEY`. No hay que crearlos a mano.
+> Los **buckets** de Storage (`photos` público; `chat` y `documents` privados) los crea automáticamente el despliegue (o `npm run db:migrate`) si encuentra `SUPABASE_URL` y `SUPABASE_SERVICE_ROLE_KEY`. No hay que crearlos a mano.
 
 ---
 
 ## 5. Base de datos y cuenta de administración
 
-Desde tu ordenador, en la carpeta del repositorio:
+No hay que hacer nada desde tu ordenador: cada despliegue de **producción** en Vercel, tras compilar, aplica las migraciones pendientes, crea los buckets y, si todavía no hay ningún administrador, lo crea. Los despliegues de Preview no tocan la base de datos.
 
-```bash
-npm ci
-```
+Para crear el primer administrador, añade en Vercel (solo **Production**):
 
-```bash
-cp .env.example .env
-```
+| Variable | Valor |
+|---|---|
+| `ADMIN_EMAIL` | Tu correo |
+| `ADMIN_PASSWORD` | Contraseña **temporal**, mínimo 8 caracteres. La web es pública: que sea larga y aleatoria |
 
-Edita `.env` con `DATABASE_URL`, `APP_SECRET`, `SUPABASE_URL`, `SUPABASE_ANON_KEY` y `SUPABASE_SERVICE_ROLE_KEY` de producción. Después:
+Después de desplegar, entra, cambia la contraseña, activa la verificación en dos pasos (obligatoria para administradores) y **borra las dos variables** de Vercel. No escribas la contraseña en ningún fichero del repositorio.
 
-```bash
-npm run db:migrate
-```
-
-Aplica las migraciones `db/migrations/0001…0008` en orden (cada una solo una vez) y crea los buckets.
-
-Crea la cuenta de administración. **La contraseña es temporal**: la app obliga a cambiarla en el primer inicio de sesión y a activar la verificación en dos pasos (obligatoria para administradores). Pásala solo por la línea de comandos; no la escribas en ningún fichero del repositorio.
+El despliegue nunca modifica una cuenta existente. Si ya hay una cuenta registrada con ese correo, o si se pierde la contraseña del administrador, recupérala desde tu ordenador (con `.env` de producción, que debes borrar al terminar):
 
 ```bash
 ADMIN_EMAIL=tu-email@dominio ADMIN_PASSWORD='contraseña-temporal' npm run db:seed-admin
 ```
 
-El mismo comando restablece el acceso si se pierde la contraseña del administrador.
-
-Al terminar, **borra el `.env` de producción** de tu ordenador o cámbialo por uno de desarrollo.
+Si las migraciones fallan, el despliegue falla y sigue publicada la versión anterior; el motivo sale en el *Build Log*.
 
 ---
 
